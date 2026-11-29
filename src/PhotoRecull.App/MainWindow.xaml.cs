@@ -1,5 +1,6 @@
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.App.Views;
 using Windows.Graphics;
@@ -16,6 +17,8 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        if (AppLanguage.IsRightToLeft)
+            RootGrid.FlowDirection = FlowDirection.RightToLeft;
 
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
@@ -42,10 +45,10 @@ public sealed partial class MainWindow : Window
         var dialog = new Microsoft.UI.Xaml.Controls.ContentDialog
         {
             XamlRoot = Content.XamlRoot,
-            Title = "Photos are still being moved or deleted",
-            Content = "Closing now stops partway. What's done so far is kept in History, and the rest can be finished later. Close anyway?",
-            PrimaryButtonText = "Close anyway",
-            CloseButtonText = "Keep going",
+            Title = AppText.Strings.Get("CloseDuringRun_Title"),
+            Content = AppText.Strings.Get("CloseDuringRun_Text"),
+            PrimaryButtonText = AppText.Strings.Get("CloseDuringRun_Close"),
+            CloseButtonText = AppText.Strings.Get("CloseDuringRun_KeepGoing"),
             DefaultButton = Microsoft.UI.Xaml.Controls.ContentDialogButton.Close,
             Style = (Style)Application.Current.Resources["DefaultContentDialogStyle"],
         };

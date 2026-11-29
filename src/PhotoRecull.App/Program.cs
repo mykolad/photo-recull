@@ -5,6 +5,7 @@ using System.Text;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 
 namespace PhotoRecull.App;
@@ -16,6 +17,7 @@ public static partial class Program
     [STAThread]
     private static int Main()
     {
+        AppLanguage.Apply();
         WinRT.ComWrappersSupport.InitializeComWrappers();
 
         var instanceKey = SingleInstanceKey();

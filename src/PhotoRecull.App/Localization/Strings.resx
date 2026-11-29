@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Shell_Library" xml:space="preserve">
+    <value>Library</value>
+    <comment>Navigation pane item: the page listing your cleanups by date range.</comment>
+  </data>
+  <data name="Shell_History" xml:space="preserve">
+    <value>History</value>
+    <comment>Navigation pane item: the page listing every stage, delete and move-back done.</comment>
+  </data>
+  <data name="Shell_Connected" xml:space="preserve">
+    <value>Connected</value>
+    <comment>Heading in the navigation pane, above the Google account and backup folders PhotoRecull uses.</comment>
+  </data>
+  <data name="Shell_ManageTargets" xml:space="preserve">
+    <value>Manage targets</value>
+    <comment>Link under the navigation pane's Connected list: opens Settings to add or change backup folders (targets).</comment>
+  </data>
+  <data name="CloseDuringRun_Title" xml:space="preserve">
+    <value>Photos are still being moved or deleted</value>
+    <comment>Title of the dialog shown when the window is closed during a stage or delete.</comment>
+  </data>
+  <data name="CloseDuringRun_Text" xml:space="preserve">
+    <value>Closing now stops partway. What's done so far is kept in History, and the rest can be finished later. Close anyway?</value>
+    <comment>Text of the dialog shown when the window is closed during a stage or delete. 'History' is the name of the History page.</comment>
+  </data>
+  <data name="CloseDuringRun_Close" xml:space="preserve">
+    <value>Close anyway</value>
+    <comment>Button: closes the window, stopping the stage or delete partway.</comment>
+  </data>
+  <data name="CloseDuringRun_KeepGoing" xml:space="preserve">
+    <value>Keep going</value>
+    <comment>Button: keeps the window open so the stage or delete finishes. The default button.</comment>
+  </data>
+  <data name="Toast_RunInterrupted" xml:space="preserve">
+    <value>A stage or delete was interrupted last time. History shows what was done; open its cleanup to finish the rest.</value>
+    <comment>Notification at start-up after the app was closed or crashed during a stage or delete. 'History' is the page's name.</comment>
+  </data>
+  <data name="Purchase_Title" xml:space="preserve">
+    <value>Buy PhotoRecull to keep cleaning up</value>
+    <comment>Title of the dialog shown when the free trial is used up and the user tries to stage or delete.</comment>
+  </data>
+  <data name="Purchase_Buy" xml:space="preserve">
+    <value>Buy</value>
+    <comment>Button in the purchase dialog, when the price isn't known: opens the Microsoft Store's purchase window.</comment>
+  </data>
+  <data name="Purchase_BuyForPrice" xml:space="preserve">
+    <value>Buy for {0}</value>
+    <comment>Button in the purchase dialog. {0}: the price, as the Microsoft Store gives it, e.g. €9.99.</comment>
+  </data>
+  <data name="Purchase_NotNow" xml:space="preserve">
+    <value>Not now</value>
+    <comment>Button: closes the purchase dialog. Nothing is moved or deleted.</comment>
+  </data>
+  <data name="Purchase_Trial" xml:space="preserve">
+    <value>The free trial stages and deletes in one cleanup.</value>
+    <comment>In the purchase dialog. 'Stages' means moves photos to a review folder; a cleanup is one date range.</comment>
+  </data>
+  <data name="Purchase_TrialUsedOn" xml:space="preserve">
+    <value>The free trial stages and deletes in one cleanup, and you've used it on {0}.</value>
+    <comment>In the purchase dialog. {0}: the free cleanup's dates, e.g. 6 Jul – 31 Jul 2026.</comment>
+  </data>
+  <data name="Purchase_WhatBuyingDoes" xml:space="preserve">
+    <value>Buy PhotoRecull once to stage and delete in this cleanup and every one after. It's yours on every PC you sign in to with the same Microsoft account. Picking, scanning and review stay free, and nothing more is moved or deleted unless you buy.</value>
+    <comment>In the purchase dialog: what buying gives. 'Picking' is choosing photos in Google Photos; 'scanning' is reading the backup folders.</comment>
+  </data>
+  <data name="Purchase_OpenSource" xml:space="preserve">
+    <value>PhotoRecull is open source: buying it supports its development.</value>
+    <comment>Small print at the bottom of the purchase dialog.</comment>
+  </data>
+  <data name="Toast_Purchased" xml:space="preserve">
+    <value>Thank you for buying PhotoRecull. Every cleanup can now stage and delete.</value>
+    <comment>Notification after a successful purchase.</comment>
+  </data>
+  <data name="Toast_PurchaseFailed" xml:space="preserve">
+    <value>The purchase didn't go through.</value>
+    <comment>Notification when the Microsoft Store purchase fails without its own message.</comment>
+  </data>
+</root>

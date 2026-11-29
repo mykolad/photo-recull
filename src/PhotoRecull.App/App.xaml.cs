@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 
 namespace PhotoRecull.App;
@@ -19,7 +20,7 @@ public partial class App : Application
         int interruptedRuns = AppServices.Database.FinishInterruptedRuns();
         MainWindow = new MainWindow();
         MainWindow.ShowStartPage(interruptedRuns > 0
-            ? "A stage or delete was interrupted last time. History shows what was done; open its cleanup to finish the rest."
+            ? AppText.Strings.Get("Toast_RunInterrupted")
             : null);
         MainWindow.Activate();
     }

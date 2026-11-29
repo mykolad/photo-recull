@@ -1,3 +1,5 @@
+using PhotoRecull.Core.Localization;
+
 namespace PhotoRecull.Core;
 
 public record MatchResult(
@@ -135,9 +137,10 @@ public static class PhotoMatcher
 
     // onlyIphonePhotos as the target had it when the photos were matched.
     public static string WhySkipped(PhotoFile photo, bool onlyIphonePhotos = true) =>
-        photo.Timestamp is null ? (PhotoScanner.IsVideo(photo.Path) ? "No recording start time" : "No capture time")
-        : onlyIphonePhotos && !photo.IsIphone ? $"Not taken with an iPhone{(photo.Camera is { } camera ? $" ({camera})" : "")}"
-        : "No time zone, and it could be from just outside the range";
+        photo.Timestamp is null ? CoreText.Strings.Get(PhotoScanner.IsVideo(photo.Path) ? "Skipped_NoRecordingStart" : "Skipped_NoCaptureTime")
+        : onlyIphonePhotos && !photo.IsIphone
+            ? (photo.Camera is { } camera ? CoreText.Strings.Format("Skipped_NotIphoneCamera", camera) : CoreText.Strings.Get("Skipped_NotIphone"))
+        : CoreText.Strings.Get("Skipped_NoTimeZoneNearEdge");
 
     // The photo's clock time is where it was taken; a Google photo is it in some
     // time zone when the two are a whole number of 15-minute steps apart, within

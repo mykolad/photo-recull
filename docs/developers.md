@@ -24,6 +24,11 @@ the [Setup](SETUP.md#windows-app-built-in-google-client) guide covers it. The
 [README](https://github.com/mykolad/photo-recull#readme) has the repository layout and how to
 run the tests.
 
+## Translations
+
+The app's text is in `.resx` files, one per language. [Translating PhotoRecull](LOCALIZATION.md)
+covers the rules, the glossary, and how to try a language without changing Windows.
+
 ## Feedback
 
 Found a bug or have an idea? Open an

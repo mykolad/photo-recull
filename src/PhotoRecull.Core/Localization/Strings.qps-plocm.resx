@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Size_Bytes" xml:space="preserve">
+    <value>[{0} Ɓ ~~]</value>
+  </data>
+  <data name="Size_Kilobytes" xml:space="preserve">
+    <value>[{0} ĶƁ ~~~]</value>
+  </data>
+  <data name="Size_Megabytes" xml:space="preserve">
+    <value>[{0} ṀƁ ~~~]</value>
+  </data>
+  <data name="Size_Gigabytes" xml:space="preserve">
+    <value>[{0} ĜƁ ~~~]</value>
+  </data>
+  <data name="Size_Terabytes" xml:space="preserve">
+    <value>[{0} ŢƁ ~~~]</value>
+  </data>
+  <data name="Pattern_DayMonthYear" xml:space="preserve">
+    <value>d MMM yyyy</value>
+  </data>
+  <data name="Pattern_DayMonth" xml:space="preserve">
+    <value>d MMM</value>
+  </data>
+  <data name="Date_Range" xml:space="preserve">
+    <value>[{0} – {1} ~~~]</value>
+  </data>
+  <data name="Date_RangeUntilToday" xml:space="preserve">
+    <value>[{0} – ţöđåý ~~~~~~~~]</value>
+  </data>
+  <data name="Review_AllStay_one" xml:space="preserve">
+    <value>[Åļļ {0} šţåý ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_AllStay_other" xml:space="preserve">
+    <value>[Åļļ {0} šţåý ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_AllGo_one" xml:space="preserve">
+    <value>[Åļļ {0} ĝö ~~~~~~~]</value>
+  </data>
+  <data name="Review_AllGo_other" xml:space="preserve">
+    <value>[Åļļ {0} ĝö ~~~~~~~]</value>
+  </data>
+  <data name="Review_Stays_one" xml:space="preserve">
+    <value>[{0} šţåýš ~~~~~~]</value>
+  </data>
+  <data name="Review_Stays_other" xml:space="preserve">
+    <value>[{0} šţåý ~~~~~]</value>
+  </data>
+  <data name="Review_Goes_one" xml:space="preserve">
+    <value>[{0} ĝöéš ~~~~~]</value>
+  </data>
+  <data name="Review_Goes_other" xml:space="preserve">
+    <value>[{0} ĝö ~~~]</value>
+  </data>
+  <data name="Review_ToRemove_one" xml:space="preserve">
+    <value>[{0} ţö ŕéɱöṽé ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_ToRemove_other" xml:space="preserve">
+    <value>[{0} ţö ŕéɱöṽé ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_SomeShown" xml:space="preserve">
+    <value>[{0} öƒ {1} šĥöŵñ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Skipped_NoCaptureTime" xml:space="preserve">
+    <value>[Ñö çåþţûŕé ţîɱé ~~~~~~~~~]</value>
+  </data>
+  <data name="Skipped_NoRecordingStart" xml:space="preserve">
+    <value>[Ñö ŕéçöŕđîñĝ šţåŕţ ţîɱé ~~~~~~~~~]</value>
+  </data>
+  <data name="Skipped_NotIphone" xml:space="preserve">
+    <value>[Ñöţ ţåķéñ ŵîţĥ åñ îÞĥöñé ~~~~~~~~~]</value>
+  </data>
+  <data name="Skipped_NotIphoneCamera" xml:space="preserve">
+    <value>[Ñöţ ţåķéñ ŵîţĥ åñ îÞĥöñé ({0}) ~~~~~~~~~~]</value>
+  </data>
+  <data name="Skipped_NoTimeZoneNearEdge" xml:space="preserve">
+    <value>[Ñö ţîɱé žöñé, åñđ îţ çöûļđ ƀé ƒŕöɱ ĵûšţ öûţšîđé ţĥé ŕåñĝé ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+</root>

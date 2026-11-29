@@ -3,6 +3,7 @@
     x:Class="PhotoRecull.App.Views.ShellPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:PhotoRecull.App.Localization"
     xmlns:views="using:PhotoRecull.App.Views">
 
     <NavigationView
@@ -18,12 +19,12 @@
         PaneClosing="OnPaneClosing">
 
         <NavigationView.MenuItems>
-            <NavigationViewItem x:Name="LibraryItem" Content="Library" Tag="Library">
+            <NavigationViewItem x:Name="LibraryItem" Content="{l:Loc Key=Shell_Library}" Tag="Library">
                 <NavigationViewItem.Icon>
                     <FontIcon Glyph="&#xE787;" />
                 </NavigationViewItem.Icon>
             </NavigationViewItem>
-            <NavigationViewItem x:Name="HistoryItem" Content="History" Tag="History">
+            <NavigationViewItem x:Name="HistoryItem" Content="{l:Loc Key=Shell_History}" Tag="History">
                 <NavigationViewItem.Icon>
                     <FontIcon Glyph="&#xE81C;" />
                 </NavigationViewItem.Icon>
@@ -32,7 +33,7 @@
 
         <NavigationView.PaneFooter>
             <StackPanel x:Name="ConnectedPanel" Padding="16,8,16,12" Spacing="10">
-                <TextBlock Text="Connected" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                <TextBlock Text="{l:Loc Key=Shell_Connected}" Style="{StaticResource BodyStrongTextBlockStyle}" />
                 <ItemsRepeater x:Name="ConnectedServicesList">
                     <ItemsRepeater.Layout>
                         <StackLayout Spacing="10" />
@@ -58,7 +59,7 @@
                         </DataTemplate>
                     </ItemsRepeater.ItemTemplate>
                 </ItemsRepeater>
-                <HyperlinkButton x:Name="ManageTargetsButton" Content="Manage targets" Padding="0" Click="OnManageTargetsClick" />
+                <HyperlinkButton x:Name="ManageTargetsButton" Content="{l:Loc Key=Shell_ManageTargets}" Padding="0" Click="OnManageTargetsClick" />
             </StackPanel>
         </NavigationView.PaneFooter>
 
