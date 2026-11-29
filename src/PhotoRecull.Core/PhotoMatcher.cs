@@ -75,22 +75,14 @@ public static class PhotoMatcher
 
         double tol = toleranceSeconds;
 
-        // Each Google photo claims its nearest still-available target file
-        // within tolerance. Processing Google timestamps in order keeps the
-        // assignment stable.
-        foreach (var g in google.OrderBy(t => t))
-        {
-            int idx = NearestAvailable(candTimes, claimed, g, tol);
-            if (idx >= 0)
-                claimed[idx] = true;
-        }
-
-        // Kept videos claim the target's videos still left, the same way.
+        // Kept Live Photo videos go first, and claim only the target's videos: a photo's
+        // time that claimed a video nearer to it than its own copy would otherwise leave
+        // that copy unclaimed.
         var videoIndices = Enumerable.Range(0, known.Count).Where(i => PhotoScanner.IsVideo(known[i].Path)).ToArray();
         if (keptVideoTimestamps is not null && videoIndices.Length > 0)
         {
             var videoTimes = videoIndices.Select(i => candTimes[i]).ToArray();
-            var videoClaimed = videoIndices.Select(i => claimed[i]).ToArray();
+            var videoClaimed = new bool[videoIndices.Length];
             foreach (var v in keptVideoTimestamps.OrderBy(t => t))
             {
                 int idx = NearestAvailable(videoTimes, videoClaimed, v, tol);
@@ -100,6 +92,16 @@ public static class PhotoMatcher
                     claimed[videoIndices[idx]] = true;
                 }
             }
+        }
+
+        // Each Google photo claims its nearest still-available target file
+        // within tolerance. Processing Google timestamps in order keeps the
+        // assignment stable.
+        foreach (var g in google.OrderBy(t => t))
+        {
+            int idx = NearestAvailable(candTimes, claimed, g, tol);
+            if (idx >= 0)
+                claimed[idx] = true;
         }
 
         var keptClocks = SortedClockTimes(keptClockTimesWithoutZone);

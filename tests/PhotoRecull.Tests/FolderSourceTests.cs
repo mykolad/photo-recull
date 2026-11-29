@@ -110,6 +110,21 @@ public class FolderSourceTests : IDisposable
     }
 
     [Fact]
+    public void AKeptLivePhotosVideo_ClaimsFirst_SoThePhotosTimeKeepsItsOwnCopy()
+    {
+        // Still and video both at :05. The backup's video is at :05.000, its still at
+        // :05.208: the still's time, claiming first, would take the video and leave the
+        // still to be removed.
+        var video = OneDriveCopy(Taken) with { Path = "IMG_E0001.MOV", FileName = "IMG_E0001.MOV" };
+        var still = OneDriveCopy(Taken.AddMilliseconds(208));
+
+        var result = PhotoMatcher.Match([Taken], [still, video], keptVideoTimestamps: [Taken]);
+
+        Assert.Equal([video, still], result.Matched);
+        Assert.Empty(result.Unmatched);
+    }
+
+    [Fact]
     public void AKeptLivePhotosVideoWithoutATimeZone_KeepsOnlyBackupVideos()
     {
         var video = GuessedCopy(new DateTime(2026, 10, 25, 11, 23, 5), "IMG_0042.MOV");

@@ -132,6 +132,15 @@ if (useSourceFolder && FolderSource.FoldersOverlap(sourceFolder!, targetFolder))
     Console.Error.WriteLine("ERROR: The library folder and the backup folder can't be the same, or one inside the other: every photo would match itself.");
     return 1;
 }
+// Staging into the library would put the photos to remove back among the ones you kept,
+// where its sync could upload them again.
+if (useSourceFolder && wantStage
+    && FolderSource.FoldersOverlap(sourceFolder!, Path.GetFullPath(stageFolder ?? $"_staged_{DefaultLabel(fromDate, toDate)}")))
+{
+    Console.Error.WriteLine("ERROR: The stage folder can't be inside the library folder, or contain it: the photos to remove would count as kept.");
+    Console.Error.WriteLine("Pass --stage with a folder outside the library folder.");
+    return 1;
+}
 
 // When reusing a cache we never touch Google, so credentials aren't required.
 bool useCache = !useTakeout && !useSourceFolder && effectiveCache is not null && File.Exists(effectiveCache) && !repick;

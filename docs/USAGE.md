@@ -104,8 +104,9 @@ dotnet run --project src/PhotoRecull.Cli -- --onedrive "<Camera Roll folder>" --
   the same way as the backup's.
 - **Live Photos:** a kept Live Photo keeps both its photo and its video in the backup, even
   where the backup stores the video under another name.
-- **Links:** the library and the backup can't be the same folder or one inside the other,
-  also through a junction or symbolic link.
+- **Separate folders:** the library and the backup can't be the same folder or one inside
+  the other, also through a junction or symbolic link. Nor can the `--stage` folder be
+  inside the library, where the photos to remove would count as kept.
 - **With a time zone** (iPhone photos, most phones): matched one-to-one, like a pick.
 - **Without a time zone** (some cameras, older iPhones): a copy stays whenever such a photo
   could be it, in any time zone, so these only ever keep.
