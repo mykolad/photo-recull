@@ -229,6 +229,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
     private async Task PickInBrowserAsync()
     {
+        // Back to the Photos Picker: an export being chosen or read no longer counts.
+        _takeoutCancellation?.Cancel();
+        IsReadingTakeout = false;
         IsChoosingTakeout = false;
         _pickCancellation?.Cancel();
         var cancellation = _pickCancellation = new CancellationTokenSource();
@@ -289,34 +292,56 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     // ---------------------------------------------------------------- Google Takeout
 
     [RelayCommand]
-    private async Task UseTakeoutZipsAsync()
-    {
-        var files = await Pickers.PickFilesAsync(".zip");
-        if (files.Count > 0)
-            await ReadTakeoutAsync(files);
-    }
+    private Task UseTakeoutZipsAsync() => ChooseAndReadTakeoutAsync(() => Pickers.PickFilesAsync(".zip"));
 
     [RelayCommand]
-    private async Task UseTakeoutFolderAsync()
+    private Task UseTakeoutFolderAsync() => ChooseAndReadTakeoutAsync(ChooseTakeoutFolderAsync);
+
+    private static async Task<IReadOnlyList<string>> ChooseTakeoutFolderAsync()
     {
         if (await Pickers.PickFolderAsync() is { } folder)
-            await ReadTakeoutAsync([folder]);
+            return [folder];
+        return [];
+    }
+
+    // From the moment the file dialog opens, the export is the source: the browser's picker
+    // is no longer waited for, so it can't save a pick behind the dialog, and a Cancel or
+    // leaving the page while the dialog is open makes whatever it returns stale.
+    private async Task ChooseAndReadTakeoutAsync(Func<Task<IReadOnlyList<string>>> choose)
+    {
+        bool cameFromSavedPick = IsSavedPickVisible;
+        _pickCancellation?.Cancel();
+        _takeoutCancellation?.Cancel();
+        var cancellation = _takeoutCancellation = new CancellationTokenSource();
+        IsSavedPickVisible = false;
+        IsChoosingTakeout = true;
+        PickError = null;
+        ReauthenticatingMessage = null;
+
+        var paths = await choose();
+        if (cancellation.IsCancellationRequested)
+            return;
+        if (paths.Count == 0)
+        {
+            // Dismissed: back to the saved pick it was opened from, or to choosing an export.
+            if (cameFromSavedPick)
+            {
+                IsChoosingTakeout = false;
+                IsSavedPickVisible = true;
+            }
+            return;
+        }
+        await ReadTakeoutAsync(paths, cancellation);
     }
 
     // Every photo in the export counts as kept, as if it had been picked, so the export's
     // capture times are saved as the cleanup's pick, all of them: the range can still
     // change, and a photo whose time zone is guessed is matched against any of them.
-    private async Task ReadTakeoutAsync(IReadOnlyList<string> paths)
+    // A failure leaves the export choice showing, with the error and the way back to the
+    // Photos Picker.
+    private async Task ReadTakeoutAsync(IReadOnlyList<string> paths, CancellationTokenSource cancellation)
     {
-        // The browser's picker is no longer waited for.
-        _pickCancellation?.Cancel();
-        _takeoutCancellation?.Cancel();
-        var cancellation = _takeoutCancellation = new CancellationTokenSource();
-        IsSavedPickVisible = false;
-        PickError = null;
-        ReauthenticatingMessage = null;
         IsReadingTakeout = true;
-
         try
         {
             var read = await Task.Run(() => GoogleTakeout.ReadCaptureTimes(paths, cancellation.Token), cancellation.Token);
