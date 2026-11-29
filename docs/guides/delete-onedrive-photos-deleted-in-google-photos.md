@@ -12,6 +12,24 @@ blurry shots, duplicates, the other frames of every burst.
 
 Nothing tells OneDrive what you deleted. The copies stay until you delete them yourself.
 
+## The same happens with iCloud Photos
+
+OneDrive's camera upload only ever adds: it copies new photos from your iPhone and never
+removes one, so whichever app you tidy up in, OneDrive keeps its copy.
+
+- **Deleting in Apple's Photos app**, with iCloud Photos on, removes the photo from your
+  iPhone and from iCloud. OneDrive's copy stays.
+- **Deleting in the Google Photos app** on your iPhone, with backup on, also deletes the
+  photo from the iPhone's library, and so from iCloud too when iCloud Photos is on. OneDrive's copy still
+  stays.
+
+That makes the Google Photos app a good place to tidy up: one delete there clears Google
+Photos, your iPhone and iCloud, and PhotoRecull repeats it on OneDrive. If you tidy up in
+Apple's Photos app instead, Google Photos keeps those photos, and PhotoRecull, which
+compares with Google Photos, keeps their OneDrive copies too.
+
+OneDrive has no setting that removes its copy when you delete a photo elsewhere.
+
 ## Why you can't just search for them
 
 OneDrive renames each photo after the moment it was taken, in UTC, to the millisecond.

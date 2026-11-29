@@ -14,6 +14,26 @@ The NAS never hears about it. Synology Photos backs up what's on the phone and k
 every photo you deleted in Google Photos stays on the NAS, taking up its disks and showing
 up in Synology Photos' timeline.
 
+## The same happens with iCloud Photos
+
+Synology says so itself: the NAS copies aren't removed when you delete the originals in
+your phone's built-in Photos app. So:
+
+- **Deleting in Apple's Photos app**, with iCloud Photos on, removes the photo from your
+  iPhone and from iCloud. The NAS copy stays.
+- **Deleting in the Google Photos app** on your iPhone, with backup on, also deletes the
+  photo from the iPhone's library, and so from iCloud too when iCloud Photos is on. The NAS copy still
+  stays.
+
+Synology Photos' own app can delete a photo from both the NAS and the phone (More ›
+Settings › Deletion Settings), but only when you delete it **in that app**. Tidying up in
+Google Photos or Apple's Photos app never reaches the NAS.
+
+The Google Photos app is a good place to tidy up: one delete there clears Google Photos,
+your iPhone and iCloud, and PhotoRecull repeats it on the NAS. If you tidy up in Apple's
+Photos app instead, Google Photos keeps those photos, and PhotoRecull, which compares with
+Google Photos, keeps their NAS copies too.
+
 ## Why it's hard to clean up by hand
 
 The NAS copy keeps its name (`IMG_4821.HEIC`), so for a single photo you can find it. But
