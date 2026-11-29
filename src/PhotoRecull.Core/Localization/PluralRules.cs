@@ -15,8 +15,8 @@ public enum PluralCategory
 
 /// <summary>
 /// Which plural form a count takes in a language, after Unicode CLDR's rules for whole
-/// numbers: English has "1 photo" and "2 photos", Ukrainian "1 фото", "3 фото" and
-/// "5 фото" with the noun changing in each, Japanese only one form. A translation gives a
+/// numbers: English has "1 file" and "2 files", Ukrainian "1 файл", "3 файли" and
+/// "5 файлів", Japanese only one form. A translation gives a
 /// string for each form its language needs (<see cref="RequiredCategories"/>).
 /// </summary>
 public static class PluralRules
@@ -29,12 +29,11 @@ public static class PluralRules
         {
             Rule.Single => PluralCategory.Other,
             Rule.OneIsOne => n == 1 ? PluralCategory.One : PluralCategory.Other,
-            Rule.ZeroAndOneAreOne => n <= 1 ? PluralCategory.One : PluralCategory.Other,
             Rule.RomanceMillions =>
                 n == 1 ? PluralCategory.One
                 : n != 0 && n % 1_000_000 == 0 ? PluralCategory.Many
                 : PluralCategory.Other,
-            Rule.FrenchMillions =>
+            Rule.ZeroAndOneMillions =>
                 n <= 1 ? PluralCategory.One
                 : n % 1_000_000 == 0 ? PluralCategory.Many
                 : PluralCategory.Other,
@@ -79,9 +78,8 @@ public static class PluralRules
     {
         Single,           // Japanese, Chinese, Korean: one form.
         OneIsOne,         // English, German, Dutch, Estonian, Nordic languages: 1, and the rest.
-        ZeroAndOneAreOne, // Brazilian Portuguese: 0 and 1, and the rest.
-        RomanceMillions,  // Spanish, Italian, European Portuguese: 1, whole millions, the rest.
-        FrenchMillions,   // French: 0 and 1, whole millions, the rest.
+        RomanceMillions,    // Spanish, Italian, European Portuguese: 1, whole millions, the rest.
+        ZeroAndOneMillions, // French, Brazilian Portuguese: 0 and 1, whole millions, the rest.
         EastSlavic,       // Ukrainian: 1, 21, 31…; 2–4, 22–24…; the rest.
         Polish,           // Polish: 1; 2–4, 22–24…; the rest.
         Arabic,
@@ -100,9 +98,8 @@ public static class PluralRules
     private static Rule RuleFor(string language) => language switch
     {
         "ja" or "zh" or "ko" => Rule.Single,
-        "pt" => Rule.ZeroAndOneAreOne,
         "pt-PT" or "es" or "it" => Rule.RomanceMillions,
-        "fr" => Rule.FrenchMillions,
+        "fr" or "pt" => Rule.ZeroAndOneMillions,
         "uk" => Rule.EastSlavic,
         "pl" => Rule.Polish,
         "ar" => Rule.Arabic,

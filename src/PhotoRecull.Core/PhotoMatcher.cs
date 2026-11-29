@@ -137,7 +137,8 @@ public static class PhotoMatcher
 
     // onlyIphonePhotos as the target had it when the photos were matched.
     public static string WhySkipped(PhotoFile photo, bool onlyIphonePhotos = true) =>
-        photo.Timestamp is null ? CoreText.Strings.Get(PhotoScanner.IsVideo(photo.Path) ? "Skipped_NoRecordingStart" : "Skipped_NoCaptureTime")
+        photo.Timestamp is null
+            ? (PhotoScanner.IsVideo(photo.Path) ? CoreText.Strings.Get("Skipped_NoRecordingStart") : CoreText.Strings.Get("Skipped_NoCaptureTime"))
         : onlyIphonePhotos && !photo.IsIphone
             ? (photo.Camera is { } camera ? CoreText.Strings.Format("Skipped_NotIphoneCamera", camera) : CoreText.Strings.Get("Skipped_NotIphone"))
         : CoreText.Strings.Get("Skipped_NoTimeZoneNearEdge");

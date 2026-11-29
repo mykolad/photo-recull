@@ -54,6 +54,9 @@ public class PluralRulesTests
     [InlineData("es", 0, PluralCategory.Other)]
     [InlineData("es", 1_000_000, PluralCategory.Many)]
     [InlineData("pt-BR", 0, PluralCategory.One)]
+    [InlineData("pt-BR", 2, PluralCategory.Other)]
+    [InlineData("pt-BR", 1_000_000, PluralCategory.Many)]
+    [InlineData("pt-PT", 1_000_000, PluralCategory.Many)]
     [InlineData("pt-PT", 0, PluralCategory.Other)]
     [InlineData("ja", 1, PluralCategory.Other)]
     public void OtherLanguages(string language, long count, PluralCategory expected) =>

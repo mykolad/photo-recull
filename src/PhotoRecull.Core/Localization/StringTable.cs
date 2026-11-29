@@ -32,11 +32,25 @@ public sealed class StringTable(ResourceManager resources)
 
     public string PluralIn(CultureInfo? culture, string key, long count, params object?[] args)
     {
-        var language = culture ?? CultureInfo.CurrentUICulture;
+        // The forms follow the language the text is in: a language with no translation of
+        // this string shows English, so it takes English's forms ("1 stays", not "1 stay").
+        var language = LanguageOf($"{key}_{Suffix(PluralCategory.Other)}", culture ?? CultureInfo.CurrentUICulture);
         var category = PluralRules.Select(count, language);
         var template = resources.GetString($"{key}_{Suffix(category)}", language)
             ?? Get($"{key}_{Suffix(PluralCategory.Other)}", language);
         return string.Format(culture ?? CultureInfo.CurrentCulture, template, [count, .. args]);
+    }
+
+    private static readonly CultureInfo English = CultureInfo.GetCultureInfo("en");
+
+    // The nearest of the culture and its parents (uk-UA, then uk) that has the string;
+    // English when only Strings.resx, which is English, has it.
+    private CultureInfo LanguageOf(string key, CultureInfo requested)
+    {
+        for (var culture = requested; !culture.Equals(CultureInfo.InvariantCulture); culture = culture.Parent)
+            if (resources.GetResourceSet(culture, createIfNotExists: true, tryParents: false)?.GetString(key) is not null)
+                return culture;
+        return English;
     }
 
     public static string Suffix(PluralCategory category) => category.ToString().ToLowerInvariant();

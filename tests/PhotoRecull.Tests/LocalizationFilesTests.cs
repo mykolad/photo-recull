@@ -161,7 +161,8 @@ public partial class LocalizationFilesTests
 
     // Keys the code asks for by name: Get("Key"), Format("Key", …), Plural("Key", n),
     // FormatIn(culture, "Key", …), and {l:Loc Key=Key} in XAML. Each must be in the
-    // English file of its project, Core's or the app's.
+    // English file of its project, Core's or the app's. A lookup whose key isn't written
+    // out (a variable, a condition) can't be checked, so it fails too: write each key out.
     [Fact]
     public void EveryKeyTheCodeUses_Exists()
     {
@@ -175,25 +176,86 @@ public partial class LocalizationFilesTests
 
             foreach (var file in Directory.EnumerateFiles(projectDir, "*.*", SearchOption.AllDirectories)
                          .Where(f => f.EndsWith(".cs", StringComparison.Ordinal) || f.EndsWith(".xaml", StringComparison.Ordinal))
-                         .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal)))
+                         .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
+                         // The XAML markup extension: its keys are the XAML's, checked there.
+                         .Where(f => Path.GetFileName(f) != "Loc.cs"))
             {
-                var source = File.ReadAllText(file);
-                var used = file.EndsWith(".xaml", StringComparison.Ordinal)
-                    ? XamlKey().Matches(source).Select(m => (m.Groups[1].Value, false))
-                    : CodeKey().Matches(source).Select(m => (m.Groups[2].Value, m.Groups[1].Value.StartsWith("Plural", StringComparison.Ordinal)));
+                var (used, uncheckable) = KeysUsedIn(File.ReadAllText(file), isXaml: file.EndsWith(".xaml", StringComparison.Ordinal));
                 foreach (var (key, isPlural) in used)
                     if (!keys.Contains(isPlural ? $"{key}_other" : key))
-                        problems.Add($"{Path.GetRelativePath(root, file)}: {key}");
+                        problems.Add($"{Path.GetRelativePath(root, file)}: {key} isn't in Strings.resx");
+                foreach (var call in uncheckable)
+                    problems.Add($"{Path.GetRelativePath(root, file)}: {call} doesn't write its key out");
             }
         }
-        Assert.True(problems.Count == 0, $"Not in Strings.resx:{Environment.NewLine}{string.Join(Environment.NewLine, problems)}");
+        Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
+    }
+
+    // The keys a source file looks up, and the lookups whose key it doesn't write out.
+    // A lookup is a call on a StringTable: AppText.Strings, CoreText.Strings, or a local
+    // named text that holds one.
+    internal static (List<(string Key, bool IsPlural)> Used, List<string> Uncheckable) KeysUsedIn(string source, bool isXaml)
+    {
+        if (isXaml)
+            return (XamlKey().Matches(source).Select(m => (m.Groups[1].Value, false)).ToList(), []);
+        var used = new List<(string, bool)>();
+        var uncheckable = new List<string>();
+        foreach (Match call in LookupCall().Matches(source))
+        {
+            var literal = KeyArgument().Match(source, call.Index + call.Length);
+            if (literal.Success && literal.Index == call.Index + call.Length)
+                used.Add((literal.Groups[1].Value, call.Groups[1].Value.StartsWith("Plural", StringComparison.Ordinal)));
+            else
+                uncheckable.Add(source.Substring(call.Index, Math.Min(60, source.Length - call.Index)).Split('\n')[0]);
+        }
+        return (used, uncheckable);
+    }
+
+    [Theory]
+    [InlineData("text.Get(\"A\")", "A", false)]
+    [InlineData("AppText.Strings.Format(\"A\", price)", "A", false)]
+    [InlineData("text.FormatIn(culture, \"A\", number)", "A", false)]
+    [InlineData("CoreText.Strings.PluralIn(culture, \"A\", count)", "A", true)]
+    [InlineData("text.Plural(\"A\", count)", "A", true)]
+    public void KeysUsedIn_FindsWrittenOutKeys(string source, string key, bool isPlural)
+    {
+        var (used, uncheckable) = KeysUsedIn(source, isXaml: false);
+        Assert.Equal([(key, isPlural)], used);
+        Assert.Empty(uncheckable);
+    }
+
+    [Theory]
+    [InlineData("text.Get(isVideo ? \"A\" : \"B\")")]
+    [InlineData("CoreText.Strings.FormatIn(culture, UnitKeys[unit], number)")]
+    [InlineData("AppText.Strings.Get(key)")]
+    public void KeysUsedIn_FlagsKeysItCantSee(string source)
+    {
+        var (used, uncheckable) = KeysUsedIn(source, isXaml: false);
+        Assert.Empty(used);
+        Assert.Single(uncheckable);
+    }
+
+    [Fact]
+    public void KeysUsedIn_ReadsXaml() =>
+        Assert.Equal([("Shell_Library", false)], KeysUsedIn("<Item Content=\"{l:Loc Key=Shell_Library}\" />", isXaml: true).Used);
+
+    [Fact]
+    public void PluralsOfAnUntranslatedLanguage_FollowEnglish()
+    {
+        // No Japanese or Ukrainian strings yet: the text is English, and so are its forms.
+        Assert.Equal("1 stays", Core.Library.ReviewTimeline.DayCaption(1, 0, CultureInfo.GetCultureInfo("ja")));
+        Assert.Equal("21 stay", Core.Library.ReviewTimeline.DayCaption(21, 0, CultureInfo.GetCultureInfo("uk")));
     }
 
     [GeneratedRegex(@"\{(\d+)(?:,-?\d+)?(?::[^}]*)?\}")]
     private static partial Regex PlaceholderPattern();
 
-    [GeneratedRegex(@"\b(Get|Format|FormatIn|Plural|PluralIn)\((?:[A-Za-z_.]+,\s*)?""([A-Za-z0-9_]+)""")]
-    private static partial Regex CodeKey();
+    [GeneratedRegex(@"\b(?:Strings|text)\.(Get|Format|FormatIn|Plural|PluralIn)\(")]
+    private static partial Regex LookupCall();
+
+    // After the call's opening bracket: an optional culture argument, then the key.
+    [GeneratedRegex(@"\G(?:[A-Za-z_][A-Za-z0-9_.]*,\s*)?""([A-Za-z0-9_]+)""")]
+    private static partial Regex KeyArgument();
 
     [GeneratedRegex(@"\{l:Loc\s+Key=([A-Za-z0-9_]+)\}")]
     private static partial Regex XamlKey();
