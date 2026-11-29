@@ -34,5 +34,5 @@ it's still `IMG_4821.HEIC`. To find OneDrive's copy of a photo, you have to go b
 was taken, to the second, and convert between your time zone and UTC.
 
 That's what [PhotoRecull](../) does: it matches OneDrive's copies to the photos you kept in
-Google Photos by capture time, and finds the copies of the ones you deleted. See
+Google Photos by capture time, and shows you the copies of the ones you deleted to review. See
 [deleting OneDrive photos you deleted in Google Photos](delete-onedrive-photos-deleted-in-google-photos.md).

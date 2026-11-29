@@ -36,9 +36,12 @@ thumbnails, and one wrong delete removes a photo you meant to keep.
 
 1. You select the photos you **kept**, in Google's own Photos Picker, a month at a time.
 2. It reads the capture time of every iPhone photo in OneDrive's Camera Roll.
-3. Copies with no match in Google Photos are the ones you deleted. It shows them in a
-   timeline, dimmed, bursts stacked, before anything happens.
-4. You stage them to a review folder, or delete them. On your PC they go to the Recycle Bin.
+3. Copies with no match among the photos you picked are marked to remove, dimmed in a
+   timeline with bursts stacked, before anything happens. Check them: a photo you forgot
+   to select looks deleted too, so press **Keep** on anything you still want.
+4. You stage them to a review folder, where you can still move any back, or delete them.
+   In the Windows app, deleting from your PC uses the Recycle Bin; Windows asks before
+   deleting a file it can't recycle, and the command-line version's delete is permanent.
 
 It runs on your PC, reads only capture times from Google Photos, and has a free trial:
 scan and review as much as you like, and clean up your first month.

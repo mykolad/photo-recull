@@ -29,7 +29,9 @@ photo.
 1. You select the photos you kept in Google's Photos Picker, a month at a time.
 2. It reads the capture time of each iPhone photo in the NAS folder. File Explorer only has
    to be able to open it, as a network folder or a mapped drive.
-3. Copies with no match are shown in a timeline, dimmed, before anything happens.
+3. Copies with no match among the photos you picked are shown in a timeline, dimmed,
+   before anything happens. A photo you forgot to select looks deleted too, so press
+   **Keep** on anything you still want.
 4. **Stage** moves them to a review folder on the NAS, so you can check them and move any
    back. For a backup in your personal space (`\\nas\home\Photos\…`) the folder goes next
    to `Photos`, where Synology Photos doesn't show it; for the Shared Space, you choose it.
