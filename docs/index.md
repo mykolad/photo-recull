@@ -163,6 +163,14 @@ photos you kept could be it.
 Yes, under the MIT License, and the command-line version is free. Buying the Store app
 supports its development; see [Pricing](#pricing) and [Open source](developers.md).
 
+## Guides
+
+- [Delete photos from OneDrive that you deleted in Google Photos](guides/delete-onedrive-photos-deleted-in-google-photos.md)
+- [Synology Photos keeps the photos you deleted from Google Photos](guides/synology-photos-keeps-deleted-photos.md)
+- [Why OneDrive renames your iPhone photos](guides/onedrive-iphone-photo-file-names.md)
+- [Google Photos API change (2025): why apps can't read your library](guides/google-photos-api-change-2025.md)
+- [Deleting from a NAS: turn on its recycle bin first](nas-recycle-bin.md)
+
 <footer class="site-links">
   <a href="privacy">Privacy policy</a> ·
   <a href="terms">Terms of service</a> ·
