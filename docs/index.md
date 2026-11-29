@@ -151,6 +151,13 @@ version's `--delete` is always permanent. Deleting from a NAS skips the Windows 
 Bin, so turn on the NAS's own recycle bin first:
 [how to, and what PhotoRecull checks](nas-recycle-bin.md).
 
+**I use iCloud Photos too. Does deleting there clean up OneDrive or my NAS?**
+No: OneDrive's camera upload and Synology Photos' backup never remove a copy when you delete
+the photo elsewhere. Deleting in the Google Photos app on your iPhone, with backup on, removes
+it from Google Photos, the iPhone and iCloud, so tidy up there and PhotoRecull repeats it on OneDrive and
+your NAS. PhotoRecull compares with Google Photos: photos you delete only in Apple's Photos
+app are still in Google Photos, so their copies stay.
+
 **What about photos from other phones or cameras?**
 By default PhotoRecull only touches iPhone photos: an iPhone saves the time zone with its
 photos, so they match Google Photos exactly. You can turn that off for any folder to include
@@ -162,6 +169,14 @@ photos you kept could be it.
 **Is it open source?**
 Yes, under the MIT License, and the command-line version is free. Buying the Store app
 supports its development; see [Pricing](#pricing) and [Open source](developers.md).
+
+## Guides
+
+- [Delete photos from OneDrive that you deleted in Google Photos](guides/delete-onedrive-photos-deleted-in-google-photos.md)
+- [Synology Photos keeps the photos you deleted from Google Photos](guides/synology-photos-keeps-deleted-photos.md)
+- [Why OneDrive renames your iPhone photos](guides/onedrive-iphone-photo-file-names.md)
+- [Google Photos API change (2025): why apps can't read your library](guides/google-photos-api-change-2025.md)
+- [Deleting from a NAS: turn on its recycle bin first](nas-recycle-bin.md)
 
 <footer class="site-links">
   <a href="privacy">Privacy policy</a> ·
