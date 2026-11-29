@@ -22,19 +22,21 @@ public record KeptPhotos(
 public static class FolderSource
 {
     public static KeptPhotos ReadKeptPhotos(
-        string folder, DateOnly? firstDay, DateOnly? lastDay,
-        IProgress<ScanProgress>? progress = null, CancellationToken cancellationToken = default)
+        string folder, IProgress<ScanProgress>? progress = null, CancellationToken cancellationToken = default)
     {
-        // The same reading as a target's: subfolders named after dates outside the days,
-        // with two days' margin, are skipped, and the photos it returns from outside the
-        // days are kept too, since keeping more is the safe side.
-        var photos = new FolderTarget("Library", folder, onlyIphonePhotos: false)
-            .Scan(firstDay, lastDay, progress, cancellationToken);
+        if (!Directory.Exists(folder))
+            throw new DirectoryNotFoundException(
+                $"Can't open {folder}. Check the path, and that its drive or NAS is connected.");
+
+        // The whole library, whatever range is being cleaned up: a kept photo filed in an
+        // album folder named after another month still keeps its copies. Reading more can
+        // only keep more.
+        var photos = PhotoScanner.ReadPhotos(FolderTarget.ListLibraryFiles(folder, cancellationToken), progress, cancellationToken);
 
         var timestamps = new List<DateTimeOffset>();
         var clockTimes = new List<DateTime>();
         var withoutTime = new List<string>();
-        foreach (var photo in photos)
+        void Add(PhotoFile photo)
         {
             if (photo.Timestamp is not { } timestamp)
                 withoutTime.Add(photo.Path);
@@ -44,6 +46,53 @@ public static class FolderSource
             else
                 timestamps.Add(timestamp);
         }
+
+        foreach (var photo in photos)
+        {
+            Add(photo);
+            // A Live Photo's video, paired with its still here, can be a photo of its own in
+            // a backup that renamed it: its recording start keeps that copy too.
+            if (photo.LivePhotoVideoPath is { } video && photo.Timestamp is not null
+                && PhotoScanner.ReadPhotos([video], cancellationToken: cancellationToken).FirstOrDefault() is { Timestamp: not null } videoPart)
+                Add(videoPart);
+        }
         return new KeptPhotos(timestamps, clockTimes, withoutTime);
+    }
+
+    /// <summary>
+    /// Whether two folders are the same, or one is inside the other, once links (junctions,
+    /// symbolic links) anywhere along either path are followed: a library inside the backup
+    /// would match every photo with itself.
+    /// </summary>
+    public static bool FoldersOverlap(string first, string second)
+    {
+        var a = WithLinksResolved(first);
+        var b = WithLinksResolved(second);
+        return FileActions.IsSameOrInside(a, b) || FileActions.IsSameOrInside(b, a)
+            || FileActions.IsSameOrInside(first, second) || FileActions.IsSameOrInside(second, first);
+    }
+
+    // The folder's real path: each part of it that's a link is replaced by where it leads.
+    private static string WithLinksResolved(string folder)
+    {
+        var full = Path.GetFullPath(folder);
+        var root = Path.GetPathRoot(full) ?? "";
+        var current = root;
+        foreach (var part in full[root.Length..].Split(
+            [Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar], StringSplitOptions.RemoveEmptyEntries))
+        {
+            current = Path.Combine(current, part);
+            try
+            {
+                var info = new DirectoryInfo(current);
+                if (info.Exists && info.LinkTarget is not null && info.ResolveLinkTarget(returnFinalTarget: true) is { } target)
+                    current = Path.GetFullPath(target.FullName);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // A part that can't be read is compared as written.
+            }
+        }
+        return current;
     }
 }

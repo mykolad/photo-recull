@@ -98,7 +98,14 @@ Windows syncs (Photos in File Explorer's navigation pane, or `Pictures\iCloud Ph
 dotnet run --project src/PhotoRecull.Cli -- --onedrive "<Camera Roll folder>" --from 2026-08 --to 2026-08 --source-folder "C:\Users\you\Pictures\iCloud Photos\Photos"
 ```
 
-- **Read like a backup:** its photos' capture times are read the same way as the backup's.
+- **Read whole:** every subfolder, whatever `--from`/`--to` say, so a kept photo in an album
+  named after another month still counts. Only recycle bins, snapshots, Synology's
+  thumbnails (`@eaDir`) and PhotoRecull's stage folders are skipped. Capture times are read
+  the same way as the backup's.
+- **Live Photos:** a kept Live Photo keeps both its photo and its video in the backup, even
+  where the backup stores the video under another name.
+- **Links:** the library and the backup can't be the same folder or one inside the other,
+  also through a junction or symbolic link.
 - **With a time zone** (iPhone photos, most phones): matched one-to-one, like a pick.
 - **Without a time zone** (some cameras, older iPhones): a copy stays whenever such a photo
   could be it, in any time zone, so these only ever keep.

@@ -127,7 +127,7 @@ if (useSourceFolder && useTakeout)
     Console.Error.WriteLine("ERROR: Use --source-folder or --takeout, not both: each is the whole of what you kept.");
     return 1;
 }
-if (useSourceFolder && (FileActions.IsSameOrInside(sourceFolder!, targetFolder) || FileActions.IsSameOrInside(targetFolder, sourceFolder!)))
+if (useSourceFolder && FolderSource.FoldersOverlap(sourceFolder!, targetFolder))
 {
     Console.Error.WriteLine("ERROR: The library folder and the backup folder can't be the same, or one inside the other: every photo would match itself.");
     return 1;
@@ -167,7 +167,7 @@ if (useSourceFolder)
     Console.Write($"Reading the library folder {sourceFolder}... ");
     try
     {
-        var kept = FolderSource.ReadKeptPhotos(sourceFolder!, fromDate, toDate);
+        var kept = FolderSource.ReadKeptPhotos(sourceFolder!);
         googleTimestamps = kept.Timestamps;
         keptClockTimesWithoutZone = kept.ClockTimesWithoutZone;
         int total = kept.Timestamps.Count + kept.ClockTimesWithoutZone.Count + kept.WithoutCaptureTime.Count;

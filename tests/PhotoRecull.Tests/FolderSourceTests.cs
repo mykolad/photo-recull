@@ -29,11 +29,71 @@ public class FolderSourceTests : IDisposable
         ExifTestFile.WriteIphoneJpeg(Path.Combine(_folder, "IMG_0002.JPG"), "2026:10:25 12:00:00", null, null);
         File.WriteAllBytes(Path.Combine(_folder, "scan.jpg"), [0xFF, 0xD8, 0xFF, 0xD9]);
 
-        var kept = FolderSource.ReadKeptPhotos(_folder, new(2026, 10, 1), new(2026, 10, 31));
+        var kept = FolderSource.ReadKeptPhotos(_folder);
 
         Assert.Equal([Taken], kept.Timestamps);
         Assert.Equal([new DateTime(2026, 10, 25, 12, 0, 0)], kept.ClockTimesWithoutZone);
         Assert.Equal("scan.jpg", Path.GetFileName(Assert.Single(kept.WithoutCaptureTime)));
+    }
+
+    [Fact]
+    public void ReadKeptPhotos_ReadsDatedAndHiddenFolders_ButNotRecycleBinsOrStageFolders()
+    {
+        // An October photo filed in an album named after November, and one in a hidden
+        // folder, are still kept; a recycle bin's and a stage folder's are not.
+        void Write(string folder, string time)
+        {
+            var path = Directory.CreateDirectory(Path.Combine(_folder, folder)).FullName;
+            ExifTestFile.WriteIphoneJpeg(Path.Combine(path, "IMG_0001.JPG"), time, "+02:00", null);
+        }
+        Write("2026-11", "2026:10:25 11:23:05");
+        Write(".favorites", "2026:10:25 11:24:05");
+        Write("#recycle", "2026:10:25 11:25:05");
+        Write("_staged_2026-10-01_2026-10-31", "2026:10:25 11:26:05");
+
+        var kept = FolderSource.ReadKeptPhotos(_folder);
+
+        Assert.Equal([Taken, Taken.AddMinutes(1)], kept.Timestamps.Order());
+    }
+
+    [Fact]
+    public void ALivePhotoInTheLibrary_KeepsItsVideoByItsOwnRecordingStartToo()
+    {
+        // In a backup that renamed the video, it's a photo of its own, timed from when
+        // recording started; the library's still alone wouldn't keep it.
+        const string identifier = "9B8F06F7-52F8-4238-BCC4-148AA5EE3FF8";
+        ExifTestFile.WriteIphoneJpeg(Path.Combine(_folder, "IMG_1776.JPG"), "2026:04:11 10:33:33", "+03:00", identifier);
+        QuickTimeTestFile.Write(Path.Combine(_folder, "IMG_1776.MOV"), new DateTime(2026, 4, 11, 7, 33, 35),
+            ("com.apple.quicktime.make", "Apple"),
+            ("com.apple.quicktime.model", "iPhone 16 Pro"),
+            ("com.apple.quicktime.creationdate", "2026-04-11T10:33:30+0300"),
+            ("com.apple.quicktime.content.identifier", identifier));
+
+        var kept = FolderSource.ReadKeptPhotos(_folder);
+
+        Assert.Equal(
+            [new DateTimeOffset(2026, 4, 11, 7, 33, 30, TimeSpan.Zero), new DateTimeOffset(2026, 4, 11, 7, 33, 33, TimeSpan.Zero)],
+            kept.Timestamps.Order());
+    }
+
+    [Fact]
+    public void FoldersOverlap_FollowsLinks()
+    {
+        var backup = Directory.CreateDirectory(Path.Combine(_folder, "OneDrive", "Camera Roll")).FullName;
+        var link = Path.Combine(_folder, "Library");
+        try
+        {
+            Directory.CreateSymbolicLink(link, backup);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return; // Creating links needs a privilege this machine doesn't give.
+        }
+        var elsewhere = Directory.CreateDirectory(Path.Combine(_folder, "iCloud Photos")).FullName;
+
+        Assert.True(FolderSource.FoldersOverlap(link, backup));
+        Assert.True(FolderSource.FoldersOverlap(Path.Combine(_folder, "OneDrive"), link));
+        Assert.False(FolderSource.FoldersOverlap(elsewhere, backup));
     }
 
     [Fact]
@@ -82,7 +142,7 @@ public class FolderSourceTests : IDisposable
         var library = Directory.CreateDirectory(Path.Combine(_folder, "iCloud Photos")).FullName;
         ExifTestFile.WriteIphoneJpeg(Path.Combine(library, "IMG_0001.JPG"), "2026:10:25 11:23:05", "+02:00", null);
 
-        var kept = FolderSource.ReadKeptPhotos(library, new(2026, 10, 1), new(2026, 10, 31));
+        var kept = FolderSource.ReadKeptPhotos(library);
         var stillInLibrary = OneDriveCopy(Taken);
         var deletedFromLibrary = OneDriveCopy(Taken.AddHours(2));
 
