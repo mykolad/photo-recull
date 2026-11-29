@@ -11,13 +11,15 @@ internal static class ExifTestFile
     private const ushort Long = 4;
     private const ushort Undefined = 7;
 
-    public static void WriteIphoneJpeg(string path, string dateTimeOriginal, string offset, string? contentIdentifier)
+    // A null offset writes no time zone, as older iPhones and some cameras save.
+    public static void WriteIphoneJpeg(string path, string dateTimeOriginal, string? offset, string? contentIdentifier)
     {
         var exifIfdEntries = new List<(ushort Tag, ushort Type, byte[] Value)>
         {
             (0x9003, Ascii, AsciiZ(dateTimeOriginal)),
-            (0x9011, Ascii, AsciiZ(offset)),
         };
+        if (offset is not null)
+            exifIfdEntries.Add((0x9011, Ascii, AsciiZ(offset)));
         if (contentIdentifier is not null)
             exifIfdEntries.Add((0x927C, Undefined, AppleMakerNote(contentIdentifier)));
 

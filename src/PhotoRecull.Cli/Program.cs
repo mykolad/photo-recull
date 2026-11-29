@@ -28,6 +28,7 @@ bool wantStage          = false;   // --stage given (folder may be defaulted)
 bool wantHtml           = false;   // --report given (file may be defaulted)
 bool allCameras         = false;   // --all-cameras: not only iPhone photos
 List<string> takeoutPaths = [];    // --takeout <zip or folder>, any number: instead of the picker
+string? sourceFolder    = null;    // --source-folder <folder>: a library folder as what you kept, instead of Google Photos
 
 for (int i = 0; i < args.Length; i++)
 {
@@ -61,6 +62,14 @@ for (int i = 0; i < args.Length; i++)
                 return 1;
             }
             takeoutPaths.Add(args[++i]);
+            break;
+        case "--source-folder":
+            if (i + 1 >= args.Length || args[i + 1].StartsWith("--", StringComparison.Ordinal))
+            {
+                Console.Error.WriteLine("ERROR: --source-folder needs the folder of the library you keep after it.");
+                return 1;
+            }
+            sourceFolder = args[++i];
             break;
         case "--yes":
         case "--force":       assumeYes       = true;      break;
@@ -111,10 +120,23 @@ string? effectiveCache = noCache ? null : (cachePath ?? $"{DefaultLabel(fromDate
 // A Google Takeout export replaces the picker: no Google sign-in, nothing to cache.
 bool useTakeout = takeoutPaths.Count > 0;
 
-// When reusing a cache we never touch Google, so credentials aren't required.
-bool useCache = !useTakeout && effectiveCache is not null && File.Exists(effectiveCache) && !repick;
+// A library folder replaces Google Photos altogether: what's in it is what you kept.
+bool useSourceFolder = sourceFolder is not null;
+if (useSourceFolder && useTakeout)
+{
+    Console.Error.WriteLine("ERROR: Use --source-folder or --takeout, not both: each is the whole of what you kept.");
+    return 1;
+}
+if (useSourceFolder && (FileActions.IsSameOrInside(sourceFolder!, targetFolder) || FileActions.IsSameOrInside(targetFolder, sourceFolder!)))
+{
+    Console.Error.WriteLine("ERROR: The library folder and the backup folder can't be the same, or one inside the other: every photo would match itself.");
+    return 1;
+}
 
-if (!useTakeout && !useCache && !File.Exists(credentialsPath))
+// When reusing a cache we never touch Google, so credentials aren't required.
+bool useCache = !useTakeout && !useSourceFolder && effectiveCache is not null && File.Exists(effectiveCache) && !repick;
+
+if (!useTakeout && !useSourceFolder && !useCache && !File.Exists(credentialsPath))
 {
     Console.Error.WriteLine($"""
         ERROR: Google OAuth credentials file not found: {credentialsPath}
@@ -137,8 +159,42 @@ var rangeLabel = DescribeRange(fromDate, toDate);
 Console.WriteLine($"Date range  : {rangeLabel}");
 
 List<DateTimeOffset> googleTimestamps;
+// Kept photos whose time zone isn't known, from a library folder: they only ever keep.
+List<DateTime> keptClockTimesWithoutZone = [];
 
-if (useTakeout)
+if (useSourceFolder)
+{
+    Console.Write($"Reading the library folder {sourceFolder}... ");
+    try
+    {
+        var kept = FolderSource.ReadKeptPhotos(sourceFolder!, fromDate, toDate);
+        googleTimestamps = kept.Timestamps;
+        keptClockTimesWithoutZone = kept.ClockTimesWithoutZone;
+        int total = kept.Timestamps.Count + kept.ClockTimesWithoutZone.Count + kept.WithoutCaptureTime.Count;
+        Console.WriteLine($"{total} photos and videos.");
+        if (kept.ClockTimesWithoutZone.Count > 0)
+            Console.WriteLine($"  {kept.ClockTimesWithoutZone.Count} have no time zone: a copy stays whenever one of them could be it, in any time zone.");
+        if (kept.WithoutCaptureTime.Count > 0)
+        {
+            Console.WriteLine($"  WARNING: {kept.WithoutCaptureTime.Count} have no capture time, so their copies can't be recognised and may be marked to remove. Check the review before you stage or delete:");
+            foreach (var path in kept.WithoutCaptureTime.Take(5))
+                Console.WriteLine($"    {path}");
+            if (kept.WithoutCaptureTime.Count > 5)
+                Console.WriteLine($"    ... and {kept.WithoutCaptureTime.Count - 5} more");
+        }
+        if (total == 0)
+        {
+            Console.Error.WriteLine("ERROR: The library folder has no photos for these dates. Check the folder, or --from and --to.");
+            return 1;
+        }
+    }
+    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+    {
+        Console.Error.WriteLine($"\nERROR: Couldn't read the library folder: {ex.Message}");
+        return 1;
+    }
+}
+else if (useTakeout)
 {
     // Every photo in the export, so no date range to pick in: --from/--to only choose
     // which of the target's photos are looked at.
@@ -305,7 +361,8 @@ catch (Exception ex)
 
 Console.WriteLine("Matching photos...");
 var result = DateRangeFilter.SetAsideGuessedPhotosNearTheEdges(
-    PhotoMatcher.Match(googleTimestamps, targetPhotos, onlyIphonePhotos: target.OnlyIphonePhotos), fromDate, toDate);
+    PhotoMatcher.Match(googleTimestamps, targetPhotos, onlyIphonePhotos: target.OnlyIphonePhotos,
+        keptClockTimesWithoutZone: keptClockTimesWithoutZone), fromDate, toDate);
 
 // ---------------------------------------------------------------------------
 // Step 4: Report
@@ -322,7 +379,9 @@ Console.WriteLine();
 
 if (result.Unmatched.Count > 0)
 {
-    Console.WriteLine("Files NOT found in Google Photos (candidates for removal):");
+    Console.WriteLine(useSourceFolder
+        ? "Files NOT found in the library folder (candidates for removal):"
+        : "Files NOT found in Google Photos (candidates for removal):");
     Console.WriteLine(new string('-', 80));
     Console.WriteLine($"{"#",-5} {"Timestamp (UTC)",-22} {"Source",-10} {"File Name"}");
     Console.WriteLine(new string('-', 80));
@@ -374,7 +433,7 @@ if (dryRun)
 {
     Console.WriteLine("\nDry run complete. No files were moved or deleted.");
     if (result.Unmatched.Count > 0)
-        PrintNextSteps(targetName, targetFolder, allCameras, fromDate, toDate, useTakeout ? null : effectiveCache, stageFolder, takeoutPaths);
+        PrintNextSteps(targetName, targetFolder, allCameras, fromDate, toDate, useTakeout || useSourceFolder ? null : effectiveCache, stageFolder, takeoutPaths, sourceFolder);
     return 0;
 }
 
@@ -534,6 +593,15 @@ static void PrintHelp()
                                  cleaned up from one export.
                                  (takeout.google.com: choose Google Photos, .zip)
 
+        LIBRARY FOLDER (instead of Google Photos — e.g. iCloud Photos):
+          --source-folder <path> The folder of the library you keep, read with its
+                                 subfolders: the folder iCloud for Windows keeps
+                                 in sync with iCloud Photos, or any library you
+                                 curate. Every photo in it counts as kept, from
+                                 any camera; a photo without a time zone keeps
+                                 any copy that could be it, in any time zone.
+                                 It can't be the backup folder, or inside it.
+
         PICKER CACHE (on by default — pick once, then review/stage/delete offline):
           By default the pick is saved to <range>.json (e.g. 2026-08.json) and
           reused automatically on later runs, so the picker and Google sign-in
@@ -578,7 +646,7 @@ static bool IsWholeMonth(DateOnly from, DateOnly to) =>
 
 // After a dry run, print the exact command to move the candidates to staging.
 static void PrintNextSteps(string? targetName, string targetFolder, bool allCameras, DateOnly? from, DateOnly? to,
-    string? effectiveCache, string? stageFolder, List<string> takeoutPaths)
+    string? effectiveCache, string? stageFolder, List<string> takeoutPaths, string? sourceFolder)
 {
     var stageDir = stageFolder ?? $"_staged_{DefaultLabel(from, to)}";
 
@@ -591,6 +659,7 @@ static void PrintNextSteps(string? targetName, string targetFolder, bool allCame
         if (from.HasValue) c += $" --from {from:yyyy-MM-dd}";
         if (to.HasValue)   c += $" --to {to:yyyy-MM-dd}";
         foreach (var takeout in takeoutPaths) c += $" --takeout \"{takeout}\"";
+        if (sourceFolder is not null) c += $" --source-folder \"{sourceFolder}\"";
         if (effectiveCache is not null) c += $" --cache \"{effectiveCache}\"";
         return c;
     }
@@ -601,7 +670,9 @@ static void PrintNextSteps(string? targetName, string targetFolder, bool allCame
     Console.WriteLine($"    {BaseCmd()} --stage \"{stageDir}\"");
     Console.WriteLine("  Or delete them permanently (irreversible; add --yes to skip the prompt):");
     Console.WriteLine($"    {BaseCmd()} --delete");
-    Console.WriteLine(takeoutPaths.Count > 0
+    Console.WriteLine(sourceFolder is not null
+        ? "  Both read the library folder again — no picking."
+        : takeoutPaths.Count > 0
         ? "  Both read the same Google Takeout export again — no picking."
         : effectiveCache is not null
         ? $"  Both reuse the cached pick in {effectiveCache} — no re-picking (use --repick to refresh)."

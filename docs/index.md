@@ -110,8 +110,11 @@ PhotoRecull reads each photo's capture time and matches it to Google Photos for 
       <li><strong>A Google Takeout export</strong> of Google Photos: your whole library at
       once, nothing to select.</li>
     </ul>
-    <p class="planned">Planned: iCloud Photos, through the folder iCloud for Windows keeps
-    in sync.</p>
+    <ul>
+      <li><strong>A library folder</strong>, such as the one iCloud for Windows keeps in sync
+      with iCloud Photos: everything in it counts as kept. In the command-line version.</li>
+    </ul>
+    <p class="planned">Planned: a library folder in the Windows app.</p>
   </div>
   <div>
     <h3>The backups it cleans up</h3>
@@ -188,8 +191,9 @@ Bin, so turn on the NAS's own recycle bin first:
 No: OneDrive's camera upload and Synology Photos' backup never remove a copy when you delete
 the photo elsewhere. Deleting in the Google Photos app on your iPhone, with backup on, removes
 it from Google Photos, the iPhone and iCloud, so tidy up there and PhotoRecull repeats it on OneDrive and
-your NAS. PhotoRecull compares with Google Photos: photos you delete only in Apple's Photos
-app are still in Google Photos, so their copies stay.
+your NAS. Photos you delete only in Apple's Photos app are still in Google Photos, so their
+copies stay; the command-line version can compare with iCloud Photos' folder instead
+([how](USAGE.md#library-folder-instead-of-google-photos)).
 
 **What about photos from other phones or cameras?**
 By default PhotoRecull only touches iPhone photos: an iPhone saves the time zone with its
