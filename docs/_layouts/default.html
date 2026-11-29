@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: "en-US" }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+{% seo %}
+    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
+    {% include head-custom.html %}
+  </head>
+  {%- assign home = "/" | relative_url -%}
+  {%- if page.url == "/" %}{% assign links = "" %}{% else %}{% assign links = home %}{% endif %}
+  <body class="{% if page.url == '/' %}page-home{% else %}page-doc{% endif %}">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="site-brand" href="{{ home }}">
+          <img src="{{ '/assets/logo-256.png' | relative_url }}" alt="" width="28" height="28">
+          <span>{{ site.title }}</span>
+        </a>
+        <nav class="site-nav" aria-label="Site">
+          <a href="{{ links }}#how-it-works">How it works</a>
+          <a href="{{ links }}#pricing">Pricing</a>
+          <a href="{{ links }}#guides">Guides</a>
+          <a href="{{ links }}#questions">Questions</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="markdown-body site-main">
+      {{ content }}
+    </main>
+
+    <footer class="site-footer">
+      <nav aria-label="Footer">
+        <a href="{{ '/privacy' | relative_url }}">Privacy policy</a> ·
+        <a href="{{ '/terms' | relative_url }}">Terms of service</a> ·
+        <a href="{{ '/developers' | relative_url }}">Open source</a> ·
+        <a href="mailto:photorecull-support@googlegroups.com">Contact</a>
+      </nav>
+      <p>PhotoRecull is an independent project and isn't affiliated with or endorsed by Google,
+      Microsoft, Apple, Synology or QNAP. Screenshots show demo photos from Unsplash.</p>
+    </footer>
+  </body>
+</html>
