@@ -300,6 +300,44 @@ body {
   }
 }
 
+.works-with {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin: 16px 0 24px;
+
+  > div {
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+  }
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 4px;
+  }
+
+  .works-with-note {
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  ul {
+    margin-bottom: 12px;
+  }
+
+  li + li {
+    margin-top: 6px;
+  }
+
+  .planned {
+    margin-bottom: 0;
+    font-size: 0.9em;
+    color: var(--muted);
+  }
+}
+
 .pricing {
   > div:last-child {
     border-color: var(--accent);

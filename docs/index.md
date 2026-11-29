@@ -98,6 +98,38 @@ PhotoRecull reads each photo's capture time and matches it to Google Photos for 
   <figcaption>Every photo you deleted from Google Photos, dimmed and marked to remove, before anything happens.</figcaption>
 </figure>
 
+## What it works with
+
+<div class="works-with">
+  <div>
+    <h3>The photos you kept</h3>
+    <p class="works-with-note">What PhotoRecull compares your backups with.</p>
+    <ul>
+      <li><strong>Google Photos</strong>, by selecting the photos you kept in Google's own
+      Photos Picker, a month or any range at a time.</li>
+      <li><strong>A Google Takeout export</strong> of Google Photos: your whole library at
+      once, nothing to select.</li>
+    </ul>
+    <p class="planned">Planned: iCloud Photos, through the folder iCloud for Windows keeps
+    in sync.</p>
+  </div>
+  <div>
+    <h3>The backups it cleans up</h3>
+    <p class="works-with-note">Where the copies of the photos you deleted are removed.</p>
+    <ul>
+      <li><strong>OneDrive's Camera Roll</strong>, synced to your PC.</li>
+      <li><strong>Synology Photos</strong> or another NAS (QNAP, any other), as a network
+      folder or a mapped drive.</li>
+      <li><strong>Any folder</strong> File Explorer can open: an external drive, or the
+      folder another backup app fills.</li>
+    </ul>
+    <p class="planned">Planned: OneDrive online, without syncing it to your PC.</p>
+  </div>
+</div>
+
+iPhone photos by default, since an iPhone saves the time zone with each photo; other
+phones and cameras can be turned on for any folder. PhotoRecull runs on Windows 10 and 11.
+
 ## Pricing
 
 <div class="pricing">
