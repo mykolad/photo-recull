@@ -193,6 +193,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [RelayCommand]
     private void CancelPick()
     {
+        // Too late while the pick is being saved (SavePickAsync).
+        if (IsActing)
+            return;
         _pickCancellation?.Cancel();
         _takeoutCancellation?.Cancel();
         IsReadingTakeout = false;
@@ -309,6 +312,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     // leaving the page while the dialog is open makes whatever it returns stale.
     private async Task ChooseAndReadTakeoutAsync(Func<Task<IReadOnlyList<string>>> choose)
     {
+        if (IsActing)
+            return;
         bool cameFromSavedPick = IsSavedPickVisible;
         _pickCancellation?.Cancel();
         _takeoutCancellation?.Cancel();
@@ -406,6 +411,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             KeptByUserCount = 0,
         };
 
+        // Saving is the point of no return: the page is locked as during a run, so Cancel,
+        // another source or leaving can't claim the pick is unchanged while it's replaced.
+        IsActing = true;
         try
         {
             await Task.Run(() => AppServices.Database.SavePickWithCleanup(pickedCleanup, timestamps));
@@ -414,6 +422,10 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         {
             PickError = $"Couldn't save the pick: {ex.Message}";
             return;
+        }
+        finally
+        {
+            IsActing = false;
         }
         _cleanup = pickedCleanup;
         _pickedTimestamps = timestamps;
