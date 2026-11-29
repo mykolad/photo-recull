@@ -265,7 +265,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                 PickError = "No photos were picked. Nothing was saved.";
                 return;
             }
-            SavePick(timestamps);
+            await SavePickAsync(timestamps);
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
         {
@@ -352,7 +352,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                 PickError = "The export has no Google Photos items. Choose Google Photos when you create it, and choose every .zip file of it. Nothing was saved.";
                 return;
             }
-            SavePick(read.Timestamps);
+            await SavePickAsync(read.Timestamps);
             if (Step == CleanupFlowStep.Range)
                 ShellPage.Current?.ShowToast(
                     $"Read {PhotoCount(read.Timestamps.Count)} from the Google Takeout export. Photos you delete from Google Photos after it still count as kept.");
@@ -362,7 +362,11 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
         {
-            PickError = $"Couldn't read the Google Takeout export: {ex.Message} Nothing was saved.";
+            // Cancellation is only seen between files, so a read already cancelled (by a
+            // new export, the Photos Picker or Cancel) can still fail: that's no longer
+            // this screen's error.
+            if (_takeoutCancellation == cancellation && !cancellation.IsCancellationRequested)
+                PickError = $"Couldn't read the Google Takeout export: {ex.Message} Nothing was saved.";
         }
         finally
         {
@@ -372,8 +376,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     }
 
     // The pick and the cleanup details that describe it are saved in one
-    // transaction, and only then replace what this flow shows.
-    private void SavePick(List<DateTimeOffset> timestamps)
+    // transaction, and only then replace what this flow shows. The transaction runs
+    // off the UI thread: a Google Takeout export is a whole library, a row per photo.
+    private async Task SavePickAsync(List<DateTimeOffset> timestamps)
     {
         var pickedDays = timestamps.Select(t => DateRangeFilter.CaptureDay(t, TimeZoneInfo.Local)).ToList();
         var earliest = pickedDays.Min();
@@ -403,7 +408,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
         try
         {
-            AppServices.Database.SavePickWithCleanup(pickedCleanup, timestamps);
+            await Task.Run(() => AppServices.Database.SavePickWithCleanup(pickedCleanup, timestamps));
         }
         catch (SqliteException ex)
         {
