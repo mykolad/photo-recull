@@ -139,7 +139,7 @@ public sealed partial class ShellPage : Page
         {
             var dialog = new NewCleanupDialog { XamlRoot = XamlRoot };
             if (await dialog.ShowAsync() == ContentDialogResult.Primary)
-                OpenCleanupFlow(new CleanupFlowRequest(ExistingCleanupId: null, dialog.SelectedTargets));
+                OpenCleanupFlow(new CleanupFlowRequest(ExistingCleanupId: null, dialog.SelectedTargets, dialog.UsesTakeout));
         }
         finally
         {

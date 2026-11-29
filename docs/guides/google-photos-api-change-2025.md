@@ -29,6 +29,8 @@ the Photos Picker, a month at a time:
 - It remembers each pick, so later runs don't ask again.
 - Anything you forgot to select shows up in the review, where you press **Keep**.
 
-The command-line version can also read a [Google Takeout](https://takeout.google.com)
-export of your library instead, so there's nothing to select:
-[see Usage](../USAGE.md#google-takeout-instead-of-picking).
+PhotoRecull can also read a [Google Takeout](https://takeout.google.com) export of your
+library instead, so there's nothing to select: choose **Use a Google Takeout export** when
+you start a cleanup, or `--takeout` in the
+[command-line version](../USAGE.md#google-takeout-instead-of-picking). An export is a
+snapshot: photos you delete from Google Photos after it still count as kept.

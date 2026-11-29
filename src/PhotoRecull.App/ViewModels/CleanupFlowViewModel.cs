@@ -32,11 +32,14 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     private List<DateTimeOffset> _pickedTimestamps = [];
     private CancellationTokenSource? _pickCancellation;
     private CancellationTokenSource? _scanCancellation;
+    private CancellationTokenSource? _takeoutCancellation;
+    private readonly bool _startWithTakeout;
     private string? _pickerUri;
 
     public CleanupFlowViewModel(CleanupFlowRequest request)
     {
         Targets = request.Targets;
+        _startWithTakeout = request.UseTakeout;
         _cleanup = request.ExistingCleanupId is { } id
             ? AppServices.Database.LoadCleanups().FirstOrDefault(c => c.Id == id)
             : null;
@@ -118,6 +121,27 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(CanDiscard))]
     public partial bool IsPicking { get; set; }
 
+    // Reading a Google Takeout export in place of the Photos Picker: like a pick, it
+    // saves the cleanup when it finishes.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanDiscard), nameof(IsBrowserWaitVisible), nameof(IsTakeoutChoiceVisible))]
+    public partial bool IsReadingTakeout { get; set; }
+
+    // A new cleanup started with "Use a Google Takeout export": the browser's picker isn't
+    // opened, and choosing the export comes first.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsBrowserWaitVisible), nameof(TakeoutHeading))]
+    public partial bool IsChoosingTakeout { get; set; }
+
+    public string TakeoutHeading => IsChoosingTakeout ? "Choose your Google Takeout export" : "Or use a Google Takeout export";
+
+    public bool IsBrowserWaitVisible => !IsReadingTakeout && !IsChoosingTakeout;
+
+    public bool IsTakeoutChoiceVisible => !IsReadingTakeout;
+
+    public string TakeoutHelp =>
+        "A Google Takeout export of Google Photos holds every photo you kept, so there's nothing to select. Create one at takeout.google.com (Google Photos, .zip), then choose all its .zip files, or the folder you extracted them to.";
+
     [ObservableProperty]
     public partial string? ReauthenticatingMessage { get; set; }
 
@@ -132,7 +156,11 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             _ = ScanThenReviewAsync();
             return;
         }
-        if (!IsSavedPickVisible)
+        if (IsSavedPickVisible)
+            return;
+        if (_startWithTakeout)
+            IsChoosingTakeout = true;
+        else
             _ = PickInBrowserAsync();
     }
 
@@ -166,6 +194,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     private void CancelPick()
     {
         _pickCancellation?.Cancel();
+        _takeoutCancellation?.Cancel();
+        IsReadingTakeout = false;
         if (_cleanup is not null && AppServices.Database.LoadPick(_cleanup.Id) is not null)
         {
             IsSavedPickVisible = true;
@@ -199,6 +229,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
     private async Task PickInBrowserAsync()
     {
+        IsChoosingTakeout = false;
         _pickCancellation?.Cancel();
         var cancellation = _pickCancellation = new CancellationTokenSource();
         PickError = null;
@@ -252,6 +283,66 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         {
             if (_pickCancellation == cancellation)
                 IsPicking = false;
+        }
+    }
+
+    // ---------------------------------------------------------------- Google Takeout
+
+    [RelayCommand]
+    private async Task UseTakeoutZipsAsync()
+    {
+        var files = await Pickers.PickFilesAsync(".zip");
+        if (files.Count > 0)
+            await ReadTakeoutAsync(files);
+    }
+
+    [RelayCommand]
+    private async Task UseTakeoutFolderAsync()
+    {
+        if (await Pickers.PickFolderAsync() is { } folder)
+            await ReadTakeoutAsync([folder]);
+    }
+
+    // Every photo in the export counts as kept, as if it had been picked, so the export's
+    // capture times are saved as the cleanup's pick, all of them: the range can still
+    // change, and a photo whose time zone is guessed is matched against any of them.
+    private async Task ReadTakeoutAsync(IReadOnlyList<string> paths)
+    {
+        // The browser's picker is no longer waited for.
+        _pickCancellation?.Cancel();
+        _takeoutCancellation?.Cancel();
+        var cancellation = _takeoutCancellation = new CancellationTokenSource();
+        IsSavedPickVisible = false;
+        PickError = null;
+        ReauthenticatingMessage = null;
+        IsReadingTakeout = true;
+
+        try
+        {
+            var read = await Task.Run(() => GoogleTakeout.ReadCaptureTimes(paths, cancellation.Token), cancellation.Token);
+            if (cancellation.IsCancellationRequested)
+                return;
+            if (read.Timestamps.Count == 0)
+            {
+                PickError = "The export has no Google Photos items. Choose Google Photos when you create it, and choose every .zip file of it. Nothing was saved.";
+                return;
+            }
+            SavePick(read.Timestamps);
+            if (Step == CleanupFlowStep.Range)
+                ShellPage.Current?.ShowToast(
+                    $"Read {PhotoCount(read.Timestamps.Count)} from the Google Takeout export. Photos you delete from Google Photos after it still count as kept.");
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+        {
+        }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
+        {
+            PickError = $"Couldn't read the Google Takeout export: {ex.Message} Nothing was saved.";
+        }
+        finally
+        {
+            if (_takeoutCancellation == cancellation)
+                IsReadingTakeout = false;
         }
     }
 
@@ -809,7 +900,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     // when it finishes. Not once files were moved or deleted (see CanBeDiscarded).
     public bool CanDiscard => _cleanup is { CanBeDiscarded: true } && !IsActing
         && (Step is CleanupFlowStep.Range or CleanupFlowStep.Review
-            || (Step == CleanupFlowStep.Pick && !IsPicking)
+            || (Step == CleanupFlowStep.Pick && !IsPicking && !IsReadingTakeout)
             || (Step == CleanupFlowStep.Scan && IsScanComplete));
 
     public bool Discard()
@@ -821,6 +912,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     public void CancelRunningWork()
     {
         _pickCancellation?.Cancel();
+        _takeoutCancellation?.Cancel();
         _scanCancellation?.Cancel();
     }
 

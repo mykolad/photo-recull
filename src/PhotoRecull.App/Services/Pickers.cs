@@ -20,6 +20,14 @@ internal static class Pickers
         return (await picker.PickSingleFileAsync())?.Path;
     }
 
+    public static async Task<IReadOnlyList<string>> PickFilesAsync(string extension)
+    {
+        var picker = new FileOpenPicker { SuggestedStartLocation = PickerLocationId.Downloads };
+        picker.FileTypeFilter.Add(extension);
+        AttachToMainWindow(picker);
+        return (await picker.PickMultipleFilesAsync()).Select(file => file.Path).ToList();
+    }
+
     public static async Task<string?> PickSaveFileAsync(string suggestedName, string extension, string fileTypeLabel)
     {
         var picker = new FileSavePicker
