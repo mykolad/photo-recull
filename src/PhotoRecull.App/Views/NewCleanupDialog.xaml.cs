@@ -44,6 +44,11 @@ public sealed partial class NewCleanupDialog : ContentDialog, INotifyPropertyCha
 
     public bool HasSelectedTarget => TargetChoices.Any(t => t.IsSelected);
 
+    // 0: select the photos you kept in Google's Photos Picker; 1: a Google Takeout export.
+    public int SourceIndex { get; set; }
+
+    public bool UsesTakeout => SourceIndex == 1;
+
     private void OnPropertyChanged(string propertyName) =>
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 

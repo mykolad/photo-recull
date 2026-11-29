@@ -4,26 +4,25 @@ description: Deleted it from Google Photos? PhotoRecull removes it from OneDrive
 ---
 
 <div class="hero">
-  <img src="assets/logo-256.png" alt="" width="88" height="88">
-  <h1>PhotoRecull</h1>
-  <p class="tagline">Deleted it from Google Photos? Now it's gone from your other backups too.</p>
-  <p>
-    Your iPhone backs up to Google Photos <strong>and</strong> to OneDrive, a NAS or another
-    folder. You tidy up in Google Photos, but every photo you deleted there stays in your
-    other copies. PhotoRecull finds them and clears them out, so your backups match the
-    library you actually kept.
-  </p>
-  <p class="actions">
-    <span class="button button-primary">Coming soon to the Microsoft Store</span>
-    <a class="button" href="#how-it-works">How it works</a>
-    <a class="button" href="#pricing">Pricing</a>
-  </p>
+  <div class="hero-text">
+    <h1>Deleted it from Google Photos? Now it's gone from your other backups too.</h1>
+    <p class="lede">
+      Your iPhone backs up to Google Photos <strong>and</strong> to OneDrive, a NAS or another
+      folder. You tidy up in Google Photos, but every photo you deleted there stays in your
+      other copies. PhotoRecull finds them and clears them out, so your backups match the
+      library you actually kept.
+    </p>
+    <p class="actions">
+      <span class="button button-primary">Coming soon to the Microsoft Store</span>
+      <a class="button" href="#how-it-works">How it works</a>
+    </p>
+    <p class="hero-note">Windows 10 and 11 · Free trial · €9.99 once</p>
+  </div>
+  <figure class="hero-media">
+    <video src="assets/screenshots/cleanup-flow.mp4" poster="assets/screenshots/cleanup-flow-poster.jpg" width="1600" height="1068" controls autoplay loop muted playsinline aria-label="A cleanup from start to finish: pick, check the range, scan, review, stage, a last look at the staged photos, and History"></video>
+    <figcaption>A month's cleanup, start to finish, on a demo library.</figcaption>
+  </figure>
 </div>
-
-<figure class="screenshot">
-  <img src="assets/screenshots/review.jpg" alt="PhotoRecull's review timeline: photos deleted from Google Photos are dimmed and marked to remove, bursts are stacked" width="1600" height="994">
-  <figcaption>Every photo you deleted from Google Photos, dimmed and marked to remove, before anything happens.</figcaption>
-</figure>
 
 ## Why not just do it by hand?
 
@@ -78,7 +77,7 @@ PhotoRecull reads each photo's capture time and matches it to Google Photos for 
 </div>
 
 <figure class="screenshot">
-  <img src="assets/screenshots/burst.jpg" alt="An expanded burst: one frame stays, three go" width="1012" height="270">
+  <img src="assets/screenshots/burst.jpg" alt="An expanded burst: one frame stays, three go" width="1012" height="270" loading="lazy">
   <figcaption>Bursts open up so you can see which frame you kept.</figcaption>
 </figure>
 
@@ -95,8 +94,8 @@ PhotoRecull reads each photo's capture time and matches it to Google Photos for 
 </ol>
 
 <figure class="screenshot">
-  <video src="assets/screenshots/cleanup-flow.mp4" poster="assets/screenshots/cleanup-flow-poster.jpg" width="1600" height="1068" controls autoplay loop muted playsinline aria-label="A cleanup from start to finish: pick, check the range, scan, review, stage, a last look at the staged photos, and History"></video>
-  <figcaption>A month's cleanup, start to finish, on a demo library. The Library shows which months are cleaned up.</figcaption>
+  <img src="assets/screenshots/review.jpg" alt="PhotoRecull's review timeline: photos deleted from Google Photos are dimmed and marked to remove, bursts are stacked" width="1600" height="994" loading="lazy">
+  <figcaption>Every photo you deleted from Google Photos, dimmed and marked to remove, before anything happens.</figcaption>
 </figure>
 
 ## Pricing
@@ -129,7 +128,9 @@ nothing to set up, and updates through the Store.
 ## Questions
 
 **Do I have to select every photo I kept, by hand?**
-Yes, in Google's own Photos Picker. Since 2025 Google no longer lets apps read your whole
+Not if you use a [Google Takeout](https://takeout.google.com) export: it holds your whole
+library, so there's nothing to select, and you can clean up years at once. Otherwise you
+select them in Google's own Photos Picker: since 2025 Google no longer lets apps read your
 library, so you show PhotoRecull what you kept. Working one month at a time keeps each pick
 short, PhotoRecull remembers every pick, and the review catches anything you forgot to
 select: press **Keep** on it.
@@ -151,6 +152,13 @@ version's `--delete` is always permanent. Deleting from a NAS skips the Windows 
 Bin, so turn on the NAS's own recycle bin first:
 [how to, and what PhotoRecull checks](nas-recycle-bin.md).
 
+**I use iCloud Photos too. Does deleting there clean up OneDrive or my NAS?**
+No: OneDrive's camera upload and Synology Photos' backup never remove a copy when you delete
+the photo elsewhere. Deleting in the Google Photos app on your iPhone, with backup on, removes
+it from Google Photos, the iPhone and iCloud, so tidy up there and PhotoRecull repeats it on OneDrive and
+your NAS. PhotoRecull compares with Google Photos: photos you delete only in Apple's Photos
+app are still in Google Photos, so their copies stay.
+
 **What about photos from other phones or cameras?**
 By default PhotoRecull only touches iPhone photos: an iPhone saves the time zone with its
 photos, so they match Google Photos exactly. You can turn that off for any folder to include
@@ -163,11 +171,10 @@ photos you kept could be it.
 Yes, under the MIT License, and the command-line version is free. Buying the Store app
 supports its development; see [Pricing](#pricing) and [Open source](developers.md).
 
-<footer class="site-links">
-  <a href="privacy">Privacy policy</a> ·
-  <a href="terms">Terms of service</a> ·
-  <a href="developers">Open source</a> ·
-  <a href="mailto:photorecull-support@googlegroups.com">Contact</a>
-  <p>PhotoRecull is an independent project and isn't affiliated with or endorsed by Google,
-  Microsoft, Synology or QNAP. Screenshots show demo photos from Unsplash.</p>
-</footer>
+## Guides
+
+- [Delete photos from OneDrive that you deleted in Google Photos](guides/delete-onedrive-photos-deleted-in-google-photos.md)
+- [Synology Photos keeps the photos you deleted from Google Photos](guides/synology-photos-keeps-deleted-photos.md)
+- [Why OneDrive renames your iPhone photos](guides/onedrive-iphone-photo-file-names.md)
+- [Google Photos API change (2025): why apps can't read your library](guides/google-photos-api-change-2025.md)
+- [Deleting from a NAS: turn on its recycle bin first](nas-recycle-bin.md)
