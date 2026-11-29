@@ -98,6 +98,8 @@ public partial class LocalizationFilesTests
                 var englishKey = suffix is null ? key : $"{baseKey}_other";
                 if (suffix is not null ? !englishPlurals.Contains(baseKey) : !english.ContainsKey(key))
                     problems.Add($"{key} isn't in English");
+                else if (FormatProblem(key, value) is { } problem)
+                    problems.Add($"{key}: {problem}");
                 else if (!Placeholders(value).SequenceEqual(Placeholders(english[englishKey].Value)))
                     problems.Add($"{key} has placeholders {string.Join(",", Placeholders(value))}, English {string.Join(",", Placeholders(english[englishKey].Value))}");
                 if (key.StartsWith("Pattern_", StringComparison.Ordinal) && !IsDatePattern(value, culture))
@@ -114,6 +116,46 @@ public partial class LocalizationFilesTests
             Assert.True(problems.Count == 0, $"{Path.GetFileName(path)}:{Environment.NewLine}{string.Join(Environment.NewLine, problems)}");
         }
     }
+
+    [Theory]
+    [MemberData(nameof(EnglishFiles))]
+    public void EveryEnglishString_IsAValidFormat(string englishFile)
+    {
+        var problems = Read(Path.Combine(RepoRoot(), englishFile))
+            .Select(e => FormatProblem(e.Key, e.Value.Value) is { } problem ? $"{e.Key}: {problem}" : null)
+            .OfType<string>().ToList();
+        Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
+    }
+
+    // A string is given to string.Format, which throws on a stray brace: "{0} {" would
+    // pass a placeholder count, then fail when shown. A date pattern isn't formatted so.
+    internal static string? FormatProblem(string key, string value)
+    {
+        if (key.StartsWith("Pattern_", StringComparison.Ordinal))
+            return null;
+        try
+        {
+            System.Text.CompositeFormat.Parse(value);
+            return null;
+        }
+        catch (FormatException ex)
+        {
+            return $"not a valid format ({ex.Message})";
+        }
+    }
+
+    [Theory]
+    [InlineData("Buy for {0} {")]
+    [InlineData("Buy for {0")]
+    [InlineData("Buy for }")]
+    public void FormatProblem_CatchesAStrayBrace(string value) =>
+        Assert.NotNull(FormatProblem("Purchase_BuyForPrice", value));
+
+    [Theory]
+    [InlineData("Buy for {0}")]
+    [InlineData("{0:N0} photos, {{literal}}")]
+    public void FormatProblem_AcceptsAValidFormat(string value) =>
+        Assert.Null(FormatProblem("Purchase_BuyForPrice", value));
 
     private static bool IsDatePattern(string pattern, CultureInfo culture)
     {
@@ -245,6 +287,16 @@ public partial class LocalizationFilesTests
         // No Japanese or Ukrainian strings yet: the text is English, and so are its forms.
         Assert.Equal("1 stays", Core.Library.ReviewTimeline.DayCaption(1, 0, CultureInfo.GetCultureInfo("ja")));
         Assert.Equal("21 stay", Core.Library.ReviewTimeline.DayCaption(21, 0, CultureInfo.GetCultureInfo("uk")));
+    }
+
+    [Fact]
+    public void PluralsOfAnUntranslatedLanguage_FollowEnglish_AfterAnotherStringFellBackToEnglish()
+    {
+        // A lookup that falls back to English leaves English cached under Korean's name; the
+        // check for Korean strings must not take it for them.
+        var korean = CultureInfo.GetCultureInfo("ko");
+        Assert.Equal("1.5 KB", Core.FileSizeText.Format(1536, korean));
+        Assert.Equal("1 stays", Core.Library.ReviewTimeline.DayCaption(1, 0, korean));
     }
 
     [GeneratedRegex(@"\{(\d+)(?:,-?\d+)?(?::[^}]*)?\}")]

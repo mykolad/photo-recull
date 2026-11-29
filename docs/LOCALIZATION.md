@@ -34,6 +34,7 @@ The planned order is in [issue #68](https://github.com/mykolad/photo-recull/issu
 - **Plurals have one string per plural form:** `Key_one`, `Key_few`, `Key_many`, `Key_other`, with the count as `{0}`.
   - English needs `_one` and `_other`.
   - Ukrainian and Polish need `_one`, `_few`, `_many` and `_other`.
+  - Spanish, French, Italian and Portuguese need `_one`, `_many` (for whole millions: "1 000 000 de photos") and `_other`.
   - Japanese needs only `_other`.
 
   The forms come from Unicode CLDR (`PluralRules.cs`), and a test checks that each language has the forms it needs.

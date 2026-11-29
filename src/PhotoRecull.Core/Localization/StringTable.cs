@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Reflection;
 using System.Resources;
 
 namespace PhotoRecull.Core.Localization;
@@ -16,11 +17,17 @@ namespace PhotoRecull.Core.Localization;
 /// <c>Key_other</c> and so on (see <see cref="PluralRules"/>), with the count as
 /// <c>{0}</c>.
 /// </summary>
-public sealed class StringTable(ResourceManager resources)
+public sealed class StringTable(string baseName, Assembly assembly)
 {
+    private readonly ResourceManager _resources = new(baseName, assembly);
+
+    // Only asks whether a language has its own strings, never falls back. The main manager
+    // caches English under each language it fell back from, so it can't tell.
+    private readonly ResourceManager _ownStrings = new(baseName, assembly);
+
     public string Get(string key, CultureInfo? culture = null) =>
-        resources.GetString(key, culture ?? CultureInfo.CurrentUICulture)
-        ?? throw new MissingManifestResourceException($"No string {key} in {resources.BaseName}.");
+        _resources.GetString(key, culture ?? CultureInfo.CurrentUICulture)
+        ?? throw new MissingManifestResourceException($"No string {key} in {_resources.BaseName}.");
 
     public string Format(string key, params object?[] args) => FormatIn(null, key, args);
 
@@ -36,7 +43,7 @@ public sealed class StringTable(ResourceManager resources)
         // this string shows English, so it takes English's forms ("1 stays", not "1 stay").
         var language = LanguageOf($"{key}_{Suffix(PluralCategory.Other)}", culture ?? CultureInfo.CurrentUICulture);
         var category = PluralRules.Select(count, language);
-        var template = resources.GetString($"{key}_{Suffix(category)}", language)
+        var template = _resources.GetString($"{key}_{Suffix(category)}", language)
             ?? Get($"{key}_{Suffix(PluralCategory.Other)}", language);
         return string.Format(culture ?? CultureInfo.CurrentCulture, template, [count, .. args]);
     }
@@ -48,7 +55,7 @@ public sealed class StringTable(ResourceManager resources)
     private CultureInfo LanguageOf(string key, CultureInfo requested)
     {
         for (var culture = requested; !culture.Equals(CultureInfo.InvariantCulture); culture = culture.Parent)
-            if (resources.GetResourceSet(culture, createIfNotExists: true, tryParents: false)?.GetString(key) is not null)
+            if (_ownStrings.GetResourceSet(culture, createIfNotExists: true, tryParents: false)?.GetString(key) is not null)
                 return culture;
         return English;
     }
@@ -59,5 +66,5 @@ public sealed class StringTable(ResourceManager resources)
 /// <summary>Core's own user-facing text: <c>Localization/Strings.resx</c>.</summary>
 internal static class CoreText
 {
-    public static readonly StringTable Strings = new(new ResourceManager("PhotoRecull.Core.Localization.Strings", typeof(CoreText).Assembly));
+    public static readonly StringTable Strings = new("PhotoRecull.Core.Localization.Strings", typeof(CoreText).Assembly);
 }

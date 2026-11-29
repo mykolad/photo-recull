@@ -61,9 +61,9 @@ public static class PluralRules
     }
 
     /// <summary>
-    /// The forms a translation into this language must give. <see cref="PluralCategory.Other"/>
-    /// is always one of them: it's the fallback for a form a translation leaves out, such as
-    /// the "many" Spanish uses only for whole millions.
+    /// The forms a translation into this language must give: every form <see cref="Select"/>
+    /// can return for it, such as the "many" Spanish and French use for whole millions
+    /// ("1 000 000 de photos"), and always <see cref="PluralCategory.Other"/>.
     /// </summary>
     public static IReadOnlyList<PluralCategory> RequiredCategories(CultureInfo culture) => RuleFor(LanguageOf(culture)) switch
     {
@@ -71,6 +71,7 @@ public static class PluralRules
         Rule.EastSlavic or Rule.Polish => [PluralCategory.One, PluralCategory.Few, PluralCategory.Many, PluralCategory.Other],
         Rule.Arabic => [PluralCategory.Zero, PluralCategory.One, PluralCategory.Two, PluralCategory.Few, PluralCategory.Many, PluralCategory.Other],
         Rule.Hebrew => [PluralCategory.One, PluralCategory.Two, PluralCategory.Other],
+        Rule.RomanceMillions or Rule.ZeroAndOneMillions => [PluralCategory.One, PluralCategory.Many, PluralCategory.Other],
         _ => [PluralCategory.One, PluralCategory.Other],
     };
 
