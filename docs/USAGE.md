@@ -83,6 +83,42 @@ dotnet run --project src/PhotoRecull.Cli -- --path "<Camera Roll folder>" --from
   kept, so it stays. Cull first, then export.
 - `--takeout` replaces the picker, so `--repick`, `--cache` and `--credentials` don't apply.
 
+### Library folder (instead of Google Photos)
+
+| Flag | Description |
+|------|-------------|
+| `--source-folder <path>` | The folder of the library you keep, read with its subfolders: the folder iCloud for Windows keeps in sync with iCloud Photos, or any library you curate. It can't be the backup folder, or inside it. |
+
+If you tidy up somewhere other than Google Photos, show PhotoRecull that library instead:
+every photo in the folder counts as kept, from any camera, and the copies in your backup
+with no match are the ones you deleted. For iCloud Photos, use the folder iCloud for
+Windows syncs (Photos in File Explorer's navigation pane, or `Pictures\iCloud Photos`).
+
+```bash
+dotnet run --project src/PhotoRecull.Cli -- --onedrive "<Camera Roll folder>" --from 2026-08 --to 2026-08 --source-folder "C:\Users\you\Pictures\iCloud Photos\Photos"
+```
+
+- **Read whole:** every subfolder, whatever `--from`/`--to` say, so a kept photo in an album
+  named after another month still counts. Only recycle bins, snapshots, Synology's
+  thumbnails (`@eaDir`) and PhotoRecull's stage folders are skipped. Capture times are read
+  the same way as the backup's.
+- **Live Photos:** a kept Live Photo keeps both its photo and its video in the backup, even
+  where the backup stores the video under another name.
+- **Separate folders:** the library and the backup can't be the same folder or one inside
+  the other, also through a junction or symbolic link. Nor can the `--stage` folder be
+  inside the library, where the photos to remove would count as kept.
+- **With a time zone** (iPhone photos, most phones): matched one-to-one, like a pick.
+- **Without a time zone** (some cameras, older iPhones): a copy stays whenever such a photo
+  could be it, in any time zone, so these only ever keep.
+- **Without any capture time** (some screenshots and edited images): their copies can't be
+  recognised, so PhotoRecull lists them as a warning. Check the review before you stage
+  or delete.
+- **The library must be complete:** a photo that's only in the cloud, not downloaded to the
+  PC, may not be read, and its backup copies would be marked to remove. Make sure iCloud
+  for Windows has downloaded your photos, and check the review before you stage or delete.
+- `--source-folder` replaces Google Photos, so it can't be combined with `--takeout`, and
+  `--repick`, `--cache` and `--credentials` don't apply.
+
 ### Picker cache
 
 Caching is **on by default**: your pick is saved to `<range>.json` (e.g.

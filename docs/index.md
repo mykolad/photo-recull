@@ -98,6 +98,41 @@ PhotoRecull reads each photo's capture time and matches it to Google Photos for 
   <figcaption>Every photo you deleted from Google Photos, dimmed and marked to remove, before anything happens.</figcaption>
 </figure>
 
+## What it works with
+
+<div class="works-with">
+  <div>
+    <h3>The photos you kept</h3>
+    <p class="works-with-note">What PhotoRecull compares your backups with.</p>
+    <ul>
+      <li><strong>Google Photos</strong>, by selecting the photos you kept in Google's own
+      Photos Picker, a month or any range at a time.</li>
+      <li><strong>A Google Takeout export</strong> of Google Photos: your whole library at
+      once, nothing to select.</li>
+    </ul>
+    <ul>
+      <li><strong>A library folder</strong>, such as the one iCloud for Windows keeps in sync
+      with iCloud Photos: everything in it counts as kept. In the command-line version.</li>
+    </ul>
+    <p class="planned">Planned: a library folder in the Windows app.</p>
+  </div>
+  <div>
+    <h3>The backups it cleans up</h3>
+    <p class="works-with-note">Where the copies of the photos you deleted are removed.</p>
+    <ul>
+      <li><strong>OneDrive's Camera Roll</strong>, synced to your PC.</li>
+      <li><strong>Synology Photos</strong> or another NAS (QNAP, any other), as a network
+      folder or a mapped drive.</li>
+      <li><strong>Any folder</strong> File Explorer can open: an external drive, or the
+      folder another backup app fills.</li>
+    </ul>
+    <p class="planned">Planned: OneDrive online, without syncing it to your PC.</p>
+  </div>
+</div>
+
+iPhone photos by default, since an iPhone saves the time zone with each photo; other
+phones and cameras can be turned on for any folder. PhotoRecull runs on Windows 10 and 11.
+
 ## Pricing
 
 <div class="pricing">
@@ -156,8 +191,9 @@ Bin, so turn on the NAS's own recycle bin first:
 No: OneDrive's camera upload and Synology Photos' backup never remove a copy when you delete
 the photo elsewhere. Deleting in the Google Photos app on your iPhone, with backup on, removes
 it from Google Photos, the iPhone and iCloud, so tidy up there and PhotoRecull repeats it on OneDrive and
-your NAS. PhotoRecull compares with Google Photos: photos you delete only in Apple's Photos
-app are still in Google Photos, so their copies stay.
+your NAS. Photos you delete only in Apple's Photos app are still in Google Photos, so their
+copies stay; the command-line version can compare with iCloud Photos' folder instead
+([how](USAGE.md#library-folder-instead-of-google-photos)).
 
 **What about photos from other phones or cameras?**
 By default PhotoRecull only touches iPhone photos: an iPhone saves the time zone with its

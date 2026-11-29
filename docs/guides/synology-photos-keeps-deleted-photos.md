@@ -32,7 +32,9 @@ Google Photos or Apple's Photos app never reaches the NAS.
 The Google Photos app is a good place to tidy up: one delete there clears Google Photos,
 your iPhone and iCloud, and PhotoRecull repeats it on the NAS. If you tidy up in Apple's
 Photos app instead, Google Photos keeps those photos, and PhotoRecull, which compares with
-Google Photos, keeps their NAS copies too.
+Google Photos, keeps their NAS copies too, unless you give the command-line version
+iCloud Photos' folder to compare with instead
+([how](../USAGE.md#library-folder-instead-of-google-photos)).
 
 ## Why it's hard to clean up by hand
 

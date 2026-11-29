@@ -37,12 +37,21 @@ public static class PhotoMatcher
     // time zone, which photo of a moment was kept can't be told, so a wrong guess,
     // or another camera's photo of the same moment, can only ever keep a photo.
     // A burst from such a camera stays whole when one of its frames was kept.
+    //
+    // keptClockTimesWithoutZone: kept photos whose time zone isn't known (a library
+    // folder's photos from some cameras or older iPhones), as their clock times. They
+    // only ever keep: a photo stays whenever one of them could be it, in any time zone
+    // for a photo whose time zone is known, or at the same clock time for one whose
+    // time zone was guessed too.
     public static MatchResult Match(
         IEnumerable<DateTimeOffset> googleTimestamps,
         List<PhotoFile> photos,
         int toleranceSeconds = 2,
         bool onlyIphonePhotos = true,
-        IEnumerable<DateTimeOffset>? timestampsAtAnyOffset = null)
+        IEnumerable<DateTimeOffset>? timestampsAtAnyOffset = null,
+        IEnumerable<DateTime>? keptClockTimesWithoutZone = null,
+        IEnumerable<DateTimeOffset>? keptVideoTimestamps = null,
+        IEnumerable<DateTime>? keptVideoClockTimesWithoutZone = null)
     {
         var matched   = new List<PhotoFile>();
         var unmatched = new List<PhotoFile>();
@@ -66,6 +75,25 @@ public static class PhotoMatcher
 
         double tol = toleranceSeconds;
 
+        // Kept Live Photo videos go first, and claim only the target's videos: a photo's
+        // time that claimed a video nearer to it than its own copy would otherwise leave
+        // that copy unclaimed.
+        var videoIndices = Enumerable.Range(0, known.Count).Where(i => PhotoScanner.IsVideo(known[i].Path)).ToArray();
+        if (keptVideoTimestamps is not null && videoIndices.Length > 0)
+        {
+            var videoTimes = videoIndices.Select(i => candTimes[i]).ToArray();
+            var videoClaimed = new bool[videoIndices.Length];
+            foreach (var v in keptVideoTimestamps.OrderBy(t => t))
+            {
+                int idx = NearestAvailable(videoTimes, videoClaimed, v, tol);
+                if (idx >= 0)
+                {
+                    videoClaimed[idx] = true;
+                    claimed[videoIndices[idx]] = true;
+                }
+            }
+        }
+
         // Each Google photo claims its nearest still-available target file
         // within tolerance. Processing Google timestamps in order keeps the
         // assignment stable.
@@ -76,18 +104,34 @@ public static class PhotoMatcher
                 claimed[idx] = true;
         }
 
+        var keptClocks = SortedClockTimes(keptClockTimesWithoutZone);
+        var keptVideoClocks = SortedClockTimes(keptVideoClockTimesWithoutZone);
+
         for (int i = 0; i < known.Count; i++)
-            (claimed[i] ? matched : unmatched).Add(known[i]);
+        {
+            bool kept = claimed[i] || CouldBeKeptClockTime(known[i], keptClocks, tol)
+                || (PhotoScanner.IsVideo(known[i].Path) && CouldBeKeptClockTime(known[i], keptVideoClocks, tol));
+            (kept ? matched : unmatched).Add(known[i]);
+        }
 
         if (guessed.Count > 0)
         {
             var anyOffset = (timestampsAtAnyOffset ?? google).Select(t => t.UtcDateTime).Order().ToArray();
+            var anyOffsetVideos = (keptVideoTimestamps ?? []).Select(t => t.UtcDateTime).Order().ToArray();
             foreach (var photo in guessed)
-                (CouldBeAtAnyOffset(photo, anyOffset, tol) ? matched : unmatched).Add(photo);
+            {
+                bool isVideo = PhotoScanner.IsVideo(photo.Path);
+                bool kept = CouldBeAtAnyOffset(photo, anyOffset, tol) || HasSameClockTime(photo, keptClocks, tol)
+                    || (isVideo && (CouldBeAtAnyOffset(photo, anyOffsetVideos, tol) || HasSameClockTime(photo, keptVideoClocks, tol)));
+                (kept ? matched : unmatched).Add(photo);
+            }
         }
 
         return new MatchResult(matched, unmatched, skipped);
     }
+
+    private static DateTime[] SortedClockTimes(IEnumerable<DateTime>? clockTimes) =>
+        (clockTimes ?? []).Select(c => DateTime.SpecifyKind(c, DateTimeKind.Unspecified)).Order().ToArray();
 
     // onlyIphonePhotos as the target had it when the photos were matched.
     public static string WhySkipped(PhotoFile photo, bool onlyIphonePhotos = true) =>
@@ -112,6 +156,37 @@ public static class PhotoMatcher
                 return true;
         }
         return false;
+    }
+
+    // A photo whose time zone is known could be a kept photo without one when, in some
+    // real time zone, its moment reads as that photo's clock time.
+    private static bool CouldBeKeptClockTime(PhotoFile photo, DateTime[] keptClocks, double tol)
+    {
+        if (keptClocks.Length == 0)
+            return false;
+        var utc = DateTime.SpecifyKind(photo.Timestamp!.Value.UtcDateTime, DateTimeKind.Unspecified);
+        var tolerance = TimeSpan.FromSeconds(tol);
+        for (var offset = EarliestOffset; offset <= LatestOffset; offset += OffsetStep)
+        {
+            var clock = utc + offset;
+            int i = LowerBound(keptClocks, clock - tolerance);
+            if (i < keptClocks.Length && keptClocks[i] <= clock + tolerance)
+                return true;
+        }
+        return false;
+    }
+
+    // Two photos without a time zone are the same photo's copies when their clock times
+    // agree: a copy keeps the photo's own metadata.
+    private static bool HasSameClockTime(PhotoFile photo, DateTime[] keptClocks, double tol)
+    {
+        if (keptClocks.Length == 0)
+            return false;
+        // A guessed timestamp keeps the guessed offset, so its DateTime is the clock time.
+        var clock = DateTime.SpecifyKind(photo.Timestamp!.Value.DateTime, DateTimeKind.Unspecified);
+        var tolerance = TimeSpan.FromSeconds(tol);
+        int i = LowerBound(keptClocks, clock - tolerance);
+        return i < keptClocks.Length && keptClocks[i] <= clock + tolerance;
     }
 
     /// <summary>

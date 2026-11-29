@@ -67,7 +67,18 @@ public sealed class FolderTarget(string name, string folderPath, bool onlyIphone
     // (UTC-12 and UTC+14), so two days' margin covers the difference.
     // A folder skipped by mistake is only a photo left alone, never one removed.
     public static List<string> ListPhotoFiles(
-        string rootFolder, DateOnly? firstDay, DateOnly? lastDay, CancellationToken cancellationToken = default)
+        string rootFolder, DateOnly? firstDay, DateOnly? lastDay, CancellationToken cancellationToken = default) =>
+        ListFiles(rootFolder, firstDay, lastDay, IsSkippedFolder, cancellationToken);
+
+    // A library you keep (FolderSource) is read whole: a photo it holds that isn't read
+    // would make its copies in a backup look deleted. So no date folder is skipped (an
+    // album named 2026-11 can hold a photo from August), and no hidden folder either;
+    // only folders that hold deleted or duplicate photos are, and links, as for a backup.
+    public static List<string> ListLibraryFiles(string rootFolder, CancellationToken cancellationToken = default) =>
+        ListFiles(rootFolder, null, null, IsSkippedInLibrary, cancellationToken);
+
+    private static List<string> ListFiles(
+        string rootFolder, DateOnly? firstDay, DateOnly? lastDay, Func<string, bool> isSkipped, CancellationToken cancellationToken)
     {
         var firstDayWithMargin = firstDay?.AddDays(-2);
         var lastDayWithMargin = lastDay?.AddDays(2);
@@ -86,7 +97,7 @@ public sealed class FolderTarget(string name, string folderPath, bool onlyIphone
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var name = subfolder.Name;
-                if (IsSkippedFolder(name) || IsLinkToAnotherFolder(subfolder))
+                if (isSkipped(name) || IsLinkToAnotherFolder(subfolder))
                     continue;
                 var dates = DateFolder.FromName(name, folder.Dates) ?? folder.Dates;
                 if (dates is null || dates.Overlaps(firstDayWithMargin, lastDayWithMargin))
@@ -108,6 +119,18 @@ public sealed class FolderTarget(string name, string folderPath, bool onlyIphone
     // review, which mustn't come up for removal again if one ended up in here.
     private static bool IsSkippedFolder(string name) =>
         name is ['@' or '#' or '.' or '$', ..]
+        || name.Equals(StageFolderName, StringComparison.OrdinalIgnoreCase)
+        || name.StartsWith("_staged_", StringComparison.OrdinalIgnoreCase);
+
+    // In a library: recycle bins and snapshots hold photos deleted or replaced, @eaDir
+    // Synology's thumbnails of the photos next to it, and stage folders photos waiting
+    // to be removed. Each would only keep copies that should go.
+    private static bool IsSkippedInLibrary(string name) =>
+        name.Equals("#recycle", StringComparison.OrdinalIgnoreCase)
+        || name.Equals("@Recycle", StringComparison.OrdinalIgnoreCase)
+        || name.Equals("$RECYCLE.BIN", StringComparison.OrdinalIgnoreCase)
+        || name.Equals("#snapshot", StringComparison.OrdinalIgnoreCase)
+        || name.Equals("@eaDir", StringComparison.OrdinalIgnoreCase)
         || name.Equals(StageFolderName, StringComparison.OrdinalIgnoreCase)
         || name.StartsWith("_staged_", StringComparison.OrdinalIgnoreCase);
 

@@ -63,6 +63,15 @@ dotnet run --project src/PhotoRecull.Cli -- --onedrive "<Camera Roll folder>" --
 
 See [docs/USAGE.md](docs/USAGE.md#google-takeout-instead-of-picking).
 
+Tidy up in iCloud Photos, or another library, instead? Give the command-line version its
+folder, and it compares your backup with that:
+
+```bash
+dotnet run --project src/PhotoRecull.Cli -- --onedrive "<Camera Roll folder>" --from 2026-08 --to 2026-08 --source-folder "<iCloud Photos folder>"
+```
+
+See [docs/USAGE.md](docs/USAGE.md#library-folder-instead-of-google-photos).
+
 Any other backup folder works the same way with `--path`, such as Synology Photos' mobile
 backup on a NAS (File Explorer must already be able to open it). Only that month's
 folders are read:
