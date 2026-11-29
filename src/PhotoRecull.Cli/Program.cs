@@ -161,6 +161,9 @@ Console.WriteLine($"Date range  : {rangeLabel}");
 List<DateTimeOffset> googleTimestamps;
 // Kept photos whose time zone isn't known, from a library folder: they only ever keep.
 List<DateTime> keptClockTimesWithoutZone = [];
+// A library's Live Photo videos, by their own recording start: they only keep backup videos.
+List<DateTimeOffset>? keptVideoTimestamps = null;
+List<DateTime>? keptVideoClockTimesWithoutZone = null;
 
 if (useSourceFolder)
 {
@@ -170,6 +173,8 @@ if (useSourceFolder)
         var kept = FolderSource.ReadKeptPhotos(sourceFolder!);
         googleTimestamps = kept.Timestamps;
         keptClockTimesWithoutZone = kept.ClockTimesWithoutZone;
+        keptVideoTimestamps = kept.VideoTimestamps;
+        keptVideoClockTimesWithoutZone = kept.VideoClockTimesWithoutZone;
         int total = kept.Timestamps.Count + kept.ClockTimesWithoutZone.Count + kept.WithoutCaptureTime.Count;
         Console.WriteLine($"{total} photos and videos.");
         if (kept.ClockTimesWithoutZone.Count > 0)
@@ -184,7 +189,7 @@ if (useSourceFolder)
         }
         if (total == 0)
         {
-            Console.Error.WriteLine("ERROR: The library folder has no photos for these dates. Check the folder, or --from and --to.");
+            Console.Error.WriteLine("ERROR: The library folder has no photos or videos. Check the folder, and that its photos are downloaded, not only in the cloud.");
             return 1;
         }
     }
@@ -362,7 +367,9 @@ catch (Exception ex)
 Console.WriteLine("Matching photos...");
 var result = DateRangeFilter.SetAsideGuessedPhotosNearTheEdges(
     PhotoMatcher.Match(googleTimestamps, targetPhotos, onlyIphonePhotos: target.OnlyIphonePhotos,
-        keptClockTimesWithoutZone: keptClockTimesWithoutZone), fromDate, toDate);
+        keptClockTimesWithoutZone: keptClockTimesWithoutZone,
+        keptVideoTimestamps: keptVideoTimestamps,
+        keptVideoClockTimesWithoutZone: keptVideoClockTimesWithoutZone), fromDate, toDate);
 
 // ---------------------------------------------------------------------------
 // Step 4: Report

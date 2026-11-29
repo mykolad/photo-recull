@@ -6,11 +6,18 @@ namespace PhotoRecull.Core;
 /// pick; <see cref="ClockTimesWithoutZone"/>, whose time zone isn't known, which only
 /// ever keep a photo; and the photos with no capture time at all, whose copies can't be
 /// recognised.
+///
+/// <see cref="VideoTimestamps"/> and <see cref="VideoClockTimesWithoutZone"/> are the
+/// recording starts of the Live Photos' videos, paired with their stills in the library.
+/// A backup can hold such a video under another name, as an item of its own; these only
+/// keep backup videos, so they never keep a burst frame in a still's place.
 /// </summary>
 public record KeptPhotos(
     List<DateTimeOffset> Timestamps,
     List<DateTime> ClockTimesWithoutZone,
-    List<string> WithoutCaptureTime);
+    List<string> WithoutCaptureTime,
+    List<DateTimeOffset> VideoTimestamps,
+    List<DateTime> VideoClockTimesWithoutZone);
 
 /// <summary>
 /// A folder that holds the library you keep, in place of Google Photos: the folder iCloud
@@ -36,27 +43,30 @@ public static class FolderSource
         var timestamps = new List<DateTimeOffset>();
         var clockTimes = new List<DateTime>();
         var withoutTime = new List<string>();
-        void Add(PhotoFile photo)
+        var videoTimestamps = new List<DateTimeOffset>();
+        var videoClockTimes = new List<DateTime>();
+        void Add(PhotoFile photo, List<DateTimeOffset> zoned, List<DateTime> clocks)
         {
             if (photo.Timestamp is not { } timestamp)
                 withoutTime.Add(photo.Path);
             else if (photo.TimestampOffsetGuessed)
                 // A guessed timestamp keeps the guessed offset, so its DateTime is the clock time.
-                clockTimes.Add(DateTime.SpecifyKind(timestamp.DateTime, DateTimeKind.Unspecified));
+                clocks.Add(DateTime.SpecifyKind(timestamp.DateTime, DateTimeKind.Unspecified));
             else
-                timestamps.Add(timestamp);
+                zoned.Add(timestamp);
         }
 
         foreach (var photo in photos)
         {
-            Add(photo);
-            // A Live Photo's video, paired with its still here, can be a photo of its own in
-            // a backup that renamed it: its recording start keeps that copy too.
-            if (photo.LivePhotoVideoPath is { } video && photo.Timestamp is not null
-                && PhotoScanner.ReadPhotos([video], cancellationToken: cancellationToken).FirstOrDefault() is { Timestamp: not null } videoPart)
-                Add(videoPart);
+            Add(photo, timestamps, clockTimes);
+            // A Live Photo's video, paired with its still here, can be an item of its own
+            // in a backup that renamed it: its recording start keeps that copy too, even
+            // when the still has no capture time.
+            if (photo.LivePhotoVideoPath is { } video
+                && PhotoScanner.ReadPhotos([video], cancellationToken: cancellationToken).FirstOrDefault() is { } videoPart)
+                Add(videoPart, videoTimestamps, videoClockTimes);
         }
-        return new KeptPhotos(timestamps, clockTimes, withoutTime);
+        return new KeptPhotos(timestamps, clockTimes, withoutTime, videoTimestamps, videoClockTimes);
     }
 
     /// <summary>

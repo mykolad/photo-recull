@@ -49,7 +49,9 @@ public static class PhotoMatcher
         int toleranceSeconds = 2,
         bool onlyIphonePhotos = true,
         IEnumerable<DateTimeOffset>? timestampsAtAnyOffset = null,
-        IEnumerable<DateTime>? keptClockTimesWithoutZone = null)
+        IEnumerable<DateTime>? keptClockTimesWithoutZone = null,
+        IEnumerable<DateTimeOffset>? keptVideoTimestamps = null,
+        IEnumerable<DateTime>? keptVideoClockTimesWithoutZone = null)
     {
         var matched   = new List<PhotoFile>();
         var unmatched = new List<PhotoFile>();
@@ -83,23 +85,51 @@ public static class PhotoMatcher
                 claimed[idx] = true;
         }
 
-        var keptClocks = (keptClockTimesWithoutZone ?? [])
-            .Select(c => DateTime.SpecifyKind(c, DateTimeKind.Unspecified))
-            .Order()
-            .ToArray();
+        // Kept videos claim the target's videos still left, the same way.
+        var videoIndices = Enumerable.Range(0, known.Count).Where(i => PhotoScanner.IsVideo(known[i].Path)).ToArray();
+        if (keptVideoTimestamps is not null && videoIndices.Length > 0)
+        {
+            var videoTimes = videoIndices.Select(i => candTimes[i]).ToArray();
+            var videoClaimed = videoIndices.Select(i => claimed[i]).ToArray();
+            foreach (var v in keptVideoTimestamps.OrderBy(t => t))
+            {
+                int idx = NearestAvailable(videoTimes, videoClaimed, v, tol);
+                if (idx >= 0)
+                {
+                    videoClaimed[idx] = true;
+                    claimed[videoIndices[idx]] = true;
+                }
+            }
+        }
+
+        var keptClocks = SortedClockTimes(keptClockTimesWithoutZone);
+        var keptVideoClocks = SortedClockTimes(keptVideoClockTimesWithoutZone);
 
         for (int i = 0; i < known.Count; i++)
-            (claimed[i] || CouldBeKeptClockTime(known[i], keptClocks, tol) ? matched : unmatched).Add(known[i]);
+        {
+            bool kept = claimed[i] || CouldBeKeptClockTime(known[i], keptClocks, tol)
+                || (PhotoScanner.IsVideo(known[i].Path) && CouldBeKeptClockTime(known[i], keptVideoClocks, tol));
+            (kept ? matched : unmatched).Add(known[i]);
+        }
 
         if (guessed.Count > 0)
         {
             var anyOffset = (timestampsAtAnyOffset ?? google).Select(t => t.UtcDateTime).Order().ToArray();
+            var anyOffsetVideos = (keptVideoTimestamps ?? []).Select(t => t.UtcDateTime).Order().ToArray();
             foreach (var photo in guessed)
-                (CouldBeAtAnyOffset(photo, anyOffset, tol) || HasSameClockTime(photo, keptClocks, tol) ? matched : unmatched).Add(photo);
+            {
+                bool isVideo = PhotoScanner.IsVideo(photo.Path);
+                bool kept = CouldBeAtAnyOffset(photo, anyOffset, tol) || HasSameClockTime(photo, keptClocks, tol)
+                    || (isVideo && (CouldBeAtAnyOffset(photo, anyOffsetVideos, tol) || HasSameClockTime(photo, keptVideoClocks, tol)));
+                (kept ? matched : unmatched).Add(photo);
+            }
         }
 
         return new MatchResult(matched, unmatched, skipped);
     }
+
+    private static DateTime[] SortedClockTimes(IEnumerable<DateTime>? clockTimes) =>
+        (clockTimes ?? []).Select(c => DateTime.SpecifyKind(c, DateTimeKind.Unspecified)).Order().ToArray();
 
     // onlyIphonePhotos as the target had it when the photos were matched.
     public static string WhySkipped(PhotoFile photo, bool onlyIphonePhotos = true) =>

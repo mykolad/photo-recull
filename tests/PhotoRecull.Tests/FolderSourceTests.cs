@@ -71,9 +71,55 @@ public class FolderSourceTests : IDisposable
 
         var kept = FolderSource.ReadKeptPhotos(_folder);
 
-        Assert.Equal(
-            [new DateTimeOffset(2026, 4, 11, 7, 33, 30, TimeSpan.Zero), new DateTimeOffset(2026, 4, 11, 7, 33, 33, TimeSpan.Zero)],
-            kept.Timestamps.Order());
+        Assert.Equal([new DateTimeOffset(2026, 4, 11, 7, 33, 33, TimeSpan.Zero)], kept.Timestamps);
+        Assert.Equal([new DateTimeOffset(2026, 4, 11, 7, 33, 30, TimeSpan.Zero)], kept.VideoTimestamps);
+    }
+
+    [Fact]
+    public void ALivePhotoWhoseStillHasNoCaptureTime_StillKeepsItsVideo()
+    {
+        const string identifier = "0C1A44E2-7D51-4F0B-9E6A-2B3C4D5E6F70";
+        ExifTestFile.WriteIphoneJpeg(Path.Combine(_folder, "IMG_1777.JPG"), "", "+03:00", identifier);
+        QuickTimeTestFile.Write(Path.Combine(_folder, "IMG_1777.MOV"), new DateTime(2026, 4, 11, 7, 33, 35),
+            ("com.apple.quicktime.make", "Apple"),
+            ("com.apple.quicktime.model", "iPhone 16 Pro"),
+            ("com.apple.quicktime.creationdate", "2026-04-11T10:33:30+0300"),
+            ("com.apple.quicktime.content.identifier", identifier));
+
+        var kept = FolderSource.ReadKeptPhotos(_folder);
+
+        Assert.Equal("IMG_1777.JPG", Path.GetFileName(Assert.Single(kept.WithoutCaptureTime)));
+        Assert.Equal([new DateTimeOffset(2026, 4, 11, 7, 33, 30, TimeSpan.Zero)], kept.VideoTimestamps);
+    }
+
+    [Fact]
+    public void AKeptLivePhotosVideo_KeepsABackupVideo_ButNotABurstFrameNextToIt()
+    {
+        // The library's Live Photo: its still at :33, its video recording from :32. The
+        // backup has the still, the video under its own name, and a deleted burst frame
+        // at :34 that the video's time, as a pick, would have kept.
+        var still = OneDriveCopy(Taken.AddSeconds(28));
+        var video = OneDriveCopy(Taken.AddSeconds(27)) with { Path = "IMG_E1776.MOV", FileName = "IMG_E1776.MOV" };
+        var deletedFrame = OneDriveCopy(Taken.AddSeconds(29));
+
+        var result = PhotoMatcher.Match([Taken.AddSeconds(28)], [still, video, deletedFrame],
+            keptVideoTimestamps: [Taken.AddSeconds(27)]);
+
+        Assert.Equal([video, still], result.Matched);
+        Assert.Equal([deletedFrame], result.Unmatched);
+    }
+
+    [Fact]
+    public void AKeptLivePhotosVideoWithoutATimeZone_KeepsOnlyBackupVideos()
+    {
+        var video = GuessedCopy(new DateTime(2026, 10, 25, 11, 23, 5), "IMG_0042.MOV");
+        var frame = GuessedCopy(new DateTime(2026, 10, 25, 11, 23, 5), "IMG_0043.JPG");
+
+        var result = PhotoMatcher.Match([], [video, frame], onlyIphonePhotos: false,
+            keptVideoClockTimesWithoutZone: [new DateTime(2026, 10, 25, 11, 23, 5)]);
+
+        Assert.Equal([video], result.Matched);
+        Assert.Equal([frame], result.Unmatched);
     }
 
     [Fact]
