@@ -128,7 +128,9 @@ nothing to set up, and updates through the Store.
 ## Questions
 
 **Do I have to select every photo I kept, by hand?**
-Yes, in Google's own Photos Picker. Since 2025 Google no longer lets apps read your whole
+Not if you use a [Google Takeout](https://takeout.google.com) export: it holds your whole
+library, so there's nothing to select, and you can clean up years at once. Otherwise you
+select them in Google's own Photos Picker: since 2025 Google no longer lets apps read your
 library, so you show PhotoRecull what you kept. Working one month at a time keeps each pick
 short, PhotoRecull remembers every pick, and the review catches anything you forgot to
 select: press **Keep** on it.

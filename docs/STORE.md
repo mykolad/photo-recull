@@ -117,17 +117,67 @@ The Store signs what you upload, so the built package isn't signed. To run it lo
    library, apart from a `dotnet run` copy, so it starts at Setup.
 5. Remove it afterwards: Settings › Apps › Installed apps › PhotoRecull › Uninstall.
 
-Check that Setup, Google sign-in, a cleanup with a saved pick, Stage, Review staged and
-History work. A package registered this way has no Store license, so it may act as an
-unbought trial; if it acts as bought, set `PHOTORECULL_SIMULATE_TRIAL` (above). As a trial,
-Stage and Delete in a second cleanup should ask to buy, and Buy should fail with a message
-(the app isn't in the Store yet), never stage or delete. Settings › PhotoRecull shows the
-trial.
+Then go through the release checklist below.
 
-After the app is published, check the purchase for real with the Store's copy: install it
-from the Store on a PC (or a Microsoft account) that hasn't bought it, use the free cleanup,
-then buy from the prompt in a second one. Partner Center's promotional codes let you
-try a purchase without paying.
+## Release checklist
+
+Before each submission, on the package built for it. Use the demo library or a test
+account where a step stages or deletes. A failure here is a fix before publishing; anything
+smaller can be a follow-up issue.
+
+**Setup and sign-in**
+- [ ] A fresh install starts at Setup; adding a target (OneDrive, a NAS folder) works.
+- [ ] Google sign-in shows PhotoRecull's verified name and logo, with no "unverified app"
+      warning. Settings › Sign out, then signing in again, works.
+
+**A cleanup with the Photos Picker**
+- [ ] New cleanup › *Select them in Google Photos*: the picker opens in the chosen browser,
+      the pick is read, and the suggested range matches it.
+- [ ] Scan, then Review: bursts are stacked, Live Photos go with their video, **Keep** works.
+- [ ] Continue and Run again reuse the saved pick; Pick again replaces it.
+
+**A cleanup with a Google Takeout export** (see #63 for checking the export itself)
+- [ ] New cleanup › *Use a Google Takeout export*: no browser opens; **Choose export** ›
+      *.zip files* reads every chosen `.zip`, and the toast gives the number of photos.
+- [ ] The same with *the folder it was extracted to*.
+- [ ] While it reads, **Cancel** stops it and goes back (or to the saved pick).
+- [ ] A broken export (a `.zip` that isn't Takeout's, a damaged `.json`) shows an error and
+      saves nothing; *Select in Google Photos instead* opens the picker.
+- [ ] From the browser's picker screen, *Or use a Google Takeout export* stops waiting for
+      the browser and reads the export.
+- [ ] A saved pick's screen offers **Use a Google Takeout export** too.
+- [ ] The range: a first cleanup suggests the whole library; a later one starts after the
+      last cleanup. A range of a year or more scans and reviews at a usable speed (note how
+      long, and the number of photos).
+- [ ] For a month you know, the candidates match those of a pick of the same month.
+
+**Stage, delete, history**
+- [ ] Stage, Review staged (move back, delete), History.
+- [ ] Delete from a local folder goes to the Recycle Bin; from a NAS, the warning shows and
+      the result offers the NAS's recycle-bin folder.
+
+**The paid app and its trial**
+- A package registered this way has no Store license, so it may act as an unbought trial;
+  if it acts as bought, set `PHOTORECULL_SIMULATE_TRIAL` (above).
+- [ ] As a trial, the first cleanup stages and deletes with no prompt.
+- [ ] Stage, Delete, Retry failed and Review staged's Delete in a second cleanup ask to buy.
+      Buy fails with a message (the app isn't in the Store yet), and nothing is staged or
+      deleted. **Not now** leaves the cleanup as it was.
+- [ ] Settings › PhotoRecull shows the trial, the free cleanup and a Buy button.
+
+**Everywhere**
+- [ ] Light and dark theme; window resized narrow and wide.
+- [ ] Windows on Arm, if you have one: the Arm64 package runs.
+
+**The site** (photorecull.com, from `master`)
+- [ ] Home page in light and dark, on a phone; the top bar's links, Pricing, Questions and
+      Guides.
+- [ ] The privacy policy and terms describe the current app.
+
+**After publishing**, with the Store's copy: install it on a PC (or Microsoft account) that
+hasn't bought it, use the free cleanup, then buy from the prompt in a second one.
+Partner Center's promotional codes let you try a purchase without paying. Then replace
+"Coming soon" on the site with the Store badge (#61).
 
 ## Submission
 
@@ -199,6 +249,7 @@ Deleted it from Google Photos? PhotoRecull removes it from OneDrive, your NAS an
 - Only iPhone photos by default, so other cameras' photos are left alone
 - History of every stage and delete
 - Runs on your PC: only capture times are read from Google Photos
+- Or use a Google Takeout export: your whole library, nothing to select
 - Free trial: scan and review without limit, and clean up your first month
 
 **Search terms:** Google Photos, OneDrive, Synology Photos, NAS, backup, cleanup, iPhone
