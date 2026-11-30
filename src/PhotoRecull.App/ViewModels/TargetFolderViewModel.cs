@@ -1,6 +1,7 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.App.Views;
 using PhotoRecull.Core;
@@ -34,7 +35,7 @@ public sealed partial class TargetFolderViewModel : ObservableObject
     public string PlaceholderText => @"C:\Users\you\OneDrive\Pictures\Camera Roll";
 
     public string FolderHint =>
-        "The folder your iPhone photos are backed up to: OneDrive's Camera Roll, a NAS folder, or any other folder File Explorer can open. Its subfolders are read too.";
+        AppText.Strings.Get("Target_FolderExplained");
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Glyph))]
@@ -103,7 +104,7 @@ public sealed partial class TargetFolderViewModel : ObservableObject
             IsCheckingFolder = false;
             return;
         }
-        FolderValidationText = "Checking folder…";
+        FolderValidationText = AppText.Strings.Get("Target_CheckingFolder");
         IsCheckingFolder = true;
 
         string resultText;
@@ -115,9 +116,9 @@ public sealed partial class TargetFolderViewModel : ObservableObject
             await Task.Delay(TimeSpan.FromMilliseconds(300), validation.Token);
             string? found = await Task.Run(() => DescribeFolderOrNullIfMissing(folderPath.Trim(), validation.Token), validation.Token);
             isValid = found is not null;
-            resultText = found is not null ? $"Folder found · {found}"
-                : FileActions.IsNetworkFolder(folderPath.Trim()) ? "Folder not found. Check the path, that the NAS or server is on, and that File Explorer can open it."
-                : "Folder not found. Check the path, or that its drive is connected or mapped.";
+            resultText = found is not null ? AppText.Strings.Format("Target_FolderFound", found)
+                : FileActions.IsNetworkFolder(folderPath.Trim()) ? AppText.Strings.Get("Target_NetworkFolderNotFound")
+                : AppText.Strings.Get("Target_FolderNotFound");
         }
         catch (OperationCanceledException)
         {
@@ -126,7 +127,7 @@ public sealed partial class TargetFolderViewModel : ObservableObject
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             isValid = false;
-            resultText = $"Can't read this folder: {ex.Message}";
+            resultText = AppText.Strings.Format("Target_CantReadFolder", ex.Message);
         }
 
         if (validation.IsCancellationRequested)
@@ -166,8 +167,16 @@ public sealed partial class TargetFolderViewModel : ObservableObject
         if (years.Count > 0)
         {
             var (first, last) = (years.Min(), years.Max());
-            return (first == last ? $"photos from {first}" : $"photos from {first}–{last}")
-                + (foldersWithYears.Count > 0 ? $" in {string.Join(", ", foldersWithYears)}" : "");
+            // Years as written in the folder names: no thousands separator.
+            var (from, to) = (first.ToString(CultureInfo.InvariantCulture), last.ToString(CultureInfo.InvariantCulture));
+            var inFolders = string.Join(", ", foldersWithYears);
+            return (first == last, foldersWithYears.Count > 0) switch
+            {
+                (true, false) => AppText.Strings.Format("Target_PhotosFromYear", from),
+                (false, false) => AppText.Strings.Format("Target_PhotosFromYears", from, to),
+                (true, true) => AppText.Strings.Format("Target_PhotosFromYearIn", from, inFolders),
+                (false, true) => AppText.Strings.Format("Target_PhotosFromYearsIn", from, to, inFolders),
+            };
         }
 
         int fileCount = 0;
@@ -177,7 +186,7 @@ public sealed partial class TargetFolderViewModel : ObservableObject
             fileCount++;
         }
         int folderCount = Directory.EnumerateDirectories(folderPath).Count();
-        return folderCount == 0 ? $"{fileCount:N0} files" : $"{fileCount:N0} files, {folderCount:N0} folders";
+        return folderCount == 0 ? AppText.Strings.Format("Target_Files", fileCount) : AppText.Strings.Format("Target_FilesAndFolders", fileCount, folderCount);
     }
 
     private static List<int> YearsOfYearFolders(string folderPath) =>

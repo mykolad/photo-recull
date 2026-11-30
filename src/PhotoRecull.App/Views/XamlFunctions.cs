@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.ViewModels;
 
 namespace PhotoRecull.App.Views;
@@ -13,7 +14,7 @@ public static class XamlFunctions
 
     public static Visibility CollapsedWhenTrue(bool value) => value ? Visibility.Collapsed : Visibility.Visible;
 
-    public static string ConnectionLabel(bool isConnected) => isConnected ? "Connected" : "Not connected";
+    public static string ConnectionLabel(bool isConnected) => isConnected ? AppText.Strings.Get("Common_Connected") : AppText.Strings.Get("Common_NotConnected");
 
     public static Brush ValidationResultBrush(bool isValid, bool isChecking) =>
         ThemeBrush(isChecking ? "TextFillColorSecondaryBrush"
@@ -77,7 +78,7 @@ public static class XamlFunctions
 
     public static bool Not(bool value) => !value;
 
-    public static string DiscardLabel(string rangeLabel) => $"Discard {rangeLabel}";
+    public static string DiscardLabel(string rangeLabel) => AppText.Strings.Format("Library_DiscardRange", rangeLabel);
 
     public static Microsoft.UI.Xaml.Controls.InfoBarSeverity ResultSeverity(bool hasFailures) =>
         hasFailures ? Microsoft.UI.Xaml.Controls.InfoBarSeverity.Warning : Microsoft.UI.Xaml.Controls.InfoBarSeverity.Success;

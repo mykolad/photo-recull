@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.App.Views;
 using PhotoRecull.Core;
@@ -120,9 +121,9 @@ public sealed partial class GooglePhotosSettingsViewModel : ObservableObject
     public bool CanSignIn => !IsSignedIn && !IsWaitingForBrowser;
 
     public string StatusText =>
-        IsSignedIn ? "Signed in. Sign out to pick photos from another Google account."
-        : IsWaitingForBrowser ? $"Finish signing in to Google in {SignInBrowserChoice.DisplayNameFor(SignInBrowser)}."
-        : "Not signed in. Sign in here, or you'll be asked the next time you pick photos.";
+        IsSignedIn ? AppText.Strings.Get("Settings_SignedIn")
+        : IsWaitingForBrowser ? AppText.Strings.Format("SignIn_FinishInBrowser", SignInBrowserChoice.DisplayNameFor(SignInBrowser))
+        : AppText.Strings.Get("Settings_NotSignedIn");
 
     [ObservableProperty]
     public partial string? SignInError { get; set; }
@@ -168,7 +169,7 @@ public sealed partial class GooglePhotosSettingsViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            SignInError = $"Couldn't sign in to Google: {ex.Message}";
+            SignInError = AppText.Strings.Format("SignIn_Failed", ex.Message);
         }
         finally
         {
@@ -224,11 +225,11 @@ public sealed partial class TargetSettingsRowViewModel : ObservableObject
     private void Remove() => _remove(this);
 
     public string StatusText => _refusedForOverlapping is { } other
-            ? $"Not saved: this folder overlaps {other.Name}'s, so its photos would be scanned twice."
-        : Saved is null ? "Saved once the folder is found."
-        : Saved.FolderPath != Folder.Settings.FolderPath ? $"Still using {Saved.FolderPath} until the new folder is found."
-        : !CanBeRemoved ? "Saved. A cleanup needs a target, so this one stays until you add another."
-        : "Saved. New cleanups can use it.";
+            ? AppText.Strings.Format("Settings_TargetOverlaps", other.Name)
+        : Saved is null ? AppText.Strings.Get("Settings_TargetSavedWhenFound")
+        : Saved.FolderPath != Folder.Settings.FolderPath ? AppText.Strings.Format("Settings_TargetStillUsing", Saved.FolderPath)
+        : !CanBeRemoved ? AppText.Strings.Get("Settings_TargetSavedLast")
+        : AppText.Strings.Get("Settings_TargetSaved");
 
     private void OnFolderChanged(object? sender, PropertyChangedEventArgs e)
     {

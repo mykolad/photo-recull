@@ -1,3 +1,4 @@
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 
 namespace PhotoRecull.App.ViewModels;
@@ -6,11 +7,11 @@ public sealed record SignInBrowserChoice(string Label, string? BrowserLauncherVa
 {
     public static IReadOnlyList<SignInBrowserChoice> All { get; } =
     [
-        new(DefaultBrowser.FriendlyNameOrNull() is { } name ? $"System default ({name})" : "System default", null),
+        new(DefaultBrowser.FriendlyNameOrNull() is { } name ? AppText.Strings.Format("SignIn_SystemDefaultNamed", name) : AppText.Strings.Get("SignIn_SystemDefault"), null),
         new("Chrome", "chrome"),
         new("Edge", "edge"),
         new("Firefox", "firefox"),
-        new("Custom path…", null, IsCustomPath: true),
+        new(AppText.Strings.Get("SignIn_CustomPath"), null, IsCustomPath: true),
     ];
 
     public static int IndexFor(string? signInBrowser) => signInBrowser switch
@@ -33,8 +34,8 @@ public sealed record SignInBrowserChoice(string Label, string? BrowserLauncherVa
     }
 
     public string DisplayNameInSentence => BrowserLauncherValue is null && !IsCustomPath
-        ? DefaultBrowser.FriendlyNameOrNull() ?? "your browser"
-        : IsCustomPath ? "your browser" : Label;
+        ? DefaultBrowser.FriendlyNameOrNull() ?? AppText.Strings.Get("SignIn_YourBrowser")
+        : IsCustomPath ? AppText.Strings.Get("SignIn_YourBrowser") : Label;
 
     public static string DisplayNameFor(string? signInBrowser)
     {

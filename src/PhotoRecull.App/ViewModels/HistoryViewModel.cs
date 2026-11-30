@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.App.Views;
 using PhotoRecull.Core;
@@ -65,28 +66,33 @@ public sealed partial class HistoryRunViewModel(CleanupRun run, string? cleanupR
     [NotifyPropertyChangedFor(nameof(RemoveToolTip))]
     public partial bool CanRemove { get; set; } = run.Action != CleanupAction.Staged;
 
-    public string RemoveToolTip => CanRemove ? "Remove from History. No files are touched."
-        : IsCheckingStagedPhotos ? "Checking whether its photos are still staged…"
-        : "Its photos are still staged, or their folder can't be reached. Review them from Library first.";
+    public string RemoveToolTip => CanRemove ? AppText.Strings.Get("History_RemoveTooltip")
+        : IsCheckingStagedPhotos ? AppText.Strings.Get("History_CheckingStaged")
+        : AppText.Strings.Get("History_StillStaged");
 
-    public string WhenText => Run.RanAt.ToLocalTime().ToString("ddd d MMM yyyy, HH:mm", CultureInfo.CurrentCulture);
+    // Day and month names in the app's language.
+    public string WhenText => Run.RanAt.ToLocalTime().ToString(AppText.Strings.Get("Pattern_HistoryWhen"), CultureInfo.CurrentUICulture);
 
-    public string Title => $"{Run.Action switch { CleanupAction.Staged => "Staged", CleanupAction.MovedBack => "Moved back", _ => "Deleted" }} {PhotoCount(Run.SucceededCount)}"
-        + (Run.Action == CleanupAction.Deleted && Run.FreedBytes > 0 ? $" · {FileSizeText.Format(Run.FreedBytes)} freed" : "");
+    public string Title => Run.Action switch
+    {
+        CleanupAction.Staged => AppText.Strings.Plural("History_StagedPhotos", Run.SucceededCount),
+        CleanupAction.MovedBack => AppText.Strings.Plural("History_MovedBackPhotos", Run.SucceededCount),
+        _ => AppText.Strings.Plural("History_DeletedPhotos", Run.SucceededCount),
+    } + (Run.Action == CleanupAction.Deleted && Run.FreedBytes > 0 ? " · " + AppText.Strings.Format("History_Freed", FileSizeText.Format(Run.FreedBytes)) : "");
 
     public string TargetGlyph => ShellPage.TargetGlyph(Run.Target);
 
     public string Details => string.Join(" · ", new[]
     {
         Run.Target.Name,
-        cleanupRange is null ? null : $"Cleanup {cleanupRange}",
-        Run.FailedCount > 0 ? $"{PhotoCount(Run.FailedCount)} failed" : null,
+        cleanupRange is null ? null : AppText.Strings.Format("History_CleanupRange", cleanupRange),
+        Run.FailedCount > 0 ? AppText.Strings.Format("History_Failed", Run.FailedCount) : null,
     }.OfType<string>());
 
-    public string WhereText => Run.Action == CleanupAction.Staged ? $"Moved to {Run.Destination}"
-        : Run.Action == CleanupAction.MovedBack ? $"Back to {Run.Target.FolderPath}, and kept"
-        : Run.WentToRecycleBin ?? CleanupFlowViewModel.DeletesGoToRecycleBin(Run.Target) ? "Moved to the Recycle Bin"
-        : "Deleted on the NAS (to its recycle bin, if that was on)";
+    public string WhereText => Run.Action == CleanupAction.Staged ? AppText.Strings.Format("History_MovedTo", Run.Destination)
+        : Run.Action == CleanupAction.MovedBack ? AppText.Strings.Format("History_MovedBackTo", Run.Target.FolderPath)
+        : Run.WentToRecycleBin ?? CleanupFlowViewModel.DeletesGoToRecycleBin(Run.Target) ? AppText.Strings.Get("History_ToRecycleBin")
+        : AppText.Strings.Get("History_DeletedOnNas");
 
     public bool IsInterrupted => Run.Status == RunStatus.Interrupted;
 
@@ -98,8 +104,6 @@ public sealed partial class HistoryRunViewModel(CleanupRun run, string? cleanupR
         if (Run.Destination is { } folder && await Task.Run(() => Directory.Exists(folder)))
             Process.Start(new ProcessStartInfo("explorer.exe", $"\"{folder}\"") { UseShellExecute = true });
         else
-            ShellPage.Current?.ShowToast("The stage folder isn't there any more.", Microsoft.UI.Xaml.Controls.InfoBarSeverity.Warning);
+            ShellPage.Current?.ShowToast(AppText.Strings.Get("Toast_StageFolderGone"), Microsoft.UI.Xaml.Controls.InfoBarSeverity.Warning);
     }
-
-    private static string PhotoCount(int count) => count == 1 ? "1 photo" : $"{count:N0} photos";
 }

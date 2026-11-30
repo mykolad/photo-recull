@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.ViewModels;
 
 namespace PhotoRecull.App.Views;
@@ -20,13 +21,13 @@ public sealed partial class HistoryPage : Page
         _isConfirmingRemove = true;
         try
         {
-            var dialog = ConfirmDialogContent.Create(XamlRoot, "Remove from History?");
-            dialog.PrimaryButtonText = "Remove";
-            dialog.CloseButtonText = "Cancel";
+            var dialog = ConfirmDialogContent.Create(XamlRoot, AppText.Strings.Get("History_RemoveTitle"));
+            dialog.PrimaryButtonText = AppText.Strings.Get("History_RemoveButton");
+            dialog.CloseButtonText = AppText.Strings.Get("Common_Cancel");
             dialog.DefaultButton = ContentDialogButton.Close;
             dialog.Content = new TextBlock
             {
-                Text = $"{run.Title}, {run.WhenText}. PhotoRecull forgets this entry; no files are moved back or deleted.",
+                Text = AppText.Strings.Format("History_RemoveText", run.Title, run.WhenText),
                 TextWrapping = TextWrapping.Wrap,
                 Width = 480,
             };

@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.ViewModels;
 using PhotoRecull.App.Views;
 using PhotoRecull.Core.Library;
@@ -56,8 +57,8 @@ public sealed class CoverageStrip : UserControl
     {
         var segmentsThisYear = _segments.Where(s => s.From.Year <= _year && s.To.Year >= _year).ToList();
         return segmentsThisYear.Count == 0
-            ? $"Coverage {_year}: no cleanups"
-            : $"Coverage {_year}: " + string.Join("; ", segmentsThisYear.Select(s => s.Tooltip));
+            ? AppText.Strings.Format("Coverage_SpokenEmpty", _year.ToString(CultureInfo.InvariantCulture))
+            : AppText.Strings.Format("Coverage_Spoken", _year.ToString(CultureInfo.InvariantCulture), string.Join("; ", segmentsThisYear.Select(s => s.Tooltip)));
     }
 
     private void Redraw()
@@ -105,7 +106,7 @@ public sealed class CoverageStrip : UserControl
 
             var label = new TextBlock
             {
-                Text = new DateTime(_year, month, 1).ToString("MMM", CultureInfo.CurrentCulture),
+                Text = new DateTime(_year, month, 1).ToString("MMM", CultureInfo.CurrentUICulture),
                 FontSize = 11,
                 Foreground = secondaryText,
             };

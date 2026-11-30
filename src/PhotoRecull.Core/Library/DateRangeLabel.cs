@@ -16,6 +16,13 @@ public static class DateRangeLabel
         return CoreText.Strings.FormatIn(culture, "Date_Range", from.ToString(first, culture), to.ToString(dayMonthYear, culture));
     }
 
+    /// <summary>One day, written as a range's ends are: "6 Jul 2026", German "6. Juli 2026".</summary>
+    public static string FormatDay(DateOnly day, CultureInfo? culture = null)
+    {
+        culture ??= CultureInfo.CurrentUICulture;
+        return day.ToString(CoreText.Strings.Get("Pattern_DayMonthYear", culture), culture);
+    }
+
     public static string FormatUntilToday(DateOnly from, CultureInfo? culture = null)
     {
         culture ??= CultureInfo.CurrentUICulture;

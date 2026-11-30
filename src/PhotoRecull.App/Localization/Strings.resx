@@ -88,4 +88,600 @@
     <value>The purchase didn't go through.</value>
     <comment>Notification when the Microsoft Store purchase fails without its own message.</comment>
   </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Set up PhotoRecull</value>
+    <comment>Heading of the first-run setup page.</comment>
+  </data>
+  <data name="App_Tagline" xml:space="preserve">
+    <value>Repeat your Google Photos culls on your other copies.</value>
+    <comment>The app's one-line description, under the setup page's heading. A 'cull' is deleting the photos you don't want; 'copies' are backups elsewhere.</comment>
+  </data>
+  <data name="Setup_GooglePhotosExplained" xml:space="preserve">
+    <value>PhotoRecull only reads from Google. You pick the photos you kept in Google's Photos Picker.</value>
+    <comment>Setup page, under 'Google Photos'. 'Photos Picker' is Google's own window for choosing photos: use Google's name for it in this language if it has one.</comment>
+  </data>
+  <data name="Setup_CredentialsFile" xml:space="preserve">
+    <value>OAuth credentials file (developer build)</value>
+    <comment>Setup page, only in builds from source: label of the field for a Google OAuth credentials file. Developer wording is fine.</comment>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Browse…</value>
+    <comment>Button that opens a file or folder chooser.</comment>
+  </data>
+  <data name="Setup_CredentialsFileHint" xml:space="preserve">
+    <value>credentials.json from your Google Cloud project.</value>
+    <comment>Setup page, only in builds from source: under the credentials file field. Keep 'credentials.json' and 'Google Cloud' as they are.</comment>
+  </data>
+  <data name="Setup_SetupGuide" xml:space="preserve">
+    <value>Setup guide</value>
+    <comment>Link to the website's guide for setting up Google sign-in in builds from source.</comment>
+  </data>
+  <data name="Common_SignInBrowser" xml:space="preserve">
+    <value>Sign-in browser</value>
+    <comment>Label of the setting for which web browser opens Google sign-in. Also the dropdown's name for screen readers.</comment>
+  </data>
+  <data name="Common_SignInBrowserHint" xml:space="preserve">
+    <value>Where Google sign-in and the Photos Picker open.</value>
+    <comment>Under the 'Sign-in browser' setting. 'Photos Picker' is Google's window for choosing photos.</comment>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>Button or link that cancels what's in progress.</comment>
+  </data>
+  <data name="Setup_FirstTarget" xml:space="preserve">
+    <value>First target</value>
+    <comment>Setup page: heading of the card for the first backup folder. A 'target' is a backup folder PhotoRecull cleans up.</comment>
+  </data>
+  <data name="Setup_FirstTargetExplained" xml:space="preserve">
+    <value>Where else your iPhone photos are backed up: OneDrive, a NAS such as Synology, or any folder. You can add more in Settings.</value>
+    <comment>Setup page, under 'First target'. 'Settings' is the name of the Settings page.</comment>
+  </data>
+  <data name="Setup_Finish" xml:space="preserve">
+    <value>Finish setup</value>
+    <comment>Button at the bottom of the setup page: saves the setup and opens the app.</comment>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Settings</value>
+    <comment>Heading of the Settings page, and the name Windows apps use for it.</comment>
+  </data>
+  <data name="Settings_Source" xml:space="preserve">
+    <value>Source</value>
+    <comment>Settings page: heading of the section about where the kept photos come from (Google Photos).</comment>
+  </data>
+  <data name="Settings_SourceExplained" xml:space="preserve">
+    <value>Where you pick the photos you kept.</value>
+    <comment>Settings page, under 'Source'.</comment>
+  </data>
+  <data name="Settings_SignOut" xml:space="preserve">
+    <value>Sign out</value>
+    <comment>Button: signs out of the Google account.</comment>
+  </data>
+  <data name="Settings_SignIn" xml:space="preserve">
+    <value>Sign in</value>
+    <comment>Button: signs in to a Google account.</comment>
+  </data>
+  <data name="Settings_Targets" xml:space="preserve">
+    <value>Targets</value>
+    <comment>Settings page: heading of the list of backup folders PhotoRecull cleans up ('targets').</comment>
+  </data>
+  <data name="Settings_TargetsExplained" xml:space="preserve">
+    <value>Folders your iPhone photos are backed up to, whichever app puts them there: OneDrive's Camera Roll, a NAS, or any folder File Explorer can open. A new cleanup can scan every one.</value>
+    <comment>Settings page, under 'Targets'. Use the names Windows and OneDrive show in this language for 'Camera Roll' and 'File Explorer' (see the glossary).</comment>
+  </data>
+  <data name="Settings_RemoveTarget" xml:space="preserve">
+    <value>Remove</value>
+    <comment>Button next to a backup folder in Settings: removes it from PhotoRecull's list. Nothing on disk is touched.</comment>
+  </data>
+  <data name="Settings_AddFolder" xml:space="preserve">
+    <value>Add folder</value>
+    <comment>Button in Settings: adds another backup folder.</comment>
+  </data>
+  <data name="Settings_StoreCopy" xml:space="preserve">
+    <value>Your copy from the Microsoft Store.</value>
+    <comment>Settings page, under 'PhotoRecull': this section is about the copy bought or tried from the Microsoft Store.</comment>
+  </data>
+  <data name="Target_Folder" xml:space="preserve">
+    <value>Folder</value>
+    <comment>Label of the field with a backup folder's path. Also its name for screen readers.</comment>
+  </data>
+  <data name="Target_Name" xml:space="preserve">
+    <value>Name</value>
+    <comment>Label of the field with the name PhotoRecull shows for a backup folder. Also its name for screen readers.</comment>
+  </data>
+  <data name="Target_NamePlaceholder" xml:space="preserve">
+    <value>OneDrive, NAS, Dropbox…</value>
+    <comment>Example names, shown in the empty name field. Keep OneDrive and Dropbox as they are.</comment>
+  </data>
+  <data name="Target_NameExplained" xml:space="preserve">
+    <value>What PhotoRecull calls this folder. Suggested from the folder until you type one.</value>
+    <comment>Under the name field.</comment>
+  </data>
+  <data name="Target_OnlyIphone" xml:space="preserve">
+    <value>Only iPhone photos (recommended)</value>
+    <comment>Label of an on/off switch: whether only iPhone photos in this folder are cleaned up.</comment>
+  </data>
+  <data name="Common_On" xml:space="preserve">
+    <value>On</value>
+    <comment>Text next to an on/off switch when it's on. Use Windows' word.</comment>
+  </data>
+  <data name="Common_Off" xml:space="preserve">
+    <value>Off</value>
+    <comment>Text next to an on/off switch when it's off. Use Windows' word.</comment>
+  </data>
+  <data name="Target_OnlyIphoneExplained" xml:space="preserve">
+    <value>iPhones save the time zone with each photo, so they match Google Photos exactly. Turn this off to clean up photos from other phones and cameras too: a photo without a time zone is only removed when no photo you kept could be it.</value>
+    <comment>Under the 'Only iPhone photos' switch: why it's recommended, and what turning it off does.</comment>
+  </data>
+  <data name="Library_DiscardTooltip" xml:space="preserve">
+    <value>Forget this cleanup. No files are moved or deleted.</value>
+    <comment>Tooltip of the Discard link on a cleanup card in the Library.</comment>
+  </data>
+  <data name="Library_Discard" xml:space="preserve">
+    <value>Discard</value>
+    <comment>Link on a cleanup card: forgets the cleanup. Nothing on disk is touched.</comment>
+  </data>
+  <data name="Library_Title" xml:space="preserve">
+    <value>Library</value>
+    <comment>Heading of the Library page, the list of cleanups by date range. Same as the navigation item.</comment>
+  </data>
+  <data name="Library_NewCleanup" xml:space="preserve">
+    <value>New cleanup</value>
+    <comment>Button: starts a new cleanup. Also the New cleanup dialog's title.</comment>
+  </data>
+  <data name="Library_Coverage" xml:space="preserve">
+    <value>Coverage</value>
+    <comment>Heading of the Library's year strip, which shows which days have been cleaned up.</comment>
+  </data>
+  <data name="Library_PreviousYear" xml:space="preserve">
+    <value>Previous year</value>
+    <comment>Tooltip of the button that shows the previous year in the Coverage strip.</comment>
+  </data>
+  <data name="Library_NextYear" xml:space="preserve">
+    <value>Next year</value>
+    <comment>Tooltip of the button that shows the next year in the Coverage strip.</comment>
+  </data>
+  <data name="Status_Done" xml:space="preserve">
+    <value>Done</value>
+    <comment>Legend of the Coverage strip, and a cleanup's status: its photos were deleted. Short: it's next to a coloured dot.</comment>
+  </data>
+  <data name="Status_Staged" xml:space="preserve">
+    <value>Staged</value>
+    <comment>Legend and status: photos were moved to a review folder ('staged') and not deleted yet. Short.</comment>
+  </data>
+  <data name="Status_ReadyToAct" xml:space="preserve">
+    <value>Ready to act</value>
+    <comment>Legend and status: reviewed, with photos ready to stage or delete. Short.</comment>
+  </data>
+  <data name="Status_Picked" xml:space="preserve">
+    <value>Picked</value>
+    <comment>Legend and status: the kept photos were picked in Google Photos, but nothing was scanned yet. Short.</comment>
+  </data>
+  <data name="Status_NotCleaned" xml:space="preserve">
+    <value>Not cleaned</value>
+    <comment>Legend of the Coverage strip: days no cleanup covers. Short.</comment>
+  </data>
+  <data name="Status_Today" xml:space="preserve">
+    <value>Today</value>
+    <comment>Legend of the Coverage strip: today's date.</comment>
+  </data>
+  <data name="Library_Empty" xml:space="preserve">
+    <value>No cleanups yet</value>
+    <comment>Heading shown in the Library before the first cleanup.</comment>
+  </data>
+  <data name="Library_EmptyExplained" xml:space="preserve">
+    <value>Start a cleanup: pick the photos you kept in Google Photos, and PhotoRecull finds the ones you deleted in your other copies.</value>
+    <comment>Under 'No cleanups yet'.</comment>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>History</value>
+    <comment>Heading of the History page. Same as the navigation item.</comment>
+  </data>
+  <data name="History_Explained" xml:space="preserve">
+    <value>Every stage and delete, newest first. Removing an entry only forgets it; no files are touched.</value>
+    <comment>Under the History heading. 'Stage' means moving photos to a review folder.</comment>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>No photos have been staged or deleted yet.</value>
+    <comment>Shown in History before anything was staged or deleted.</comment>
+  </data>
+  <data name="History_InterruptedTooltip" xml:space="preserve">
+    <value>Stopped partway. Open its cleanup in Library to finish the rest.</value>
+    <comment>Tooltip of the 'Interrupted' badge on a History entry. 'Library' is the page's name.</comment>
+  </data>
+  <data name="History_Interrupted" xml:space="preserve">
+    <value>Interrupted</value>
+    <comment>Badge on a History entry whose stage or delete stopped partway (app closed or crashed). Short.</comment>
+  </data>
+  <data name="History_OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+    <comment>Button on a History entry: opens the folder the photos were staged to, in File Explorer.</comment>
+  </data>
+  <data name="History_Remove" xml:space="preserve">
+    <value>Remove from History</value>
+    <comment>Screen-reader name of the button that removes an entry from History. Nothing on disk is touched.</comment>
+  </data>
+  <data name="NewCleanup_Start" xml:space="preserve">
+    <value>Start</value>
+    <comment>Button of the New cleanup dialog: starts the cleanup.</comment>
+  </data>
+  <data name="NewCleanup_Explained" xml:space="preserve">
+    <value>Next, you show PhotoRecull the photos you kept in Google Photos. It suggests a date range from them, and you can adjust it before scanning.</value>
+    <comment>At the top of the New cleanup dialog.</comment>
+  </data>
+  <data name="NewCleanup_KeptPhotos" xml:space="preserve">
+    <value>The photos you kept</value>
+    <comment>New cleanup dialog: heading above the choice of where the kept photos come from.</comment>
+  </data>
+  <data name="NewCleanup_FromPicker" xml:space="preserve">
+    <value>Select them in Google Photos</value>
+    <comment>New cleanup dialog: option to select the kept photos in Google Photos.</comment>
+  </data>
+  <data name="NewCleanup_FromPickerExplained" xml:space="preserve">
+    <value>In Google's Photos Picker, in your browser. Best for a month at a time.</value>
+    <comment>Under that option. 'Photos Picker' is Google's window for choosing photos.</comment>
+  </data>
+  <data name="NewCleanup_FromTakeout" xml:space="preserve">
+    <value>Use a Google Takeout export</value>
+    <comment>New cleanup dialog: option to use a Google Takeout export (a download of the whole library). Keep 'Google Takeout' as it is.</comment>
+  </data>
+  <data name="NewCleanup_FromTakeoutExplained" xml:space="preserve">
+    <value>Your whole library at once, nothing to select. Best for cleaning up years.</value>
+    <comment>Under that option.</comment>
+  </data>
+  <data name="NewCleanup_Targets" xml:space="preserve">
+    <value>Repeat the cull on</value>
+    <comment>New cleanup dialog: heading above the backup folders to clean up. Continues as '… on [OneDrive, NAS]'; a 'cull' is the deleting done in Google Photos.</comment>
+  </data>
+  <data name="SignIn_FinishInBrowser" xml:space="preserve">
+    <value>Finish signing in to Google in {0}.</value>
+    <comment>While waiting for Google sign-in. {0}: the browser, such as 'Chrome' or 'your browser' (SignIn_YourBrowser).</comment>
+  </data>
+  <data name="Setup_ConnectedToGoogle" xml:space="preserve">
+    <value>Connected to Google.</value>
+    <comment>Setup page, once signed in to Google.</comment>
+  </data>
+  <data name="Setup_SignInToOpenPicker" xml:space="preserve">
+    <value>Sign in to Google to allow PhotoRecull to open the Photos Picker.</value>
+    <comment>Setup page, before signing in. 'Photos Picker' is Google's window for choosing photos.</comment>
+  </data>
+  <data name="SignIn_WaitingForGoogle" xml:space="preserve">
+    <value>Waiting for Google…</value>
+    <comment>Sign-in button's text while the browser is open for Google sign-in.</comment>
+  </data>
+  <data name="SignIn_WithGoogle" xml:space="preserve">
+    <value>Sign in with Google</value>
+    <comment>Setup page button: opens Google sign-in in the browser. Google's own wording for this button in the language is best.</comment>
+  </data>
+  <data name="Setup_NotAnOAuthClientFile" xml:space="preserve">
+    <value>This isn't an OAuth client file. Download the Desktop app client's JSON from Google Cloud Console.</value>
+    <comment>Builds from source only: the chosen credentials file isn't valid. Keep 'OAuth', 'Desktop app' and 'Google Cloud Console' as Google names them.</comment>
+  </data>
+  <data name="Setup_ChooseCredentialsFile" xml:space="preserve">
+    <value>Choose the credentials.json you downloaded.</value>
+    <comment>Builds from source only: sign-in was pressed before choosing the credentials file.</comment>
+  </data>
+  <data name="Setup_CredentialsFileNotFound" xml:space="preserve">
+    <value>File not found. Choose the credentials.json you downloaded.</value>
+    <comment>Builds from source only: the chosen credentials file is gone.</comment>
+  </data>
+  <data name="SignIn_Failed" xml:space="preserve">
+    <value>Couldn't sign in to Google: {0}</value>
+    <comment>Error when Google sign-in fails. {0}: the reason, from Windows or Google, usually already in the user's language.</comment>
+  </data>
+  <data name="Toast_SetupComplete" xml:space="preserve">
+    <value>Setup complete. Start your first cleanup.</value>
+    <comment>Notification after finishing setup.</comment>
+  </data>
+  <data name="Settings_SignedIn" xml:space="preserve">
+    <value>Signed in. Sign out to pick photos from another Google account.</value>
+    <comment>Settings › Source, when signed in to Google.</comment>
+  </data>
+  <data name="Settings_NotSignedIn" xml:space="preserve">
+    <value>Not signed in. Sign in here, or you'll be asked the next time you pick photos.</value>
+    <comment>Settings › Source, when not signed in.</comment>
+  </data>
+  <data name="Settings_TargetOverlaps" xml:space="preserve">
+    <value>Not saved: this folder overlaps {0}'s, so its photos would be scanned twice.</value>
+    <comment>Settings, under a backup folder that's inside another, or contains it. {0}: the other folder's name in PhotoRecull, e.g. OneDrive.</comment>
+  </data>
+  <data name="Settings_TargetSavedWhenFound" xml:space="preserve">
+    <value>Saved once the folder is found.</value>
+    <comment>Settings, under a backup folder whose path doesn't exist yet.</comment>
+  </data>
+  <data name="Settings_TargetStillUsing" xml:space="preserve">
+    <value>Still using {0} until the new folder is found.</value>
+    <comment>Settings, after a backup folder's path was changed to one that doesn't exist yet. {0}: the old path.</comment>
+  </data>
+  <data name="Settings_TargetSavedLast" xml:space="preserve">
+    <value>Saved. A cleanup needs a target, so this one stays until you add another.</value>
+    <comment>Settings, under the only backup folder: it can't be removed.</comment>
+  </data>
+  <data name="Settings_TargetSaved" xml:space="preserve">
+    <value>Saved. New cleanups can use it.</value>
+    <comment>Settings, under a backup folder once saved.</comment>
+  </data>
+  <data name="Target_FolderExplained" xml:space="preserve">
+    <value>The folder your iPhone photos are backed up to: OneDrive's Camera Roll, a NAS folder, or any other folder File Explorer can open. Its subfolders are read too.</value>
+    <comment>Help text for a backup folder's path. Use Windows' and OneDrive's names for 'Camera Roll' and 'File Explorer' (see the glossary).</comment>
+  </data>
+  <data name="Target_CheckingFolder" xml:space="preserve">
+    <value>Checking folder…</value>
+    <comment>Under a backup folder's path, while checking that it exists.</comment>
+  </data>
+  <data name="Target_FolderFound" xml:space="preserve">
+    <value>Folder found · {0}</value>
+    <comment>Under a backup folder's path, once found. {0}: what's in it (Target_PhotosFrom…, Target_Files…).</comment>
+  </data>
+  <data name="Target_NetworkFolderNotFound" xml:space="preserve">
+    <value>Folder not found. Check the path, that the NAS or server is on, and that File Explorer can open it.</value>
+    <comment>Under a network folder's path (\\server\share) that can't be found.</comment>
+  </data>
+  <data name="Target_FolderNotFound" xml:space="preserve">
+    <value>Folder not found. Check the path, or that its drive is connected or mapped.</value>
+    <comment>Under a local folder's path that can't be found. 'Mapped' as in a mapped network drive.</comment>
+  </data>
+  <data name="Target_CantReadFolder" xml:space="preserve">
+    <value>Can't read this folder: {0}</value>
+    <comment>Under a backup folder's path that can't be read. {0}: the reason, from Windows.</comment>
+  </data>
+  <data name="Target_PhotosFromYear" xml:space="preserve">
+    <value>photos from {0}</value>
+    <comment>What a backup folder holds, after 'Folder found ·', when it has one year folder. {0}: the year. Lower case: it continues a line.</comment>
+  </data>
+  <data name="Target_PhotosFromYears" xml:space="preserve">
+    <value>photos from {0}–{1}</value>
+    <comment>Same, with several year folders. {0}: the first year, {1}: the last.</comment>
+  </data>
+  <data name="Target_PhotosFromYearIn" xml:space="preserve">
+    <value>photos from {0} in {1}</value>
+    <comment>Same, with the year folder inside a subfolder. {0}: the year, {1}: the subfolders' names, e.g. 'iPhone'.</comment>
+  </data>
+  <data name="Target_PhotosFromYearsIn" xml:space="preserve">
+    <value>photos from {0}–{1} in {2}</value>
+    <comment>Same, with several years. {0}: the first year, {1}: the last, {2}: the subfolders' names.</comment>
+  </data>
+  <data name="Target_Files" xml:space="preserve">
+    <value>files: {0:N0}</value>
+    <comment>What a backup folder holds, after 'Folder found ·', when it has no year folders. A label and a count. Lower case: it continues a line.</comment>
+  </data>
+  <data name="Target_FilesAndFolders" xml:space="preserve">
+    <value>files: {0:N0}, folders: {1:N0}</value>
+    <comment>Same, when it also has subfolders.</comment>
+  </data>
+  <data name="License_Purchased" xml:space="preserve">
+    <value>Purchased</value>
+    <comment>Settings › PhotoRecull: the licence's state once bought.</comment>
+  </data>
+  <data name="License_FreeTrial" xml:space="preserve">
+    <value>Free trial</value>
+    <comment>Settings › PhotoRecull: the licence's state before buying.</comment>
+  </data>
+  <data name="License_PurchasedExplained" xml:space="preserve">
+    <value>Thank you for buying PhotoRecull. Every cleanup can stage and delete.</value>
+    <comment>Settings › PhotoRecull, once bought.</comment>
+  </data>
+  <data name="License_FreeCleanupIs" xml:space="preserve">
+    <value>Your free cleanup is {0}. Buy PhotoRecull to stage and delete in every cleanup; picking, scanning and review stay free.</value>
+    <comment>Settings › PhotoRecull, in the trial after the free cleanup was used. {0}: its dates.</comment>
+  </data>
+  <data name="License_TrialExplained" xml:space="preserve">
+    <value>Picking, scanning and review are free. Staging and deleting are free in one cleanup: the first one you stage or delete in.</value>
+    <comment>Settings › PhotoRecull, in the trial before any stage or delete.</comment>
+  </data>
+  <data name="SignIn_SystemDefaultNamed" xml:space="preserve">
+    <value>System default ({0})</value>
+    <comment>First choice of the Sign-in browser list. {0}: the default browser's name, e.g. Microsoft Edge.</comment>
+  </data>
+  <data name="SignIn_SystemDefault" xml:space="preserve">
+    <value>System default</value>
+    <comment>First choice of the Sign-in browser list, when the default browser's name isn't known.</comment>
+  </data>
+  <data name="SignIn_CustomPath" xml:space="preserve">
+    <value>Custom path…</value>
+    <comment>Last choice of the Sign-in browser list: type the path of a browser's .exe.</comment>
+  </data>
+  <data name="SignIn_YourBrowser" xml:space="preserve">
+    <value>your browser</value>
+    <comment>In 'Finish signing in to Google in {0}', when the browser's name isn't known. Lower case: it's inside a sentence.</comment>
+  </data>
+  <data name="Library_AllCleaned" xml:space="preserve">
+    <value>Everything is cleaned up</value>
+    <comment>Next to the Coverage strip when every day up to today is covered by a cleanup.</comment>
+  </data>
+  <data name="Library_NotCleanedYet" xml:space="preserve">
+    <value>Not cleaned up yet: {0}</value>
+    <comment>Next to the Coverage strip. {0}: date ranges no cleanup covers, separated by commas.</comment>
+  </data>
+  <data name="Toast_CleanupNowDone" xml:space="preserve">
+    <value>{0} is now Done: no staged photos are left.</value>
+    <comment>Notification when every staged photo of a cleanup was deleted or moved by hand. {0}: the cleanup's dates. 'Done' is the status's name (Status_Done).</comment>
+  </data>
+  <data name="Toast_CleanupsNowDone_one" xml:space="preserve">
+    <value>{0} cleanup is now Done: no staged photos are left.</value>
+    <comment>Same, for several cleanups. {0}: how many.</comment>
+  </data>
+  <data name="Toast_CleanupsNowDone_other" xml:space="preserve">
+    <value>{0} cleanups are now Done: no staged photos are left.</value>
+    <comment>Same, for several cleanups. {0}: how many.</comment>
+  </data>
+  <data name="Library_ContinueRange" xml:space="preserve">
+    <value>Continue {0}</value>
+    <comment>Button at the top of the Library: continues the latest unfinished cleanup. {0}: its dates.</comment>
+  </data>
+  <data name="Toast_Discarded" xml:space="preserve">
+    <value>Discarded {0}. No files were moved or deleted.</value>
+    <comment>Notification after discarding a cleanup. {0}: its dates.</comment>
+  </data>
+  <data name="Toast_CantDiscard" xml:space="preserve">
+    <value>{0} can't be discarded: it has moved or deleted files.</value>
+    <comment>Notification when a cleanup can't be discarded. {0}: its dates.</comment>
+  </data>
+  <data name="Library_Days_one" xml:space="preserve">
+    <value>{0} day</value>
+    <comment>On a Library card: how many days the cleanup covers.</comment>
+  </data>
+  <data name="Library_Days_other" xml:space="preserve">
+    <value>{0} days</value>
+    <comment>On a Library card: how many days the cleanup covers.</comment>
+  </data>
+  <data name="Library_GapNotCleaned" xml:space="preserve">
+    <value>Not cleaned up yet</value>
+    <comment>On a Library card for dates no cleanup covers.</comment>
+  </data>
+  <data name="Library_NotScanned" xml:space="preserve">
+    <value>Not scanned yet</value>
+    <comment>On a Library card whose photos were picked but whose backups weren't scanned yet.</comment>
+  </data>
+  <data name="Library_Continue" xml:space="preserve">
+    <value>Continue</value>
+    <comment>Button on a Library card: continues the cleanup.</comment>
+  </data>
+  <data name="Library_ToRemove" xml:space="preserve">
+    <value>To remove: {0:N0}</value>
+    <comment>On a Library card: how many photos review marked to remove. A label and a count.</comment>
+  </data>
+  <data name="Library_ContinueReview" xml:space="preserve">
+    <value>Continue review</value>
+    <comment>Button on a Library card: opens the cleanup's review.</comment>
+  </data>
+  <data name="Library_StagedWaiting" xml:space="preserve">
+    <value>Staged, waiting to delete: {0:N0}</value>
+    <comment>On a Library card: how many photos were moved to a review folder and wait to be deleted. A label and a count.</comment>
+  </data>
+  <data name="Library_ReviewStaged" xml:space="preserve">
+    <value>Review staged</value>
+    <comment>Button on a Library card: opens the staged photos, to delete them or move them back.</comment>
+  </data>
+  <data name="Library_RemovedAndFreed" xml:space="preserve">
+    <value>Removed: {0:N0} · Freed: {1}</value>
+    <comment>On a Library card of a finished cleanup. {0}: photos removed, {1}: space freed, e.g. 1.2 GB.</comment>
+  </data>
+  <data name="Library_RunAgain" xml:space="preserve">
+    <value>Run again</value>
+    <comment>Button on a finished cleanup's Library card: scans its backups again.</comment>
+  </data>
+  <data name="Library_PhotosPicked" xml:space="preserve">
+    <value>Photos picked: {0:N0}</value>
+    <comment>On a Library card: how many photos were picked as kept in Google Photos. A label and a count.</comment>
+  </data>
+  <data name="Library_DiscardRange" xml:space="preserve">
+    <value>Discard {0}</value>
+    <comment>Screen-reader name of a Library card's Discard link. {0}: the cleanup's dates.</comment>
+  </data>
+  <data name="History_RemoveTooltip" xml:space="preserve">
+    <value>Remove from History. No files are touched.</value>
+    <comment>Tooltip of a History entry's remove button.</comment>
+  </data>
+  <data name="History_CheckingStaged" xml:space="preserve">
+    <value>Checking whether its photos are still staged…</value>
+    <comment>Tooltip of a staged History entry's remove button, while checking.</comment>
+  </data>
+  <data name="History_StillStaged" xml:space="preserve">
+    <value>Its photos are still staged, or their folder can't be reached. Review them from Library first.</value>
+    <comment>Tooltip of a staged History entry's disabled remove button. 'Library' is the page's name.</comment>
+  </data>
+  <data name="Pattern_HistoryWhen" xml:space="preserve">
+    <value>ddd d MMM yyyy, HH:mm</value>
+    <comment>A .NET date and time pattern, not text: when a History entry ran, e.g. 'Mon 6 Jul 2026, 14:05'. Reorder and punctuate for the language; keep the letters.</comment>
+  </data>
+  <data name="History_StagedPhotos_one" xml:space="preserve">
+    <value>Staged {0:N0} photo</value>
+    <comment>Title of a History entry. {0}: how many photos were moved to a review folder.</comment>
+  </data>
+  <data name="History_StagedPhotos_other" xml:space="preserve">
+    <value>Staged {0:N0} photos</value>
+    <comment>Title of a History entry. {0}: how many photos were moved to a review folder.</comment>
+  </data>
+  <data name="History_MovedBackPhotos_one" xml:space="preserve">
+    <value>Moved back {0:N0} photo</value>
+    <comment>Title of a History entry. {0}: how many staged photos were moved back to the backup.</comment>
+  </data>
+  <data name="History_MovedBackPhotos_other" xml:space="preserve">
+    <value>Moved back {0:N0} photos</value>
+    <comment>Title of a History entry. {0}: how many staged photos were moved back to the backup.</comment>
+  </data>
+  <data name="History_DeletedPhotos_one" xml:space="preserve">
+    <value>Deleted {0:N0} photo</value>
+    <comment>Title of a History entry. {0}: how many photos were deleted.</comment>
+  </data>
+  <data name="History_DeletedPhotos_other" xml:space="preserve">
+    <value>Deleted {0:N0} photos</value>
+    <comment>Title of a History entry. {0}: how many photos were deleted.</comment>
+  </data>
+  <data name="History_Freed" xml:space="preserve">
+    <value>Freed: {0}</value>
+    <comment>After a delete's History title. {0}: space freed, e.g. 1.2 GB.</comment>
+  </data>
+  <data name="History_CleanupRange" xml:space="preserve">
+    <value>Cleanup {0}</value>
+    <comment>In a History entry's details. {0}: the cleanup's dates.</comment>
+  </data>
+  <data name="History_Failed" xml:space="preserve">
+    <value>Failed: {0:N0}</value>
+    <comment>In a History entry's details: how many photos couldn't be moved or deleted. A label and a count.</comment>
+  </data>
+  <data name="History_MovedTo" xml:space="preserve">
+    <value>Moved to {0}</value>
+    <comment>Where staged photos went. {0}: the review folder's path.</comment>
+  </data>
+  <data name="History_MovedBackTo" xml:space="preserve">
+    <value>Back to {0}, and kept</value>
+    <comment>Where moved-back photos went. {0}: the backup folder's path.</comment>
+  </data>
+  <data name="History_ToRecycleBin" xml:space="preserve">
+    <value>Moved to the Recycle Bin</value>
+    <comment>Where deleted photos went. Use Windows' name for the Recycle Bin.</comment>
+  </data>
+  <data name="History_DeletedOnNas" xml:space="preserve">
+    <value>Deleted on the NAS (to its recycle bin, if that was on)</value>
+    <comment>Where photos deleted on a NAS went: its own recycle bin, if turned on there.</comment>
+  </data>
+  <data name="Toast_StageFolderGone" xml:space="preserve">
+    <value>The stage folder isn't there any more.</value>
+    <comment>Notification when 'Open folder' is pressed on a History entry whose review folder was deleted.</comment>
+  </data>
+  <data name="Shell_SourceSignedIn" xml:space="preserve">
+    <value>Source · Signed in</value>
+    <comment>Navigation pane, under Google Photos: it's where kept photos come from, and signed in.</comment>
+  </data>
+  <data name="Shell_SourceNotSignedIn" xml:space="preserve">
+    <value>Source · Not signed in</value>
+    <comment>Navigation pane, under Google Photos, when not signed in.</comment>
+  </data>
+  <data name="Shell_TargetPath" xml:space="preserve">
+    <value>Target · {0}</value>
+    <comment>Navigation pane, under a backup folder's name. {0}: its path.</comment>
+  </data>
+  <data name="NewCleanup_StartAfterLast" xml:space="preserve">
+    <value>Your last cleanup ends on {0}. In the picker, start from {1}.</value>
+    <comment>New cleanup dialog. {0}: the last cleanup's end date, {1}: the next day. 'The picker' is Google's Photos Picker.</comment>
+  </data>
+  <data name="History_RemoveTitle" xml:space="preserve">
+    <value>Remove from History?</value>
+    <comment>Title of the dialog confirming removal of a History entry.</comment>
+  </data>
+  <data name="History_RemoveButton" xml:space="preserve">
+    <value>Remove</value>
+    <comment>Button of that dialog: removes the entry.</comment>
+  </data>
+  <data name="History_RemoveText" xml:space="preserve">
+    <value>{0}, {1}. PhotoRecull forgets this entry; no files are moved back or deleted.</value>
+    <comment>Text of that dialog. {0}: the entry's title, e.g. 'Staged 12 photos', {1}: when it ran.</comment>
+  </data>
+  <data name="Coverage_SpokenEmpty" xml:space="preserve">
+    <value>Coverage {0}: no cleanups</value>
+    <comment>What screen readers say for the Coverage strip with no cleanups. {0}: the year.</comment>
+  </data>
+  <data name="Coverage_Spoken" xml:space="preserve">
+    <value>Coverage {0}: {1}</value>
+    <comment>What screen readers say for the Coverage strip. {0}: the year, {1}: each cleanup's dates and status, separated by semicolons.</comment>
+  </data>
+  <data name="Common_Connected" xml:space="preserve">
+    <value>Connected</value>
+    <comment>Setup page, next to Google Photos: signed in.</comment>
+  </data>
+  <data name="Common_NotConnected" xml:space="preserve">
+    <value>Not connected</value>
+    <comment>Setup page, next to Google Photos: not signed in yet.</comment>
+  </data>
 </root>

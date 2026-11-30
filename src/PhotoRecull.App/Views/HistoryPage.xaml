@@ -3,20 +3,21 @@
     x:Class="PhotoRecull.App.Views.HistoryPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:PhotoRecull.App.Localization"
     xmlns:views="using:PhotoRecull.App.Views"
     xmlns:vm="using:PhotoRecull.App.ViewModels">
 
     <ScrollViewer>
         <StackPanel Padding="{StaticResource PageHorizontalPadding}" Spacing="16" MaxWidth="900" HorizontalAlignment="Left">
-            <TextBlock Text="History" Style="{StaticResource PageTitleTextBlockStyle}" />
+            <TextBlock Text="{l:Loc Key=History_Title}" Style="{StaticResource PageTitleTextBlockStyle}" />
             <TextBlock
-                Text="Every stage and delete, newest first. Removing an entry only forgets it; no files are touched."
+                Text="{l:Loc Key=History_Explained}"
                 Style="{StaticResource SecondaryCaptionTextBlockStyle}"
                 TextWrapping="Wrap" />
 
             <TextBlock
                
-                Text="No photos have been staged or deleted yet."
+                Text="{l:Loc Key=History_Empty}"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                 Visibility="{x:Bind ViewModel.HasNoRuns}" />
 
@@ -43,8 +44,8 @@
                                             VerticalAlignment="Center"
                                             Background="{ThemeResource SystemFillColorCautionBackgroundBrush}"
                                             Visibility="{x:Bind IsInterrupted}"
-                                            ToolTipService.ToolTip="Stopped partway. Open its cleanup in Library to finish the rest.">
-                                            <TextBlock Text="Interrupted" FontSize="12" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                                            ToolTipService.ToolTip="{l:Loc Key=History_InterruptedTooltip}">
+                                            <TextBlock Text="{l:Loc Key=History_Interrupted}" FontSize="12" Foreground="{ThemeResource SystemFillColorCautionBrush}" />
                                         </Border>
                                     </StackPanel>
                                     <TextBlock Text="{x:Bind WhenText}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
@@ -52,12 +53,12 @@
                                     <TextBlock Text="{x:Bind WhereText}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" TextWrapping="Wrap" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                                    <Button Content="Open folder" Command="{x:Bind OpenFolderCommand}" Visibility="{x:Bind CanOpenFolder}" />
+                                    <Button Content="{l:Loc Key=History_OpenFolder}" Command="{x:Bind OpenFolderCommand}" Visibility="{x:Bind CanOpenFolder}" />
                                     <Button
                                         Click="OnRemoveClick"
                                         IsEnabled="{x:Bind CanRemove, Mode=OneWay}"
                                         ToolTipService.ToolTip="{x:Bind RemoveToolTip, Mode=OneWay}"
-                                        AutomationProperties.Name="Remove from History">
+                                        AutomationProperties.Name="{l:Loc Key=History_Remove}">
                                         <FontIcon Glyph="&#xE74D;" FontSize="14" />
                                     </Button>
                                 </StackPanel>

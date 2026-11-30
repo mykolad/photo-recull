@@ -17,6 +17,10 @@ public class DateRangeLabelTests
     }
 
     [Fact]
+    public void FormatDay_WritesOneDayAsARangesEnds() =>
+        Assert.Equal("6 Jul 2026", DateRangeLabel.FormatDay(new(2026, 7, 6), English));
+
+    [Fact]
     public void FormatUntilToday_EndsWithToday()
     {
         Assert.Equal("1 Aug 2026 – today", DateRangeLabel.FormatUntilToday(new(2026, 8, 1), English));
