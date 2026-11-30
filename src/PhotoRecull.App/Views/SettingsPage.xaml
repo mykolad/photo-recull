@@ -3,17 +3,18 @@
     x:Class="PhotoRecull.App.Views.SettingsPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:PhotoRecull.App.Localization"
     xmlns:views="using:PhotoRecull.App.Views"
     xmlns:vm="using:PhotoRecull.App.ViewModels">
 
     <ScrollViewer>
         <StackPanel Padding="{StaticResource PageHorizontalPadding}" Spacing="16" MaxWidth="720" HorizontalAlignment="Left">
-            <TextBlock Text="Settings" Style="{StaticResource PageTitleTextBlockStyle}" />
+            <TextBlock Text="{l:Loc Key=Settings_Title}" Style="{StaticResource PageTitleTextBlockStyle}" />
 
             <StackPanel Spacing="4">
-                <TextBlock Text="Source" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                <TextBlock Text="{l:Loc Key=Settings_Source}" Style="{StaticResource BodyStrongTextBlockStyle}" />
                 <TextBlock
-                    Text="Where you pick the photos you kept."
+                    Text="{l:Loc Key=Settings_SourceExplained}"
                     Style="{StaticResource SecondaryCaptionTextBlockStyle}"
                     TextWrapping="Wrap" />
             </StackPanel>
@@ -36,16 +37,16 @@
                         </StackPanel>
                         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                             <Button
-                                Content="Sign out"
+                                Content="{l:Loc Key=Settings_SignOut}"
                                 Command="{x:Bind ViewModel.GooglePhotos.SignOutCommand}"
                                 Visibility="{x:Bind ViewModel.GooglePhotos.IsSignedIn, Mode=OneWay}" />
                             <Button
                                 Style="{StaticResource AccentButtonStyle}"
-                                Content="Sign in"
+                                Content="{l:Loc Key=Settings_SignIn}"
                                 Command="{x:Bind ViewModel.GooglePhotos.SignInCommand}"
                                 Visibility="{x:Bind ViewModel.GooglePhotos.CanSignIn, Mode=OneWay}" />
                             <Button
-                                Content="Cancel"
+                                Content="{l:Loc Key=Common_Cancel}"
                                 Command="{x:Bind ViewModel.GooglePhotos.SignInCancelCommand}"
                                 Visibility="{x:Bind ViewModel.GooglePhotos.IsWaitingForBrowser, Mode=OneWay}" />
                         </StackPanel>
@@ -62,15 +63,15 @@
                                     <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="Sign-in browser" />
+                                    <TextBlock Text="{l:Loc Key=Common_SignInBrowser}" />
                                     <TextBlock
-                                        Text="Where Google sign-in and the Photos Picker open."
+                                        Text="{l:Loc Key=Common_SignInBrowserHint}"
                                         Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                                 </StackPanel>
                                 <ComboBox
                                     Grid.Column="1"
                                     MinWidth="220"
-                                    AutomationProperties.Name="Sign-in browser"
+                                    AutomationProperties.Name="{l:Loc Key=Common_SignInBrowser}"
                                     ItemsSource="{x:Bind ViewModel.GooglePhotos.SignInBrowserChoices}"
                                     DisplayMemberPath="Label"
                                     SelectedIndex="{x:Bind ViewModel.GooglePhotos.SelectedSignInBrowserIndex, Mode=TwoWay}" />
@@ -92,9 +93,9 @@
             </Border>
 
             <StackPanel Spacing="4" Margin="0,16,0,0">
-                <TextBlock Text="Targets" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                <TextBlock Text="{l:Loc Key=Settings_Targets}" Style="{StaticResource BodyStrongTextBlockStyle}" />
                 <TextBlock
-                    Text="Folders your iPhone photos are backed up to, whichever app puts them there: OneDrive's Camera Roll, a NAS, or any folder File Explorer can open. A new cleanup can scan every one."
+                    Text="{l:Loc Key=Settings_TargetsExplained}"
                     Style="{StaticResource SecondaryCaptionTextBlockStyle}"
                     TextWrapping="Wrap" />
             </StackPanel>
@@ -123,7 +124,7 @@
                                     </StackPanel>
                                     <Button
                                         Grid.Column="2"
-                                        Content="Remove"
+                                        Content="{l:Loc Key=Settings_RemoveTarget}"
                                         VerticalAlignment="Center"
                                         Command="{x:Bind RemoveCommand}" />
                                 </Grid>
@@ -139,14 +140,14 @@
             <Button HorizontalAlignment="Left" Command="{x:Bind ViewModel.AddTargetCommand}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <FontIcon Glyph="&#xE710;" FontSize="14" />
-                    <TextBlock Text="Add folder" />
+                    <TextBlock Text="{l:Loc Key=Settings_AddFolder}" />
                 </StackPanel>
             </Button>
 
             <StackPanel Spacing="4" Margin="0,16,0,0" Visibility="{x:Bind ViewModel.License.IsVisible, Mode=OneWay}">
                 <TextBlock Text="PhotoRecull" Style="{StaticResource BodyStrongTextBlockStyle}" />
                 <TextBlock
-                    Text="Your copy from the Microsoft Store."
+                    Text="{l:Loc Key=Settings_StoreCopy}"
                     Style="{StaticResource SecondaryCaptionTextBlockStyle}"
                     TextWrapping="Wrap" />
             </StackPanel>

@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.Input;
+using PhotoRecull.App.Localization;
 using PhotoRecull.Core;
 using PhotoRecull.Core.Library;
 
@@ -30,7 +31,7 @@ public sealed class LibraryCardViewModel
 
     public LibraryEntry Entry { get; }
     public string RangeLabel { get; }
-    public string DaysLabel => Entry.DayCount == 1 ? "1 day" : $"{Entry.DayCount} days";
+    public string DaysLabel => AppText.Strings.Plural("Library_Days", Entry.DayCount);
     public LibraryCardStatus Status { get; }
     public string StatusText => StatusLabel(Status);
     public string? PickedLine { get; }
@@ -44,11 +45,11 @@ public sealed class LibraryCardViewModel
 
     public static string StatusLabel(LibraryCardStatus status) => status switch
     {
-        LibraryCardStatus.NotCleaned => "Not cleaned",
-        LibraryCardStatus.Picked => "Picked",
-        LibraryCardStatus.ReadyToAct => "Ready to act",
-        LibraryCardStatus.Staged => "Staged",
-        _ => "Done",
+        LibraryCardStatus.NotCleaned => AppText.Strings.Get("Status_NotCleaned"),
+        LibraryCardStatus.Picked => AppText.Strings.Get("Status_Picked"),
+        LibraryCardStatus.ReadyToAct => AppText.Strings.Get("Status_ReadyToAct"),
+        LibraryCardStatus.Staged => AppText.Strings.Get("Status_Staged"),
+        _ => AppText.Strings.Get("Status_Done"),
     };
 
     public static LibraryCardStatus StatusOf(CleanupState state) => state switch
@@ -64,8 +65,8 @@ public sealed class LibraryCardViewModel
             gap.To == today ? DateRangeLabel.FormatUntilToday(gap.From) : DateRangeLabel.Format(gap.From, gap.To),
             LibraryCardStatus.NotCleaned,
             pickedLine: null,
-            stateLine: "Not cleaned up yet",
-            actionText: "New cleanup",
+            stateLine: AppText.Strings.Get("Library_GapNotCleaned"),
+            actionText: AppText.Strings.Get("Library_NewCleanup"),
             new RelayCommand(() => startCleanup(gap)));
 
     public static LibraryCardViewModel ForCleanup(Cleanup cleanup, Action<LibraryEntry> openCleanup)
@@ -73,15 +74,15 @@ public sealed class LibraryCardViewModel
         var entry = new CleanupEntry(cleanup);
         var (stateLine, actionText) = cleanup.State switch
         {
-            CleanupState.Picked => ("Not scanned yet", "Continue"),
-            CleanupState.ReadyToAct => ($"{cleanup.ToRemoveCount ?? 0:N0} to remove", "Continue review"),
-            CleanupState.Staged => ($"{cleanup.StagedCount:N0} staged, waiting to delete", "Review staged"),
-            _ => ($"{cleanup.RemovedCount:N0} removed · {FileSizeText.Format(cleanup.FreedBytes)} freed", "Run again"),
+            CleanupState.Picked => (AppText.Strings.Get("Library_NotScanned"), AppText.Strings.Get("Library_Continue")),
+            CleanupState.ReadyToAct => (AppText.Strings.Format("Library_ToRemove", cleanup.ToRemoveCount ?? 0), AppText.Strings.Get("Library_ContinueReview")),
+            CleanupState.Staged => (AppText.Strings.Format("Library_StagedWaiting", cleanup.StagedCount), AppText.Strings.Get("Library_ReviewStaged")),
+            _ => (AppText.Strings.Format("Library_RemovedAndFreed", cleanup.RemovedCount, FileSizeText.Format(cleanup.FreedBytes)), AppText.Strings.Get("Library_RunAgain")),
         };
         return new(entry,
             DateRangeLabel.Format(cleanup.From, cleanup.To),
             StatusOf(cleanup.State),
-            $"{cleanup.PickedCount:N0} photos picked",
+            AppText.Strings.Format("Library_PhotosPicked", cleanup.PickedCount),
             stateLine,
             actionText,
             new RelayCommand(() => openCleanup(entry)));

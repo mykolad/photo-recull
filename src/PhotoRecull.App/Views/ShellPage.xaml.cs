@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.App.ViewModels;
 using PhotoRecull.Core;
@@ -63,10 +64,10 @@ public sealed partial class ShellPage : Page
         var settings = AppServices.Database.LoadSettings();
         var rows = new List<ConnectedServiceRow>
         {
-            new("", "Google Photos", AppServices.Google.IsSignedIn ? "Source · Signed in" : "Source · Not signed in"),
+            new("", "Google Photos", AppServices.Google.IsSignedIn ? AppText.Strings.Get("Shell_SourceSignedIn") : AppText.Strings.Get("Shell_SourceNotSignedIn")),
         };
         rows.AddRange(settings.Targets.Select(t =>
-            new ConnectedServiceRow(TargetGlyph(t), t.Name, $"Target · {t.FolderPath}")));
+            new ConnectedServiceRow(TargetGlyph(t), t.Name, AppText.Strings.Format("Shell_TargetPath", t.FolderPath))));
         ConnectedServicesList.ItemsSource = rows;
     }
 

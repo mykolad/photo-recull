@@ -1,4 +1,5 @@
 using Google.Apis.Auth.OAuth2;
+using PhotoRecull.App.Localization;
 using PhotoRecull.Core;
 using PhotoRecull.Core.Storage;
 
@@ -38,7 +39,7 @@ internal sealed class GoogleAccount(AppStateDatabase database)
     private static async Task<ClientSecrets> LoadDeveloperOAuthClientAsync(string? developerCredentialsPath)
     {
         if (string.IsNullOrEmpty(developerCredentialsPath) || !File.Exists(developerCredentialsPath))
-            throw new FileNotFoundException("File not found. Choose the credentials.json you downloaded.");
+            throw new FileNotFoundException(AppText.Strings.Get("Setup_CredentialsFileNotFound"));
         return await GooglePhotosPickerClient.LoadOAuthClientFromCredentialsFileAsync(developerCredentialsPath);
     }
 }

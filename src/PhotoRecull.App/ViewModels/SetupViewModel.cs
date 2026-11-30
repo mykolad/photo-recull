@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.Core;
 
@@ -74,12 +75,12 @@ public sealed partial class SetupViewModel : ObservableObject
 
     public string SignInStatusText => GoogleConnection switch
     {
-        GoogleConnection.WaitingForBrowser => $"Finish signing in to Google in {SelectedSignInBrowser.DisplayNameInSentence}.",
-        GoogleConnection.Connected => "Connected to Google.",
-        _ => "Sign in to Google to allow PhotoRecull to open the Photos Picker.",
+        GoogleConnection.WaitingForBrowser => AppText.Strings.Format("SignIn_FinishInBrowser", SelectedSignInBrowser.DisplayNameInSentence),
+        GoogleConnection.Connected => AppText.Strings.Get("Setup_ConnectedToGoogle"),
+        _ => AppText.Strings.Get("Setup_SignInToOpenPicker"),
     };
 
-    public string SignInButtonText => IsWaitingForBrowser ? "Waiting for Google…" : "Sign in with Google";
+    public string SignInButtonText => IsWaitingForBrowser ? AppText.Strings.Get("SignIn_WaitingForGoogle") : AppText.Strings.Get("SignIn_WithGoogle");
 
     public bool CanFinishSetup => IsConnected && TargetFolder.IsFolderValid && HasUsableOAuthClient;
 
@@ -105,7 +106,7 @@ public sealed partial class SetupViewModel : ObservableObject
         }
         DeveloperCredentialsError = IsDeveloperCredentialsFileValid
             ? null
-            : "This isn't an OAuth client file. Download the Desktop app client's JSON from Google Cloud Console.";
+            : AppText.Strings.Get("Setup_NotAnOAuthClientFile");
     }
 
     [RelayCommand(IncludeCancelCommand = true)]
@@ -114,7 +115,7 @@ public sealed partial class SetupViewModel : ObservableObject
         SignInError = null;
         if (NeedsDeveloperCredentialsFile && !IsDeveloperCredentialsFileValid)
         {
-            DeveloperCredentialsError ??= "Choose the credentials.json you downloaded.";
+            DeveloperCredentialsError ??= AppText.Strings.Get("Setup_ChooseCredentialsFile");
             return;
         }
 
@@ -131,7 +132,7 @@ public sealed partial class SetupViewModel : ObservableObject
         catch (Exception ex)
         {
             GoogleConnection = GoogleConnection.NotConnected;
-            SignInError = $"Couldn't sign in to Google: {ex.Message}";
+            SignInError = AppText.Strings.Format("SignIn_Failed", ex.Message);
         }
     }
 
@@ -146,7 +147,7 @@ public sealed partial class SetupViewModel : ObservableObject
             SetupCompletedAt = DateTimeOffset.Now,
         };
         AppServices.Database.SaveSettings(settings);
-        App.MainWindow.ShowShell("Setup complete. Start your first cleanup.");
+        App.MainWindow.ShowShell(AppText.Strings.Get("Toast_SetupComplete"));
     }
 
     private static string SuggestedOneDriveCameraRollOrEmpty()
