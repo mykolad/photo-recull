@@ -3,6 +3,7 @@
     x:Class="PhotoRecull.App.Views.StagedReviewPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:PhotoRecull.App.Localization"
     xmlns:views="using:PhotoRecull.App.Views"
     xmlns:vm="using:PhotoRecull.App.ViewModels">
 
@@ -16,15 +17,15 @@
         <StackPanel Padding="40,24,40,12" Spacing="4">
             <StackPanel Orientation="Horizontal" Spacing="12">
                 <HyperlinkButton Padding="0" Click="OnBackToLibraryClick" IsEnabled="{x:Bind views:XamlFunctions.Not(ViewModel.IsActing), Mode=OneWay}">
-                    <TextBlock Text="Library" Style="{StaticResource TitleTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    <TextBlock Text="{l:Loc Key=Library_Title}" Style="{StaticResource TitleTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </HyperlinkButton>
                 <FontIcon Glyph="&#xE76C;" FontSize="16" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
                 <TextBlock Text="{x:Bind ViewModel.Title}" Style="{StaticResource TitleTextBlockStyle}" />
             </StackPanel>
-            <TextBlock Text="Staged photos" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,8,0,0" />
-            <ProgressBar IsIndeterminate="True" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}" ToolTipService.ToolTip="Checking the stage folders" />
+            <TextBlock Text="{l:Loc Key=Staged_Title}" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,8,0,0" />
+            <ProgressBar IsIndeterminate="True" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}" ToolTipService.ToolTip="{l:Loc Key=Staged_Checking}" />
             <TextBlock
-                Text="These photos were moved out of your targets for a last look. Move back any you want to keep, then delete the rest."
+                Text="{l:Loc Key=Staged_Explained}"
                 Style="{StaticResource SecondaryCaptionTextBlockStyle}"
                 TextWrapping="Wrap" />
             <InfoBar
@@ -56,7 +57,7 @@
                                 HorizontalAlignment="Stretch"
                                 HorizontalContentAlignment="Stretch"
                                 Command="{x:Bind OpenOriginalCommand}"
-                                ToolTipService.ToolTip="Open the photo"
+                                ToolTipService.ToolTip="{l:Loc Key=Staged_OpenPhoto}"
                                 AutomationProperties.Name="{x:Bind FileName}">
                                 <Grid Height="140" CornerRadius="4" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}">
                                     <Image Source="{x:Bind Thumbnail, Mode=OneWay}" Stretch="UniformToFill" />
@@ -87,7 +88,7 @@
                                     Height="26"
                                     Padding="8,0"
                                     FontSize="12"
-                                    Content="Move back"
+                                    Content="{l:Loc Key=Staged_MoveBack}"
                                     Command="{x:Bind MoveBackCommand}" />
                             </Grid>
                         </StackPanel>
@@ -114,7 +115,7 @@
             </StackPanel>
             <Button
                 Grid.Column="1"
-                Content="Move all back"
+                Content="{l:Loc Key=Staged_MoveAllBack}"
                 Command="{x:Bind ViewModel.MoveAllBackCommand}"
                 Visibility="{x:Bind ViewModel.HasPhotos, Mode=OneWay}" />
             <Button
@@ -125,7 +126,7 @@
                 IsEnabled="{x:Bind views:XamlFunctions.Not(ViewModel.IsActing), Mode=OneWay}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <FontIcon Glyph="&#xE74D;" FontSize="14" />
-                    <TextBlock Text="Delete all…" />
+                    <TextBlock Text="{l:Loc Key=Staged_DeleteAll}" />
                 </StackPanel>
             </Button>
         </Grid>

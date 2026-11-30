@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Shapes;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Views;
 
 namespace PhotoRecull.App.Controls;
@@ -12,7 +13,11 @@ namespace PhotoRecull.App.Controls;
 public sealed class FlowStepper : UserControl
 {
     private const double CircleSize = 22;
-    private static readonly string[] StepLabels = ["Pick", "Range", "Scan", "Review", "Confirm", "Result"];
+    private static readonly string[] StepLabels =
+    [
+        AppText.Strings.Get("Step_Pick"), AppText.Strings.Get("Step_Range"), AppText.Strings.Get("Step_Scan"),
+        AppText.Strings.Get("Step_Review"), AppText.Strings.Get("Step_Confirm"), AppText.Strings.Get("Step_Result"),
+    ];
 
     private readonly StackPanel _steps = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
     private int _currentStepIndex;
@@ -33,7 +38,7 @@ public sealed class FlowStepper : UserControl
         set
         {
             _currentStepIndex = value;
-            AutomationProperties.SetName(this, $"Step {value + 1} of {StepLabels.Length}: {StepLabels[value]}");
+            AutomationProperties.SetName(this, AppText.Strings.Format("Step_Spoken", value + 1, StepLabels.Length, StepLabels[value]));
             Redraw();
         }
     }

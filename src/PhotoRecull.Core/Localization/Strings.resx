@@ -112,4 +112,72 @@
     <value>No time zone, and it could be from just outside the range</value>
     <comment>Why a photo was skipped: it has no time zone, so it may have been taken just before or after the dates being cleaned up.</comment>
   </data>
+  <data name="Fail_StageFolderInsideTarget" xml:space="preserve">
+    <value>The stage folder is inside the target's folder, so the next scan would find these photos again</value>
+    <comment>Why staging was refused: the review folder chosen is inside the backup folder being cleaned up.</comment>
+  </data>
+  <data name="Fail_Missing" xml:space="preserve">
+    <value>Missing: moved or deleted since the scan</value>
+    <comment>Why a file failed: it's no longer where the scan found it.</comment>
+  </data>
+  <data name="Fail_AccessDenied" xml:space="preserve">
+    <value>Access denied</value>
+    <comment>Why a file failed: Windows refused access. Use Windows' wording.</comment>
+  </data>
+  <data name="Fail_Locked" xml:space="preserve">
+    <value>Locked: another app or OneDrive sync is using it</value>
+    <comment>Why a file failed: it's open in another program, or OneDrive is syncing it.</comment>
+  </data>
+  <data name="Fail_NameTakenInStageFolder" xml:space="preserve">
+    <value>A file with this name is already in the stage folder</value>
+    <comment>Why a file wasn't staged: the review folder already has a file with its name.</comment>
+  </data>
+  <data name="Fail_NameTakenInPlace" xml:space="preserve">
+    <value>A file with this name is already back in its place</value>
+    <comment>Why a staged file wasn't moved back: a file with its name is already in its original folder.</comment>
+  </data>
+  <data name="Fail_LivePhotoVideoUnreachable" xml:space="preserve">
+    <value>Can't reach its Live Photo video: {0}</value>
+    <comment>Why a Live Photo failed: its video file can't be read. {0}: the reason, from Windows.</comment>
+  </data>
+  <data name="Fail_NoRecycleBin" xml:space="preserve">
+    <value>Not deleted: this drive has no Recycle Bin</value>
+    <comment>Why a file wasn't deleted: the drive has no Recycle Bin, and PhotoRecull doesn't delete permanently there without saying so.</comment>
+  </data>
+  <data name="Fail_RecycleBinRefused" xml:space="preserve">
+    <value>Not deleted: it couldn't go to the Recycle Bin</value>
+    <comment>Why a file wasn't deleted: Windows wouldn't put it in the Recycle Bin.</comment>
+  </data>
+  <data name="Fail_RecycleBinError" xml:space="preserve">
+    <value>Couldn't move to the Recycle Bin: {0}</value>
+    <comment>Why a file wasn't deleted. {0}: Windows' error message.</comment>
+  </data>
+  <data name="Takeout_NotAnExport" xml:space="preserve">
+    <value>Not a Google Takeout folder or .zip file: {0}. Extract a .tgz export first, or choose .zip when you create it.</value>
+    <comment>Error reading a Google Takeout export. {0}: the path chosen. Keep '.zip' and '.tgz' as they are.</comment>
+  </data>
+  <data name="Takeout_InvalidJson" xml:space="preserve">
+    <value>Can't read {0}: it isn't valid JSON. Export again, or remove it if it isn't Google Photos'.</value>
+    <comment>Error reading a Google Takeout export. {0}: the file's name.</comment>
+  </data>
+  <data name="Takeout_UnreadableCaptureTime" xml:space="preserve">
+    <value>Can't read the capture time in {0}.</value>
+    <comment>Error reading a Google Takeout export. {0}: the file's name.</comment>
+  </data>
+  <data name="Scan_FolderNotFound" xml:space="preserve">
+    <value>Folder not found: {0}</value>
+    <comment>Error when a backup folder to scan doesn't exist. {0}: its path.</comment>
+  </data>
+  <data name="Suggest_WholeMonths" xml:space="preserve">
+    <value>Whole months</value>
+    <comment>Suggested date range: from the first day of the earliest picked photo's month to the last day of the latest's.</comment>
+  </data>
+  <data name="Suggest_PickedPhotosOnly" xml:space="preserve">
+    <value>Picked photos only</value>
+    <comment>Suggested date range: from the earliest picked photo's day to the latest's.</comment>
+  </data>
+  <data name="Suggest_FromLastCleanup" xml:space="preserve">
+    <value>From last cleanup</value>
+    <comment>Suggested date range: from the day after the previous cleanup.</comment>
+  </data>
 </root>

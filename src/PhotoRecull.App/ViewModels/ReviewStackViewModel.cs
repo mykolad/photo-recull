@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PhotoRecull.App.Localization;
 using PhotoRecull.Core.Library;
 
 namespace PhotoRecull.App.ViewModels;
@@ -44,7 +45,7 @@ public sealed partial class ReviewStackViewModel(
     public string StayingCountText => StayingCount.ToString("N0", CultureInfo.CurrentCulture);
     public string ToRemoveCountText => ToRemoveCount.ToString("N0", CultureInfo.CurrentCulture);
 
-    public string Title => IsBurst ? $"Burst · {Frames.Count} frames within {spanSeconds} s" : Cover.FileName;
+    public string Title => IsBurst ? AppText.Strings.Plural("Review_BurstTitle", Frames.Count, spanSeconds) : Cover.FileName;
 
     public string Caption => ReviewTimeline.StackCaption(
         Frames.Count(f => f.Mark != ReviewMark.ToRemove), Frames.Count(f => f.Mark == ReviewMark.ToRemove), Shown.Count);
@@ -53,7 +54,7 @@ public sealed partial class ReviewStackViewModel(
 
     public string Header => $"{Title} · {Caption}";
 
-    public string AutomationName => IsBurst ? $"{Title}, {Caption}. Show frames" : $"{Cover.FileName}, {Cover.MarkText}";
+    public string AutomationName => IsBurst ? AppText.Strings.Format("Review_BurstSpoken", Title, Caption) : $"{Cover.FileName}, {Cover.MarkText}";
 
     [ObservableProperty]
     public partial bool IsExpanded { get; set; }
@@ -124,7 +125,7 @@ public sealed partial class ReviewDayViewModel : ObservableObject
 
     public string Header => _countsWhatStays
         ? $"{_dayLabel} · {ReviewTimeline.DayCaption(_allPhotos.Count(p => p.Mark != ReviewMark.ToRemove), _allPhotos.Count(p => p.Mark == ReviewMark.ToRemove))}"
-        : $"{_dayLabel} · {_allPhotos.Count} photo{(_allPhotos.Count == 1 ? "" : "s")}";
+        : $"{_dayLabel} · {AppText.Strings.Plural("Review_DayPhotos", _allPhotos.Count)}";
 
     public void Refresh() => OnPropertyChanged(nameof(Header));
 

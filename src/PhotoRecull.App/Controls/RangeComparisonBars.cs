@@ -1,9 +1,10 @@
-using System.Globalization;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Shapes;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Views;
 using PhotoRecull.Core.Library;
+using PhotoRecull.Core.Localization;
 
 namespace PhotoRecull.App.Controls;
 
@@ -45,10 +46,10 @@ public sealed class RangeComparisonBars : UserControl
     {
         _pick = (pickFrom, pickTo);
         _range = range;
-        _pickLabel.Text = $"Your pick\n{DateRangeLabel.Format(pickFrom, pickTo)}";
+        _pickLabel.Text = $"{AppText.Strings.Get("Bars_YourPick")}\n{DateRangeLabel.Format(pickFrom, pickTo)}";
         _rangeLabel.Text = range is { } r
-            ? $"Clean up\n{DateRangeLabel.Format(r.From, r.To)} · {r.To.DayNumber - r.From.DayNumber + 1} days"
-            : "Clean up\nNo valid range";
+            ? $"{AppText.Strings.Get("Bars_CleanUp")}\n{DateRangeLabel.Format(r.From, r.To)} · {AppText.Strings.Plural("Library_Days", r.To.DayNumber - r.From.DayNumber + 1)}"
+            : $"{AppText.Strings.Get("Bars_CleanUp")}\n{AppText.Strings.Get("Bars_NoValidRange")}";
         Redraw();
     }
 
@@ -77,7 +78,7 @@ public sealed class RangeComparisonBars : UserControl
             {
                 var tick = new Rectangle { Width = 1, Height = 16, Fill = tickBrush };
                 Canvas.SetLeft(tick, x);
-                var label = new TextBlock { Text = month.ToString("MMM", CultureInfo.CurrentCulture), FontSize = 11, Foreground = tickText };
+                var label = new TextBlock { Text = month.ToString("MMM", DisplayLanguage.Culture), FontSize = 11, Foreground = tickText };
                 Canvas.SetLeft(label, x + 4);
                 _monthTicks.Children.Add(tick);
                 _monthTicks.Children.Add(label);

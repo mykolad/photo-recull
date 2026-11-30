@@ -2,10 +2,14 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using PhotoRecull.Core.Library;
+using PhotoRecull.Core.Localization;
 
 namespace PhotoRecull.Core;
 
 public record FileFailure(PhotoFile Photo, string Reason);
+
+/// <summary>A name PhotoRecull's own check found taken: its message is already the reason to show.</summary>
+public sealed class NameTakenException(string message) : IOException(message, unchecked((int)0x80070050));
 
 public record FileActionResult(int SucceededCount, List<FileFailure> Failures, long SucceededBytes = 0);
 
@@ -51,12 +55,11 @@ public static class FileActions
             checkBeforeActing: photo =>
             {
                 if (FilesOf(photo).Any(path => File.Exists(StagedPath(path))))
-                    throw new IOException("A file with this name is already in the stage folder", FileExists);
+                    throw new NameTakenException(CoreText.Strings.Get("Fail_NameTakenInStageFolder"));
             });
     }
 
-    public const string StageFolderInsideTarget =
-        "The stage folder is inside the target's folder, so the next scan would find these photos again";
+    public static string StageFolderInsideTarget => CoreText.Strings.Get("Fail_StageFolderInsideTarget");
 
     // A stage folder inside a target is read by its next scan (subfolders are
     // read too), and photos waiting there for review come up for removal again.
@@ -149,12 +152,12 @@ public static class FileActions
     // Short reasons the user can act on, as shown in the Result screen.
     public static string DescribeFailure(Exception exception) => exception switch
     {
-        FileNotFoundException or DirectoryNotFoundException => "Missing: moved or deleted since the scan",
-        UnauthorizedAccessException => "Access denied",
-        IOException { HResult: SharingViolation or LockViolation } => "Locked: another app or OneDrive sync is using it",
+        FileNotFoundException or DirectoryNotFoundException => CoreText.Strings.Get("Fail_Missing"),
+        UnauthorizedAccessException => CoreText.Strings.Get("Fail_AccessDenied"),
+        IOException { HResult: SharingViolation or LockViolation } => CoreText.Strings.Get("Fail_Locked"),
         // PhotoRecull's own name checks say where the name is taken.
-        IOException { HResult: FileExists } io when io.Message.StartsWith("A file with this name", StringComparison.Ordinal) => io.Message,
-        IOException { HResult: FileExists or AlreadyExists } => "A file with this name is already in the stage folder",
+        NameTakenException taken => taken.Message,
+        IOException { HResult: FileExists or AlreadyExists } => CoreText.Strings.Get("Fail_NameTakenInStageFolder"),
         _ => exception.Message,
     };
 
@@ -259,7 +262,7 @@ public static class FileActions
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            throw new IOException($"Can't reach its Live Photo video: {ex.Message}", ex);
+            throw new IOException(CoreText.Strings.Format("Fail_LivePhotoVideoUnreachable", ex.Message), ex);
         }
     }
 
@@ -290,7 +293,7 @@ public static class FileActions
             checkBeforeActing: photo =>
             {
                 if (FilesOf(photo).Any(path => File.Exists(originalOf[path])))
-                    throw new IOException("A file with this name is already back in its place", FileExists);
+                    throw new NameTakenException(CoreText.Strings.Get("Fail_NameTakenInPlace"));
             },
             // A video that went back before its photo failed returns to the stage
             // folder: back on the target alone, nothing would keep it.
@@ -336,13 +339,13 @@ public static class FileActions
         if (!File.Exists(path))
             throw new FileNotFoundException(null, path);
         if (!HasRecycleBin(path))
-            throw new IOException("Not deleted: this drive has no Recycle Bin");
+            throw new IOException(CoreText.Strings.Get("Fail_NoRecycleBin"));
 
         var (errorCode, aborted) = shellDelete(Path.GetFullPath(path));
         if (aborted)
-            throw new IOException("Not deleted: it couldn't go to the Recycle Bin");
+            throw new IOException(CoreText.Strings.Get("Fail_RecycleBinRefused"));
         if (errorCode != 0)
-            throw new IOException($"Couldn't move to the Recycle Bin: {new Win32Exception(errorCode).Message}", errorCode);
+            throw new IOException(CoreText.Strings.Format("Fail_RecycleBinError", new Win32Exception(errorCode).Message), errorCode);
     }
 
     private static ShellDeleteOutcome ShellDelete(string fullPath, IntPtr ownerWindow)

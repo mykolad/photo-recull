@@ -2,6 +2,7 @@ using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using PhotoRecull.App.Controls;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.App.ViewModels;
 using PhotoRecull.Core;
@@ -35,7 +36,7 @@ internal static class ConfirmDialogContent
         name.Children.Add(new TextBlock { Text = target.Name });
         name.Children.Add(new TextBlock
         {
-            Text = $"{count:N0} file{(count == 1 ? "" : "s")} · {FileSizeText.Format(bytes)}",
+            Text = AppText.Strings.Format("Confirm_FilesAndSize", count, FileSizeText.Format(bytes)),
             Style = (Style)Application.Current.Resources["SecondaryCaptionTextBlockStyle"],
         });
         Grid.SetColumn(name, 1);
@@ -65,15 +66,15 @@ internal sealed class StageDialog
         _allTargets = [.. flow.Targets.Union(AppServices.Database.LoadSettings().Targets)];
         var perTarget = flow.CandidatesPerTarget();
         int total = perTarget.Sum(t => t.Count);
-        _dialog = ConfirmDialogContent.Create(xamlRoot, $"Stage {total:N0} photo{(total == 1 ? "" : "s")}?");
-        _dialog.PrimaryButtonText = $"Stage {total:N0} file{(total == 1 ? "" : "s")}";
-        _dialog.CloseButtonText = "Cancel";
+        _dialog = ConfirmDialogContent.Create(xamlRoot, AppText.Strings.Plural("Stage_Title", total));
+        _dialog.PrimaryButtonText = AppText.Strings.Plural("Stage_Button", total);
+        _dialog.CloseButtonText = AppText.Strings.Get("Common_Cancel");
         _dialog.DefaultButton = ContentDialogButton.Primary;
 
         var content = new StackPanel { Spacing = 16, Width = 560 };
         content.Children.Add(new TextBlock
         {
-            Text = "Candidates move to a review folder outside each target's photos, so they aren't scanned or shown again. Nothing is deleted. Check the folder, move back anything you need, then delete it.",
+            Text = AppText.Strings.Get("Stage_Explained"),
             TextWrapping = TextWrapping.Wrap,
         });
         foreach (var (target, count, bytes) in perTarget)
@@ -81,8 +82,8 @@ internal sealed class StageDialog
             var folder = new TextBox
             {
                 Text = flow.DefaultStageFolderFor(target) ?? "",
-                Header = "Stage folder",
-                PlaceholderText = $"A folder outside {target.Name}, so staged photos don't show up there again",
+                Header = AppText.Strings.Get("Stage_Folder"),
+                PlaceholderText = AppText.Strings.Format("Stage_FolderPlaceholder", target.Name),
             };
             folder.TextChanged += (_, _) => UpdatePrimaryButton();
             _folderProblems[target] = new TextBlock
@@ -91,7 +92,7 @@ internal sealed class StageDialog
                 Foreground = XamlFunctions.ThemeBrush("SystemFillColorCriticalBrush"),
                 TextWrapping = TextWrapping.Wrap,
             };
-            var browse = new Button { Content = "Browse…", VerticalAlignment = VerticalAlignment.Bottom };
+            var browse = new Button { Content = AppText.Strings.Get("Common_Browse"), VerticalAlignment = VerticalAlignment.Bottom };
             browse.Click += async (_, _) =>
             {
                 if (await Pickers.PickFolderAsync() is { } picked)
@@ -131,7 +132,7 @@ internal sealed class StageDialog
                 : _allTargets.FirstOrDefault(t => FileActions.IsSameOrInside(folder, t.FolderPath));
             var problem = scannedTarget is null ? null
                 : scannedTarget == target ? $"{FileActions.StageFolderInsideTarget}."
-                : $"This is inside {scannedTarget.Name}'s folder, so its next scan would find these photos.";
+                : AppText.Strings.Format("Stage_InsideOtherTarget", scannedTarget.Name);
             _folderProblems[target].Text = problem ?? "";
             _folderProblems[target].Visibility = problem is null ? Visibility.Collapsed : Visibility.Visible;
             allUsable &= Path.IsPathFullyQualified(folder) && problem is null;
@@ -161,9 +162,9 @@ internal sealed class DeleteDialog
     {
         var perTarget = flow.CandidatesPerTarget();
         int total = perTarget.Sum(t => t.Count);
-        _dialog = ConfirmDialogContent.Create(xamlRoot, $"Delete {total:N0} photo{(total == 1 ? "" : "s")}?");
-        _dialog.SecondaryButtonText = "Stage instead";
-        _dialog.CloseButtonText = "Cancel";
+        _dialog = ConfirmDialogContent.Create(xamlRoot, AppText.Strings.Plural("Delete_Title", total));
+        _dialog.SecondaryButtonText = AppText.Strings.Get("Delete_StageInstead");
+        _dialog.CloseButtonText = AppText.Strings.Get("Common_Cancel");
 
         var permanentTargets = perTarget.Where(t => !CleanupFlowViewModel.DeletesGoToRecycleBin(t.Target)).ToList();
         var content = new StackPanel { Spacing = 12, Width = 560 };
@@ -173,19 +174,17 @@ internal sealed class DeleteDialog
             IsClosable = false,
             Severity = permanentTargets.Count > 0 ? InfoBarSeverity.Error : InfoBarSeverity.Warning,
             Message = permanentTargets.Count > 0
-                ? $"Deleting on {string.Join(" and ", permanentTargets.Select(t => t.Target.Name))} skips the Windows Recycle Bin, so it's permanent unless the NAS keeps its own recycle bin for the shared folder. "
-                    + (permanentTargets.Any(t => nasRecycleBins.GetValueOrDefault(t.Target) is not null)
-                        ? "Its recycle bin folder shows it was turned on once; check it still is (on Synology: Control Panel › Shared Folder › Edit). "
-                        : "To be able to undo it, turn it on first (on Synology: Control Panel › Shared Folder › Edit; on QNAP: the shared folder's Network Recycle Bin). ")
-                    + "Make sure every photo you kept was picked."
-                : "Deleted photos go to the Recycle Bin. Make sure every photo you kept was picked.",
+                ? (permanentTargets.Any(t => nasRecycleBins.GetValueOrDefault(t.Target) is not null)
+                    ? AppText.Strings.Format("Delete_PermanentRecycleBinSeen", string.Join(", ", permanentTargets.Select(t => t.Target.Name)))
+                    : AppText.Strings.Format("Delete_PermanentTurnOnRecycleBin", string.Join(", ", permanentTargets.Select(t => t.Target.Name))))
+                : AppText.Strings.Get("Delete_ToRecycleBin"),
         });
         foreach (var (target, count, bytes) in perTarget)
         {
             bool isPermanent = permanentTargets.Any(t => t.Target == target);
             var where = new TextBlock
             {
-                Text = isPermanent ? "Permanent unless the NAS's recycle bin is on" : "Goes to the Recycle Bin",
+                Text = isPermanent ? AppText.Strings.Get("Delete_PermanentShort") : AppText.Strings.Get("Delete_ToRecycleBinShort"),
                 FontWeight = isPermanent ? FontWeights.SemiBold : FontWeights.Normal,
                 Foreground = XamlFunctions.ThemeBrush(isPermanent ? "SystemFillColorCriticalBrush" : "TextFillColorPrimaryBrush"),
             };
@@ -193,14 +192,14 @@ internal sealed class DeleteDialog
         }
         content.Children.Add(new TextBlock
         {
-            Text = (keptByUserCount > 0
-                ? $"{keptByUserCount:N0} photo{(keptByUserCount == 1 ? "" : "s")} you marked Keep stay untouched. "
-                : "") + "Google Photos is not changed.",
+            Text = keptByUserCount > 0
+                ? AppText.Strings.Plural("Delete_KeptUntouched", keptByUserCount)
+                : AppText.Strings.Get("Delete_GooglePhotosUnchanged"),
             Style = (Style)Application.Current.Resources["SecondaryCaptionTextBlockStyle"],
             TextWrapping = TextWrapping.Wrap,
         });
 
-        var hold = new HoldToConfirmButton { Label = $"Hold to delete {total:N0} file{(total == 1 ? "" : "s")}" };
+        var hold = new HoldToConfirmButton { Label = AppText.Strings.Plural("Delete_HoldButton", total) };
         hold.Confirmed += (_, _) =>
         {
             _choice = DeleteChoice.Delete;
@@ -209,7 +208,7 @@ internal sealed class DeleteDialog
         content.Children.Add(hold);
         content.Children.Add(new TextBlock
         {
-            Text = "Press and hold, or hold Space. Releasing early cancels.",
+            Text = AppText.Strings.Get("Delete_HoldHelp"),
             Style = (Style)Application.Current.Resources["SecondaryCaptionTextBlockStyle"],
         });
         _dialog.Content = content;
@@ -230,14 +229,13 @@ internal static class DiscardDialog
 {
     public static async Task<bool> ConfirmAsync(XamlRoot xamlRoot, string rangeLabel)
     {
-        var dialog = ConfirmDialogContent.Create(xamlRoot, $"Discard {rangeLabel}?");
-        dialog.PrimaryButtonText = "Discard";
-        dialog.CloseButtonText = "Cancel";
+        var dialog = ConfirmDialogContent.Create(xamlRoot, AppText.Strings.Format("Discard_Title", rangeLabel));
+        dialog.PrimaryButtonText = AppText.Strings.Get("Library_Discard");
+        dialog.CloseButtonText = AppText.Strings.Get("Common_Cancel");
         dialog.DefaultButton = ContentDialogButton.Close;
         dialog.Content = new TextBlock
         {
-            Text = "PhotoRecull forgets this cleanup: its pick from Google Photos and the photos you marked Keep. " +
-                "No files are moved or deleted. Its days no longer count as cleaned up, and you can start a new cleanup for them.",
+            Text = AppText.Strings.Get("Discard_Explained"),
             TextWrapping = TextWrapping.Wrap,
             Width = 480,
         };

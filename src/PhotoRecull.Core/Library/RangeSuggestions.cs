@@ -1,3 +1,5 @@
+using PhotoRecull.Core.Localization;
+
 namespace PhotoRecull.Core.Library;
 
 public sealed record RangeSuggestion(string Label, DateOnly From, DateOnly To);
@@ -20,13 +22,13 @@ public static class RangeSuggestions
 
         var candidates = new List<RangeSuggestion>
         {
-            new("Whole months",
+            new(CoreText.Strings.Get("Suggest_WholeMonths"),
                 ClampStart(new DateOnly(earliestPickedDay.Year, earliestPickedDay.Month, 1)),
                 ClampEnd(LastDayOfMonth(latestPickedDay))),
-            new("Picked photos only", ClampStart(earliestPickedDay), ClampEnd(latestPickedDay)),
+            new(CoreText.Strings.Get("Suggest_PickedPhotosOnly"), ClampStart(earliestPickedDay), ClampEnd(latestPickedDay)),
         };
         if (neighbors.EarliestAllowedStart is { } dayAfterPreviousCleanup)
-            candidates.Add(new("From last cleanup", dayAfterPreviousCleanup, ClampEnd(latestPickedDay)));
+            candidates.Add(new(CoreText.Strings.Get("Suggest_FromLastCleanup"), dayAfterPreviousCleanup, ClampEnd(latestPickedDay)));
 
         return candidates
             .Where(s => s.From <= s.To)

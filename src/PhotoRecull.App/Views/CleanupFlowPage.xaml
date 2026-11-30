@@ -3,6 +3,7 @@
     x:Class="PhotoRecull.App.Views.CleanupFlowPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:PhotoRecull.App.Localization"
     xmlns:views="using:PhotoRecull.App.Views"
     xmlns:vm="using:PhotoRecull.App.ViewModels"
     xmlns:controls="using:PhotoRecull.App.Controls">
@@ -29,7 +30,7 @@
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <HyperlinkButton Padding="0" Command="{x:Bind ViewModel.BackToLibraryCommand}">
                         <TextBlock
-                            Text="Library"
+                            Text="{l:Loc Key=Library_Title}"
                             Style="{StaticResource TitleTextBlockStyle}"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </HyperlinkButton>
@@ -45,10 +46,10 @@
                         Click="OnDiscardClick"
                         Visibility="{x:Bind ViewModel.CanDiscard, Mode=OneWay}"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        ToolTipService.ToolTip="Forget this cleanup. No files are moved or deleted.">
+                        ToolTipService.ToolTip="{l:Loc Key=Library_DiscardTooltip}">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon Glyph="&#xE711;" FontSize="12" />
-                            <TextBlock Text="Discard" />
+                            <TextBlock Text="{l:Loc Key=Library_Discard}" />
                         </StackPanel>
                     </HyperlinkButton>
                 </StackPanel>
@@ -77,7 +78,7 @@
                             <RadioButtons SelectedIndex="{x:Bind ViewModel.SavedPickChoiceIndex, Mode=TwoWay}">
                                 <RadioButton>
                                     <StackPanel>
-                                        <TextBlock Text="Use saved pick" />
+                                        <TextBlock Text="{l:Loc Key=Flow_UseSavedPick}" />
                                         <TextBlock
                                             Text="{x:Bind ViewModel.UseSavedPickDescription}"
                                             Style="{StaticResource SecondaryCaptionTextBlockStyle}"
@@ -86,7 +87,7 @@
                                 </RadioButton>
                                 <RadioButton>
                                     <StackPanel>
-                                        <TextBlock Text="Pick again" />
+                                        <TextBlock Text="{l:Loc Key=Flow_PickAgain}" />
                                         <TextBlock
                                             Text="{x:Bind ViewModel.PickAgainDescription}"
                                             Style="{StaticResource SecondaryCaptionTextBlockStyle}"
@@ -95,13 +96,13 @@
                                 </RadioButton>
                             </RadioButtons>
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <Button Style="{StaticResource AccentButtonStyle}" Content="Continue" Command="{x:Bind ViewModel.ContinueFromSavedPickCommand}" />
-                                <Button Content="Back" Command="{x:Bind ViewModel.BackToLibraryCommand}" />
-                                <DropDownButton Content="Use a Google Takeout export">
+                                <Button Style="{StaticResource AccentButtonStyle}" Content="{l:Loc Key=Library_Continue}" Command="{x:Bind ViewModel.ContinueFromSavedPickCommand}" />
+                                <Button Content="{l:Loc Key=Flow_Back}" Command="{x:Bind ViewModel.BackToLibraryCommand}" />
+                                <DropDownButton Content="{l:Loc Key=Flow_UseTakeout}">
                                     <DropDownButton.Flyout>
                                         <MenuFlyout Placement="Bottom">
-                                            <MenuFlyoutItem Text="Choose its .zip files…" Command="{x:Bind ViewModel.UseTakeoutZipsCommand}" />
-                                            <MenuFlyoutItem Text="Choose the folder it was extracted to…" Command="{x:Bind ViewModel.UseTakeoutFolderCommand}" />
+                                            <MenuFlyoutItem Text="{l:Loc Key=Flow_ChooseTakeoutZips}" Command="{x:Bind ViewModel.UseTakeoutZipsCommand}" />
+                                            <MenuFlyoutItem Text="{l:Loc Key=Flow_ChooseTakeoutFolder}" Command="{x:Bind ViewModel.UseTakeoutFolderCommand}" />
                                         </MenuFlyout>
                                     </DropDownButton.Flyout>
                                 </DropDownButton>
@@ -124,7 +125,7 @@
                                 Visibility="{x:Bind views:XamlFunctions.VisibleWhenNotEmpty(ViewModel.PickError), Mode=OneWay}"
                                 Message="{x:Bind ViewModel.PickError, Mode=OneWay}">
                                 <InfoBar.ActionButton>
-                                    <Button Content="Open picker again" Command="{x:Bind ViewModel.PickAgainCommand}" />
+                                    <Button Content="{l:Loc Key=Flow_OpenPickerAgain}" Command="{x:Bind ViewModel.PickAgainCommand}" />
                                 </InfoBar.ActionButton>
                             </InfoBar>
                             <!-- Reading a Google Takeout export, in place of the browser's picker -->
@@ -136,14 +137,14 @@
                                     </Grid.ColumnDefinitions>
                                     <ProgressRing Width="48" Height="48" VerticalAlignment="Top" IsActive="{x:Bind ViewModel.IsReadingTakeout, Mode=OneWay}" />
                                     <StackPanel Grid.Column="1" Spacing="8">
-                                        <TextBlock Text="Reading the Google Takeout export" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+                                        <TextBlock Text="{l:Loc Key=Flow_ReadingTakeout}" Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
                                         <TextBlock
-                                            Text="Only the capture time of each photo is read, from the .json file Takeout writes next to it. A large library can take a minute or two."
+                                            Text="{l:Loc Key=Flow_ReadingTakeoutExplained}"
                                             TextWrapping="Wrap"
                                             Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                     </StackPanel>
                                 </Grid>
-                                <Button Content="Cancel" Command="{x:Bind ViewModel.CancelPickCommand}" />
+                                <Button Content="{l:Loc Key=Common_Cancel}" Command="{x:Bind ViewModel.CancelPickCommand}" />
                             </StackPanel>
 
                             <Grid ColumnSpacing="20" Visibility="{x:Bind ViewModel.IsBrowserWaitVisible, Mode=OneWay}">
@@ -162,8 +163,8 @@
                                 </StackPanel>
                             </Grid>
                             <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{x:Bind ViewModel.IsBrowserWaitVisible, Mode=OneWay}">
-                                <Button Content="Cancel" Command="{x:Bind ViewModel.CancelPickCommand}" />
-                                <HyperlinkButton Content="Reopen browser" Command="{x:Bind ViewModel.ReopenBrowserCommand}" />
+                                <Button Content="{l:Loc Key=Common_Cancel}" Command="{x:Bind ViewModel.CancelPickCommand}" />
+                                <HyperlinkButton Content="{l:Loc Key=Flow_ReopenBrowser}" Command="{x:Bind ViewModel.ReopenBrowserCommand}" />
                             </StackPanel>
 
                             <Border Style="{StaticResource SettingRowDividerStyle}" Padding="0,16,0,0" Visibility="{x:Bind ViewModel.IsTakeoutChoiceVisible, Mode=OneWay}">
@@ -174,17 +175,17 @@
                                         TextWrapping="Wrap"
                                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                     <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <DropDownButton Content="Choose export">
+                                        <DropDownButton Content="{l:Loc Key=Flow_ChooseExport}">
                                             <DropDownButton.Flyout>
                                                 <MenuFlyout Placement="Bottom">
-                                                    <MenuFlyoutItem Text="Choose its .zip files…" Command="{x:Bind ViewModel.UseTakeoutZipsCommand}" />
-                                                    <MenuFlyoutItem Text="Choose the folder it was extracted to…" Command="{x:Bind ViewModel.UseTakeoutFolderCommand}" />
+                                                    <MenuFlyoutItem Text="{l:Loc Key=Flow_ChooseTakeoutZips}" Command="{x:Bind ViewModel.UseTakeoutZipsCommand}" />
+                                                    <MenuFlyoutItem Text="{l:Loc Key=Flow_ChooseTakeoutFolder}" Command="{x:Bind ViewModel.UseTakeoutFolderCommand}" />
                                                 </MenuFlyout>
                                             </DropDownButton.Flyout>
                                         </DropDownButton>
-                                        <Button Content="Cancel" Command="{x:Bind ViewModel.CancelPickCommand}" Visibility="{x:Bind ViewModel.IsChoosingTakeout, Mode=OneWay}" />
+                                        <Button Content="{l:Loc Key=Common_Cancel}" Command="{x:Bind ViewModel.CancelPickCommand}" Visibility="{x:Bind ViewModel.IsChoosingTakeout, Mode=OneWay}" />
                                         <HyperlinkButton
-                                            Content="Select in Google Photos instead"
+                                            Content="{l:Loc Key=Flow_SelectInGooglePhotos}"
                                             Command="{x:Bind ViewModel.PickAgainCommand}"
                                             Visibility="{x:Bind ViewModel.IsChoosingTakeout, Mode=OneWay}" />
                                     </StackPanel>
@@ -205,19 +206,19 @@
                     <Border Style="{StaticResource CardBorderStyle}" Padding="20">
                         <StackPanel Spacing="16">
                             <StackPanel Spacing="4">
-                                <TextBlock Text="Date range to clean up" Style="{StaticResource SubtitleTextBlockStyle}" />
+                                <TextBlock Text="{l:Loc Key=Flow_RangeTitle}" Style="{StaticResource SubtitleTextBlockStyle}" />
                                 <TextBlock
-                                    Text="Photos on your targets in this range that aren't in your pick become candidates for removal. The suggestion comes from your pick. Adjust it if needed."
+                                    Text="{l:Loc Key=Flow_RangeExplained}"
                                     TextWrapping="Wrap"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             </StackPanel>
                             <controls:RangeComparisonBars x:Name="ComparisonBars" />
                             <StackPanel Orientation="Horizontal" Spacing="16">
-                                <CalendarDatePicker Header="From" Width="180" Date="{x:Bind ViewModel.RangeFrom, Mode=TwoWay}" />
-                                <CalendarDatePicker Header="To" Width="180" Date="{x:Bind ViewModel.RangeTo, Mode=TwoWay}" />
+                                <CalendarDatePicker Header="{l:Loc Key=Flow_From}" Width="180" Date="{x:Bind ViewModel.RangeFrom, Mode=TwoWay}" />
+                                <CalendarDatePicker Header="{l:Loc Key=Flow_To}" Width="180" Date="{x:Bind ViewModel.RangeTo, Mode=TwoWay}" />
                             </StackPanel>
                             <StackPanel Spacing="6">
-                                <TextBlock Text="Suggestions" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                <TextBlock Text="{l:Loc Key=Flow_Suggestions}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                                 <ItemsRepeater ItemsSource="{x:Bind ViewModel.Suggestions}">
                                     <ItemsRepeater.Layout>
                                         <StackLayout Orientation="Horizontal" Spacing="8" />
@@ -266,10 +267,10 @@
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button
                             Style="{StaticResource AccentButtonStyle}"
-                            Content="Scan targets"
+                            Content="{l:Loc Key=Flow_ScanTargets}"
                             Command="{x:Bind ViewModel.ScanTargetsCommand}"
                             IsEnabled="{x:Bind ViewModel.IsRangeValid, Mode=OneWay}" />
-                        <HyperlinkButton Content="Pick again" Command="{x:Bind ViewModel.PickAgainCommand}" />
+                        <HyperlinkButton Content="{l:Loc Key=Flow_PickAgain}" Command="{x:Bind ViewModel.PickAgainCommand}" />
                     </StackPanel>
                 </StackPanel>
 
@@ -278,7 +279,7 @@
                     <StackPanel Spacing="4">
                         <TextBlock Text="{x:Bind ViewModel.ScanTitle, Mode=OneWay}" Style="{StaticResource SubtitleTextBlockStyle}" />
                         <TextBlock
-                            Text="Reading capture times from file names and EXIF, then matching one-to-one to your pick (±2 s)."
+                            Text="{l:Loc Key=Flow_ScanExplained}"
                             Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                     </StackPanel>
                     <InfoBar
@@ -329,7 +330,7 @@
                                             </Grid.ColumnDefinitions>
                                             <StackPanel>
                                                 <TextBlock Text="{x:Bind PhotoFilesFoundText, Mode=OneWay}" Style="{StaticResource StatNumberStyle}" />
-                                                <TextBlock Text="Photo files found" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                                <TextBlock Text="{l:Loc Key=Scan_PhotoFilesFound}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                                             </StackPanel>
                                             <StackPanel Grid.Column="1">
                                                 <TextBlock Text="{x:Bind PhotosInRangeText, Mode=OneWay}" Style="{StaticResource StatNumberStyle}" />
@@ -337,7 +338,7 @@
                                             </StackPanel>
                                             <StackPanel Grid.Column="2">
                                                 <TextBlock Text="{x:Bind SkippedText, Mode=OneWay}" Style="{StaticResource StatNumberStyle}" />
-                                                <TextBlock Text="Skipped" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                                <TextBlock Text="{l:Loc Key=Scan_Skipped}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                                             </StackPanel>
                                         </Grid>
                                         <TextBlock
@@ -352,11 +353,11 @@
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button
                             Style="{StaticResource AccentButtonStyle}"
-                            Content="Review results"
+                            Content="{l:Loc Key=Flow_ReviewResults}"
                             Command="{x:Bind ViewModel.ReviewResultsCommand}"
                             IsEnabled="{x:Bind ViewModel.IsScanComplete, Mode=OneWay}" />
                         <Button
-                            Content="Cancel"
+                            Content="{l:Loc Key=Common_Cancel}"
                             Command="{x:Bind ViewModel.CancelScanCommand}"
                             Visibility="{x:Bind views:XamlFunctions.CollapsedWhenTrue(ViewModel.IsScanComplete), Mode=OneWay}" />
                     </StackPanel>
@@ -412,7 +413,7 @@
                                                     FontSize="20"
                                                     FontWeight="SemiBold"
                                                     Foreground="{x:Bind views:XamlFunctions.FailureCountBrush(FailedCount)}" />
-                                                <TextBlock Text="Failed" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                                <TextBlock Text="{l:Loc Key=Result_FailedLabel}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                                             </StackPanel>
                                         </StackPanel>
                                     </Grid>
@@ -421,7 +422,7 @@
                         </ItemsRepeater.ItemTemplate>
                     </ItemsRepeater>
                     <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.ResultHasFailures, Mode=OneWay}">
-                        <TextBlock Text="Failures" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="{l:Loc Key=Result_Failures}" Style="{StaticResource BodyStrongTextBlockStyle}" />
                         <Border Style="{StaticResource CardBorderStyle}" Padding="16,8">
                             <ItemsRepeater ItemsSource="{x:Bind ViewModel.ResultFailures}">
                                 <ItemsRepeater.ItemTemplate>
@@ -440,11 +441,11 @@
                                 </ItemsRepeater.ItemTemplate>
                             </ItemsRepeater>
                         </Border>
-                        <Button Content="Retry failed" Click="OnRetryFailedClick" />
+                        <Button Content="{l:Loc Key=Result_RetryFailed}" Click="OnRetryFailedClick" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <Button Style="{StaticResource AccentButtonStyle}" Content="Back to Library" Command="{x:Bind ViewModel.BackToLibraryCommand}" />
-                        <Button Content="View history" Command="{x:Bind ViewModel.ViewHistoryCommand}" />
+                        <Button Style="{StaticResource AccentButtonStyle}" Content="{l:Loc Key=Result_BackToLibrary}" Command="{x:Bind ViewModel.BackToLibraryCommand}" />
+                        <Button Content="{l:Loc Key=Result_ViewHistory}" Command="{x:Bind ViewModel.ViewHistoryCommand}" />
                     </StackPanel>
                 </StackPanel>
             </Grid>
@@ -477,23 +478,23 @@
                         <SelectorBarItem
                             x:Name="TimelineTab"
                             IsSelected="True"
-                            Text="{x:Bind views:XamlFunctions.TabText('Timeline', ViewModel.Review.TimelineCount), Mode=OneWay}" />
-                        <SelectorBarItem Text="{x:Bind views:XamlFunctions.TabText('Skipped', ViewModel.Review.SkippedCount), Mode=OneWay}" />
+                            Text="{x:Bind views:XamlFunctions.TimelineTabText(ViewModel.Review.TimelineCount), Mode=OneWay}" />
+                        <SelectorBarItem Text="{x:Bind views:XamlFunctions.SkippedTabText(ViewModel.Review.SkippedCount), Mode=OneWay}" />
                     </SelectorBar>
                     <ComboBox
                         Grid.Column="1"
                         VerticalAlignment="Center"
-                        AutomationProperties.Name="Show"
+                        AutomationProperties.Name="{l:Loc Key=Review_ShowFilter}"
                         Visibility="{x:Bind ViewModel.Review.IsTimelineTab, Mode=OneWay}"
                         SelectedIndex="{x:Bind ViewModel.Review.FilterIndex, Mode=TwoWay}">
-                        <ComboBoxItem Content="All photos" />
-                        <ComboBoxItem Content="Hide photos to remove" />
-                        <ComboBoxItem Content="Only photos to remove" />
+                        <ComboBoxItem Content="{l:Loc Key=Review_FilterAll}" />
+                        <ComboBoxItem Content="{l:Loc Key=Review_FilterHideToRemove}" />
+                        <ComboBoxItem Content="{l:Loc Key=Review_FilterOnlyToRemove}" />
                     </ComboBox>
                     <ComboBox
                         Grid.Column="2"
                         VerticalAlignment="Center"
-                        AutomationProperties.Name="Time zone"
+                        AutomationProperties.Name="{l:Loc Key=Review_TimeZone}"
                         SelectedIndex="{x:Bind ViewModel.Review.TimeModeIndex, Mode=TwoWay}">
                         <ComboBoxItem Content="{x:Bind ViewModel.Review.LocalTimeLabel, Mode=OneWay}" />
                         <ComboBoxItem Content="UTC" />
@@ -501,13 +502,13 @@
                     <Button Grid.Column="3" VerticalAlignment="Center" Command="{x:Bind ViewModel.Review.ExportCandidatesCommand, Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon Glyph="&#xE896;" FontSize="14" />
-                            <TextBlock Text="Export list (CSV)" />
+                            <TextBlock Text="{l:Loc Key=Review_ExportCsv}" />
                         </StackPanel>
                     </Button>
                     <HyperlinkButton Grid.Column="4" VerticalAlignment="Center" Command="{x:Bind ViewModel.PickAgainCommand}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon Glyph="&#xE72C;" FontSize="14" />
-                            <TextBlock Text="Pick again" />
+                            <TextBlock Text="{l:Loc Key=Flow_PickAgain}" />
                         </StackPanel>
                     </HyperlinkButton>
                 </Grid>
@@ -560,10 +561,10 @@
                                                             Padding="8,0"
                                                             FontSize="12"
                                                             Command="{x:Bind ExpandedBurst.ToggleExpandedCommand}"
-                                                            AutomationProperties.Name="Stack the burst again">
+                                                            AutomationProperties.Name="{l:Loc Key=Review_StackAgain}">
                                                             <StackPanel Orientation="Horizontal" Spacing="6">
                                                                 <FontIcon Glyph="&#xE70E;" FontSize="10" />
-                                                                <TextBlock Text="Stack" />
+                                                                <TextBlock Text="{l:Loc Key=Review_Stack}" />
                                                             </StackPanel>
                                                         </Button>
                                                     </Grid>
@@ -613,7 +614,7 @@
                                                                                     VerticalAlignment="Top"
                                                                                     Background="{ThemeResource PillDoneBackground}"
                                                                                     Visibility="{x:Bind Cover.IsKept, Mode=OneWay}">
-                                                                                    <TextBlock Text="Kept" FontSize="11" Foreground="{ThemeResource PillDoneForeground}" />
+                                                                                    <TextBlock Text="{l:Loc Key=Review_KeptBadge}" FontSize="11" Foreground="{ThemeResource PillDoneForeground}" />
                                                                                 </Border>
                                                                                 <Border
                                                                                     Margin="6"
@@ -623,7 +624,7 @@
                                                                                     HorizontalAlignment="Right"
                                                                                     VerticalAlignment="Top"
                                                                                     Background="{ThemeResource SystemFillColorCriticalBrush}"
-                                                                                    ToolTipService.ToolTip="To remove"
+                                                                                    ToolTipService.ToolTip="{l:Loc Key=Review_ToRemove}"
                                                                                     Visibility="{x:Bind Cover.IsMarkedToRemove, Mode=OneWay}">
                                                                                     <FontIcon Glyph="&#xE74D;" FontSize="11" Foreground="White" />
                                                                                 </Border>
@@ -647,7 +648,7 @@
                                                                                     VerticalAlignment="Bottom"
                                                                                     Background="#99000000"
                                                                                     Visibility="{x:Bind ShowsVideoBadge, Mode=OneWay}">
-                                                                                    <TextBlock Text="Video" FontSize="11" Foreground="White" />
+                                                                                    <TextBlock Text="{l:Loc Key=Review_VideoBadge}" FontSize="11" Foreground="White" />
                                                                                 </Border>
                                                                                 <Border
                                                                                     Margin="6"
@@ -670,11 +671,11 @@
                                                                                     VerticalAlignment="Bottom"
                                                                                     Visibility="{x:Bind IsMixedBurst, Mode=OneWay}">
                                                                                     <StackPanel Orientation="Horizontal">
-                                                                                        <StackPanel Orientation="Horizontal" Spacing="3" Padding="6,2" Background="#99000000" ToolTipService.ToolTip="Stay">
+                                                                                        <StackPanel Orientation="Horizontal" Spacing="3" Padding="6,2" Background="#99000000" ToolTipService.ToolTip="{l:Loc Key=Review_Stay}">
                                                                                             <FontIcon Glyph="&#xE73E;" FontSize="11" Foreground="White" />
                                                                                             <TextBlock Text="{x:Bind StayingCountText, Mode=OneWay}" FontSize="11" Foreground="White" />
                                                                                         </StackPanel>
-                                                                                        <StackPanel Orientation="Horizontal" Spacing="3" Padding="6,2" Background="{ThemeResource SystemFillColorCriticalBrush}" ToolTipService.ToolTip="To remove">
+                                                                                        <StackPanel Orientation="Horizontal" Spacing="3" Padding="6,2" Background="{ThemeResource SystemFillColorCriticalBrush}" ToolTipService.ToolTip="{l:Loc Key=Review_ToRemove}">
                                                                                             <FontIcon Glyph="&#xE74D;" FontSize="11" Foreground="White" />
                                                                                             <TextBlock Text="{x:Bind ToRemoveCountText, Mode=OneWay}" FontSize="11" Foreground="White" />
                                                                                         </StackPanel>
@@ -707,8 +708,8 @@
                                                                             Padding="0"
                                                                             Command="{x:Bind Cover.OpenOriginalCommand, Mode=OneWay}"
                                                                             Visibility="{x:Bind views:XamlFunctions.CollapsedWhenTrue(IsBurst)}"
-                                                                            ToolTipService.ToolTip="Open original"
-                                                                            AutomationProperties.Name="Open original">
+                                                                            ToolTipService.ToolTip="{l:Loc Key=Review_OpenOriginal}"
+                                                                            AutomationProperties.Name="{l:Loc Key=Review_OpenOriginal}">
                                                                             <FontIcon Glyph="&#xE8A7;" FontSize="12" />
                                                                         </Button>
                                                                         <Button
@@ -728,8 +729,8 @@
                                                                             Padding="0"
                                                                             Command="{x:Bind ToggleExpandedCommand}"
                                                                             Visibility="{x:Bind IsBurst}"
-                                                                            ToolTipService.ToolTip="Show frames"
-                                                                            AutomationProperties.Name="Show frames">
+                                                                            ToolTipService.ToolTip="{l:Loc Key=Review_ShowFrames}"
+                                                                            AutomationProperties.Name="{l:Loc Key=Review_ShowFrames}">
                                                                             <FontIcon Glyph="&#xE70D;" FontSize="10" />
                                                                         </Button>
                                                                     </Grid>
@@ -767,7 +768,7 @@
                     </StackPanel>
                     <Button
                         Grid.Column="1"
-                        Content="Mark as done"
+                        Content="{l:Loc Key=Review_MarkAsDone}"
                         Style="{StaticResource AccentButtonStyle}"
                         Command="{x:Bind ViewModel.MarkAsDoneCommand}"
                         Visibility="{x:Bind ViewModel.Review.HasNothingToActOn, Mode=OneWay}" />
@@ -778,7 +779,7 @@
                         IsEnabled="{x:Bind views:XamlFunctions.CanAct(ViewModel.Review.HasCandidatesToActOn, ViewModel.IsActing), Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon Glyph="&#xE74D;" FontSize="14" />
-                            <TextBlock Text="Delete…" />
+                            <TextBlock Text="{l:Loc Key=Review_Delete}" />
                         </StackPanel>
                     </Button>
                     <Button
@@ -789,7 +790,7 @@
                         IsEnabled="{x:Bind views:XamlFunctions.CanAct(ViewModel.Review.HasCandidatesToActOn, ViewModel.IsActing), Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon Glyph="&#xE8B7;" FontSize="14" />
-                            <TextBlock Text="Stage candidates…" />
+                            <TextBlock Text="{l:Loc Key=Review_StageCandidates}" />
                         </StackPanel>
                     </Button>
                 </Grid>
@@ -823,8 +824,8 @@
                             HorizontalAlignment="Left"
                             VerticalAlignment="Center"
                             Command="{x:Bind ViewModel.Review.ShowPreviousPreviewCommand, Mode=OneWay}"
-                            ToolTipService.ToolTip="Previous (←)"
-                            AutomationProperties.Name="Previous photo">
+                            ToolTipService.ToolTip="{l:Loc Key=Preview_PreviousTooltip}"
+                            AutomationProperties.Name="{l:Loc Key=Preview_Previous}">
                             <FontIcon Glyph="&#xE76B;" FontSize="14" />
                         </Button>
                         <Button
@@ -832,8 +833,8 @@
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
                             Command="{x:Bind ViewModel.Review.ShowNextPreviewCommand, Mode=OneWay}"
-                            ToolTipService.ToolTip="Next (→)"
-                            AutomationProperties.Name="Next photo">
+                            ToolTipService.ToolTip="{l:Loc Key=Preview_NextTooltip}"
+                            AutomationProperties.Name="{l:Loc Key=Preview_Next}">
                             <FontIcon Glyph="&#xE76C;" FontSize="14" />
                         </Button>
                     </Grid>
@@ -856,8 +857,8 @@
                                     Height="28"
                                     Padding="0"
                                     Command="{x:Bind ViewModel.Review.ClosePreviewCommand, Mode=OneWay}"
-                                    ToolTipService.ToolTip="Close (Esc)"
-                                    AutomationProperties.Name="Close preview">
+                                    ToolTipService.ToolTip="{l:Loc Key=Preview_CloseTooltip}"
+                                    AutomationProperties.Name="{l:Loc Key=Preview_Close}">
                                     <FontIcon Glyph="&#xE711;" FontSize="12" />
                                 </Button>
                             </Grid>
@@ -870,7 +871,7 @@
                         </StackPanel>
                         <StackPanel Grid.Row="1" Spacing="10">
                             <StackPanel>
-                                <TextBlock Text="Local" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                <TextBlock Text="{l:Loc Key=Preview_LocalTime}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                                 <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.LocalTimeText, Mode=OneWay}" />
                             </StackPanel>
                             <StackPanel>
@@ -878,19 +879,19 @@
                                 <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.UtcTimeText, Mode=OneWay}" />
                             </StackPanel>
                             <StackPanel>
-                                <TextBlock Text="Time from" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                <TextBlock Text="{l:Loc Key=Preview_TimeFrom}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                                 <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.TimeSourceLabel, Mode=OneWay}" />
                             </StackPanel>
                             <StackPanel>
-                                <TextBlock Text="Type · size" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                <TextBlock Text="{l:Loc Key=Preview_TypeAndSize}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                                 <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.TypeAndSizeText, Mode=OneWay}" />
                             </StackPanel>
                             <StackPanel>
-                                <TextBlock Text="Burst" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                <TextBlock Text="{l:Loc Key=Preview_Burst}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                                 <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.BurstPositionText, Mode=OneWay}" />
                             </StackPanel>
                             <StackPanel>
-                                <TextBlock Text="Files" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                <TextBlock Text="{l:Loc Key=Preview_Files}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                                 <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.CopiesText, Mode=OneWay}" TextWrapping="Wrap" FontSize="12" />
                             </StackPanel>
                         </StackPanel>
@@ -902,7 +903,7 @@
                                 Content="{x:Bind views:XamlFunctions.PreviewKeepText(ViewModel.Review.PreviewTile.IsKept), Mode=OneWay}" />
                             <Button
                                 HorizontalAlignment="Stretch"
-                                Content="Open original (O)"
+                                Content="{l:Loc Key=Preview_OpenOriginal}"
                                 Command="{x:Bind ViewModel.Review.OpenOriginalInPreviewCommand, Mode=OneWay}" />
                         </StackPanel>
                     </Grid>

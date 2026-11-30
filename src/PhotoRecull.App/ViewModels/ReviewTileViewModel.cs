@@ -2,10 +2,12 @@ using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.UI.Xaml.Media;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.App.Views;
 using PhotoRecull.Core;
 using PhotoRecull.Core.Library;
+using PhotoRecull.Core.Localization;
 using PhotoRecull.Core.Settings;
 
 namespace PhotoRecull.App.ViewModels;
@@ -70,27 +72,27 @@ public sealed partial class ReviewTileViewModel : ObservableObject
     private bool StaysSomewhere => Copies.Any(c => c.Kind == ReviewTileKind.Match);
 
     private static string NamesOf(IEnumerable<ReviewCopy> copies) =>
-        string.Join(" and ", copies.Select(c => c.Target.Name));
+        string.Join(", ", copies.Select(c => c.Target.Name));
 
     public string CopiesText => string.Join(Environment.NewLine + Environment.NewLine, Copies.Select(c =>
         $"{c.Target.Name} · {CopyMarkText(c)}{Environment.NewLine}{c.Photo.Path}"));
 
     private string CopyMarkText(ReviewCopy copy) => copy.Kind switch
     {
-        ReviewTileKind.Skipped => $"Skipped · {PhotoMatcher.WhySkipped(copy.Photo, copy.Target.OnlyIphonePhotos)}",
-        ReviewTileKind.Match => "Stays",
-        _ => IsKept ? "Kept by you" : "To remove",
+        ReviewTileKind.Skipped => AppText.Strings.Format("Review_SkippedBecause", PhotoMatcher.WhySkipped(copy.Photo, copy.Target.OnlyIphonePhotos)),
+        ReviewTileKind.Match => AppText.Strings.Get("Review_Stays"),
+        _ => IsKept ? AppText.Strings.Get("Review_KeptByYou") : AppText.Strings.Get("Review_ToRemove"),
     };
     public string TimeSourceLabel => Photo.TimestampSource switch
     {
-        "filename" => "File name",
+        "filename" => AppText.Strings.Get("Preview_TimeFromFileName"),
         "exif" => "EXIF",
-        "video" => "Video metadata",
-        _ => "No capture time",
+        "video" => AppText.Strings.Get("Preview_TimeFromVideo"),
+        _ => AppText.Strings.Get("Review_NoCaptureTime"),
     };
 
     // Burst position text ("Frame 3 of 5, within 3 s"), set when grouped.
-    public string BurstPositionText { get; set; } = "No";
+    public string BurstPositionText { get; set; } = AppText.Strings.Get("Preview_NotABurst");
 
     public long SizeBytes => Photo.SizeBytes;
 
@@ -117,21 +119,23 @@ public sealed partial class ReviewTileViewModel : ObservableObject
 
     public string TimeLine => $"{ShortTimeText(ShowTimesInUtc)} · {TimeSourceLabel}";
 
-    public string KeepButtonText => IsKept ? "Undo" : "Keep";
+    public string KeepButtonText => IsKept ? AppText.Strings.Get("Review_Undo") : AppText.Strings.Get("Review_Keep");
     public ReviewMark Mark => Kind != ReviewTileKind.Candidate ? ReviewMark.Stays
         : IsKept ? ReviewMark.KeptByYou
         : ReviewMark.ToRemove;
 
     public bool IsMarkedToRemove => Mark == ReviewMark.ToRemove;
 
-    public string MarkText => Kind == ReviewTileKind.Skipped ? $"Skipped · {PhotoMatcher.WhySkipped(Copies[0].Photo, Copies[0].Target.OnlyIphonePhotos)}" : Mark switch
-    {
-        ReviewMark.ToRemove when StaysSomewhere =>
-            $"To remove from {NamesOf(CandidateCopies)} · stays on {NamesOf(Copies.Where(c => c.Kind == ReviewTileKind.Match))}",
-        ReviewMark.ToRemove => "To remove",
-        ReviewMark.KeptByYou => "Kept by you",
-        _ => "Stays",
-    };
+    public string MarkText => Kind == ReviewTileKind.Skipped
+        ? AppText.Strings.Format("Review_SkippedBecause", PhotoMatcher.WhySkipped(Copies[0].Photo, Copies[0].Target.OnlyIphonePhotos))
+        : Mark switch
+        {
+            ReviewMark.ToRemove when StaysSomewhere => AppText.Strings.Format("Review_ToRemoveFromStaysOn",
+                NamesOf(CandidateCopies), NamesOf(Copies.Where(c => c.Kind == ReviewTileKind.Match))),
+            ReviewMark.ToRemove => AppText.Strings.Get("Review_ToRemove"),
+            ReviewMark.KeptByYou => AppText.Strings.Get("Review_KeptByYou"),
+            _ => AppText.Strings.Get("Review_Stays"),
+        };
 
     // Dimmed rather than hidden, so a photo to remove is still seen next to the
     // ones around it that stay.
@@ -142,14 +146,23 @@ public sealed partial class ReviewTileViewModel : ObservableObject
         : "–";
 
     public string LocalTimeText => Photo.Timestamp is { } time
-        ? time.ToLocalTime().ToString("ddd d MMM yyyy, HH:mm:ss", CultureInfo.CurrentCulture)
-        : "Unknown";
+        ? time.ToLocalTime().ToString(AppText.Strings.Get("Pattern_PreviewWhen"), DisplayLanguage.Culture)
+        : AppText.Strings.Get("Preview_Unknown");
 
     public string UtcTimeText => Photo.Timestamp is { } time
         ? time.UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss.fff", CultureInfo.InvariantCulture) + " UTC"
-        : "Unknown";
+        : AppText.Strings.Get("Preview_Unknown");
 
-    public string TypeAndSizeText => $"{(IsVideo ? "Video" : Extension(Photo.Path))}{(Photo.LivePhotoVideoPath is { } video ? $" + {Extension(video)} (Live Photo)" : "")} · {FileSizeText.Format(SizeBytes)}";
+    public string TypeAndSizeText
+    {
+        get
+        {
+            var type = IsVideo ? AppText.Strings.Get("Review_VideoBadge") : Extension(Photo.Path);
+            if (Photo.LivePhotoVideoPath is { } video)
+                type = AppText.Strings.Format("Preview_LivePhotoType", type, Extension(video));
+            return $"{type} · {FileSizeText.Format(SizeBytes)}";
+        }
+    }
 
     private static string Extension(string path) => Path.GetExtension(path).TrimStart('.').ToUpperInvariant();
 

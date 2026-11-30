@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using System.Text.Json;
+using PhotoRecull.Core.Localization;
 
 namespace PhotoRecull.Core;
 
@@ -71,8 +72,7 @@ public static class GoogleTakeout
             }
             else
             {
-                throw new FileNotFoundException(
-                    $"Not a Google Takeout folder or .zip file: {path}. Extract a .tgz export first, or choose .zip when you create it.", path);
+                throw new FileNotFoundException(CoreText.Strings.Format("Takeout_NotAnExport", path), path);
             }
         }
 
@@ -94,7 +94,7 @@ public static class GoogleTakeout
         }
         catch (JsonException ex)
         {
-            throw new InvalidDataException($"Can't read {name}: it isn't valid JSON. Export again, or remove it if it isn't Google Photos'.", ex);
+            throw new InvalidDataException(CoreText.Strings.Format("Takeout_InvalidJson", name), ex);
         }
         using (document)
         {
@@ -104,7 +104,7 @@ public static class GoogleTakeout
             if (taken.ValueKind != JsonValueKind.Object
                 || !taken.TryGetProperty("timestamp", out var timestamp)
                 || !TryReadSeconds(timestamp, out long seconds))
-                throw new InvalidDataException($"Can't read the capture time in {name}.");
+                throw new InvalidDataException(CoreText.Strings.Format("Takeout_UnreadableCaptureTime", name));
             // Zero is Takeout's "no capture time": such an item has nothing to match by.
             if (seconds == 0)
                 return null;

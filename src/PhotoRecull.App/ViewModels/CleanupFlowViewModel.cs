@@ -1,9 +1,9 @@
 using System.Collections.ObjectModel;
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Data.Sqlite;
 using Microsoft.UI.Dispatching;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.App.Views;
 using PhotoRecull.Core;
@@ -64,11 +64,11 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     public bool IsReviewStep => Step is CleanupFlowStep.Review or CleanupFlowStep.Confirm;
     public bool IsResultStep => Step == CleanupFlowStep.Result;
 
-    public string Title => _cleanup is null ? "New cleanup" : DateRangeLabel.Format(_cleanup.From, _cleanup.To);
+    public string Title => _cleanup is null ? AppText.Strings.Get("Library_NewCleanup") : DateRangeLabel.Format(_cleanup.From, _cleanup.To);
 
     public string RangeDaysLine => _cleanup is null
-        ? "date range is set after you pick"
-        : $"{_cleanup.To.DayNumber - _cleanup.From.DayNumber + 1} days";
+        ? AppText.Strings.Get("Flow_RangeSetAfterPick")
+        : AppText.Strings.Plural("Library_Days", _cleanup.To.DayNumber - _cleanup.From.DayNumber + 1);
 
     public event EventHandler? BackToLibraryRequested;
 
@@ -85,32 +85,32 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [ObservableProperty]
     public partial int SavedPickChoiceIndex { get; set; }
 
-    public string SavedPickTitle => _cleanup is null ? "" : $"Picked {PhotoCount(_cleanup.PickedCount)} on {FormatDay(DateOnly.FromDateTime(_cleanup.PickedAt.LocalDateTime))}";
+    public string SavedPickTitle => _cleanup is null ? "" : AppText.Strings.Plural("Flow_SavedPickTitle", _cleanup.PickedCount, DateRangeLabel.FormatDay(DateOnly.FromDateTime(_cleanup.PickedAt.LocalDateTime)));
 
     public string SavedPickDetail => _cleanup is { EarliestPickedDay: { } earliest, LatestPickedDay: { } latest }
-        ? $"Photos from {DateRangeLabel.Format(earliest, latest)} · only capture times are stored"
-        : "Only capture times are stored";
+        ? AppText.Strings.Format("Flow_SavedPickDetail", DateRangeLabel.Format(earliest, latest))
+        : AppText.Strings.Get("Flow_OnlyCaptureTimesStored");
 
-    public string UseSavedPickDescription => "Skips the browser. Right when nothing changed in Google Photos for this period since the pick.";
+    public string UseSavedPickDescription => AppText.Strings.Get("Flow_UseSavedPickExplained");
 
-    public string PickAgainDescription => $"Opens Google Photos Picker in {SignInBrowserName} and replaces the saved pick.";
+    public string PickAgainDescription => AppText.Strings.Format("Flow_PickAgainExplained", SignInBrowserName);
 
-    public string WaitingCaption => $"Waiting for Google Photos Picker in {SignInBrowserName}";
+    public string WaitingCaption => AppText.Strings.Format("Flow_WaitingForPicker", SignInBrowserName);
 
     public string WaitingHeadline => _cleanup is null
-        ? "Select every photo you kept in Google Photos for the period you want to clean up, then click Done in the browser."
-        : $"Select every photo you kept in Google Photos from {DateRangeLabel.Format(_cleanup.From, _cleanup.To)}, then click Done in the browser.";
+        ? AppText.Strings.Get("Flow_SelectEveryKeptPhoto")
+        : AppText.Strings.Format("Flow_SelectEveryKeptPhotoFrom", DateRangeLabel.Format(_cleanup.From, _cleanup.To));
 
     public string WaitingHelp
     {
         get
         {
             if (_cleanup is not null)
-                return $"The picker has no date filter. Scroll to {DateRangeLabel.Format(_cleanup.From, _cleanup.To)} and select every photo and video you kept.";
+                return AppText.Strings.Format("Flow_PickerHelpRange", DateRangeLabel.Format(_cleanup.From, _cleanup.To));
             var previousEnd = CleanupNeighbors.For(AllCleanups(), null).PreviousCleanupEnd;
-            return "The picker has no date filter."
-                + (previousEnd is { } end ? $" Your last cleanup ends on {FormatDay(end)}, so start from the day after." : "")
-                + " PhotoRecull suggests a date range from what you pick.";
+            return previousEnd is { } end
+                ? AppText.Strings.Format("Flow_PickerHelpAfterLast", DateRangeLabel.FormatDay(end))
+                : AppText.Strings.Get("Flow_PickerHelp");
         }
     }
 
@@ -133,14 +133,14 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(IsBrowserWaitVisible), nameof(TakeoutHeading))]
     public partial bool IsChoosingTakeout { get; set; }
 
-    public string TakeoutHeading => IsChoosingTakeout ? "Choose your Google Takeout export" : "Or use a Google Takeout export";
+    public string TakeoutHeading => IsChoosingTakeout ? AppText.Strings.Get("Flow_ChooseYourTakeout") : AppText.Strings.Get("Flow_OrUseTakeout");
 
     public bool IsBrowserWaitVisible => !IsReadingTakeout && !IsChoosingTakeout;
 
     public bool IsTakeoutChoiceVisible => !IsReadingTakeout;
 
     public string TakeoutHelp =>
-        "A Google Takeout export of Google Photos holds every photo you kept, so there's nothing to select. Create one at takeout.google.com (Google Photos, .zip), then choose all its .zip files, or the folder you extracted them to.";
+        AppText.Strings.Get("Flow_TakeoutHelp");
 
     [ObservableProperty]
     public partial string? ReauthenticatingMessage { get; set; }
@@ -183,7 +183,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         if (_cleanup is null || AppServices.Database.LoadPick(_cleanup.Id) is not { } savedPick)
         {
             IsSavedPickVisible = false;
-            PickError = "The saved pick couldn't be read. Pick again.";
+            PickError = AppText.Strings.Get("Flow_SavedPickUnreadable");
             return;
         }
         _pickedTimestamps = savedPick.Timestamps;
@@ -202,11 +202,11 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         if (_cleanup is not null && AppServices.Database.LoadPick(_cleanup.Id) is not null)
         {
             IsSavedPickVisible = true;
-            ShellPage.Current?.ShowToast("Pick cancelled. The saved pick is unchanged.");
+            ShellPage.Current?.ShowToast(AppText.Strings.Get("Toast_PickCancelledSavedKept"));
         }
         else
         {
-            ShellPage.Current?.ShowToast("Pick cancelled. Nothing changed.");
+            ShellPage.Current?.ShowToast(AppText.Strings.Get("Toast_PickCancelled"));
             BackToLibraryRequested?.Invoke(this, EventArgs.Empty);
         }
     }
@@ -247,7 +247,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             var picker = await AppServices.Google.CreatePickerClientAsync(_settings.SignInBrowser, _settings.DeveloperCredentialsPath);
             using var http = await picker.AuthorizeAsync(
                 onReauthenticatingAfterExpiredToken: () => _uiThread.TryEnqueue(() =>
-                    ReauthenticatingMessage = $"Sign-in expired. Re-authenticating in {SignInBrowserName}…"),
+                    ReauthenticatingMessage = AppText.Strings.Format("Flow_Reauthenticating", SignInBrowserName)),
                 cancellationToken: cancellation.Token);
             ReauthenticatingMessage = null;
             // The first pick after signing out signs in again.
@@ -265,7 +265,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                 return;
             if (timestamps.Count == 0)
             {
-                PickError = "No photos were picked. Nothing was saved.";
+                PickError = AppText.Strings.Get("Flow_NothingPicked");
                 return;
             }
             await SavePickAsync(timestamps);
@@ -279,11 +279,11 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         }
         catch (TimeoutException)
         {
-            PickError = "Picker timed out. You did not click Done in time. Nothing was saved.";
+            PickError = AppText.Strings.Get("Flow_PickerTimedOut");
         }
         catch (Exception ex)
         {
-            PickError = $"Couldn't read the pick from Google Photos: {ex.Message}";
+            PickError = AppText.Strings.Format("Flow_CantReadPick", ex.Message);
         }
         finally
         {
@@ -354,13 +354,13 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                 return;
             if (read.Timestamps.Count == 0)
             {
-                PickError = "The export has no Google Photos items. Choose Google Photos when you create it, and choose every .zip file of it. Nothing was saved.";
+                PickError = AppText.Strings.Get("Flow_TakeoutEmpty");
                 return;
             }
             await SavePickAsync(read.Timestamps);
             if (Step == CleanupFlowStep.Range)
                 ShellPage.Current?.ShowToast(
-                    $"Read {PhotoCount(read.Timestamps.Count)} from the Google Takeout export. Photos you delete from Google Photos after it still count as kept.");
+                    AppText.Strings.Plural("Toast_TakeoutRead", read.Timestamps.Count));
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
         {
@@ -371,7 +371,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             // new export, the Photos Picker or Cancel) can still fail: that's no longer
             // this screen's error.
             if (_takeoutCancellation == cancellation && !cancellation.IsCancellationRequested)
-                PickError = $"Couldn't read the Google Takeout export: {ex.Message} Nothing was saved.";
+                PickError = AppText.Strings.Format("Flow_CantReadTakeout", ex.Message);
         }
         finally
         {
@@ -420,7 +420,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         }
         catch (SqliteException ex)
         {
-            PickError = $"Couldn't save the pick: {ex.Message}";
+            PickError = AppText.Strings.Format("Flow_CantSavePick", ex.Message);
             return;
         }
         finally
@@ -440,11 +440,11 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
     public ObservableCollection<RangeSuggestionChipViewModel> Suggestions { get; } = [];
 
-    public string PickedSummaryTitle => $"{PhotoCount(_pickedTimestamps.Count)} picked.";
+    public string PickedSummaryTitle => AppText.Strings.Plural("Flow_PhotosPicked", _pickedTimestamps.Count);
 
     public string PickedSummaryMessage => _cleanup is { EarliestPickedDay: { } earliest, LatestPickedDay: { } latest }
-        ? $"The earliest is from {FormatDay(earliest)}, the latest from {FormatDay(latest)}. Only capture times are saved."
-        : "Only capture times are saved.";
+        ? AppText.Strings.Format("Flow_PickedEarliestLatest", DateRangeLabel.FormatDay(earliest), DateRangeLabel.FormatDay(latest))
+        : AppText.Strings.Get("Flow_OnlyCaptureTimesSaved");
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsRangeValid))]
@@ -526,7 +526,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     private void UpdateRangeChecks()
     {
         var draft = DraftRange();
-        RangeError = draft is null ? "Choose a start date on or before the end date." : null;
+        RangeError = draft is null ? AppText.Strings.Get("Flow_RangeInvalid") : null;
         foreach (var chip in Suggestions)
             chip.IsSelected = draft is { } d && chip.Suggestion.From == d.From && chip.Suggestion.To == d.To;
 
@@ -535,20 +535,16 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         {
             var daysOutside = RangeChecks.DaysOutsideThePick(range.From, range.To, earliest, latest);
             if (daysOutside.Count > 0)
-                DaysOutsidePickWarning =
-                    $"Your pick has no photos {string.Join(" or ", daysOutside.Select(DescribeDays))}. " +
-                    "Anything on your targets from those days will be flagged for removal. " +
-                    "If you kept photos from then, pick again and include them.";
+                DaysOutsidePickWarning = AppText.Strings.Format("Flow_DaysOutsidePick",
+                    string.Join(", ", daysOutside.Select(days => DateRangeLabel.Format(days.From, days.To))));
 
             var overlapping = RangeChecks.OverlappingCleanups(AllCleanups(), _cleanup.Id, range.From, range.To);
             if (overlapping.Count > 0)
-                OverlapWarning =
-                    $"Overlaps your {string.Join(", ", overlapping.Select(c => DateRangeLabel.Format(c.From, c.To)))} cleanup. " +
-                    "Photos already handled there are scanned again.";
+                OverlapWarning = AppText.Strings.Plural("Flow_OverlapsCleanups", overlapping.Count,
+                    string.Join(", ", overlapping.Select(c => DateRangeLabel.Format(c.From, c.To))));
 
             if (RangeChecks.LeavesSomePickedPhotosOutside(range.From, range.To, earliest, latest))
-                PickedPhotosLeftOutNote =
-                    "Some picked photos are outside this range. They are ignored, and files from those days are not touched.";
+                PickedPhotosLeftOutNote = AppText.Strings.Get("Flow_PickedPhotosLeftOut");
         }
         RangeChanged?.Invoke(this, EventArgs.Empty);
     }
@@ -565,8 +561,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     public partial string? ScanError { get; set; }
 
     public string ScanTitle => IsScanComplete
-        ? "Scan complete"
-        : $"Scanning {Targets.Count} target{(Targets.Count == 1 ? "" : "s")}…";
+        ? AppText.Strings.Get("Scan_Complete")
+        : AppText.Strings.Plural("Scan_Scanning", Targets.Count);
 
     public IReadOnlyList<TargetScanResult> ScanResults { get; private set; } = [];
 
@@ -620,7 +616,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            ScanError = $"Couldn't scan: {ex.Message}";
+            ScanError = AppText.Strings.Format("Scan_Failed", ex.Message);
             return;
         }
 
@@ -872,11 +868,14 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     {
         int succeeded = perTarget.Sum(r => r.Result.SucceededCount);
         int failed = perTarget.Sum(r => r.Result.Failures.Count);
-        var verb = action == CleanupAction.Staged ? "Staged" : "Deleted";
-        ResultTitle = $"{verb} {FileCount(succeeded)}.";
+        ResultTitle = action == CleanupAction.Staged
+            ? AppText.Strings.Plural("Result_StagedFiles", succeeded)
+            : AppText.Strings.Plural("Result_DeletedFiles", succeeded);
         ResultMessage = failed > 0
-            ? $"{FileCount(failed)} failed. {Title} stays Ready to act in Library, so you can retry them now or later."
-            : $"{Title} is now marked {(_cleanup!.State == CleanupState.Staged ? "Staged" : "Done")} in Library.";
+            ? AppText.Strings.Plural("Result_SomeFailed", failed, Title)
+            : _cleanup!.State == CleanupState.Staged
+                ? AppText.Strings.Format("Result_NowStaged", Title)
+                : AppText.Strings.Format("Result_NowDone", Title);
         ResultHasFailures = failed > 0;
 
         ResultTargets.Clear();
@@ -884,13 +883,13 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         {
             var nasRecycleBin = nasRecycleBins.GetValueOrDefault(target);
             var (location, folderToOpen, openButtonText) = action == CleanupAction.Staged
-                ? (stageFolders[target], stageFolders[target], "Open folder")
-                : DeletesGoToRecycleBin(target) ? ("Moved to the Recycle Bin", null, "Recycle Bin")
-                : nasRecycleBin is not null ? ($"Deleted. If the NAS's recycle bin is on, they're in {Path.GetFileName(nasRecycleBin)} on it", nasRecycleBin, "Open recycle bin")
-                : ("Deleted permanently, unless the NAS keeps its own recycle bin", (string?)null, (string?)null);
+                ? (stageFolders[target], stageFolders[target], AppText.Strings.Get("History_OpenFolder"))
+                : DeletesGoToRecycleBin(target) ? (AppText.Strings.Get("History_ToRecycleBin"), null, AppText.Strings.Get("Result_RecycleBin"))
+                : nasRecycleBin is not null ? (AppText.Strings.Format("Result_InNasRecycleBin", Path.GetFileName(nasRecycleBin)), nasRecycleBin, AppText.Strings.Get("Result_OpenNasRecycleBin"))
+                : (AppText.Strings.Get("Result_DeletedPermanently"), (string?)null, (string?)null);
             ResultTargets.Add(new ResultTargetRow(
                 ShellPage.TargetGlyph(target), target.Name, location,
-                action == CleanupAction.Staged ? "Moved" : "Deleted", result.SucceededCount, result.Failures.Count,
+                action == CleanupAction.Staged ? AppText.Strings.Get("Result_MovedLabel") : AppText.Strings.Get("Result_DeletedLabel"), result.SucceededCount, result.Failures.Count,
                 folderToOpen, openButtonText));
         }
         ResultFailures.Clear();
@@ -900,8 +899,6 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         NotifyTitleChanged();
         Step = CleanupFlowStep.Result;
     }
-
-    private static string FileCount(int count) => count == 1 ? "1 file" : $"{count:N0} files";
 
     [RelayCommand(CanExecute = nameof(CanLeave))]
     private void ViewHistory() => ShellPage.Current?.ShowHistory();
@@ -921,8 +918,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             LastActivityAt = DateTimeOffset.Now,
         };
         SaveCleanup();
-        ResultTitle = "Nothing to remove.";
-        ResultMessage = $"{Title} is now marked Done in Library. No files were moved or deleted.";
+        ResultTitle = AppText.Strings.Get("Result_NothingToRemove");
+        ResultMessage = AppText.Strings.Format("Result_MarkedDone", Title);
         ResultHasFailures = false;
         ResultTargets.Clear();
         ResultFailures.Clear();
@@ -972,11 +969,4 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
     private static List<Cleanup> AllCleanups() => AppServices.Database.LoadCleanups();
 
-    private static string FormatDay(DateOnly day) => day.ToString("d MMM yyyy", CultureInfo.CurrentCulture);
-
-    private static string PhotoCount(int count) => count == 1 ? "1 photo" : $"{count:N0} photos";
-
-    private static string DescribeDays(DayRange days) => days.From == days.To
-        ? $"on {FormatDay(days.From)}"
-        : $"from {days.From:d MMM} to {FormatDay(days.To)}";
 }

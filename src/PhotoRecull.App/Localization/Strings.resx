@@ -684,4 +684,908 @@
     <value>Not connected</value>
     <comment>Setup page, next to Google Photos: not signed in yet.</comment>
   </data>
+  <data name="Flow_UseSavedPick" xml:space="preserve">
+    <value>Use saved pick</value>
+    <comment>Pick step, when the cleanup has a saved pick: option to use it again without opening Google Photos.</comment>
+  </data>
+  <data name="Flow_PickAgain" xml:space="preserve">
+    <value>Pick again</value>
+    <comment>Option or link: opens Google's Photos Picker again and replaces the saved pick.</comment>
+  </data>
+  <data name="Flow_Back" xml:space="preserve">
+    <value>Back</value>
+    <comment>Button: goes back to the Library.</comment>
+  </data>
+  <data name="Flow_UseTakeout" xml:space="preserve">
+    <value>Use a Google Takeout export</value>
+    <comment>Dropdown button: use a Google Takeout export (a download of the whole library) instead of picking. Keep 'Google Takeout' as it is.</comment>
+  </data>
+  <data name="Flow_ChooseTakeoutZips" xml:space="preserve">
+    <value>Choose its .zip files…</value>
+    <comment>Menu item: choose the export's .zip files.</comment>
+  </data>
+  <data name="Flow_ChooseTakeoutFolder" xml:space="preserve">
+    <value>Choose the folder it was extracted to…</value>
+    <comment>Menu item: choose the folder the export's .zip files were extracted to.</comment>
+  </data>
+  <data name="Flow_OpenPickerAgain" xml:space="preserve">
+    <value>Open picker again</value>
+    <comment>Button in the pick error bar: opens Google's Photos Picker again.</comment>
+  </data>
+  <data name="Flow_ReadingTakeout" xml:space="preserve">
+    <value>Reading the Google Takeout export</value>
+    <comment>Heading while a Google Takeout export is read.</comment>
+  </data>
+  <data name="Flow_ReadingTakeoutExplained" xml:space="preserve">
+    <value>Only the capture time of each photo is read, from the .json file Takeout writes next to it. A large library can take a minute or two.</value>
+    <comment>Under that heading. '.json' files are what Takeout writes next to each photo.</comment>
+  </data>
+  <data name="Flow_ReopenBrowser" xml:space="preserve">
+    <value>Reopen browser</value>
+    <comment>Link while waiting for the Photos Picker: opens the browser again, if it was closed.</comment>
+  </data>
+  <data name="Flow_ChooseExport" xml:space="preserve">
+    <value>Choose export</value>
+    <comment>Dropdown button: choose the Google Takeout export.</comment>
+  </data>
+  <data name="Flow_SelectInGooglePhotos" xml:space="preserve">
+    <value>Select in Google Photos instead</value>
+    <comment>Link: go back to selecting the kept photos in Google Photos instead of a Takeout export.</comment>
+  </data>
+  <data name="Flow_RangeTitle" xml:space="preserve">
+    <value>Date range to clean up</value>
+    <comment>Heading of the Range step.</comment>
+  </data>
+  <data name="Flow_RangeExplained" xml:space="preserve">
+    <value>Photos on your targets in this range that aren't in your pick become candidates for removal. The suggestion comes from your pick. Adjust it if needed.</value>
+    <comment>Under that heading. 'Targets' are the backup folders; 'your pick' is the photos picked in Google Photos.</comment>
+  </data>
+  <data name="Flow_From" xml:space="preserve">
+    <value>From</value>
+    <comment>Label of the start date picker.</comment>
+  </data>
+  <data name="Flow_To" xml:space="preserve">
+    <value>To</value>
+    <comment>Label of the end date picker.</comment>
+  </data>
+  <data name="Flow_Suggestions" xml:space="preserve">
+    <value>Suggestions</value>
+    <comment>Label above suggested date ranges.</comment>
+  </data>
+  <data name="Flow_ScanTargets" xml:space="preserve">
+    <value>Scan targets</value>
+    <comment>Button: scans the backup folders (targets) in the chosen range.</comment>
+  </data>
+  <data name="Flow_ScanExplained" xml:space="preserve">
+    <value>Reading capture times from file names and EXIF, then matching one-to-one to your pick (±2 s).</value>
+    <comment>Scan step, under the heading. 'EXIF' is photo metadata; '±2 s' is a tolerance of two seconds.</comment>
+  </data>
+  <data name="Scan_PhotoFilesFound" xml:space="preserve">
+    <value>Photo files found</value>
+    <comment>Label under a number, while scanning a backup folder: photo and video files found.</comment>
+  </data>
+  <data name="Scan_Skipped" xml:space="preserve">
+    <value>Skipped</value>
+    <comment>Label under a number, while scanning: files that couldn't be matched (no capture time, other cameras). Short.</comment>
+  </data>
+  <data name="Flow_ReviewResults" xml:space="preserve">
+    <value>Review results</value>
+    <comment>Button after the scan: opens the review.</comment>
+  </data>
+  <data name="Result_FailedLabel" xml:space="preserve">
+    <value>Failed</value>
+    <comment>Result step: label under the number of files that couldn't be moved or deleted. Short.</comment>
+  </data>
+  <data name="Result_Failures" xml:space="preserve">
+    <value>Failures</value>
+    <comment>Result step: heading of the list of files that failed, with why.</comment>
+  </data>
+  <data name="Result_RetryFailed" xml:space="preserve">
+    <value>Retry failed</value>
+    <comment>Button: tries the failed files again.</comment>
+  </data>
+  <data name="Result_BackToLibrary" xml:space="preserve">
+    <value>Back to Library</value>
+    <comment>Button: goes back to the Library page.</comment>
+  </data>
+  <data name="Result_ViewHistory" xml:space="preserve">
+    <value>View history</value>
+    <comment>Button: opens the History page.</comment>
+  </data>
+  <data name="Review_ShowFilter" xml:space="preserve">
+    <value>Show</value>
+    <comment>Screen-reader name of the review's filter dropdown (all photos / hide photos to remove / only photos to remove).</comment>
+  </data>
+  <data name="Review_FilterAll" xml:space="preserve">
+    <value>All photos</value>
+    <comment>Review filter: show all photos.</comment>
+  </data>
+  <data name="Review_FilterHideToRemove" xml:space="preserve">
+    <value>Hide photos to remove</value>
+    <comment>Review filter: hide the photos marked to remove.</comment>
+  </data>
+  <data name="Review_FilterOnlyToRemove" xml:space="preserve">
+    <value>Only photos to remove</value>
+    <comment>Review filter: show only the photos marked to remove.</comment>
+  </data>
+  <data name="Review_TimeZone" xml:space="preserve">
+    <value>Time zone</value>
+    <comment>Screen-reader name of the dropdown choosing local time or UTC for photo times.</comment>
+  </data>
+  <data name="Review_ExportCsv" xml:space="preserve">
+    <value>Export list (CSV)</value>
+    <comment>Button: saves the list of photos to remove as a CSV file.</comment>
+  </data>
+  <data name="Review_StackAgain" xml:space="preserve">
+    <value>Stack the burst again</value>
+    <comment>Screen-reader name of the button that folds an expanded burst back into one stack.</comment>
+  </data>
+  <data name="Review_Stack" xml:space="preserve">
+    <value>Stack</value>
+    <comment>Button on an expanded burst: folds its frames back into one stack. Short.</comment>
+  </data>
+  <data name="Review_KeptBadge" xml:space="preserve">
+    <value>Kept</value>
+    <comment>Small badge on a photo the user marked Keep. Very short.</comment>
+  </data>
+  <data name="Review_ToRemove" xml:space="preserve">
+    <value>To remove</value>
+    <comment>Tooltip or label: the photo will be removed from the backup.</comment>
+  </data>
+  <data name="Review_VideoBadge" xml:space="preserve">
+    <value>Video</value>
+    <comment>Small badge on a video's tile. Very short.</comment>
+  </data>
+  <data name="Review_Stay" xml:space="preserve">
+    <value>Stay</value>
+    <comment>Tooltip of a burst's count of frames that stay.</comment>
+  </data>
+  <data name="Review_OpenOriginal" xml:space="preserve">
+    <value>Open original</value>
+    <comment>Tooltip and screen-reader name of the button that opens the photo file in Windows' default viewer.</comment>
+  </data>
+  <data name="Review_ShowFrames" xml:space="preserve">
+    <value>Show frames</value>
+    <comment>Tooltip and screen-reader name of the button that expands a burst to show its frames.</comment>
+  </data>
+  <data name="Review_MarkAsDone" xml:space="preserve">
+    <value>Mark as done</value>
+    <comment>Button when review has nothing to remove: finishes the cleanup without moving or deleting anything.</comment>
+  </data>
+  <data name="Review_Delete" xml:space="preserve">
+    <value>Delete…</value>
+    <comment>Button: opens the delete confirmation. The … means a dialog follows.</comment>
+  </data>
+  <data name="Review_StageCandidates" xml:space="preserve">
+    <value>Stage candidates…</value>
+    <comment>Button: opens the stage dialog, to move the photos to remove to a review folder. The … means a dialog follows.</comment>
+  </data>
+  <data name="Preview_PreviousTooltip" xml:space="preserve">
+    <value>Previous (←)</value>
+    <comment>Tooltip of the preview's previous-photo button, with its keyboard key (left arrow).</comment>
+  </data>
+  <data name="Preview_Previous" xml:space="preserve">
+    <value>Previous photo</value>
+    <comment>Screen-reader name of the preview's previous-photo button.</comment>
+  </data>
+  <data name="Preview_NextTooltip" xml:space="preserve">
+    <value>Next (→)</value>
+    <comment>Tooltip of the preview's next-photo button, with its keyboard key (right arrow).</comment>
+  </data>
+  <data name="Preview_Next" xml:space="preserve">
+    <value>Next photo</value>
+    <comment>Screen-reader name of the preview's next-photo button.</comment>
+  </data>
+  <data name="Preview_CloseTooltip" xml:space="preserve">
+    <value>Close (Esc)</value>
+    <comment>Tooltip of the preview's close button, with its keyboard key.</comment>
+  </data>
+  <data name="Preview_Close" xml:space="preserve">
+    <value>Close preview</value>
+    <comment>Screen-reader name of the preview's close button.</comment>
+  </data>
+  <data name="Preview_LocalTime" xml:space="preserve">
+    <value>Local</value>
+    <comment>Label in the photo preview's details: the time in the photo's local time zone. Short.</comment>
+  </data>
+  <data name="Preview_TimeFrom" xml:space="preserve">
+    <value>Time from</value>
+    <comment>Label in the photo preview's details: where the capture time was read from (file name, EXIF, video metadata). Short.</comment>
+  </data>
+  <data name="Preview_TypeAndSize" xml:space="preserve">
+    <value>Type · size</value>
+    <comment>Label in the photo preview's details: file type and size. Short.</comment>
+  </data>
+  <data name="Preview_Burst" xml:space="preserve">
+    <value>Burst</value>
+    <comment>Label in the photo preview's details: the photo's place in a burst. Short.</comment>
+  </data>
+  <data name="Preview_Files" xml:space="preserve">
+    <value>Files</value>
+    <comment>Label in the photo preview's details: the photo's copies in each backup folder. Short.</comment>
+  </data>
+  <data name="Preview_OpenOriginal" xml:space="preserve">
+    <value>Open original (O)</value>
+    <comment>Button in the preview: opens the photo file in Windows' default viewer, with its keyboard key.</comment>
+  </data>
+  <data name="Staged_Title" xml:space="preserve">
+    <value>Staged photos</value>
+    <comment>Heading of the staged photos page: photos moved to a review folder, not deleted yet.</comment>
+  </data>
+  <data name="Staged_Checking" xml:space="preserve">
+    <value>Checking the stage folders</value>
+    <comment>Tooltip of the progress bar while the review folders are checked.</comment>
+  </data>
+  <data name="Staged_Explained" xml:space="preserve">
+    <value>These photos were moved out of your targets for a last look. Move back any you want to keep, then delete the rest.</value>
+    <comment>Under the staged photos heading. 'Targets' are the backup folders.</comment>
+  </data>
+  <data name="Staged_OpenPhoto" xml:space="preserve">
+    <value>Open the photo</value>
+    <comment>Tooltip of a staged photo's thumbnail: opens the file.</comment>
+  </data>
+  <data name="Staged_MoveBack" xml:space="preserve">
+    <value>Move back</value>
+    <comment>Button on a staged photo: moves it back to its backup folder and keeps it.</comment>
+  </data>
+  <data name="Staged_MoveAllBack" xml:space="preserve">
+    <value>Move all back</value>
+    <comment>Button: moves every staged photo back to its backup folder.</comment>
+  </data>
+  <data name="Staged_DeleteAll" xml:space="preserve">
+    <value>Delete all…</value>
+    <comment>Button: opens the confirmation to delete every staged photo. The … means a dialog follows.</comment>
+  </data>
+  <data name="Flow_RangeSetAfterPick" xml:space="preserve">
+    <value>date range is set after you pick</value>
+    <comment>Under a new cleanup's title, before any photos are picked. Lower case: it's a subtitle.</comment>
+  </data>
+  <data name="Flow_SavedPickTitle_one" xml:space="preserve">
+    <value>Picked {0:N0} photo on {1}</value>
+    <comment>Pick step: the saved pick. {0}: how many photos, {1}: the day they were picked.</comment>
+  </data>
+  <data name="Flow_SavedPickTitle_other" xml:space="preserve">
+    <value>Picked {0:N0} photos on {1}</value>
+    <comment>Pick step: the saved pick. {0}: how many photos, {1}: the day they were picked.</comment>
+  </data>
+  <data name="Flow_SavedPickDetail" xml:space="preserve">
+    <value>Photos from {0} · only capture times are stored</value>
+    <comment>Under the saved pick. {0}: the dates of the earliest and latest picked photo.</comment>
+  </data>
+  <data name="Flow_OnlyCaptureTimesStored" xml:space="preserve">
+    <value>Only capture times are stored</value>
+    <comment>Under the saved pick: PhotoRecull keeps only when each photo was taken, not the photos.</comment>
+  </data>
+  <data name="Flow_UseSavedPickExplained" xml:space="preserve">
+    <value>Skips the browser. Right when nothing changed in Google Photos for this period since the pick.</value>
+    <comment>Under the 'Use saved pick' option.</comment>
+  </data>
+  <data name="Flow_PickAgainExplained" xml:space="preserve">
+    <value>Opens Google Photos Picker in {0} and replaces the saved pick.</value>
+    <comment>Under the 'Pick again' option. {0}: the browser, e.g. Chrome or 'your browser'.</comment>
+  </data>
+  <data name="Flow_WaitingForPicker" xml:space="preserve">
+    <value>Waiting for Google Photos Picker in {0}</value>
+    <comment>Pick step, while Google's Photos Picker is open in the browser. {0}: the browser.</comment>
+  </data>
+  <data name="Flow_SelectEveryKeptPhoto" xml:space="preserve">
+    <value>Select every photo you kept in Google Photos for the period you want to clean up, then click Done in the browser.</value>
+    <comment>Pick step's instruction for a new cleanup. 'Done' is the Photos Picker's button: use Google's word for it in this language.</comment>
+  </data>
+  <data name="Flow_SelectEveryKeptPhotoFrom" xml:space="preserve">
+    <value>Select every photo you kept in Google Photos from {0}, then click Done in the browser.</value>
+    <comment>Same, when the cleanup's dates are known. {0}: the dates.</comment>
+  </data>
+  <data name="Flow_PickerHelpRange" xml:space="preserve">
+    <value>The picker has no date filter. Scroll to {0} and select every photo and video you kept.</value>
+    <comment>Pick step help. {0}: the cleanup's dates.</comment>
+  </data>
+  <data name="Flow_PickerHelp" xml:space="preserve">
+    <value>The picker has no date filter. PhotoRecull suggests a date range from what you pick.</value>
+    <comment>Pick step help for a new cleanup.</comment>
+  </data>
+  <data name="Flow_PickerHelpAfterLast" xml:space="preserve">
+    <value>The picker has no date filter. Your last cleanup ends on {0}, so start from the day after. PhotoRecull suggests a date range from what you pick.</value>
+    <comment>Pick step help for a new cleanup after an earlier one. {0}: the earlier cleanup's last day.</comment>
+  </data>
+  <data name="Flow_ChooseYourTakeout" xml:space="preserve">
+    <value>Choose your Google Takeout export</value>
+    <comment>Heading when a new cleanup starts from a Takeout export.</comment>
+  </data>
+  <data name="Flow_OrUseTakeout" xml:space="preserve">
+    <value>Or use a Google Takeout export</value>
+    <comment>Heading under the picker wait: an alternative to picking.</comment>
+  </data>
+  <data name="Flow_TakeoutHelp" xml:space="preserve">
+    <value>A Google Takeout export of Google Photos holds every photo you kept, so there's nothing to select. Create one at takeout.google.com (Google Photos, .zip), then choose all its .zip files, or the folder you extracted them to.</value>
+    <comment>Help for Takeout. Keep 'takeout.google.com', 'Google Photos' and '.zip' as they are.</comment>
+  </data>
+  <data name="Flow_SavedPickUnreadable" xml:space="preserve">
+    <value>The saved pick couldn't be read. Pick again.</value>
+    <comment>Error on the pick step.</comment>
+  </data>
+  <data name="Toast_PickCancelledSavedKept" xml:space="preserve">
+    <value>Pick cancelled. The saved pick is unchanged.</value>
+    <comment>Notification when picking again is cancelled.</comment>
+  </data>
+  <data name="Toast_PickCancelled" xml:space="preserve">
+    <value>Pick cancelled. Nothing changed.</value>
+    <comment>Notification when picking is cancelled.</comment>
+  </data>
+  <data name="Flow_Reauthenticating" xml:space="preserve">
+    <value>Sign-in expired. Re-authenticating in {0}…</value>
+    <comment>Pick step, when Google sign-in has to be renewed. {0}: the browser.</comment>
+  </data>
+  <data name="Flow_NothingPicked" xml:space="preserve">
+    <value>No photos were picked. Nothing was saved.</value>
+    <comment>Error when the Photos Picker was closed with nothing selected.</comment>
+  </data>
+  <data name="Flow_PickerTimedOut" xml:space="preserve">
+    <value>Picker timed out. You did not click Done in time. Nothing was saved.</value>
+    <comment>Error when the Photos Picker wasn't finished in time. 'Done' is the Picker's button.</comment>
+  </data>
+  <data name="Flow_CantReadPick" xml:space="preserve">
+    <value>Couldn't read the pick from Google Photos: {0}</value>
+    <comment>Error. {0}: the reason.</comment>
+  </data>
+  <data name="Flow_TakeoutEmpty" xml:space="preserve">
+    <value>The export has no Google Photos items. Choose Google Photos when you create it, and choose every .zip file of it. Nothing was saved.</value>
+    <comment>Error when a Takeout export has no Google Photos data.</comment>
+  </data>
+  <data name="Toast_TakeoutRead_one" xml:space="preserve">
+    <value>Read {0:N0} photo from the Google Takeout export. Photos you delete from Google Photos after it still count as kept.</value>
+    <comment>Notification after reading a Takeout export. {0}: how many photos.</comment>
+  </data>
+  <data name="Toast_TakeoutRead_other" xml:space="preserve">
+    <value>Read {0:N0} photos from the Google Takeout export. Photos you delete from Google Photos after it still count as kept.</value>
+    <comment>Notification after reading a Takeout export. {0}: how many photos.</comment>
+  </data>
+  <data name="Flow_CantReadTakeout" xml:space="preserve">
+    <value>Couldn't read the Google Takeout export: {0} Nothing was saved.</value>
+    <comment>Error. {0}: the reason, a sentence ending in a full stop.</comment>
+  </data>
+  <data name="Flow_CantSavePick" xml:space="preserve">
+    <value>Couldn't save the pick: {0}</value>
+    <comment>Error. {0}: the reason.</comment>
+  </data>
+  <data name="Flow_PhotosPicked_one" xml:space="preserve">
+    <value>{0:N0} photo picked.</value>
+    <comment>Range step: heading of the pick's summary.</comment>
+  </data>
+  <data name="Flow_PhotosPicked_other" xml:space="preserve">
+    <value>{0:N0} photos picked.</value>
+    <comment>Range step: heading of the pick's summary.</comment>
+  </data>
+  <data name="Flow_PickedEarliestLatest" xml:space="preserve">
+    <value>The earliest is from {0}, the latest from {1}. Only capture times are saved.</value>
+    <comment>Range step: under the pick's summary. {0}: the earliest photo's day, {1}: the latest's.</comment>
+  </data>
+  <data name="Flow_OnlyCaptureTimesSaved" xml:space="preserve">
+    <value>Only capture times are saved.</value>
+    <comment>Range step: under the pick's summary, when its dates aren't known.</comment>
+  </data>
+  <data name="Flow_RangeInvalid" xml:space="preserve">
+    <value>Choose a start date on or before the end date.</value>
+    <comment>Range step error.</comment>
+  </data>
+  <data name="Flow_DaysOutsidePick" xml:space="preserve">
+    <value>Your pick has no photos for these days: {0}. Anything on your targets from them will be flagged for removal. If you kept photos from then, pick again and include them.</value>
+    <comment>Range step warning. {0}: date ranges, separated by commas. 'Targets' are the backup folders.</comment>
+  </data>
+  <data name="Flow_OverlapsCleanups_one" xml:space="preserve">
+    <value>Overlaps your {1} cleanup. Photos already handled there are scanned again.</value>
+    <comment>Range step note. {1}: the other cleanup's dates.</comment>
+  </data>
+  <data name="Flow_OverlapsCleanups_other" xml:space="preserve">
+    <value>Overlaps your {1} cleanups. Photos already handled there are scanned again.</value>
+    <comment>Range step note. {1}: the other cleanups' dates, separated by commas.</comment>
+  </data>
+  <data name="Flow_PickedPhotosLeftOut" xml:space="preserve">
+    <value>Some picked photos are outside this range. They are ignored, and files from those days are not touched.</value>
+    <comment>Range step note.</comment>
+  </data>
+  <data name="Scan_Complete" xml:space="preserve">
+    <value>Scan complete</value>
+    <comment>Scan step heading, once done.</comment>
+  </data>
+  <data name="Scan_Scanning_one" xml:space="preserve">
+    <value>Scanning {0:N0} target…</value>
+    <comment>Scan step heading while scanning. {0}: how many backup folders (targets).</comment>
+  </data>
+  <data name="Scan_Scanning_other" xml:space="preserve">
+    <value>Scanning {0:N0} targets…</value>
+    <comment>Scan step heading while scanning. {0}: how many backup folders (targets).</comment>
+  </data>
+  <data name="Scan_Failed" xml:space="preserve">
+    <value>Couldn't scan: {0}</value>
+    <comment>Scan step error. {0}: the reason.</comment>
+  </data>
+  <data name="Result_StagedFiles_one" xml:space="preserve">
+    <value>Staged {0:N0} file.</value>
+    <comment>Result step heading after staging. {0}: how many files were moved to the review folder.</comment>
+  </data>
+  <data name="Result_StagedFiles_other" xml:space="preserve">
+    <value>Staged {0:N0} files.</value>
+    <comment>Result step heading after staging. {0}: how many files were moved to the review folder.</comment>
+  </data>
+  <data name="Result_DeletedFiles_one" xml:space="preserve">
+    <value>Deleted {0:N0} file.</value>
+    <comment>Result step heading after deleting. {0}: how many files.</comment>
+  </data>
+  <data name="Result_DeletedFiles_other" xml:space="preserve">
+    <value>Deleted {0:N0} files.</value>
+    <comment>Result step heading after deleting. {0}: how many files.</comment>
+  </data>
+  <data name="Result_SomeFailed_one" xml:space="preserve">
+    <value>{0:N0} file failed. {1} stays Ready to act in Library, so you can retry it now or later.</value>
+    <comment>Result step, when some files failed. {0}: how many, {1}: the cleanup's dates. 'Ready to act' is a status's name (Status_ReadyToAct).</comment>
+  </data>
+  <data name="Result_SomeFailed_other" xml:space="preserve">
+    <value>{0:N0} files failed. {1} stays Ready to act in Library, so you can retry them now or later.</value>
+    <comment>Result step, when some files failed. {0}: how many, {1}: the cleanup's dates. 'Ready to act' is a status's name (Status_ReadyToAct).</comment>
+  </data>
+  <data name="Result_NowStaged" xml:space="preserve">
+    <value>{0} is now marked Staged in Library.</value>
+    <comment>Result step. {0}: the cleanup's dates. 'Staged' is the status's name (Status_Staged).</comment>
+  </data>
+  <data name="Result_NowDone" xml:space="preserve">
+    <value>{0} is now marked Done in Library.</value>
+    <comment>Result step. {0}: the cleanup's dates. 'Done' is the status's name (Status_Done).</comment>
+  </data>
+  <data name="Result_RecycleBin" xml:space="preserve">
+    <value>Recycle Bin</value>
+    <comment>Button on the result step: opens Windows' Recycle Bin. Use Windows' name.</comment>
+  </data>
+  <data name="Result_InNasRecycleBin" xml:space="preserve">
+    <value>Deleted. If the NAS's recycle bin is on, they're in {0} on it</value>
+    <comment>Result step, for a NAS folder. {0}: the recycle bin folder's name, e.g. #recycle.</comment>
+  </data>
+  <data name="Result_OpenNasRecycleBin" xml:space="preserve">
+    <value>Open recycle bin</value>
+    <comment>Button on the result step: opens the NAS's recycle bin folder.</comment>
+  </data>
+  <data name="Result_DeletedPermanently" xml:space="preserve">
+    <value>Deleted permanently, unless the NAS keeps its own recycle bin</value>
+    <comment>Result step, for a network folder with no known recycle bin.</comment>
+  </data>
+  <data name="Result_MovedLabel" xml:space="preserve">
+    <value>Moved</value>
+    <comment>Result step: label under the number of files moved to the review folder. Short.</comment>
+  </data>
+  <data name="Result_DeletedLabel" xml:space="preserve">
+    <value>Deleted</value>
+    <comment>Result step: label under the number of files deleted. Short.</comment>
+  </data>
+  <data name="Result_NothingToRemove" xml:space="preserve">
+    <value>Nothing to remove.</value>
+    <comment>Result step heading after Mark as done.</comment>
+  </data>
+  <data name="Result_MarkedDone" xml:space="preserve">
+    <value>{0} is now marked Done in Library. No files were moved or deleted.</value>
+    <comment>Result step after Mark as done. {0}: the cleanup's dates.</comment>
+  </data>
+  <data name="Scan_IphonePhotosInRange" xml:space="preserve">
+    <value>iPhone photos in range</value>
+    <comment>Scan step: label under a number, for a folder set to iPhone photos only.</comment>
+  </data>
+  <data name="Scan_PhotosInRange" xml:space="preserve">
+    <value>Photos in range</value>
+    <comment>Scan step: label under a number, for a folder with every camera's photos.</comment>
+  </data>
+  <data name="Scan_Starting" xml:space="preserve">
+    <value>Starting…</value>
+    <comment>Scan step, before a folder's scan starts.</comment>
+  </data>
+  <data name="Scan_Percent" xml:space="preserve">
+    <value>{0:0}%</value>
+    <comment>Scan step: progress. {0}: the percentage. Write it the way the language writes percentages, e.g. '{0:0} %'.</comment>
+  </data>
+  <data name="Scan_Reading" xml:space="preserve">
+    <value>Reading …\{0}</value>
+    <comment>Scan step: the file being read. {0}: its name; '…\' stands for its folder.</comment>
+  </data>
+  <data name="Scan_Matched" xml:space="preserve">
+    <value>Matched by capture time, one-to-one within ±2 s</value>
+    <comment>Scan step, once a folder is done. '±2 s' is a tolerance of two seconds.</comment>
+  </data>
+  <data name="Review_TimelineExplained" xml:space="preserve">
+    <value>Newest first. Photos with no match in Google Photos are dimmed and marked to remove. Bursts are stacked: click one to see its frames.</value>
+    <comment>Review's Timeline tab explanation.</comment>
+  </data>
+  <data name="Review_SkippedExplained" xml:space="preserve">
+    <value>Without a capture time, from another camera in a folder set to iPhone photos only, or without a time zone near the range's edges. PhotoRecull never moves or deletes these.</value>
+    <comment>Review's Skipped tab explanation: why photos are listed there.</comment>
+  </data>
+  <data name="Review_NothingSkipped" xml:space="preserve">
+    <value>Nothing was skipped.</value>
+    <comment>Review's Skipped tab, when empty.</comment>
+  </data>
+  <data name="Review_NothingToRemove" xml:space="preserve">
+    <value>Nothing to remove: every photo matched one in Google Photos.</value>
+    <comment>Review, filtered to photos to remove, when there are none.</comment>
+  </data>
+  <data name="Review_AllToRemove" xml:space="preserve">
+    <value>Every photo in this range is marked to remove. Show all photos to review them.</value>
+    <comment>Review, hiding photos to remove, when all are.</comment>
+  </data>
+  <data name="Review_NoPhotos" xml:space="preserve">
+    <value>No photos in this range.</value>
+    <comment>Review, when the range has no photos.</comment>
+  </data>
+  <data name="Review_LocalTime" xml:space="preserve">
+    <value>Local time ({0})</value>
+    <comment>Choice in the time dropdown: show photo times in the PC's time zone. {0}: its offset, e.g. UTC+2.</comment>
+  </data>
+  <data name="Preview_BurstFrame" xml:space="preserve">
+    <value>Frame {0} of {1}, within {2} s</value>
+    <comment>Preview details, Burst: the photo's place in a burst. {0}: its number, {1}: frames in the burst, {2}: seconds the burst lasts.</comment>
+  </data>
+  <data name="Preview_NotABurst" xml:space="preserve">
+    <value>No</value>
+    <comment>Preview details, Burst: the photo isn't part of a burst.</comment>
+  </data>
+  <data name="Pattern_ReviewDay" xml:space="preserve">
+    <value>ddd d MMM</value>
+    <comment>A .NET date pattern, not text: a day's heading in review, e.g. 'Mon 6 Jul'. Reorder and punctuate for the language; keep the letters.</comment>
+  </data>
+  <data name="Review_NoCaptureTime" xml:space="preserve">
+    <value>No capture time</value>
+    <comment>Review: heading of photos with no date, and where their time came from.</comment>
+  </data>
+  <data name="Review_ToActOn_one" xml:space="preserve">
+    <value>{0:N0} photo to stage or delete · {1}</value>
+    <comment>Above the Stage and Delete buttons. {0}: photos marked to remove, {1}: their size, e.g. 1.2 GB.</comment>
+  </data>
+  <data name="Review_ToActOn_other" xml:space="preserve">
+    <value>{0:N0} photos to stage or delete · {1}</value>
+    <comment>Above the Stage and Delete buttons. {0}: photos marked to remove, {1}: their size, e.g. 1.2 GB.</comment>
+  </data>
+  <data name="Review_ToActOnWithFiles_one" xml:space="preserve">
+    <value>{0:N0} photo to stage or delete · files: {2:N0} · {1}</value>
+    <comment>Same, when Live Photos make more files than photos. {2}: files, {1}: size.</comment>
+  </data>
+  <data name="Review_ToActOnWithFiles_other" xml:space="preserve">
+    <value>{0:N0} photos to stage or delete · files: {2:N0} · {1}</value>
+    <comment>Same, when Live Photos make more files than photos. {2}: files, {1}: size.</comment>
+  </data>
+  <data name="Review_KeptExcluded" xml:space="preserve">
+    <value>Kept by you, excluded: {0:N0}</value>
+    <comment>Under the Stage and Delete buttons: photos the user pressed Keep on. A label and a count.</comment>
+  </data>
+  <data name="Review_PressKeep" xml:space="preserve">
+    <value>Press Keep on any photo you forgot to pick</value>
+    <comment>Under the Stage and Delete buttons. 'Keep' is the button's name (Review_Keep).</comment>
+  </data>
+  <data name="Review_CsvFileType" xml:space="preserve">
+    <value>CSV file</value>
+    <comment>File type name in the Save dialog for the exported list.</comment>
+  </data>
+  <data name="Toast_Exported_one" xml:space="preserve">
+    <value>Exported {0:N0} candidate to {1}.</value>
+    <comment>Notification after exporting the list. {0}: how many photos to remove, {1}: the file's name.</comment>
+  </data>
+  <data name="Toast_Exported_other" xml:space="preserve">
+    <value>Exported {0:N0} candidates to {1}.</value>
+    <comment>Notification after exporting the list. {0}: how many photos to remove, {1}: the file's name.</comment>
+  </data>
+  <data name="Toast_ExportFailed" xml:space="preserve">
+    <value>Couldn't export the list: {0}</value>
+    <comment>Error. {0}: the reason.</comment>
+  </data>
+  <data name="Preview_ToRemove" xml:space="preserve">
+    <value>To remove · no match in Google Photos</value>
+    <comment>Preview's status for a photo marked to remove.</comment>
+  </data>
+  <data name="Preview_KeptByYou" xml:space="preserve">
+    <value>Kept by you · not staged or deleted</value>
+    <comment>Preview's status for a photo the user marked Keep.</comment>
+  </data>
+  <data name="Preview_Skipped" xml:space="preserve">
+    <value>{0} · never moved or deleted</value>
+    <comment>Preview's status for a skipped photo. {0}: why it was skipped.</comment>
+  </data>
+  <data name="Preview_Stays" xml:space="preserve">
+    <value>Stays · matched a picked photo</value>
+    <comment>Preview's status for a photo that matched one in Google Photos.</comment>
+  </data>
+  <data name="Preview_Position" xml:space="preserve">
+    <value>{0} of {1}</value>
+    <comment>Preview: which photo of how many is shown. {0}: its number, {1}: all shown.</comment>
+  </data>
+  <data name="Review_SkippedBecause" xml:space="preserve">
+    <value>Skipped · {0}</value>
+    <comment>A skipped photo's status. {0}: why, e.g. 'No capture time'.</comment>
+  </data>
+  <data name="Review_Stays" xml:space="preserve">
+    <value>Stays</value>
+    <comment>A photo's status: it matched one in Google Photos and stays in the backup. Short.</comment>
+  </data>
+  <data name="Review_KeptByYou" xml:space="preserve">
+    <value>Kept by you</value>
+    <comment>A photo's status: marked Keep by the user. Short.</comment>
+  </data>
+  <data name="Preview_TimeFromFileName" xml:space="preserve">
+    <value>File name</value>
+    <comment>Preview details, Time from: the capture time was read from the file's name.</comment>
+  </data>
+  <data name="Preview_TimeFromVideo" xml:space="preserve">
+    <value>Video metadata</value>
+    <comment>Preview details, Time from: the capture time was read from the video's metadata.</comment>
+  </data>
+  <data name="Review_Undo" xml:space="preserve">
+    <value>Undo</value>
+    <comment>Button on a photo marked Keep: undoes it.</comment>
+  </data>
+  <data name="Review_Keep" xml:space="preserve">
+    <value>Keep</value>
+    <comment>Button on a photo marked to remove: keeps it (it won't be staged or deleted). A verb.</comment>
+  </data>
+  <data name="Review_ToRemoveFromStaysOn" xml:space="preserve">
+    <value>To remove from {0} · stays on {1}</value>
+    <comment>Status of a photo whose copy goes from some backups and stays on others. {0}, {1}: backup names, separated by commas.</comment>
+  </data>
+  <data name="Pattern_PreviewWhen" xml:space="preserve">
+    <value>ddd d MMM yyyy, HH:mm:ss</value>
+    <comment>A .NET date and time pattern, not text: a photo's local capture time in the preview, e.g. 'Mon 6 Jul 2026, 14:05:09'. Keep the letters.</comment>
+  </data>
+  <data name="Preview_Unknown" xml:space="preserve">
+    <value>Unknown</value>
+    <comment>Preview details: a time that isn't known.</comment>
+  </data>
+  <data name="Preview_LivePhotoType" xml:space="preserve">
+    <value>{0} + {1} (Live Photo)</value>
+    <comment>Preview details, Type: a Live Photo's two files. {0}: the photo's type, e.g. HEIC, {1}: the video's, e.g. MOV. Keep 'Live Photo' as Apple names it.</comment>
+  </data>
+  <data name="Review_BurstTitle_one" xml:space="preserve">
+    <value>Burst · {0:N0} frame within {1} s</value>
+    <comment>Title of a burst stack. {0}: frames, {1}: seconds the burst lasts.</comment>
+  </data>
+  <data name="Review_BurstTitle_other" xml:space="preserve">
+    <value>Burst · {0:N0} frames within {1} s</value>
+    <comment>Title of a burst stack. {0}: frames, {1}: seconds the burst lasts.</comment>
+  </data>
+  <data name="Review_BurstSpoken" xml:space="preserve">
+    <value>{0}, {1}. Show frames</value>
+    <comment>What screen readers say for a burst. {0}: its title, {1}: its caption, e.g. '1 stays · 4 go'.</comment>
+  </data>
+  <data name="Review_DayPhotos_one" xml:space="preserve">
+    <value>{0:N0} photo</value>
+    <comment>After a day's heading in the Skipped tab: how many photos.</comment>
+  </data>
+  <data name="Review_DayPhotos_other" xml:space="preserve">
+    <value>{0:N0} photos</value>
+    <comment>After a day's heading in the Skipped tab: how many photos.</comment>
+  </data>
+  <data name="Staged_NoneLeft" xml:space="preserve">
+    <value>No staged photos are left.</value>
+    <comment>Staged photos page, when empty.</comment>
+  </data>
+  <data name="Staged_Summary" xml:space="preserve">
+    <value>Waiting: {0:N0} · {1} · {2}</value>
+    <comment>Staged photos page: how many photos wait to be deleted, their size, and their backups' names (separated by commas).</comment>
+  </data>
+  <data name="Staged_CantReach" xml:space="preserve">
+    <value>Can't reach {0}. Its staged photos show here once it's back.</value>
+    <comment>Staged photos page, when a review folder is offline. {0}: the folders, separated by commas.</comment>
+  </data>
+  <data name="Staged_NoneLeftDone" xml:space="preserve">
+    <value>No staged photos are left, so this cleanup is now marked Done.</value>
+    <comment>Staged photos page, after the last one was handled.</comment>
+  </data>
+  <data name="Staged_MovedBack_one" xml:space="preserve">
+    <value>Moved back {0:N0} photo.</value>
+    <comment>After moving staged photos back. {0}: how many.</comment>
+  </data>
+  <data name="Staged_MovedBack_other" xml:space="preserve">
+    <value>Moved back {0:N0} photos.</value>
+    <comment>After moving staged photos back. {0}: how many.</comment>
+  </data>
+  <data name="Staged_Deleted_one" xml:space="preserve">
+    <value>Deleted {0:N0} photo.</value>
+    <comment>After deleting staged photos. {0}: how many.</comment>
+  </data>
+  <data name="Staged_Deleted_other" xml:space="preserve">
+    <value>Deleted {0:N0} photos.</value>
+    <comment>After deleting staged photos. {0}: how many.</comment>
+  </data>
+  <data name="Staged_FailedPhotos_one" xml:space="preserve">
+    <value>{0:N0} photo failed: {1}</value>
+    <comment>After moving back or deleting, when some failed. {0}: how many, {1}: up to three file names with why, separated by semicolons.</comment>
+  </data>
+  <data name="Staged_FailedPhotos_other" xml:space="preserve">
+    <value>{0:N0} photos failed: {1}</value>
+    <comment>After moving back or deleting, when some failed. {0}: how many, {1}: up to three file names with why, separated by semicolons.</comment>
+  </data>
+  <data name="Staged_From" xml:space="preserve">
+    <value>From {0}</value>
+    <comment>Under a staged photo: the backup it came from. {0}: the backup's name.</comment>
+  </data>
+  <data name="Staged_FromSubfolder" xml:space="preserve">
+    <value>From {0} · {1}</value>
+    <comment>Same, from a subfolder. {0}: the backup's name, {1}: the subfolder.</comment>
+  </data>
+  <data name="Staged_DeleteTitle_one" xml:space="preserve">
+    <value>Delete {0:N0} staged photo?</value>
+    <comment>Title of the dialog deleting all staged photos. {0}: how many.</comment>
+  </data>
+  <data name="Staged_DeleteTitle_other" xml:space="preserve">
+    <value>Delete {0:N0} staged photos?</value>
+    <comment>Title of the dialog deleting all staged photos. {0}: how many.</comment>
+  </data>
+  <data name="Staged_DeleteButton" xml:space="preserve">
+    <value>Delete</value>
+    <comment>Button of that dialog: deletes them.</comment>
+  </data>
+  <data name="Staged_DeletePermanentWarning" xml:space="preserve">
+    <value>Some stage folders are on a network drive, which skips the Windows Recycle Bin: deleting there is permanent unless the NAS keeps its own recycle bin for the shared folder. Move back any photo you want to keep first.</value>
+    <comment>Warning in that dialog for review folders on a NAS.</comment>
+  </data>
+  <data name="Staged_DeleteToRecycleBin" xml:space="preserve">
+    <value>They go to the Recycle Bin. Move back any photo you want to keep first.</value>
+    <comment>Warning in that dialog for local review folders.</comment>
+  </data>
+  <data name="Confirm_FilesAndSize" xml:space="preserve">
+    <value>Files: {0:N0} · {1}</value>
+    <comment>In the Stage and Delete dialogs, under a backup's name: how many files and their size. A label and a count.</comment>
+  </data>
+  <data name="Stage_Title_one" xml:space="preserve">
+    <value>Stage {0:N0} photo?</value>
+    <comment>Title of the Stage dialog. 'Stage' means move to a review folder, from where photos can be moved back. {0}: how many.</comment>
+  </data>
+  <data name="Stage_Title_other" xml:space="preserve">
+    <value>Stage {0:N0} photos?</value>
+    <comment>Title of the Stage dialog. 'Stage' means move to a review folder, from where photos can be moved back. {0}: how many.</comment>
+  </data>
+  <data name="Stage_Button_one" xml:space="preserve">
+    <value>Stage {0:N0} file</value>
+    <comment>Stage dialog's button. {0}: how many files (a Live Photo is two).</comment>
+  </data>
+  <data name="Stage_Button_other" xml:space="preserve">
+    <value>Stage {0:N0} files</value>
+    <comment>Stage dialog's button. {0}: how many files (a Live Photo is two).</comment>
+  </data>
+  <data name="Stage_Explained" xml:space="preserve">
+    <value>Candidates move to a review folder outside each target's photos, so they aren't scanned or shown again. Nothing is deleted. Check the folder, move back anything you need, then delete it.</value>
+    <comment>Stage dialog's explanation. 'Candidates' are the photos marked to remove; 'targets' the backup folders.</comment>
+  </data>
+  <data name="Stage_Folder" xml:space="preserve">
+    <value>Stage folder</value>
+    <comment>Label of the review folder's path in the Stage dialog.</comment>
+  </data>
+  <data name="Stage_FolderPlaceholder" xml:space="preserve">
+    <value>A folder outside {0}, so staged photos don't show up there again</value>
+    <comment>Shown in the empty stage folder field. {0}: the backup's name.</comment>
+  </data>
+  <data name="Stage_InsideOtherTarget" xml:space="preserve">
+    <value>This is inside {0}'s folder, so its next scan would find these photos.</value>
+    <comment>Stage dialog error: the chosen folder is inside another backup. {0}: that backup's name.</comment>
+  </data>
+  <data name="Delete_Title_one" xml:space="preserve">
+    <value>Delete {0:N0} photo?</value>
+    <comment>Title of the Delete dialog. {0}: how many.</comment>
+  </data>
+  <data name="Delete_Title_other" xml:space="preserve">
+    <value>Delete {0:N0} photos?</value>
+    <comment>Title of the Delete dialog. {0}: how many.</comment>
+  </data>
+  <data name="Delete_StageInstead" xml:space="preserve">
+    <value>Stage instead</value>
+    <comment>Delete dialog's button: stage the photos rather than delete them.</comment>
+  </data>
+  <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
+    <value>Deleting on {0} skips the Windows Recycle Bin, so it's permanent unless the NAS keeps its own recycle bin for the shared folder. Its recycle bin folder shows it was turned on once; check it still is (on Synology: Control Panel › Shared Folder › Edit). Make sure every photo you kept was picked.</value>
+    <comment>Delete dialog warning for a NAS where a recycle bin folder exists. {0}: backup names, separated by commas. Use Synology's names for its menus in this language.</comment>
+  </data>
+  <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
+    <value>Deleting on {0} skips the Windows Recycle Bin, so it's permanent unless the NAS keeps its own recycle bin for the shared folder. To be able to undo it, turn it on first (on Synology: Control Panel › Shared Folder › Edit; on QNAP: the shared folder's Network Recycle Bin). Make sure every photo you kept was picked.</value>
+    <comment>Delete dialog warning for a NAS with no recycle bin folder seen. {0}: backup names. Use Synology's and QNAP's names for their menus in this language.</comment>
+  </data>
+  <data name="Delete_ToRecycleBin" xml:space="preserve">
+    <value>Deleted photos go to the Recycle Bin. Make sure every photo you kept was picked.</value>
+    <comment>Delete dialog warning for local folders.</comment>
+  </data>
+  <data name="Delete_PermanentShort" xml:space="preserve">
+    <value>Permanent unless the NAS's recycle bin is on</value>
+    <comment>Delete dialog, next to a NAS backup.</comment>
+  </data>
+  <data name="Delete_ToRecycleBinShort" xml:space="preserve">
+    <value>Goes to the Recycle Bin</value>
+    <comment>Delete dialog, next to a local backup.</comment>
+  </data>
+  <data name="Delete_KeptUntouched_one" xml:space="preserve">
+    <value>{0:N0} photo you marked Keep stays untouched. Google Photos is not changed.</value>
+    <comment>Delete dialog note. {0}: photos marked Keep.</comment>
+  </data>
+  <data name="Delete_KeptUntouched_other" xml:space="preserve">
+    <value>{0:N0} photos you marked Keep stay untouched. Google Photos is not changed.</value>
+    <comment>Delete dialog note. {0}: photos marked Keep.</comment>
+  </data>
+  <data name="Delete_GooglePhotosUnchanged" xml:space="preserve">
+    <value>Google Photos is not changed.</value>
+    <comment>Delete dialog note.</comment>
+  </data>
+  <data name="Delete_HoldButton_one" xml:space="preserve">
+    <value>Hold to delete {0:N0} file</value>
+    <comment>Delete dialog's button, pressed and held to confirm. {0}: how many files.</comment>
+  </data>
+  <data name="Delete_HoldButton_other" xml:space="preserve">
+    <value>Hold to delete {0:N0} files</value>
+    <comment>Delete dialog's button, pressed and held to confirm. {0}: how many files.</comment>
+  </data>
+  <data name="Delete_HoldHelp" xml:space="preserve">
+    <value>Press and hold, or hold Space. Releasing early cancels.</value>
+    <comment>Under the hold-to-delete button. 'Space' is the keyboard key.</comment>
+  </data>
+  <data name="Discard_Title" xml:space="preserve">
+    <value>Discard {0}?</value>
+    <comment>Title of the dialog discarding a cleanup. {0}: its dates.</comment>
+  </data>
+  <data name="Discard_Explained" xml:space="preserve">
+    <value>PhotoRecull forgets this cleanup: its pick from Google Photos and the photos you marked Keep. No files are moved or deleted. Its days no longer count as cleaned up, and you can start a new cleanup for them.</value>
+    <comment>Text of that dialog.</comment>
+  </data>
+  <data name="Step_Pick" xml:space="preserve">
+    <value>Pick</value>
+    <comment>Step of a cleanup: choose the kept photos in Google Photos. Short: it's under a numbered circle.</comment>
+  </data>
+  <data name="Step_Range" xml:space="preserve">
+    <value>Range</value>
+    <comment>Step: choose the dates to clean up. Short.</comment>
+  </data>
+  <data name="Step_Scan" xml:space="preserve">
+    <value>Scan</value>
+    <comment>Step: read the backup folders. Short.</comment>
+  </data>
+  <data name="Step_Review" xml:space="preserve">
+    <value>Review</value>
+    <comment>Step: look through what will stay and what will go. Short.</comment>
+  </data>
+  <data name="Step_Confirm" xml:space="preserve">
+    <value>Confirm</value>
+    <comment>Step: confirm staging or deleting. Short.</comment>
+  </data>
+  <data name="Step_Result" xml:space="preserve">
+    <value>Result</value>
+    <comment>Step: what was done. Short.</comment>
+  </data>
+  <data name="Step_Spoken" xml:space="preserve">
+    <value>Step {0} of {1}: {2}</value>
+    <comment>What screen readers say for the step indicator. {0}: the step's number, {1}: steps in all, {2}: its name.</comment>
+  </data>
+  <data name="Hold_Spoken" xml:space="preserve">
+    <value>{0}. Press and hold Space to confirm.</value>
+    <comment>What screen readers say for the hold-to-delete button. {0}: its label.</comment>
+  </data>
+  <data name="Hold_KeepHolding" xml:space="preserve">
+    <value>Keep holding… {0:0.0} s</value>
+    <comment>The hold-to-delete button while held. {0}: seconds left.</comment>
+  </data>
+  <data name="Bars_YourPick" xml:space="preserve">
+    <value>Your pick</value>
+    <comment>Range step chart: label of the bar for the picked photos' dates.</comment>
+  </data>
+  <data name="Bars_CleanUp" xml:space="preserve">
+    <value>Clean up</value>
+    <comment>Range step chart: label of the bar for the dates to clean up.</comment>
+  </data>
+  <data name="Bars_NoValidRange" xml:space="preserve">
+    <value>No valid range</value>
+    <comment>Range step chart, when the chosen dates are invalid.</comment>
+  </data>
+  <data name="Review_TimelineTab" xml:space="preserve">
+    <value>Timeline · {0:N0}</value>
+    <comment>Review tab: all photos by date. {0}: how many.</comment>
+  </data>
+  <data name="Review_SkippedTab" xml:space="preserve">
+    <value>Skipped · {0:N0}</value>
+    <comment>Review tab: photos that couldn't be matched. {0}: how many.</comment>
+  </data>
+  <data name="Preview_KeptUndo" xml:space="preserve">
+    <value>Kept · Undo (K)</value>
+    <comment>Preview button on a photo marked Keep. (K) is its keyboard key.</comment>
+  </data>
+  <data name="Preview_KeepThisPhoto" xml:space="preserve">
+    <value>Keep this photo (K)</value>
+    <comment>Preview button: keeps the photo. (K) is its keyboard key.</comment>
+  </data>
 </root>

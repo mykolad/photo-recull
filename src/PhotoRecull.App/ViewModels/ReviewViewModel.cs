@@ -1,11 +1,12 @@
 using System.Collections.ObjectModel;
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.App.Views;
 using PhotoRecull.Core;
 using PhotoRecull.Core.Library;
+using PhotoRecull.Core.Localization;
 using PhotoRecull.Core.Settings;
 
 namespace PhotoRecull.App.ViewModels;
@@ -81,18 +82,18 @@ public sealed partial class ReviewViewModel : ObservableObject
 
     public string TabExplanation => SelectedTab switch
     {
-        ReviewTab.Timeline => "Newest first. Photos with no match in Google Photos are dimmed and marked to remove. Bursts are stacked: click one to see its frames.",
-        _ => "Without a capture time, from another camera in a folder set to iPhone photos only, or without a time zone near the range's edges. PhotoRecull never moves or deletes these.",
+        ReviewTab.Timeline => AppText.Strings.Get("Review_TimelineExplained"),
+        _ => AppText.Strings.Get("Review_SkippedExplained"),
     };
 
     public bool HasNothingShown => Days.Count == 0;
 
     public string NothingShownText => (SelectedTab, Filter) switch
     {
-        (ReviewTab.Skipped, _) => "Nothing was skipped.",
-        (_, ReviewFilter.OnlyToRemove) => "Nothing to remove: every photo matched one in Google Photos.",
-        (_, ReviewFilter.HideToRemove) => "Every photo in this range is marked to remove. Show all photos to review them.",
-        _ => "No photos in this range.",
+        (ReviewTab.Skipped, _) => AppText.Strings.Get("Review_NothingSkipped"),
+        (_, ReviewFilter.OnlyToRemove) => AppText.Strings.Get("Review_NothingToRemove"),
+        (_, ReviewFilter.HideToRemove) => AppText.Strings.Get("Review_AllToRemove"),
+        _ => AppText.Strings.Get("Review_NoPhotos"),
     };
 
     [ObservableProperty]
@@ -116,7 +117,8 @@ public sealed partial class ReviewViewModel : ObservableObject
         get
         {
             var offset = TimeZoneInfo.Local.GetUtcOffset(DateTime.Now);
-            return $"Local time (UTC{(offset < TimeSpan.Zero ? "-" : "+")}{offset:h\\:mm})".Replace(":00)", ")");
+            var utcOffset = $"UTC{(offset < TimeSpan.Zero ? "-" : "+")}{offset:h\\:mm}";
+            return AppText.Strings.Format("Review_LocalTime", utcOffset.EndsWith(":00", StringComparison.Ordinal) ? utcOffset[..^3] : utcOffset);
         }
     }
 
@@ -168,7 +170,9 @@ public sealed partial class ReviewViewModel : ObservableObject
                 var frames = group.Frames.Select(p => tileByPhoto[p]).ToList();
                 var shown = group.Shown.Select(p => tileByPhoto[p]).ToList();
                 for (int i = 0; i < frames.Count; i++)
-                    frames[i].BurstPositionText = group.IsBurst ? $"Frame {frames.Count - i} of {frames.Count}, within {group.SpanSeconds} s" : "No";
+                    frames[i].BurstPositionText = group.IsBurst
+                        ? AppText.Strings.Format("Preview_BurstFrame", frames.Count - i, frames.Count, group.SpanSeconds)
+                        : AppText.Strings.Get("Preview_NotABurst");
                 var stack = new ReviewStackViewModel(frames, shown, group.SpanSeconds, ToggleExpanded, OpenPreview)
                 {
                     IsExpanded = group.IsBurst && _expandedBursts.Contains(frames[0].FullPath),
@@ -180,8 +184,8 @@ public sealed partial class ReviewViewModel : ObservableObject
             }
 
             var dayLabel = day.Day is { } d
-                ? d.ToDateTime(TimeOnly.MinValue).ToString("ddd d MMM", CultureInfo.CurrentCulture)
-                : "No capture time";
+                ? d.ToDateTime(TimeOnly.MinValue).ToString(AppText.Strings.Get("Pattern_ReviewDay"), DisplayLanguage.Culture)
+                : AppText.Strings.Get("Review_NoCaptureTime");
             Days.Add(new ReviewDayViewModel(dayLabel, day.Photos.Select(p => tileByPhoto[p]).ToList(), stacks,
                 countsWhatStays: tab == ReviewTab.Timeline));
         }
@@ -216,8 +220,10 @@ public sealed partial class ReviewViewModel : ObservableObject
             var copies = CandidatesToActOn;
             // A Live Photo's video is a file of its own, staged or deleted with its photo.
             int files = copies.Sum(c => c.Photo.LivePhotoVideoPath is null ? 1 : 2);
-            var fileCount = files == photos ? "" : $" · {files:N0} files";
-            return $"{photos:N0} photo{(photos == 1 ? "" : "s")} to stage or delete{fileCount} · {FileSizeText.Format(copies.Sum(c => c.Photo.SizeBytes))}";
+            var size = FileSizeText.Format(copies.Sum(c => c.Photo.SizeBytes));
+            return files == photos
+                ? AppText.Strings.Plural("Review_ToActOn", photos, size)
+                : AppText.Strings.Plural("Review_ToActOnWithFiles", photos, size, files);
         }
     }
 
@@ -229,9 +235,8 @@ public sealed partial class ReviewViewModel : ObservableObject
                 .GroupBy(c => c.Target.Name)
                 .Select(g => $"{g.Key} {g.Count():N0}"));
             var kept = KeptByUserCount;
-            return kept > 0
-                ? $"{perTarget} · {kept:N0} kept by you, excluded"
-                : $"{perTarget}{(perTarget.Length > 0 ? " · " : "")}Press Keep on any photo you forgot to pick";
+            var keptNote = kept > 0 ? AppText.Strings.Format("Review_KeptExcluded", kept) : AppText.Strings.Get("Review_PressKeep");
+            return perTarget.Length > 0 ? $"{perTarget} · {keptNote}" : keptNote;
         }
     }
 
@@ -276,17 +281,17 @@ public sealed partial class ReviewViewModel : ObservableObject
     [RelayCommand]
     private async Task ExportCandidatesAsync()
     {
-        var path = await Pickers.PickSaveFileAsync($"candidates_{_cleanup.From:yyyy-MM-dd}_{_cleanup.To:yyyy-MM-dd}", ".csv", "CSV file");
+        var path = await Pickers.PickSaveFileAsync($"candidates_{_cleanup.From:yyyy-MM-dd}_{_cleanup.To:yyyy-MM-dd}", ".csv", AppText.Strings.Get("Review_CsvFileType"));
         if (path is null)
             return;
         try
         {
             CandidateCsv.WriteNewestFirst(path, CandidatesToActOn.Select(c => c.Photo));
-            ShellPage.Current?.ShowToast($"Exported {CandidatesToActOn.Count:N0} candidates to {Path.GetFileName(path)}.");
+            ShellPage.Current?.ShowToast(AppText.Strings.Plural("Toast_Exported", CandidatesToActOn.Count, Path.GetFileName(path)));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            ShellPage.Current?.ShowToast($"Couldn't export the list: {ex.Message}", Microsoft.UI.Xaml.Controls.InfoBarSeverity.Error);
+            ShellPage.Current?.ShowToast(AppText.Strings.Format("Toast_ExportFailed", ex.Message), Microsoft.UI.Xaml.Controls.InfoBarSeverity.Error);
         }
     }
 
@@ -304,17 +309,17 @@ public sealed partial class ReviewViewModel : ObservableObject
     public string PreviewStatusText => PreviewTile?.Mark switch
     {
         ReviewMark.ToRemove when PreviewTile.Copies.Any(c => c.Kind == ReviewTileKind.Match) => PreviewTile.MarkText,
-        ReviewMark.ToRemove => "To remove · no match in Google Photos",
-        ReviewMark.KeptByYou => "Kept by you · not staged or deleted",
-        _ when PreviewTile?.Kind == ReviewTileKind.Skipped => $"{PreviewTile.MarkText} · never moved or deleted",
-        _ => "Stays · matched a picked photo",
+        ReviewMark.ToRemove => AppText.Strings.Get("Preview_ToRemove"),
+        ReviewMark.KeptByYou => AppText.Strings.Get("Preview_KeptByYou"),
+        _ when PreviewTile?.Kind == ReviewTileKind.Skipped => AppText.Strings.Format("Preview_Skipped", PreviewTile.MarkText),
+        _ => AppText.Strings.Get("Preview_Stays"),
     };
 
     public bool IsPreviewMarkedToRemove => PreviewTile?.IsMarkedToRemove == true;
 
     // The arrows walk through what the timeline shows, frames of collapsed
     // bursts included, in timeline order.
-    public string PreviewPositionText => PreviewTile is null ? "" : $"{_shownInOrder.IndexOf(PreviewTile) + 1} of {_shownInOrder.Count}";
+    public string PreviewPositionText => PreviewTile is null ? "" : AppText.Strings.Format("Preview_Position", _shownInOrder.IndexOf(PreviewTile) + 1, _shownInOrder.Count);
 
     private void OpenPreview(ReviewTileViewModel tile) => ShowPreview(tile);
 

@@ -1,5 +1,6 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Views;
 using PhotoRecull.Core;
 using PhotoRecull.Core.Settings;
@@ -30,21 +31,21 @@ public sealed partial class TargetScanRowViewModel(TargetSettings target) : Obse
     [ObservableProperty]
     public partial string PhotosInRangeText { get; set; } = "–";
 
-    public string PhotosInRangeLabel => Target.OnlyIphonePhotos ? "iPhone photos in range" : "Photos in range";
+    public string PhotosInRangeLabel => Target.OnlyIphonePhotos ? AppText.Strings.Get("Scan_IphonePhotosInRange") : AppText.Strings.Get("Scan_PhotosInRange");
 
     [ObservableProperty]
     public partial string SkippedText { get; set; } = "–";
 
     [ObservableProperty]
-    public partial string CurrentActivityText { get; set; } = "Starting…";
+    public partial string CurrentActivityText { get; set; } = AppText.Strings.Get("Scan_Starting");
 
-    public string StatusText => IsDone ? "Done" : $"{Percent:0}%";
+    public string StatusText => IsDone ? AppText.Strings.Get("Status_Done") : AppText.Strings.Format("Scan_Percent", Percent);
 
     public void ShowProgress(ScanProgress progress)
     {
         Percent = progress.FilesTotal == 0 ? 0 : 100.0 * progress.FilesChecked / progress.FilesTotal;
         PhotoFilesFoundText = progress.FilesChecked.ToString("N0", CultureInfo.CurrentCulture);
-        CurrentActivityText = $"Reading …\\{Path.GetFileName(progress.CurrentFile)}";
+        CurrentActivityText = AppText.Strings.Format("Scan_Reading", Path.GetFileName(progress.CurrentFile));
     }
 
     public void ShowResult(TargetScanResult result)
@@ -54,6 +55,6 @@ public sealed partial class TargetScanRowViewModel(TargetSettings target) : Obse
         PhotoFilesFoundText = result.PhotoFilesFound.ToString("N0", CultureInfo.CurrentCulture);
         PhotosInRangeText = result.MatchablePhotosInRange.ToString("N0", CultureInfo.CurrentCulture);
         SkippedText = result.Match.Skipped.Count.ToString("N0", CultureInfo.CurrentCulture);
-        CurrentActivityText = "Matched by capture time, one-to-one within ±2 s";
+        CurrentActivityText = AppText.Strings.Get("Scan_Matched");
     }
 }
