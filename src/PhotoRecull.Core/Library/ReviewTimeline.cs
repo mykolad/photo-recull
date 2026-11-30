@@ -1,3 +1,6 @@
+using System.Globalization;
+using PhotoRecull.Core.Localization;
+
 namespace PhotoRecull.Core.Library;
 
 public enum ReviewMark
@@ -56,22 +59,27 @@ public static class ReviewTimeline
     public static T Cover<T>(IReadOnlyList<T> newestFirst, Func<T, ReviewMark> markOf) =>
         newestFirst.FirstOrDefault(frame => markOf(frame) != ReviewMark.ToRemove) ?? newestFirst[0];
 
-    public static string StackCaption(int staying, int toRemove, int shown)
+    public static string StackCaption(int staying, int toRemove, int shown, CultureInfo? culture = null)
     {
+        var text = CoreText.Strings;
         int total = staying + toRemove;
         var caption = (staying, toRemove) switch
         {
-            (_, 0) => $"All {total} stay",
-            (0, _) => $"All {total} go",
-            _ => $"{staying} {(staying == 1 ? "stays" : "stay")} · {toRemove} {(toRemove == 1 ? "goes" : "go")}",
+            (_, 0) => text.PluralIn(culture, "Review_AllStay", total),
+            (0, _) => text.PluralIn(culture, "Review_AllGo", total),
+            _ => $"{text.PluralIn(culture, "Review_Stays", staying)} · {text.PluralIn(culture, "Review_Goes", toRemove)}",
         };
-        return shown < total ? $"{caption} · {shown} of {total} shown" : caption;
+        return shown < total ? $"{caption} · {text.FormatIn(culture, "Review_SomeShown", shown, total)}" : caption;
     }
 
-    public static string DayCaption(int staying, int toRemove) => (staying, toRemove) switch
+    public static string DayCaption(int staying, int toRemove, CultureInfo? culture = null)
     {
-        (_, 0) => $"{staying} {(staying == 1 ? "stays" : "stay")}",
-        (0, _) => $"{toRemove} to remove",
-        _ => $"{staying} {(staying == 1 ? "stays" : "stay")} · {toRemove} to remove",
-    };
+        var text = CoreText.Strings;
+        return (staying, toRemove) switch
+        {
+            (_, 0) => text.PluralIn(culture, "Review_Stays", staying),
+            (0, _) => text.PluralIn(culture, "Review_ToRemove", toRemove),
+            _ => $"{text.PluralIn(culture, "Review_Stays", staying)} · {text.PluralIn(culture, "Review_ToRemove", toRemove)}",
+        };
+    }
 }

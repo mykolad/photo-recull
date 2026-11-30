@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.Core.Library;
 
@@ -22,27 +23,28 @@ internal static class PurchaseDialog
     public static async Task<bool> AskToBuyAsync(XamlRoot xamlRoot, Cleanup? freeCleanup)
     {
         string? price = await StoreLicense.PriceAsync();
-        var dialog = ConfirmDialogContent.Create(xamlRoot, "Buy PhotoRecull to keep cleaning up");
-        dialog.PrimaryButtonText = price is null ? "Buy" : $"Buy for {price}";
-        dialog.CloseButtonText = "Not now";
+        var text = AppText.Strings;
+        var dialog = ConfirmDialogContent.Create(xamlRoot, text.Get("Purchase_Title"));
+        dialog.PrimaryButtonText = price is null ? text.Get("Purchase_Buy") : text.Format("Purchase_BuyForPrice", price);
+        dialog.CloseButtonText = text.Get("Purchase_NotNow");
         dialog.DefaultButton = ContentDialogButton.Primary;
 
         var content = new StackPanel { Spacing = 12, Width = 520 };
         content.Children.Add(new TextBlock
         {
             Text = freeCleanup is null
-                ? "The free trial stages and deletes in one cleanup."
-                : $"The free trial stages and deletes in one cleanup, and you've used it on {DateRangeLabel.Format(freeCleanup.From, freeCleanup.To)}.",
+                ? text.Get("Purchase_Trial")
+                : text.Format("Purchase_TrialUsedOn", DateRangeLabel.Format(freeCleanup.From, freeCleanup.To)),
             TextWrapping = TextWrapping.Wrap,
         });
         content.Children.Add(new TextBlock
         {
-            Text = "Buy PhotoRecull once to stage and delete in this cleanup and every one after. It's yours on every PC you sign in to with the same Microsoft account. Picking, scanning and review stay free, and nothing more is moved or deleted unless you buy.",
+            Text = text.Get("Purchase_WhatBuyingDoes"),
             TextWrapping = TextWrapping.Wrap,
         });
         content.Children.Add(new TextBlock
         {
-            Text = "PhotoRecull is open source: buying it supports its development.",
+            Text = text.Get("Purchase_OpenSource"),
             Style = (Style)Application.Current.Resources["SecondaryCaptionTextBlockStyle"],
             TextWrapping = TextWrapping.Wrap,
         });
@@ -56,10 +58,10 @@ internal static class PurchaseDialog
         switch (outcome)
         {
             case PurchaseOutcome.Purchased:
-                ShellPage.Current?.ShowToast("Thank you for buying PhotoRecull. Every cleanup can now stage and delete.");
+                ShellPage.Current?.ShowToast(text.Get("Toast_Purchased"));
                 return true;
             case PurchaseOutcome.Failed:
-                ShellPage.Current?.ShowToast(error ?? "The purchase didn't go through.", InfoBarSeverity.Error);
+                ShellPage.Current?.ShowToast(error ?? text.Get("Toast_PurchaseFailed"), InfoBarSeverity.Error);
                 return false;
             default:
                 return false;

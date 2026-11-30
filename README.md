@@ -92,6 +92,7 @@ Work **one month at a time** so the manual pick stays manageable, and prefer
 - **[docs/SETUP.md](docs/SETUP.md)** — Google Cloud / OAuth setup
 - **[docs/USAGE.md](docs/USAGE.md)** — full command-line reference and workflows
 - **[docs/STORE.md](docs/STORE.md)** — packaging and publishing the Windows app to the Microsoft Store
+- **[docs/LOCALIZATION.md](docs/LOCALIZATION.md)** — translating the app, and trying a language or a pseudo-language
 - **[Website](https://photorecull.com/)**, with the
   [privacy policy](https://photorecull.com/privacy) and
   [terms of service](https://photorecull.com/terms)

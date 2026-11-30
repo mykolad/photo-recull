@@ -4,6 +4,10 @@ using PhotoRecull.Core;
 using PhotoRecull.Core.Settings;
 using PhotoRecull.Core.Storage;
 
+// The command line is in English: Core's translated strings would otherwise mix
+// with its own. Numbers still follow the user's regional format.
+CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
+
 // ---------------------------------------------------------------------------
 // CLI argument parsing
 // ---------------------------------------------------------------------------

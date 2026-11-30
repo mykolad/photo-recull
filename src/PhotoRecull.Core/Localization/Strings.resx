@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Size_Bytes" xml:space="preserve">
+    <value>{0} B</value>
+    <comment>A file size under 1 KB. {0}: the number. Shown in review, History and dialogs.</comment>
+  </data>
+  <data name="Size_Kilobytes" xml:space="preserve">
+    <value>{0} KB</value>
+    <comment>A file size in kilobytes (1024 bytes). {0}: the number, with up to two decimals.</comment>
+  </data>
+  <data name="Size_Megabytes" xml:space="preserve">
+    <value>{0} MB</value>
+    <comment>A file size in megabytes. {0}: the number, with up to two decimals.</comment>
+  </data>
+  <data name="Size_Gigabytes" xml:space="preserve">
+    <value>{0} GB</value>
+    <comment>A file size in gigabytes. {0}: the number, with up to two decimals.</comment>
+  </data>
+  <data name="Size_Terabytes" xml:space="preserve">
+    <value>{0} TB</value>
+    <comment>A file size in terabytes. {0}: the number, with up to two decimals.</comment>
+  </data>
+  <data name="Pattern_DayMonthYear" xml:space="preserve">
+    <value>d MMM yyyy</value>
+    <comment>A .NET date format pattern, not text: day, short month name, year (6 Jul 2026). Change the order and punctuation to the language's own, e.g. German 'd. MMM yyyy'. Keep the letters d, MMM, yyyy.</comment>
+  </data>
+  <data name="Pattern_DayMonth" xml:space="preserve">
+    <value>d MMM</value>
+    <comment>A .NET date format pattern: day and short month name, for the start of a range within one year (6 Jul – 31 Jul 2026). Keep the letters d and MMM.</comment>
+  </data>
+  <data name="Date_Range" xml:space="preserve">
+    <value>{0} – {1}</value>
+    <comment>A range of dates. {0}: the first day, {1}: the last.</comment>
+  </data>
+  <data name="Date_RangeUntilToday" xml:space="preserve">
+    <value>{0} – today</value>
+    <comment>A range that runs until today. {0}: the first day.</comment>
+  </data>
+  <data name="Review_AllStay_one" xml:space="preserve">
+    <value>All {0} stay</value>
+    <comment>Under a burst of photos in review, when every frame is kept. {0}: the number of frames.</comment>
+  </data>
+  <data name="Review_AllStay_other" xml:space="preserve">
+    <value>All {0} stay</value>
+    <comment>Under a burst of photos in review, when every frame is kept. {0}: the number of frames.</comment>
+  </data>
+  <data name="Review_AllGo_one" xml:space="preserve">
+    <value>All {0} go</value>
+    <comment>Under a burst in review, when every frame will be removed from the backup. {0}: the number of frames.</comment>
+  </data>
+  <data name="Review_AllGo_other" xml:space="preserve">
+    <value>All {0} go</value>
+    <comment>Under a burst in review, when every frame will be removed from the backup. {0}: the number of frames.</comment>
+  </data>
+  <data name="Review_Stays_one" xml:space="preserve">
+    <value>{0} stays</value>
+    <comment>How many photos are kept, in a burst's or a day's caption. {0}: the number.</comment>
+  </data>
+  <data name="Review_Stays_other" xml:space="preserve">
+    <value>{0} stay</value>
+    <comment>How many photos are kept, in a burst's or a day's caption. {0}: the number.</comment>
+  </data>
+  <data name="Review_Goes_one" xml:space="preserve">
+    <value>{0} goes</value>
+    <comment>How many frames of a burst will be removed from the backup. {0}: the number.</comment>
+  </data>
+  <data name="Review_Goes_other" xml:space="preserve">
+    <value>{0} go</value>
+    <comment>How many frames of a burst will be removed from the backup. {0}: the number.</comment>
+  </data>
+  <data name="Review_ToRemove_one" xml:space="preserve">
+    <value>{0} to remove</value>
+    <comment>How many of a day's photos will be removed from the backup, in the day's caption. {0}: the number.</comment>
+  </data>
+  <data name="Review_ToRemove_other" xml:space="preserve">
+    <value>{0} to remove</value>
+    <comment>How many of a day's photos will be removed from the backup, in the day's caption. {0}: the number.</comment>
+  </data>
+  <data name="Review_SomeShown" xml:space="preserve">
+    <value>{0} of {1} shown</value>
+    <comment>After a burst's caption, when only some frames are shown. {0}: frames shown, {1}: all frames.</comment>
+  </data>
+  <data name="Skipped_NoCaptureTime" xml:space="preserve">
+    <value>No capture time</value>
+    <comment>Why a photo in the backup couldn't be matched: it has no date and time it was taken. Shown in the list of skipped photos.</comment>
+  </data>
+  <data name="Skipped_NoRecordingStart" xml:space="preserve">
+    <value>No recording start time</value>
+    <comment>Why a video in the backup couldn't be matched: it has no date and time recording started.</comment>
+  </data>
+  <data name="Skipped_NotIphone" xml:space="preserve">
+    <value>Not taken with an iPhone</value>
+    <comment>Why a photo was skipped: only iPhone photos are matched by default.</comment>
+  </data>
+  <data name="Skipped_NotIphoneCamera" xml:space="preserve">
+    <value>Not taken with an iPhone ({0})</value>
+    <comment>Why a photo was skipped, with the camera that took it. {0}: the camera's make and model, e.g. Google Pixel 8.</comment>
+  </data>
+  <data name="Skipped_NoTimeZoneNearEdge" xml:space="preserve">
+    <value>No time zone, and it could be from just outside the range</value>
+    <comment>Why a photo was skipped: it has no time zone, so it may have been taken just before or after the dates being cleaned up.</comment>
+  </data>
+</root>

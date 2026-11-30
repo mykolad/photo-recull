@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Shell_Library" xml:space="preserve">
+    <value>[Ļîƀŕåŕý ~~~~~~~]</value>
+  </data>
+  <data name="Shell_History" xml:space="preserve">
+    <value>[Ĥîšţöŕý ~~~~~~~]</value>
+  </data>
+  <data name="Shell_Connected" xml:space="preserve">
+    <value>[Çöññéçţéđ ~~~~~~~~~]</value>
+  </data>
+  <data name="Shell_ManageTargets" xml:space="preserve">
+    <value>[Ṁåñåĝé ţåŕĝéţš ~~~~~~~~]</value>
+  </data>
+  <data name="CloseDuringRun_Title" xml:space="preserve">
+    <value>[Þĥöţöš åŕé šţîļļ ƀéîñĝ ɱöṽéđ öŕ đéļéţéđ ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="CloseDuringRun_Text" xml:space="preserve">
+    <value>[Çļöšîñĝ ñöŵ šţöþš þåŕţŵåý. Ŵĥåţ'š đöñé šö ƒåŕ îš ķéþţ îñ Ĥîšţöŕý, åñđ ţĥé ŕéšţ çåñ ƀé ƒîñîšĥéđ ļåţéŕ. Çļöšé åñýŵåý? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="CloseDuringRun_Close" xml:space="preserve">
+    <value>[Çļöšé åñýŵåý ~~~~~~~]</value>
+  </data>
+  <data name="CloseDuringRun_KeepGoing" xml:space="preserve">
+    <value>[Ķééþ ĝöîñĝ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Toast_RunInterrupted" xml:space="preserve">
+    <value>[Å šţåĝé öŕ đéļéţé ŵåš îñţéŕŕûþţéđ ļåšţ ţîɱé. Ĥîšţöŕý šĥöŵš ŵĥåţ ŵåš đöñé; öþéñ îţš çļéåñûþ ţö ƒîñîšĥ ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Purchase_Title" xml:space="preserve">
+    <value>[Ɓûý ÞĥöţöŔéçûļļ ţö ķééþ çļéåñîñĝ ûþ ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Purchase_Buy" xml:space="preserve">
+    <value>[Ɓûý ~~~]</value>
+  </data>
+  <data name="Purchase_BuyForPrice" xml:space="preserve">
+    <value>[Ɓûý ƒöŕ {0} ~~~~~~~~]</value>
+  </data>
+  <data name="Purchase_NotNow" xml:space="preserve">
+    <value>[Ñöţ ñöŵ ~~~~~~~]</value>
+  </data>
+  <data name="Purchase_Trial" xml:space="preserve">
+    <value>[Ţĥé ƒŕéé ţŕîåļ šţåĝéš åñđ đéļéţéš îñ öñé çļéåñûþ. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Purchase_TrialUsedOn" xml:space="preserve">
+    <value>[Ţĥé ƒŕéé ţŕîåļ šţåĝéš åñđ đéļéţéš îñ öñé çļéåñûþ, åñđ ýöû'ṽé ûšéđ îţ öñ {0}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Purchase_WhatBuyingDoes" xml:space="preserve">
+    <value>[Ɓûý ÞĥöţöŔéçûļļ öñçé ţö šţåĝé åñđ đéļéţé îñ ţĥîš çļéåñûþ åñđ éṽéŕý öñé åƒţéŕ. Îţ'š ýöûŕš öñ éṽéŕý ÞÇ ýöû šîĝñ îñ ţö ŵîţĥ ţĥé šåɱé Ṁîçŕöšöƒţ åççöûñţ. Þîçķîñĝ, šçåññîñĝ åñđ ŕéṽîéŵ šţåý ƒŕéé, åñđ ñöţĥîñĝ ɱöŕé îš ɱöṽéđ öŕ đéļéţéđ ûñļéšš ýöû ƀûý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Purchase_OpenSource" xml:space="preserve">
+    <value>[ÞĥöţöŔéçûļļ îš öþéñ šöûŕçé: ƀûýîñĝ îţ šûþþöŕţš îţš đéṽéļöþɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Toast_Purchased" xml:space="preserve">
+    <value>[Ţĥåñķ ýöû ƒöŕ ƀûýîñĝ ÞĥöţöŔéçûļļ. Éṽéŕý çļéåñûþ çåñ ñöŵ šţåĝé åñđ đéļéţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Toast_PurchaseFailed" xml:space="preserve">
+    <value>[Ţĥé þûŕçĥåšé đîđñ'ţ ĝö ţĥŕöûĝĥ. ~~~~~~~~~~~~]</value>
+  </data>
+</root>
