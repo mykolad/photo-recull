@@ -3,6 +3,7 @@
     x:Class="PhotoRecull.App.Views.LibraryPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:PhotoRecull.App.Localization"
     xmlns:views="using:PhotoRecull.App.Views"
     xmlns:vm="using:PhotoRecull.App.ViewModels"
     xmlns:controls="using:PhotoRecull.App.Controls">
@@ -78,9 +79,9 @@
                             Click="OnDiscardClick"
                             Visibility="{x:Bind CanBeDiscarded}"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            ToolTipService.ToolTip="Forget this cleanup. No files are moved or deleted."
+                            ToolTipService.ToolTip="{l:Loc Key=Library_DiscardTooltip}"
                             AutomationProperties.Name="{x:Bind views:XamlFunctions.DiscardLabel(RangeLabel)}">
-                            <TextBlock Text="Discard" FontSize="13" />
+                            <TextBlock Text="{l:Loc Key=Library_Discard}" FontSize="13" />
                         </HyperlinkButton>
                     </Grid>
                 </Grid>
@@ -100,7 +101,7 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock Text="Library" Style="{StaticResource PageTitleTextBlockStyle}" />
+            <TextBlock Text="{l:Loc Key=Library_Title}" Style="{StaticResource PageTitleTextBlockStyle}" />
             <Button
                 Grid.Column="1"
                 Content="{x:Bind ViewModel.ContinueText}"
@@ -109,7 +110,7 @@
             <Button Grid.Column="2" Style="{StaticResource AccentButtonStyle}" Command="{x:Bind ViewModel.NewCleanupCommand}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <FontIcon Glyph="&#xE710;" FontSize="14" />
-                    <TextBlock Text="New cleanup" />
+                    <TextBlock Text="{l:Loc Key=Library_NewCleanup}" />
                 </StackPanel>
             </Button>
         </Grid>
@@ -125,7 +126,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="Coverage" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
+                            <TextBlock Text="{l:Loc Key=Library_Coverage}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
                             <TextBlock
                                 Grid.Column="1"
                                 Text="{x:Bind ViewModel.NotCleanedNote}"
@@ -140,7 +141,7 @@
                                     Background="Transparent"
                                     BorderThickness="0"
                                     Command="{x:Bind ViewModel.ShowPreviousYearCommand}"
-                                    ToolTipService.ToolTip="Previous year">
+                                    ToolTipService.ToolTip="{l:Loc Key=Library_PreviousYear}">
                                     <FontIcon Glyph="&#xE76B;" FontSize="12" />
                                 </Button>
                                 <TextBlock
@@ -155,7 +156,7 @@
                                     Background="Transparent"
                                     BorderThickness="0"
                                     Command="{x:Bind ViewModel.ShowNextYearCommand}"
-                                    ToolTipService.ToolTip="Next year">
+                                    ToolTipService.ToolTip="{l:Loc Key=Library_NextYear}">
                                     <FontIcon Glyph="&#xE76C;" FontSize="12" />
                                 </Button>
                             </StackPanel>
@@ -166,30 +167,30 @@
                         <StackPanel Orientation="Horizontal" Spacing="16">
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <Rectangle Style="{StaticResource LegendSwatchStyle}" Fill="{ThemeResource CleanupDoneBrush}" />
-                                <TextBlock Text="Done" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                <TextBlock Text="{l:Loc Key=Status_Done}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <Rectangle Style="{StaticResource LegendSwatchStyle}" Fill="{ThemeResource CleanupStagedBrush}" />
-                                <TextBlock Text="Staged" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                <TextBlock Text="{l:Loc Key=Status_Staged}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <Rectangle Style="{StaticResource LegendSwatchStyle}" Fill="{ThemeResource CleanupReadyToActBrush}" />
-                                <TextBlock Text="Ready to act" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                <TextBlock Text="{l:Loc Key=Status_ReadyToAct}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <Rectangle Style="{StaticResource LegendSwatchStyle}" Fill="{ThemeResource CleanupPickedBrush}" />
-                                <TextBlock Text="Picked" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                <TextBlock Text="{l:Loc Key=Status_Picked}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <Rectangle
                                     Style="{StaticResource LegendSwatchStyle}"
                                     Fill="{ThemeResource SubtleFillColorSecondaryBrush}"
                                     Stroke="{ThemeResource NotCleanedHatchBrush}" />
-                                <TextBlock Text="Not cleaned" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                <TextBlock Text="{l:Loc Key=Status_NotCleaned}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="6">
                                 <Rectangle Width="2" Height="12" Fill="{ThemeResource TodayLineBrush}" VerticalAlignment="Center" />
-                                <TextBlock Text="Today" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                <TextBlock Text="{l:Loc Key=Status_Today}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
                             </StackPanel>
                         </StackPanel>
                     </StackPanel>
@@ -200,9 +201,9 @@
                     Padding="24,20"
                     Visibility="{x:Bind ViewModel.HasNoCleanups}">
                     <StackPanel Spacing="4">
-                        <TextBlock Text="No cleanups yet" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <TextBlock Text="{l:Loc Key=Library_Empty}" Style="{StaticResource SubtitleTextBlockStyle}" />
                         <TextBlock
-                            Text="Start a cleanup: pick the photos you kept in Google Photos, and PhotoRecull finds the ones you deleted in your other copies."
+                            Text="{l:Loc Key=Library_EmptyExplained}"
                             TextWrapping="Wrap"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                     </StackPanel>

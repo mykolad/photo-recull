@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.App.Views;
 using PhotoRecull.Core.Library;
@@ -35,9 +36,9 @@ public sealed partial class LibraryViewModel : ObservableObject
 
         var gaps = NotCleanedGaps = LibraryTimeline.FindNotCleanedGaps(cleanups, _today);
         NotCleanedNote = gaps.Count == 0
-            ? (cleanups.Count == 0 ? "No cleanups yet" : "Everything is cleaned up")
-            : "Not cleaned up yet: " + string.Join(", ", gaps.Select(g =>
-                g.To == _today ? DateRangeLabel.FormatUntilToday(g.From) : DateRangeLabel.Format(g.From, g.To)));
+            ? (cleanups.Count == 0 ? AppText.Strings.Get("Library_Empty") : AppText.Strings.Get("Library_AllCleaned"))
+            : AppText.Strings.Format("Library_NotCleanedYet", string.Join(", ", gaps.Select(g =>
+                g.To == _today ? DateRangeLabel.FormatUntilToday(g.From) : DateRangeLabel.Format(g.From, g.To))));
 
         _earliestCoverageYear = cleanups.Count == 0 ? _today.Year : cleanups.Min(c => c.From.Year);
         CoverageYear = _today.Year;
@@ -68,8 +69,8 @@ public sealed partial class LibraryViewModel : ObservableObject
         return (isOutdated, settled switch
         {
             [] => null,
-            [var cleanup] => $"{DateRangeLabel.Format(cleanup.From, cleanup.To)} is now Done: no staged photos are left.",
-            _ => $"{settled.Count} cleanups are now Done: no staged photos are left.",
+            [var cleanup] => AppText.Strings.Format("Toast_CleanupNowDone", DateRangeLabel.Format(cleanup.From, cleanup.To)),
+            _ => AppText.Strings.Plural("Toast_CleanupsNowDone", settled.Count),
         });
     }
 
@@ -91,7 +92,7 @@ public sealed partial class LibraryViewModel : ObservableObject
 
     public bool IsContinueVisible => ContinueCleanup is not null;
 
-    public string ContinueText => ContinueCleanup is { } c ? $"Continue {DateRangeLabel.Format(c.From, c.To)}" : "";
+    public string ContinueText => ContinueCleanup is { } c ? AppText.Strings.Format("Library_ContinueRange", DateRangeLabel.Format(c.From, c.To)) : "";
 
     [RelayCommand(CanExecute = nameof(CanShowPreviousYear))]
     private void ShowPreviousYear() => CoverageYear--;
@@ -128,9 +129,9 @@ public sealed partial class LibraryViewModel : ObservableObject
         bool discarded = AppServices.Database.DiscardCleanup(cleanup.Id);
         ShellPage.Current?.ShowLibrary();
         if (discarded)
-            ShellPage.Current?.ShowToast($"Discarded {label}. No files were moved or deleted.");
+            ShellPage.Current?.ShowToast(AppText.Strings.Format("Toast_Discarded", label));
         else
-            ShellPage.Current?.ShowToast($"{label} can't be discarded: it has moved or deleted files.", Microsoft.UI.Xaml.Controls.InfoBarSeverity.Warning);
+            ShellPage.Current?.ShowToast(AppText.Strings.Format("Toast_CantDiscard", label), Microsoft.UI.Xaml.Controls.InfoBarSeverity.Warning);
     }
 
     private void StartCleanupFor(LibraryEntry gap) => _ = NewCleanupAsync();

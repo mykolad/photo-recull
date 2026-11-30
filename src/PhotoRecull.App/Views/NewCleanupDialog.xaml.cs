@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml.Controls;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.Core.Library;
 using PhotoRecull.Core.Settings;
@@ -33,7 +34,7 @@ public sealed partial class NewCleanupDialog : ContentDialog, INotifyPropertyCha
             .ToList();
         var lastCleanupEnd = CleanupNeighbors.For(AppServices.Database.LoadCleanups(), null).PreviousCleanupEnd;
         PickerStartHint = lastCleanupEnd is { } end
-            ? $"Your last cleanup ends on {end:d MMM yyyy}. In the picker, start from {end.AddDays(1):d MMM yyyy}."
+            ? AppText.Strings.Format("NewCleanup_StartAfterLast", DateRangeLabel.FormatDay(end), DateRangeLabel.FormatDay(end.AddDays(1)))
             : null;
         InitializeComponent();
     }

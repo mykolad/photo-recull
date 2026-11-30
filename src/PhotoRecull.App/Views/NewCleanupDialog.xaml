@@ -3,35 +3,36 @@
     x:Class="PhotoRecull.App.Views.NewCleanupDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:PhotoRecull.App.Localization"
     xmlns:views="using:PhotoRecull.App.Views"
     Style="{StaticResource DefaultContentDialogStyle}"
-    Title="New cleanup"
-    PrimaryButtonText="Start"
-    CloseButtonText="Cancel"
+    Title="{l:Loc Key=Library_NewCleanup}"
+    PrimaryButtonText="{l:Loc Key=NewCleanup_Start}"
+    CloseButtonText="{l:Loc Key=Common_Cancel}"
     DefaultButton="Primary"
     IsPrimaryButtonEnabled="{x:Bind HasSelectedTarget, Mode=OneWay}">
 
     <StackPanel Width="472" Spacing="16">
         <TextBlock
-            Text="Next, you show PhotoRecull the photos you kept in Google Photos. It suggests a date range from them, and you can adjust it before scanning."
+            Text="{l:Loc Key=NewCleanup_Explained}"
             TextWrapping="Wrap" />
         <StackPanel Spacing="4">
-            <TextBlock Text="The photos you kept" Style="{StaticResource BodyStrongTextBlockStyle}" />
+            <TextBlock Text="{l:Loc Key=NewCleanup_KeptPhotos}" Style="{StaticResource BodyStrongTextBlockStyle}" />
             <RadioButtons SelectedIndex="{x:Bind SourceIndex, Mode=TwoWay}">
                 <RadioButton>
                     <StackPanel>
-                        <TextBlock Text="Select them in Google Photos" />
+                        <TextBlock Text="{l:Loc Key=NewCleanup_FromPicker}" />
                         <TextBlock
-                            Text="In Google's Photos Picker, in your browser. Best for a month at a time."
+                            Text="{l:Loc Key=NewCleanup_FromPickerExplained}"
                             Style="{StaticResource SecondaryCaptionTextBlockStyle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
                 </RadioButton>
                 <RadioButton>
                     <StackPanel>
-                        <TextBlock Text="Use a Google Takeout export" />
+                        <TextBlock Text="{l:Loc Key=NewCleanup_FromTakeout}" />
                         <TextBlock
-                            Text="Your whole library at once, nothing to select. Best for cleaning up years."
+                            Text="{l:Loc Key=NewCleanup_FromTakeoutExplained}"
                             Style="{StaticResource SecondaryCaptionTextBlockStyle}"
                             TextWrapping="Wrap" />
                     </StackPanel>
@@ -39,7 +40,7 @@
             </RadioButtons>
         </StackPanel>
         <StackPanel Spacing="4">
-            <TextBlock Text="Repeat the cull on" Style="{StaticResource BodyStrongTextBlockStyle}" />
+            <TextBlock Text="{l:Loc Key=NewCleanup_Targets}" Style="{StaticResource BodyStrongTextBlockStyle}" />
             <ItemsRepeater ItemsSource="{x:Bind TargetChoices}">
                 <ItemsRepeater.ItemTemplate>
                     <DataTemplate x:DataType="views:TargetChoice">

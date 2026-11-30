@@ -3,10 +3,11 @@
     x:Class="PhotoRecull.App.Views.TargetFolderEditor"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="using:PhotoRecull.App.Localization"
     xmlns:views="using:PhotoRecull.App.Views">
 
     <StackPanel Spacing="6">
-        <TextBlock Text="Folder" />
+        <TextBlock Text="{l:Loc Key=Target_Folder}" />
         <Grid ColumnSpacing="8">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
@@ -15,8 +16,8 @@
             <TextBox
                 Text="{x:Bind Folder.FolderPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                 PlaceholderText="{x:Bind Folder.PlaceholderText, Mode=OneWay}"
-                AutomationProperties.Name="Folder" />
-            <Button Grid.Column="1" Content="Browse…" Command="{x:Bind Folder.BrowseFolderCommand, Mode=OneWay}" />
+                AutomationProperties.Name="{l:Loc Key=Target_Folder}" />
+            <Button Grid.Column="1" Content="{l:Loc Key=Common_Browse}" Command="{x:Bind Folder.BrowseFolderCommand, Mode=OneWay}" />
         </Grid>
         <TextBlock
             Text="{x:Bind Folder.FolderHint, Mode=OneWay}"
@@ -27,23 +28,23 @@
             Style="{StaticResource CaptionTextBlockStyle}"
             TextWrapping="Wrap"
             Foreground="{x:Bind views:XamlFunctions.ValidationResultBrush(Folder.IsFolderValid, Folder.IsCheckingFolder), Mode=OneWay}" />
-        <TextBlock Text="Name" Margin="0,8,0,0" />
+        <TextBlock Text="{l:Loc Key=Target_Name}" Margin="0,8,0,0" />
         <TextBox
             Text="{x:Bind Folder.Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-            PlaceholderText="OneDrive, NAS, Dropbox…"
-            AutomationProperties.Name="Name" />
+            PlaceholderText="{l:Loc Key=Target_NamePlaceholder}"
+            AutomationProperties.Name="{l:Loc Key=Target_Name}" />
         <TextBlock
-            Text="What PhotoRecull calls this folder. Suggested from the folder until you type one."
+            Text="{l:Loc Key=Target_NameExplained}"
             Style="{StaticResource SecondaryCaptionTextBlockStyle}"
             TextWrapping="Wrap" />
         <ToggleSwitch
             Margin="0,8,0,0"
-            Header="Only iPhone photos (recommended)"
-            OnContent="On"
-            OffContent="Off"
+            Header="{l:Loc Key=Target_OnlyIphone}"
+            OnContent="{l:Loc Key=Common_On}"
+            OffContent="{l:Loc Key=Common_Off}"
             IsOn="{x:Bind Folder.OnlyIphonePhotos, Mode=TwoWay}" />
         <TextBlock
-            Text="iPhones save the time zone with each photo, so they match Google Photos exactly. Turn this off to clean up photos from other phones and cameras too: a photo without a time zone is only removed when no photo you kept could be it."
+            Text="{l:Loc Key=Target_OnlyIphoneExplained}"
             Style="{StaticResource SecondaryCaptionTextBlockStyle}"
             TextWrapping="Wrap" />
     </StackPanel>
