@@ -91,7 +91,7 @@
     <value>Einrichtungsanleitung</value>
   </data>
   <data name="Common_SignInBrowser" xml:space="preserve">
-    <value>Browser für die Anmeldung</value>
+    <value>Anmeldebrowser</value>
   </data>
   <data name="Common_SignInBrowserHint" xml:space="preserve">
     <value>Wo die Google-Anmeldung und die Fotoauswahl geöffnet werden.</value>
@@ -589,7 +589,7 @@
     <value>Fehler</value>
   </data>
   <data name="Result_RetryFailed" xml:space="preserve">
-    <value>Fehlgeschlagene wiederholen</value>
+    <value>Erneut versuchen</value>
   </data>
   <data name="Result_BackToLibrary" xml:space="preserve">
     <value>Zurück zur Bibliothek</value>

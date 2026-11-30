@@ -355,10 +355,10 @@
     <value>Вибір, сканування й перегляд безкоштовні. Відкладення й видалення безкоштовні в одному очищенні: у першому, де ви відкладете чи видалите.</value>
   </data>
   <data name="SignIn_SystemDefaultNamed" xml:space="preserve">
-    <value>Системний за замовчуванням ({0})</value>
+    <value>За замовчуванням ({0})</value>
   </data>
   <data name="SignIn_SystemDefault" xml:space="preserve">
-    <value>Системний за замовчуванням</value>
+    <value>За замовчуванням</value>
   </data>
   <data name="SignIn_CustomPath" xml:space="preserve">
     <value>Власний шлях…</value>
