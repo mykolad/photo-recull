@@ -31,6 +31,15 @@ The planned order is in [issue #68](https://github.com/mykolad/photo-recull/issu
 
 - **Every English string has a comment:** where it appears, what it does, and what each `{0}` is. A test fails without one.
 - **Placeholders stay as they are:** `{0}` and `{0:N0}`. A translation can move them, but must keep the same ones. A test checks this.
+- **Counts: a label where it reads well, plural forms where a sentence reads better.**
+  - **Label and number** for counts in stats, lists, tables and summaries: "Files staged: 12", "Space freed: 1.2 GB". There's one string per language, with no plural forms, and it's shorter.
+  - **Plural forms** for sentences, which are mostly where people decide what to do:
+    - dialog titles: "Delete 5 photos?";
+    - buttons: "Stage 12 files";
+    - review captions: "1 stays · 4 go";
+    - notifications: "3 photos couldn't be moved".
+
+  Each plural string costs every translation one string per form its language has: one in Japanese, four in Ukrainian and Polish, six in Arabic. So a count that reads as well with a label gets one.
 - **Plurals have one string per plural form:** `Key_one`, `Key_few`, `Key_many`, `Key_other`, with the count as `{0}`.
   - English needs `_one` and `_other`.
   - Ukrainian and Polish need `_one`, `_few`, `_many` and `_other`.
