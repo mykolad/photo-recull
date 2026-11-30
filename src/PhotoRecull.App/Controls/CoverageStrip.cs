@@ -8,6 +8,7 @@ using PhotoRecull.App.Localization;
 using PhotoRecull.App.ViewModels;
 using PhotoRecull.App.Views;
 using PhotoRecull.Core.Library;
+using PhotoRecull.Core.Localization;
 
 namespace PhotoRecull.App.Controls;
 
@@ -106,7 +107,7 @@ public sealed class CoverageStrip : UserControl
 
             var label = new TextBlock
             {
-                Text = new DateTime(_year, month, 1).ToString("MMM", CultureInfo.CurrentUICulture),
+                Text = new DateTime(_year, month, 1).ToString("MMM", DisplayLanguage.Culture),
                 FontSize = 11,
                 Foreground = secondaryText,
             };

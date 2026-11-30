@@ -1,6 +1,5 @@
 using System.Collections.ObjectModel;
 using System.Diagnostics;
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PhotoRecull.App.Localization;
@@ -8,6 +7,7 @@ using PhotoRecull.App.Services;
 using PhotoRecull.App.Views;
 using PhotoRecull.Core;
 using PhotoRecull.Core.Library;
+using PhotoRecull.Core.Localization;
 
 namespace PhotoRecull.App.ViewModels;
 
@@ -71,7 +71,7 @@ public sealed partial class HistoryRunViewModel(CleanupRun run, string? cleanupR
         : AppText.Strings.Get("History_StillStaged");
 
     // Day and month names in the app's language.
-    public string WhenText => Run.RanAt.ToLocalTime().ToString(AppText.Strings.Get("Pattern_HistoryWhen"), CultureInfo.CurrentUICulture);
+    public string WhenText => Run.RanAt.ToLocalTime().ToString(AppText.Strings.Get("Pattern_HistoryWhen"), DisplayLanguage.Culture);
 
     public string Title => Run.Action switch
     {
