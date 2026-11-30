@@ -131,8 +131,8 @@ public partial class LocalizationFilesTests
                     problems.Add($"{key}: {problem}");
                 else if (!Placeholders(value).SequenceEqual(Placeholders(english[englishKey].Value)))
                     problems.Add($"{key} has placeholders {string.Join(",", Placeholders(value))}, English {string.Join(",", Placeholders(english[englishKey].Value))}");
-                if (key.StartsWith("Pattern_", StringComparison.Ordinal) && !IsDatePattern(value, culture))
-                    problems.Add($"{key} isn't a date pattern");
+                if (key.StartsWith("Pattern_", StringComparison.Ordinal) && DatePatternProblem(value, english[key].Value, culture) is { } dateProblem)
+                    problems.Add($"{key}: {dateProblem}");
             }
             foreach (var key in english.Keys.Where(k => SplitPlural(k).Suffix is null))
                 if (!translated.ContainsKey(key))
@@ -186,18 +186,45 @@ public partial class LocalizationFilesTests
     public void FormatProblem_AcceptsAValidFormat(string value) =>
         Assert.Null(FormatProblem("Purchase_BuyForPrice", value));
 
-    private static bool IsDatePattern(string pattern, CultureInfo culture)
+    // A translated date pattern may reorder and punctuate, but must still show what
+    // English's shows: the day, the month (by name or number) and, if English has it, the year.
+    internal static string? DatePatternProblem(string pattern, string englishPattern, CultureInfo culture)
     {
+        var date = new DateTime(2026, 7, 9); // No 9 in the month or the year, so a 9 is the day.
+        string text;
         try
         {
-            var text = new DateTime(2026, 7, 6).ToString(pattern, culture);
-            return text.Contains('6', StringComparison.Ordinal) && text != pattern;
+            text = date.ToString(pattern, culture);
         }
         catch (FormatException)
         {
-            return false;
+            return "not a date pattern";
         }
+        var english = date.ToString(englishPattern, CultureInfo.InvariantCulture);
+        var months = new[]
+        {
+            culture.DateTimeFormat.GetAbbreviatedMonthName(7), culture.DateTimeFormat.GetMonthName(7),
+            culture.DateTimeFormat.AbbreviatedMonthGenitiveNames[6], culture.DateTimeFormat.MonthGenitiveNames[6], "07", "7",
+        }.Where(m => m.Length > 0);
+        if (english.Contains('9', StringComparison.Ordinal) && !text.Contains('9', StringComparison.Ordinal))
+            return "the day is missing";
+        if (english.Contains("Jul", StringComparison.Ordinal) && !months.Any(m => text.Contains(m, StringComparison.OrdinalIgnoreCase)))
+            return "the month is missing";
+        if (english.Contains("2026", StringComparison.Ordinal) && !text.Contains("2026", StringComparison.Ordinal))
+            return "the year is missing";
+        return null;
     }
+
+    [Theory]
+    [InlineData("d. MMM yyyy", "d MMM yyyy", "de", null)]
+    [InlineData("yyyy年M月d日", "d MMM yyyy", "ja", null)]
+    [InlineData("d MMMM yyyy", "d MMM yyyy", "uk", null)]
+    [InlineData("MMM yyyy", "d MMM yyyy", "de", "the day is missing")]
+    [InlineData("d yyyy", "d MMM yyyy", "de", "the month is missing")]
+    [InlineData("d. MMM", "d MMM yyyy", "de", "the year is missing")]
+    [InlineData("d. MMM", "d MMM", "de", null)]
+    public void DatePatternProblem_ChecksTheDaysMonthAndYear(string pattern, string english, string language, string? expected) =>
+        Assert.Equal(expected, DatePatternProblem(pattern, english, CultureInfo.GetCultureInfo(language)));
 
     [Theory]
     [MemberData(nameof(EnglishFiles))]
