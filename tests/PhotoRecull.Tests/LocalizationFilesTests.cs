@@ -53,8 +53,37 @@ public partial class LocalizationFilesTests
         return (key, null);
     }
 
-    private static string[] Placeholders(string value) =>
-        PlaceholderPattern().Matches(value).Select(m => m.Groups[1].Value).Distinct().Order(StringComparer.Ordinal).ToArray();
+    // The format items, whole ("0", "0:N0", "1,-5"), skipping escaped braces: a translation
+    // must keep each one as English has it. "{{0}}" would show a literal {0}; "{0:C}" the
+    // count as money. The string is a valid format by now (FormatProblem).
+    internal static string[] Placeholders(string value)
+    {
+        var items = new List<string>();
+        for (int i = 0; i < value.Length; i++)
+        {
+            if (value[i] is '{' or '}' && i + 1 < value.Length && value[i + 1] == value[i])
+            {
+                i++;
+                continue;
+            }
+            if (value[i] != '{')
+                continue;
+            int end = value.IndexOf('}', i);
+            if (end < 0)
+                break;
+            items.Add(value[(i + 1)..end]);
+            i = end;
+        }
+        return items.Distinct().Order(StringComparer.Ordinal).ToArray();
+    }
+
+    [Theory]
+    [InlineData("{0} stays", "0")]
+    [InlineData("{{0}} stays", "")]
+    [InlineData("{0:C} stays", "0:C")]
+    [InlineData("{1} of {0:N0}, {{x}}", "0:N0|1")]
+    public void Placeholders_AreWholeAndUnescaped(string value, string expected) =>
+        Assert.Equal(expected.Length == 0 ? [] : expected.Split('|'), Placeholders(value));
 
     [Theory]
     [MemberData(nameof(EnglishFiles))]
@@ -298,9 +327,6 @@ public partial class LocalizationFilesTests
         Assert.Equal("1.5 KB", Core.FileSizeText.Format(1536, korean));
         Assert.Equal("1 stays", Core.Library.ReviewTimeline.DayCaption(1, 0, korean));
     }
-
-    [GeneratedRegex(@"\{(\d+)(?:,-?\d+)?(?::[^}]*)?\}")]
-    private static partial Regex PlaceholderPattern();
 
     [GeneratedRegex(@"\b(?:Strings|text)\.(Get|Format|FormatIn|Plural|PluralIn)\(")]
     private static partial Regex LookupCall();

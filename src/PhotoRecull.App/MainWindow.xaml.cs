@@ -17,8 +17,9 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        // The content only: the title bar stays where Windows draws the window's buttons.
         if (AppLanguage.IsRightToLeft)
-            RootGrid.FlowDirection = FlowDirection.RightToLeft;
+            RootFrame.FlowDirection = FlowDirection.RightToLeft;
 
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
