@@ -340,9 +340,19 @@ public partial class LocalizationFilesTests
     [Fact]
     public void PluralsOfAnUntranslatedLanguage_FollowEnglish()
     {
-        // No Japanese or Ukrainian strings yet: the text is English, and so are its forms.
+        // No Japanese or French strings yet: the text is English, and so are its forms
+        // (French would put 0 with 1).
         Assert.Equal("1 stays", Core.Library.ReviewTimeline.DayCaption(1, 0, CultureInfo.GetCultureInfo("ja")));
-        Assert.Equal("21 stay", Core.Library.ReviewTimeline.DayCaption(21, 0, CultureInfo.GetCultureInfo("uk")));
+        Assert.Equal("0 stay", Core.Library.ReviewTimeline.DayCaption(0, 0, CultureInfo.GetCultureInfo("fr")));
+    }
+
+    [Fact]
+    public void Ukrainian_TakesItsThreeForms()
+    {
+        var uk = CultureInfo.GetCultureInfo("uk");
+        Assert.Equal("21 залишається", Core.Library.ReviewTimeline.DayCaption(21, 0, uk));
+        Assert.Equal("22 залишаються", Core.Library.ReviewTimeline.DayCaption(22, 0, uk));
+        Assert.Equal("25 залишаються", Core.Library.ReviewTimeline.DayCaption(25, 0, uk));
     }
 
     [Fact]

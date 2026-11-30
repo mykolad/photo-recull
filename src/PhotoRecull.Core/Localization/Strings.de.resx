@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Size_Bytes" xml:space="preserve">
+    <value>{0} B</value>
+  </data>
+  <data name="Size_Kilobytes" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="Size_Megabytes" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="Size_Gigabytes" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="Size_Terabytes" xml:space="preserve">
+    <value>{0} TB</value>
+  </data>
+  <data name="Pattern_DayMonthYear" xml:space="preserve">
+    <value>d. MMM yyyy</value>
+  </data>
+  <data name="Pattern_DayMonth" xml:space="preserve">
+    <value>d. MMM</value>
+  </data>
+  <data name="Date_Range" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Date_RangeUntilToday" xml:space="preserve">
+    <value>{0} – heute</value>
+  </data>
+  <data name="Review_AllStay_one" xml:space="preserve">
+    <value>{0} bleibt</value>
+  </data>
+  <data name="Review_AllStay_other" xml:space="preserve">
+    <value>Alle {0} bleiben</value>
+  </data>
+  <data name="Review_AllGo_one" xml:space="preserve">
+    <value>{0} entfällt</value>
+  </data>
+  <data name="Review_AllGo_other" xml:space="preserve">
+    <value>Alle {0} entfallen</value>
+  </data>
+  <data name="Review_Stays_one" xml:space="preserve">
+    <value>{0} bleibt</value>
+  </data>
+  <data name="Review_Stays_other" xml:space="preserve">
+    <value>{0} bleiben</value>
+  </data>
+  <data name="Review_Goes_one" xml:space="preserve">
+    <value>{0} entfällt</value>
+  </data>
+  <data name="Review_Goes_other" xml:space="preserve">
+    <value>{0} entfallen</value>
+  </data>
+  <data name="Review_ToRemove_one" xml:space="preserve">
+    <value>{0} zu entfernen</value>
+  </data>
+  <data name="Review_ToRemove_other" xml:space="preserve">
+    <value>{0} zu entfernen</value>
+  </data>
+  <data name="Review_SomeShown" xml:space="preserve">
+    <value>{0} von {1} angezeigt</value>
+  </data>
+  <data name="Skipped_NoCaptureTime" xml:space="preserve">
+    <value>Keine Aufnahmezeit</value>
+  </data>
+  <data name="Skipped_NoRecordingStart" xml:space="preserve">
+    <value>Keine Startzeit der Aufnahme</value>
+  </data>
+  <data name="Skipped_NotIphone" xml:space="preserve">
+    <value>Nicht mit einem iPhone aufgenommen</value>
+  </data>
+  <data name="Skipped_NotIphoneCamera" xml:space="preserve">
+    <value>Nicht mit einem iPhone aufgenommen ({0})</value>
+  </data>
+  <data name="Skipped_NoTimeZoneNearEdge" xml:space="preserve">
+    <value>Keine Zeitzone, und es könnte knapp außerhalb des Zeitraums aufgenommen sein</value>
+  </data>
+  <data name="Fail_StageFolderInsideTarget" xml:space="preserve">
+    <value>Der Auslagerungsordner liegt im Ordner des Ziels, daher würde der nächste Scan diese Fotos wiederfinden</value>
+  </data>
+  <data name="Fail_Missing" xml:space="preserve">
+    <value>Fehlt: seit dem Scan verschoben oder gelöscht</value>
+  </data>
+  <data name="Fail_AccessDenied" xml:space="preserve">
+    <value>Zugriff verweigert</value>
+  </data>
+  <data name="Fail_Locked" xml:space="preserve">
+    <value>Gesperrt: eine andere App oder die OneDrive-Synchronisierung verwendet die Datei</value>
+  </data>
+  <data name="Fail_NameTakenInStageFolder" xml:space="preserve">
+    <value>Im Auslagerungsordner gibt es bereits eine Datei mit diesem Namen</value>
+  </data>
+  <data name="Fail_NameTakenInPlace" xml:space="preserve">
+    <value>An ihrem ursprünglichen Ort gibt es bereits eine Datei mit diesem Namen</value>
+  </data>
+  <data name="Fail_LivePhotoVideoUnreachable" xml:space="preserve">
+    <value>Das Video des Live Photos ist nicht erreichbar: {0}</value>
+  </data>
+  <data name="Fail_NoRecycleBin" xml:space="preserve">
+    <value>Nicht gelöscht: Dieses Laufwerk hat keinen Papierkorb</value>
+  </data>
+  <data name="Fail_RecycleBinRefused" xml:space="preserve">
+    <value>Nicht gelöscht: Die Datei konnte nicht in den Papierkorb verschoben werden</value>
+  </data>
+  <data name="Fail_RecycleBinError" xml:space="preserve">
+    <value>Verschieben in den Papierkorb fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Takeout_NotAnExport" xml:space="preserve">
+    <value>Kein Google Takeout-Ordner und keine .zip-Datei: {0}. Entpacken Sie einen .tgz-Export zuerst, oder wählen Sie beim Erstellen .zip.</value>
+  </data>
+  <data name="Takeout_InvalidJson" xml:space="preserve">
+    <value>{0} kann nicht gelesen werden: Das ist kein gültiges JSON. Exportieren Sie erneut, oder entfernen Sie die Datei, wenn sie nicht zu Google Fotos gehört.</value>
+  </data>
+  <data name="Takeout_UnreadableCaptureTime" xml:space="preserve">
+    <value>Die Aufnahmezeit in {0} kann nicht gelesen werden.</value>
+  </data>
+  <data name="Scan_FolderNotFound" xml:space="preserve">
+    <value>Ordner nicht gefunden: {0}</value>
+  </data>
+  <data name="Suggest_WholeMonths" xml:space="preserve">
+    <value>Ganze Monate</value>
+  </data>
+  <data name="Suggest_PickedPhotosOnly" xml:space="preserve">
+    <value>Nur ausgewählte Fotos</value>
+  </data>
+  <data name="Suggest_FromLastCleanup" xml:space="preserve">
+    <value>Ab der letzten Bereinigung</value>
+  </data>
+</root>

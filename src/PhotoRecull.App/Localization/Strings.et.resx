@@ -1,0 +1,1197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Shell_Library" xml:space="preserve">
+    <value>Kogu</value>
+  </data>
+  <data name="Shell_History" xml:space="preserve">
+    <value>Ajalugu</value>
+  </data>
+  <data name="Shell_Connected" xml:space="preserve">
+    <value>Ühendatud</value>
+  </data>
+  <data name="Shell_ManageTargets" xml:space="preserve">
+    <value>Halda sihtkohti</value>
+  </data>
+  <data name="CloseDuringRun_Title" xml:space="preserve">
+    <value>Fotosid alles teisaldatakse või kustutatakse</value>
+  </data>
+  <data name="CloseDuringRun_Text" xml:space="preserve">
+    <value>Kui praegu sulgete, katkeb toiming poole pealt. Juba tehtu jääb ajalukku ja ülejäänu saab hiljem lõpetada. Kas sulgeda ikkagi?</value>
+  </data>
+  <data name="CloseDuringRun_Close" xml:space="preserve">
+    <value>Sulge ikkagi</value>
+  </data>
+  <data name="CloseDuringRun_KeepGoing" xml:space="preserve">
+    <value>Jätka</value>
+  </data>
+  <data name="Toast_RunInterrupted" xml:space="preserve">
+    <value>Eelmisel korral katkes kõrvalepanek või kustutamine. Ajalugu näitab, mis tehti; ülejäänu lõpetamiseks avage see puhastus.</value>
+  </data>
+  <data name="Purchase_Title" xml:space="preserve">
+    <value>Ostke PhotoRecull, et puhastamist jätkata</value>
+  </data>
+  <data name="Purchase_Buy" xml:space="preserve">
+    <value>Osta</value>
+  </data>
+  <data name="Purchase_BuyForPrice" xml:space="preserve">
+    <value>Osta hinnaga {0}</value>
+  </data>
+  <data name="Purchase_NotNow" xml:space="preserve">
+    <value>Mitte praegu</value>
+  </data>
+  <data name="Purchase_Trial" xml:space="preserve">
+    <value>Tasuta prooviversioon paneb kõrvale ja kustutab ühes puhastuses.</value>
+  </data>
+  <data name="Purchase_TrialUsedOn" xml:space="preserve">
+    <value>Tasuta prooviversioon paneb kõrvale ja kustutab ühes puhastuses ning olete selle kasutanud perioodil {0}.</value>
+  </data>
+  <data name="Purchase_WhatBuyingDoes" xml:space="preserve">
+    <value>Ostke PhotoRecull üks kord, et panna kõrvale ja kustutada selles ning igas järgmises puhastuses. See on teie oma igas arvutis, kuhu logite sisse sama Microsofti kontoga. Valimine, skannimine ja ülevaatus jäävad tasuta ning ostmata ei teisaldata ega kustutata midagi rohkem.</value>
+  </data>
+  <data name="Purchase_OpenSource" xml:space="preserve">
+    <value>PhotoRecull on avatud lähtekoodiga: ostes toetate selle arendamist.</value>
+  </data>
+  <data name="Toast_Purchased" xml:space="preserve">
+    <value>Aitäh, et ostsite PhotoRecull'i. Iga puhastus saab nüüd kõrvale panna ja kustutada.</value>
+  </data>
+  <data name="Toast_PurchaseFailed" xml:space="preserve">
+    <value>Ost ei õnnestunud.</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>PhotoRecull'i häälestamine</value>
+  </data>
+  <data name="App_Tagline" xml:space="preserve">
+    <value>Korrake Google Photoses tehtud sorteerimist oma teistel koopiatel.</value>
+  </data>
+  <data name="Setup_GooglePhotosExplained" xml:space="preserve">
+    <value>PhotoRecull ainult loeb Google'ist. Alles jäetud fotod valite Google'i fotovalijas.</value>
+  </data>
+  <data name="Setup_CredentialsFile" xml:space="preserve">
+    <value>OAuthi mandaadifail (arendaja järk)</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Sirvi…</value>
+  </data>
+  <data name="Setup_CredentialsFileHint" xml:space="preserve">
+    <value>credentials.json teie Google Cloudi projektist.</value>
+  </data>
+  <data name="Setup_SetupGuide" xml:space="preserve">
+    <value>Häälestusjuhend</value>
+  </data>
+  <data name="Common_SignInBrowser" xml:space="preserve">
+    <value>Sisselogimise brauser</value>
+  </data>
+  <data name="Common_SignInBrowserHint" xml:space="preserve">
+    <value>Kus avanevad Google'i sisselogimine ja fotovalija.</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Loobu</value>
+  </data>
+  <data name="Setup_FirstTarget" xml:space="preserve">
+    <value>Esimene sihtkoht</value>
+  </data>
+  <data name="Setup_FirstTargetExplained" xml:space="preserve">
+    <value>Kuhu veel teie iPhone'i fotode varukoopiad lähevad: OneDrive, NAS (nt Synology) või mis tahes kaust. Rohkem saate lisada sätetes.</value>
+  </data>
+  <data name="Setup_Finish" xml:space="preserve">
+    <value>Lõpeta häälestus</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Sätted</value>
+  </data>
+  <data name="Settings_Source" xml:space="preserve">
+    <value>Allikas</value>
+  </data>
+  <data name="Settings_SourceExplained" xml:space="preserve">
+    <value>Kus valite alles jäetud fotod.</value>
+  </data>
+  <data name="Settings_SignOut" xml:space="preserve">
+    <value>Logi välja</value>
+  </data>
+  <data name="Settings_SignIn" xml:space="preserve">
+    <value>Logi sisse</value>
+  </data>
+  <data name="Settings_Targets" xml:space="preserve">
+    <value>Sihtkohad</value>
+  </data>
+  <data name="Settings_TargetsExplained" xml:space="preserve">
+    <value>Kaustad, kuhu teie iPhone'i fotode varukoopiad lähevad, ükskõik mis rakendus need sinna paneb: OneDrive'i kaamerarull, NAS või mis tahes kaust, mida failihaldur avada saab. Uus puhastus saab neid kõiki skannida.</value>
+  </data>
+  <data name="Settings_RemoveTarget" xml:space="preserve">
+    <value>Eemalda</value>
+  </data>
+  <data name="Settings_AddFolder" xml:space="preserve">
+    <value>Lisa kaust</value>
+  </data>
+  <data name="Settings_StoreCopy" xml:space="preserve">
+    <value>Teie Microsoft Store'ist saadud koopia.</value>
+  </data>
+  <data name="Target_Folder" xml:space="preserve">
+    <value>Kaust</value>
+  </data>
+  <data name="Target_Name" xml:space="preserve">
+    <value>Nimi</value>
+  </data>
+  <data name="Target_NamePlaceholder" xml:space="preserve">
+    <value>OneDrive, NAS, Dropbox…</value>
+  </data>
+  <data name="Target_NameExplained" xml:space="preserve">
+    <value>Kuidas PhotoRecull seda kausta nimetab. Pakutakse kausta järgi, kuni sisestate oma nime.</value>
+  </data>
+  <data name="Target_OnlyIphone" xml:space="preserve">
+    <value>Ainult iPhone'i fotod (soovitatav)</value>
+  </data>
+  <data name="Common_On" xml:space="preserve">
+    <value>Sees</value>
+  </data>
+  <data name="Common_Off" xml:space="preserve">
+    <value>Väljas</value>
+  </data>
+  <data name="Target_OnlyIphoneExplained" xml:space="preserve">
+    <value>iPhone salvestab iga fotoga ajavööndi, nii et need vastavad Google Photosele täpselt. Lülitage see välja, et puhastada ka teiste telefonide ja kaamerate fotosid: ajavööndita foto eemaldatakse ainult siis, kui ükski teie alles jäetud foto ei saa see olla.</value>
+  </data>
+  <data name="Library_DiscardTooltip" xml:space="preserve">
+    <value>Unusta see puhastus. Faile ei teisaldata ega kustutata.</value>
+  </data>
+  <data name="Library_Discard" xml:space="preserve">
+    <value>Hülga</value>
+  </data>
+  <data name="Library_Title" xml:space="preserve">
+    <value>Kogu</value>
+  </data>
+  <data name="Library_NewCleanup" xml:space="preserve">
+    <value>Uus puhastus</value>
+  </data>
+  <data name="Library_Coverage" xml:space="preserve">
+    <value>Kaetus</value>
+  </data>
+  <data name="Library_PreviousYear" xml:space="preserve">
+    <value>Eelmine aasta</value>
+  </data>
+  <data name="Library_NextYear" xml:space="preserve">
+    <value>Järgmine aasta</value>
+  </data>
+  <data name="Status_Done" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="Status_Staged" xml:space="preserve">
+    <value>Kõrvale pandud</value>
+  </data>
+  <data name="Status_ReadyToAct" xml:space="preserve">
+    <value>Tegutsemiseks valmis</value>
+  </data>
+  <data name="Status_Picked" xml:space="preserve">
+    <value>Valitud</value>
+  </data>
+  <data name="Status_NotCleaned" xml:space="preserve">
+    <value>Puhastamata</value>
+  </data>
+  <data name="Status_Today" xml:space="preserve">
+    <value>Täna</value>
+  </data>
+  <data name="Library_Empty" xml:space="preserve">
+    <value>Puhastusi veel pole</value>
+  </data>
+  <data name="Library_EmptyExplained" xml:space="preserve">
+    <value>Alustage puhastust: valige Google Photoses alles jäetud fotod ja PhotoRecull leiab teie teistest koopiatest need, mille kustutasite.</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>Ajalugu</value>
+  </data>
+  <data name="History_Explained" xml:space="preserve">
+    <value>Iga kõrvalepanek ja kustutamine, uusim eespool. Kirje eemaldamine ainult unustab selle; faile ei puudutata.</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Ühtegi fotot pole veel kõrvale pandud ega kustutatud.</value>
+  </data>
+  <data name="History_InterruptedTooltip" xml:space="preserve">
+    <value>Katkes poole pealt. Ülejäänu lõpetamiseks avage see puhastus kogus.</value>
+  </data>
+  <data name="History_Interrupted" xml:space="preserve">
+    <value>Katkestatud</value>
+  </data>
+  <data name="History_OpenFolder" xml:space="preserve">
+    <value>Ava kaust</value>
+  </data>
+  <data name="History_Remove" xml:space="preserve">
+    <value>Eemalda ajaloost</value>
+  </data>
+  <data name="NewCleanup_Start" xml:space="preserve">
+    <value>Alusta</value>
+  </data>
+  <data name="NewCleanup_Explained" xml:space="preserve">
+    <value>Järgmisena näitate PhotoRecull'ile fotosid, mille Google Photoses alles jätsite. Nende põhjal pakutakse ajavahemik, mida saate enne skannimist muuta.</value>
+  </data>
+  <data name="NewCleanup_KeptPhotos" xml:space="preserve">
+    <value>Alles jäetud fotod</value>
+  </data>
+  <data name="NewCleanup_FromPicker" xml:space="preserve">
+    <value>Vali need Google Photoses</value>
+  </data>
+  <data name="NewCleanup_FromPickerExplained" xml:space="preserve">
+    <value>Google'i fotovalijas, teie brauseris. Parim kuu kaupa.</value>
+  </data>
+  <data name="NewCleanup_FromTakeout" xml:space="preserve">
+    <value>Kasuta Google Takeouti eksporti</value>
+  </data>
+  <data name="NewCleanup_FromTakeoutExplained" xml:space="preserve">
+    <value>Kogu teie fotokogu korraga, midagi pole vaja valida. Parim aastate puhastamiseks.</value>
+  </data>
+  <data name="NewCleanup_Targets" xml:space="preserve">
+    <value>Korda sorteerimist sihtkohtades</value>
+  </data>
+  <data name="SignIn_FinishInBrowser" xml:space="preserve">
+    <value>Lõpetage Google'isse sisselogimine. Brauser: {0}.</value>
+  </data>
+  <data name="Setup_ConnectedToGoogle" xml:space="preserve">
+    <value>Google'iga ühendatud.</value>
+  </data>
+  <data name="Setup_SignInToOpenPicker" xml:space="preserve">
+    <value>Logige Google'isse sisse, et PhotoRecull saaks fotovalija avada.</value>
+  </data>
+  <data name="SignIn_WaitingForGoogle" xml:space="preserve">
+    <value>Ootan Google'it…</value>
+  </data>
+  <data name="SignIn_WithGoogle" xml:space="preserve">
+    <value>Logi sisse Google'iga</value>
+  </data>
+  <data name="Setup_NotAnOAuthClientFile" xml:space="preserve">
+    <value>See pole OAuthi kliendifail. Laadige Google Cloud Console'ist alla Desktop app kliendi JSON.</value>
+  </data>
+  <data name="Setup_ChooseCredentialsFile" xml:space="preserve">
+    <value>Valige allalaaditud credentials.json.</value>
+  </data>
+  <data name="Setup_CredentialsFileNotFound" xml:space="preserve">
+    <value>Faili ei leitud. Valige allalaaditud credentials.json.</value>
+  </data>
+  <data name="SignIn_Failed" xml:space="preserve">
+    <value>Google'isse sisselogimine nurjus: {0}</value>
+  </data>
+  <data name="Toast_SetupComplete" xml:space="preserve">
+    <value>Häälestus on valmis. Alustage esimest puhastust.</value>
+  </data>
+  <data name="Settings_SignedIn" xml:space="preserve">
+    <value>Sisse logitud. Teise Google'i konto fotode valimiseks logige välja.</value>
+  </data>
+  <data name="Settings_NotSignedIn" xml:space="preserve">
+    <value>Pole sisse logitud. Logige siin sisse või teilt küsitakse seda järgmisel fotode valimisel.</value>
+  </data>
+  <data name="Settings_TargetOverlaps" xml:space="preserve">
+    <value>Ei salvestatud: see kaust kattub sihtkoha {0} kaustaga, nii et selle fotod skannitaks kaks korda.</value>
+  </data>
+  <data name="Settings_TargetSavedWhenFound" xml:space="preserve">
+    <value>Salvestatakse, kui kaust leitakse.</value>
+  </data>
+  <data name="Settings_TargetStillUsing" xml:space="preserve">
+    <value>Kasutatakse endiselt kausta {0}, kuni uus kaust leitakse.</value>
+  </data>
+  <data name="Settings_TargetSavedLast" xml:space="preserve">
+    <value>Salvestatud. Puhastus vajab sihtkohta, nii et see jääb alles, kuni lisate teise.</value>
+  </data>
+  <data name="Settings_TargetSaved" xml:space="preserve">
+    <value>Salvestatud. Uued puhastused saavad seda kasutada.</value>
+  </data>
+  <data name="Target_FolderExplained" xml:space="preserve">
+    <value>Kaust, kuhu teie iPhone'i fotode varukoopiad lähevad: OneDrive'i kaamerarull, NAS-i kaust või mõni muu kaust, mida failihaldur avada saab. Ka alamkaustad loetakse.</value>
+  </data>
+  <data name="Target_CheckingFolder" xml:space="preserve">
+    <value>Kontrollin kausta…</value>
+  </data>
+  <data name="Target_FolderFound" xml:space="preserve">
+    <value>Kaust leitud · {0}</value>
+  </data>
+  <data name="Target_NetworkFolderNotFound" xml:space="preserve">
+    <value>Kausta ei leitud. Kontrollige teed, kas NAS või server on sees ja kas failihaldur saab selle avada.</value>
+  </data>
+  <data name="Target_FolderNotFound" xml:space="preserve">
+    <value>Kausta ei leitud. Kontrollige teed ja kas ketas on ühendatud või vastendatud.</value>
+  </data>
+  <data name="Target_CantReadFolder" xml:space="preserve">
+    <value>Seda kausta ei saa lugeda: {0}</value>
+  </data>
+  <data name="Target_PhotosFromYear" xml:space="preserve">
+    <value>fotod aastast {0}</value>
+  </data>
+  <data name="Target_PhotosFromYears" xml:space="preserve">
+    <value>fotod aastatest {0}–{1}</value>
+  </data>
+  <data name="Target_PhotosFromYearIn" xml:space="preserve">
+    <value>fotod aastast {0} kaustas {1}</value>
+  </data>
+  <data name="Target_PhotosFromYearsIn" xml:space="preserve">
+    <value>fotod aastatest {0}–{1} kaustas {2}</value>
+  </data>
+  <data name="Target_Files" xml:space="preserve">
+    <value>faile: {0:N0}</value>
+  </data>
+  <data name="Target_FilesAndFolders" xml:space="preserve">
+    <value>faile: {0:N0}, kaustu: {1:N0}</value>
+  </data>
+  <data name="License_Purchased" xml:space="preserve">
+    <value>Ostetud</value>
+  </data>
+  <data name="License_FreeTrial" xml:space="preserve">
+    <value>Tasuta prooviversioon</value>
+  </data>
+  <data name="License_PurchasedExplained" xml:space="preserve">
+    <value>Aitäh, et ostsite PhotoRecull'i. Iga puhastus saab kõrvale panna ja kustutada.</value>
+  </data>
+  <data name="License_FreeCleanupIs" xml:space="preserve">
+    <value>Teie tasuta puhastus on {0}. Ostke PhotoRecull, et panna kõrvale ja kustutada igas puhastuses; valimine, skannimine ja ülevaatus jäävad tasuta.</value>
+  </data>
+  <data name="License_TrialExplained" xml:space="preserve">
+    <value>Valimine, skannimine ja ülevaatus on tasuta. Kõrvalepanek ja kustutamine on tasuta ühes puhastuses: esimeses, kus kõrvale panete või kustutate.</value>
+  </data>
+  <data name="SignIn_SystemDefaultNamed" xml:space="preserve">
+    <value>Süsteemi vaikesäte ({0})</value>
+  </data>
+  <data name="SignIn_SystemDefault" xml:space="preserve">
+    <value>Süsteemi vaikesäte</value>
+  </data>
+  <data name="SignIn_CustomPath" xml:space="preserve">
+    <value>Kohandatud tee…</value>
+  </data>
+  <data name="SignIn_YourBrowser" xml:space="preserve">
+    <value>teie brauser</value>
+  </data>
+  <data name="Library_AllCleaned" xml:space="preserve">
+    <value>Kõik on puhastatud</value>
+  </data>
+  <data name="Library_NotCleanedYet" xml:space="preserve">
+    <value>Veel puhastamata: {0}</value>
+  </data>
+  <data name="Toast_CleanupNowDone" xml:space="preserve">
+    <value>{0} on nüüd olekus „Valmis”: kõrvale pandud fotosid ei jäänud.</value>
+  </data>
+  <data name="Toast_CleanupsNowDone_one" xml:space="preserve">
+    <value>{0} puhastus on nüüd olekus „Valmis”: kõrvale pandud fotosid ei jäänud.</value>
+  </data>
+  <data name="Toast_CleanupsNowDone_other" xml:space="preserve">
+    <value>{0} puhastust on nüüd olekus „Valmis”: kõrvale pandud fotosid ei jäänud.</value>
+  </data>
+  <data name="Library_ContinueRange" xml:space="preserve">
+    <value>Jätka: {0}</value>
+  </data>
+  <data name="Toast_Discarded" xml:space="preserve">
+    <value>{0} hüljatud. Faile ei teisaldatud ega kustutatud.</value>
+  </data>
+  <data name="Toast_CantDiscard" xml:space="preserve">
+    <value>{0} ei saa hüljata: selles on juba faile teisaldatud või kustutatud.</value>
+  </data>
+  <data name="Library_Days_one" xml:space="preserve">
+    <value>{0} päev</value>
+  </data>
+  <data name="Library_Days_other" xml:space="preserve">
+    <value>{0} päeva</value>
+  </data>
+  <data name="Library_GapNotCleaned" xml:space="preserve">
+    <value>Veel puhastamata</value>
+  </data>
+  <data name="Library_NotScanned" xml:space="preserve">
+    <value>Veel skannimata</value>
+  </data>
+  <data name="Library_Continue" xml:space="preserve">
+    <value>Jätka</value>
+  </data>
+  <data name="Library_ToRemove" xml:space="preserve">
+    <value>Eemaldada: {0:N0}</value>
+  </data>
+  <data name="Library_ContinueReview" xml:space="preserve">
+    <value>Jätka ülevaatust</value>
+  </data>
+  <data name="Library_StagedWaiting" xml:space="preserve">
+    <value>Kõrvale pandud, ootab kustutamist: {0:N0}</value>
+  </data>
+  <data name="Library_ReviewStaged" xml:space="preserve">
+    <value>Vaata kõrvale pandud üle</value>
+  </data>
+  <data name="Library_RemovedAndFreed" xml:space="preserve">
+    <value>Eemaldatud: {0:N0} · Vabastatud: {1}</value>
+  </data>
+  <data name="Library_RunAgain" xml:space="preserve">
+    <value>Käivita uuesti</value>
+  </data>
+  <data name="Library_PhotosPicked" xml:space="preserve">
+    <value>Valitud fotosid: {0:N0}</value>
+  </data>
+  <data name="Library_DiscardRange" xml:space="preserve">
+    <value>Hülga {0}</value>
+  </data>
+  <data name="History_RemoveTooltip" xml:space="preserve">
+    <value>Eemalda ajaloost. Faile ei puudutata.</value>
+  </data>
+  <data name="History_CheckingStaged" xml:space="preserve">
+    <value>Kontrollin, kas fotod on veel kõrvale pandud…</value>
+  </data>
+  <data name="History_StillStaged" xml:space="preserve">
+    <value>Fotod on veel kõrvale pandud või nende kaust pole kättesaadav. Vaadake need esmalt kogu kaudu üle.</value>
+  </data>
+  <data name="Pattern_HistoryWhen" xml:space="preserve">
+    <value>ddd, d. MMM yyyy, HH:mm</value>
+  </data>
+  <data name="History_StagedPhotos_one" xml:space="preserve">
+    <value>{0:N0} foto kõrvale pandud</value>
+  </data>
+  <data name="History_StagedPhotos_other" xml:space="preserve">
+    <value>{0:N0} fotot kõrvale pandud</value>
+  </data>
+  <data name="History_MovedBackPhotos_one" xml:space="preserve">
+    <value>{0:N0} foto tagasi teisaldatud</value>
+  </data>
+  <data name="History_MovedBackPhotos_other" xml:space="preserve">
+    <value>{0:N0} fotot tagasi teisaldatud</value>
+  </data>
+  <data name="History_DeletedPhotos_one" xml:space="preserve">
+    <value>{0:N0} foto kustutatud</value>
+  </data>
+  <data name="History_DeletedPhotos_other" xml:space="preserve">
+    <value>{0:N0} fotot kustutatud</value>
+  </data>
+  <data name="History_Freed" xml:space="preserve">
+    <value>Vabastatud: {0}</value>
+  </data>
+  <data name="History_CleanupRange" xml:space="preserve">
+    <value>Puhastus {0}</value>
+  </data>
+  <data name="History_Failed" xml:space="preserve">
+    <value>Nurjus: {0:N0}</value>
+  </data>
+  <data name="History_MovedTo" xml:space="preserve">
+    <value>Teisaldatud: {0}</value>
+  </data>
+  <data name="History_MovedBackTo" xml:space="preserve">
+    <value>Tagasi: {0}, alles jäetud</value>
+  </data>
+  <data name="History_ToRecycleBin" xml:space="preserve">
+    <value>Teisaldatud prügikasti</value>
+  </data>
+  <data name="History_DeletedOnNas" xml:space="preserve">
+    <value>Kustutatud NAS-is (selle prügikasti, kui see oli sees)</value>
+  </data>
+  <data name="Toast_StageFolderGone" xml:space="preserve">
+    <value>Kõrvalepaneku kausta pole enam olemas.</value>
+  </data>
+  <data name="Shell_SourceSignedIn" xml:space="preserve">
+    <value>Allikas · Sisse logitud</value>
+  </data>
+  <data name="Shell_SourceNotSignedIn" xml:space="preserve">
+    <value>Allikas · Pole sisse logitud</value>
+  </data>
+  <data name="Shell_TargetPath" xml:space="preserve">
+    <value>Sihtkoht · {0}</value>
+  </data>
+  <data name="NewCleanup_StartAfterLast" xml:space="preserve">
+    <value>Teie viimane puhastus lõpeb {0}. Alustage fotovalijas alates {1}.</value>
+  </data>
+  <data name="History_RemoveTitle" xml:space="preserve">
+    <value>Kas eemaldada ajaloost?</value>
+  </data>
+  <data name="History_RemoveButton" xml:space="preserve">
+    <value>Eemalda</value>
+  </data>
+  <data name="History_RemoveText" xml:space="preserve">
+    <value>{0}, {1}. PhotoRecull unustab selle kirje; faile ei teisaldata tagasi ega kustutata.</value>
+  </data>
+  <data name="Coverage_SpokenEmpty" xml:space="preserve">
+    <value>Kaetus {0}: puhastusi pole</value>
+  </data>
+  <data name="Coverage_Spoken" xml:space="preserve">
+    <value>Kaetus {0}: {1}</value>
+  </data>
+  <data name="Common_Connected" xml:space="preserve">
+    <value>Ühendatud</value>
+  </data>
+  <data name="Common_NotConnected" xml:space="preserve">
+    <value>Pole ühendatud</value>
+  </data>
+  <data name="Flow_UseSavedPick" xml:space="preserve">
+    <value>Kasuta salvestatud valikut</value>
+  </data>
+  <data name="Flow_PickAgain" xml:space="preserve">
+    <value>Vali uuesti</value>
+  </data>
+  <data name="Flow_Back" xml:space="preserve">
+    <value>Tagasi</value>
+  </data>
+  <data name="Flow_UseTakeout" xml:space="preserve">
+    <value>Kasuta Google Takeouti eksporti</value>
+  </data>
+  <data name="Flow_ChooseTakeoutZips" xml:space="preserve">
+    <value>Vali selle .zip-failid…</value>
+  </data>
+  <data name="Flow_ChooseTakeoutFolder" xml:space="preserve">
+    <value>Vali kaust, kuhu see lahti pakiti…</value>
+  </data>
+  <data name="Flow_OpenPickerAgain" xml:space="preserve">
+    <value>Ava fotovalija uuesti</value>
+  </data>
+  <data name="Flow_ReadingTakeout" xml:space="preserve">
+    <value>Loen Google Takeouti eksporti</value>
+  </data>
+  <data name="Flow_ReadingTakeoutExplained" xml:space="preserve">
+    <value>Loetakse ainult iga foto pildistamise aeg .json-failist, mille Takeout selle kõrvale kirjutab. Suure kogu puhul võib see võtta minuti või kaks.</value>
+  </data>
+  <data name="Flow_ReopenBrowser" xml:space="preserve">
+    <value>Ava brauser uuesti</value>
+  </data>
+  <data name="Flow_ChooseExport" xml:space="preserve">
+    <value>Vali eksport</value>
+  </data>
+  <data name="Flow_SelectInGooglePhotos" xml:space="preserve">
+    <value>Vali hoopis Google Photoses</value>
+  </data>
+  <data name="Flow_RangeTitle" xml:space="preserve">
+    <value>Puhastatav ajavahemik</value>
+  </data>
+  <data name="Flow_RangeExplained" xml:space="preserve">
+    <value>Teie sihtkohtades selle vahemiku fotod, mida teie valikus pole, saavad eemaldamise kandidaatideks. Soovitus tuleb teie valikust. Vajadusel muutke seda.</value>
+  </data>
+  <data name="Flow_From" xml:space="preserve">
+    <value>Alates</value>
+  </data>
+  <data name="Flow_To" xml:space="preserve">
+    <value>Kuni</value>
+  </data>
+  <data name="Flow_Suggestions" xml:space="preserve">
+    <value>Soovitused</value>
+  </data>
+  <data name="Flow_ScanTargets" xml:space="preserve">
+    <value>Skanni sihtkohad</value>
+  </data>
+  <data name="Flow_ScanExplained" xml:space="preserve">
+    <value>Pildistamise ajad loetakse failinimedest ja EXIF-ist ning vastendatakse siis teie valikuga üks ühele (±2 s).</value>
+  </data>
+  <data name="Scan_PhotoFilesFound" xml:space="preserve">
+    <value>Leitud fotofaile</value>
+  </data>
+  <data name="Scan_Skipped" xml:space="preserve">
+    <value>Vahele jäetud</value>
+  </data>
+  <data name="Flow_ReviewResults" xml:space="preserve">
+    <value>Vaata tulemused üle</value>
+  </data>
+  <data name="Result_FailedLabel" xml:space="preserve">
+    <value>Nurjus</value>
+  </data>
+  <data name="Result_Failures" xml:space="preserve">
+    <value>Nurjumised</value>
+  </data>
+  <data name="Result_RetryFailed" xml:space="preserve">
+    <value>Proovi nurjunuid uuesti</value>
+  </data>
+  <data name="Result_BackToLibrary" xml:space="preserve">
+    <value>Tagasi kogusse</value>
+  </data>
+  <data name="Result_ViewHistory" xml:space="preserve">
+    <value>Vaata ajalugu</value>
+  </data>
+  <data name="Review_ShowFilter" xml:space="preserve">
+    <value>Kuva</value>
+  </data>
+  <data name="Review_FilterAll" xml:space="preserve">
+    <value>Kõik fotod</value>
+  </data>
+  <data name="Review_FilterHideToRemove" xml:space="preserve">
+    <value>Peida eemaldatavad</value>
+  </data>
+  <data name="Review_FilterOnlyToRemove" xml:space="preserve">
+    <value>Ainult eemaldatavad</value>
+  </data>
+  <data name="Review_TimeZone" xml:space="preserve">
+    <value>Ajavöönd</value>
+  </data>
+  <data name="Review_ExportCsv" xml:space="preserve">
+    <value>Ekspordi loend (CSV)</value>
+  </data>
+  <data name="Review_StackAgain" xml:space="preserve">
+    <value>Pane sari uuesti virna</value>
+  </data>
+  <data name="Review_Stack" xml:space="preserve">
+    <value>Virna</value>
+  </data>
+  <data name="Review_KeptBadge" xml:space="preserve">
+    <value>Alles</value>
+  </data>
+  <data name="Review_ToRemove" xml:space="preserve">
+    <value>Eemaldada</value>
+  </data>
+  <data name="Review_VideoBadge" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Review_Stay" xml:space="preserve">
+    <value>Jäävad alles</value>
+  </data>
+  <data name="Review_OpenOriginal" xml:space="preserve">
+    <value>Ava originaal</value>
+  </data>
+  <data name="Review_ShowFrames" xml:space="preserve">
+    <value>Kuva kaadrid</value>
+  </data>
+  <data name="Review_MarkAsDone" xml:space="preserve">
+    <value>Märgi valmis</value>
+  </data>
+  <data name="Review_Delete" xml:space="preserve">
+    <value>Kustuta…</value>
+  </data>
+  <data name="Review_StageCandidates" xml:space="preserve">
+    <value>Pane kandidaadid kõrvale…</value>
+  </data>
+  <data name="Preview_PreviousTooltip" xml:space="preserve">
+    <value>Eelmine (←)</value>
+  </data>
+  <data name="Preview_Previous" xml:space="preserve">
+    <value>Eelmine foto</value>
+  </data>
+  <data name="Preview_NextTooltip" xml:space="preserve">
+    <value>Järgmine (→)</value>
+  </data>
+  <data name="Preview_Next" xml:space="preserve">
+    <value>Järgmine foto</value>
+  </data>
+  <data name="Preview_CloseTooltip" xml:space="preserve">
+    <value>Sulge (Esc)</value>
+  </data>
+  <data name="Preview_Close" xml:space="preserve">
+    <value>Sulge eelvaade</value>
+  </data>
+  <data name="Preview_LocalTime" xml:space="preserve">
+    <value>Kohalik</value>
+  </data>
+  <data name="Preview_TimeFrom" xml:space="preserve">
+    <value>Aja allikas</value>
+  </data>
+  <data name="Preview_TypeAndSize" xml:space="preserve">
+    <value>Tüüp · suurus</value>
+  </data>
+  <data name="Preview_Burst" xml:space="preserve">
+    <value>Sari</value>
+  </data>
+  <data name="Preview_Files" xml:space="preserve">
+    <value>Failid</value>
+  </data>
+  <data name="Preview_OpenOriginal" xml:space="preserve">
+    <value>Ava originaal (O)</value>
+  </data>
+  <data name="Staged_Title" xml:space="preserve">
+    <value>Kõrvale pandud fotod</value>
+  </data>
+  <data name="Staged_Checking" xml:space="preserve">
+    <value>Kontrollin kõrvalepaneku kaustu</value>
+  </data>
+  <data name="Staged_Explained" xml:space="preserve">
+    <value>Need fotod teisaldati viimaseks ülevaatuseks teie sihtkohtadest välja. Teisaldage tagasi need, mida soovite alles jätta, ja kustutage ülejäänud.</value>
+  </data>
+  <data name="Staged_OpenPhoto" xml:space="preserve">
+    <value>Ava foto</value>
+  </data>
+  <data name="Staged_MoveBack" xml:space="preserve">
+    <value>Teisalda tagasi</value>
+  </data>
+  <data name="Staged_MoveAllBack" xml:space="preserve">
+    <value>Teisalda kõik tagasi</value>
+  </data>
+  <data name="Staged_DeleteAll" xml:space="preserve">
+    <value>Kustuta kõik…</value>
+  </data>
+  <data name="Flow_RangeSetAfterPick" xml:space="preserve">
+    <value>ajavahemik määratakse pärast valimist</value>
+  </data>
+  <data name="Flow_SavedPickTitle_one" xml:space="preserve">
+    <value>{0:N0} foto valitud, {1}</value>
+  </data>
+  <data name="Flow_SavedPickTitle_other" xml:space="preserve">
+    <value>{0:N0} fotot valitud, {1}</value>
+  </data>
+  <data name="Flow_SavedPickDetail" xml:space="preserve">
+    <value>Fotod vahemikust {0} · salvestatakse ainult pildistamise ajad</value>
+  </data>
+  <data name="Flow_OnlyCaptureTimesStored" xml:space="preserve">
+    <value>Salvestatakse ainult pildistamise ajad</value>
+  </data>
+  <data name="Flow_UseSavedPickExplained" xml:space="preserve">
+    <value>Brauserit ei avata. Sobib, kui Google Photoses pole selle perioodi kohta pärast valimist midagi muutunud.</value>
+  </data>
+  <data name="Flow_PickAgainExplained" xml:space="preserve">
+    <value>Avab Google Photose fotovalija ja asendab salvestatud valiku. Brauser: {0}.</value>
+  </data>
+  <data name="Flow_WaitingForPicker" xml:space="preserve">
+    <value>Ootan Google Photose fotovalijat. Brauser: {0}</value>
+  </data>
+  <data name="Flow_SelectEveryKeptPhoto" xml:space="preserve">
+    <value>Valige iga foto, mille jätsite Google Photoses puhastatava perioodi kohta alles, ja klõpsake siis brauseris nuppu „Valmis”.</value>
+  </data>
+  <data name="Flow_SelectEveryKeptPhotoFrom" xml:space="preserve">
+    <value>Valige iga foto vahemikust {0}, mille Google Photoses alles jätsite, ja klõpsake siis brauseris nuppu „Valmis”.</value>
+  </data>
+  <data name="Flow_PickerHelpRange" xml:space="preserve">
+    <value>Fotovalijal pole kuupäevafiltrit. Kerige vahemikuni {0} ja valige iga alles jäetud foto ja video.</value>
+  </data>
+  <data name="Flow_PickerHelp" xml:space="preserve">
+    <value>Fotovalijal pole kuupäevafiltrit. PhotoRecull pakub valitu põhjal ajavahemiku.</value>
+  </data>
+  <data name="Flow_PickerHelpAfterLast" xml:space="preserve">
+    <value>Fotovalijal pole kuupäevafiltrit. Teie viimane puhastus lõpeb {0}, nii et alustage järgmisest päevast. PhotoRecull pakub valitu põhjal ajavahemiku.</value>
+  </data>
+  <data name="Flow_ChooseYourTakeout" xml:space="preserve">
+    <value>Valige oma Google Takeouti eksport</value>
+  </data>
+  <data name="Flow_OrUseTakeout" xml:space="preserve">
+    <value>Või kasutage Google Takeouti eksporti</value>
+  </data>
+  <data name="Flow_TakeoutHelp" xml:space="preserve">
+    <value>Google Photose Google Takeouti eksport sisaldab iga alles jäetud fotot, nii et midagi pole vaja valida. Looge see aadressil takeout.google.com (Google Photos, .zip) ja valige siis kõik selle .zip-failid või kaust, kuhu need lahti pakkisite.</value>
+  </data>
+  <data name="Flow_SavedPickUnreadable" xml:space="preserve">
+    <value>Salvestatud valikut ei saanud lugeda. Valige uuesti.</value>
+  </data>
+  <data name="Toast_PickCancelledSavedKept" xml:space="preserve">
+    <value>Valimine katkestati. Salvestatud valik ei muutunud.</value>
+  </data>
+  <data name="Toast_PickCancelled" xml:space="preserve">
+    <value>Valimine katkestati. Midagi ei muutunud.</value>
+  </data>
+  <data name="Flow_Reauthenticating" xml:space="preserve">
+    <value>Sisselogimine aegus. Logime uuesti sisse. Brauser: {0}…</value>
+  </data>
+  <data name="Flow_NothingPicked" xml:space="preserve">
+    <value>Ühtegi fotot ei valitud. Midagi ei salvestatud.</value>
+  </data>
+  <data name="Flow_PickerTimedOut" xml:space="preserve">
+    <value>Fotovalija aegus: te ei klõpsanud õigel ajal nuppu „Valmis”. Midagi ei salvestatud.</value>
+  </data>
+  <data name="Flow_CantReadPick" xml:space="preserve">
+    <value>Valikut ei saanud Google Photosest lugeda: {0}</value>
+  </data>
+  <data name="Flow_TakeoutEmpty" xml:space="preserve">
+    <value>Ekspordis pole Google Photose üksusi. Valige selle loomisel Google Photos ja valige selle iga .zip-fail. Midagi ei salvestatud.</value>
+  </data>
+  <data name="Toast_TakeoutRead_one" xml:space="preserve">
+    <value>Google Takeouti ekspordist loeti {0:N0} foto. Fotod, mille pärast seda Google Photosest kustutate, loetakse endiselt alles jäetuks.</value>
+  </data>
+  <data name="Toast_TakeoutRead_other" xml:space="preserve">
+    <value>Google Takeouti ekspordist loeti {0:N0} fotot. Fotod, mille pärast seda Google Photosest kustutate, loetakse endiselt alles jäetuks.</value>
+  </data>
+  <data name="Flow_CantReadTakeout" xml:space="preserve">
+    <value>Google Takeouti eksporti ei saanud lugeda: {0} Midagi ei salvestatud.</value>
+  </data>
+  <data name="Flow_CantSavePick" xml:space="preserve">
+    <value>Valikut ei saanud salvestada: {0}</value>
+  </data>
+  <data name="Flow_PhotosPicked_one" xml:space="preserve">
+    <value>{0:N0} foto valitud.</value>
+  </data>
+  <data name="Flow_PhotosPicked_other" xml:space="preserve">
+    <value>{0:N0} fotot valitud.</value>
+  </data>
+  <data name="Flow_PickedEarliestLatest" xml:space="preserve">
+    <value>Varaseim on kuupäevast {0}, hiliseim kuupäevast {1}. Salvestatakse ainult pildistamise ajad.</value>
+  </data>
+  <data name="Flow_OnlyCaptureTimesSaved" xml:space="preserve">
+    <value>Salvestatakse ainult pildistamise ajad.</value>
+  </data>
+  <data name="Flow_RangeInvalid" xml:space="preserve">
+    <value>Valige alguskuupäev, mis on lõppkuupäevaga sama või varasem.</value>
+  </data>
+  <data name="Flow_DaysOutsidePick" xml:space="preserve">
+    <value>Teie valikus pole fotosid nende päevade kohta: {0}. Kõik teie sihtkohtades nendest päevadest märgitakse eemaldamiseks. Kui jätsite tollest ajast fotosid alles, valige uuesti ja lisage need.</value>
+  </data>
+  <data name="Flow_OverlapsCleanups_one" xml:space="preserve">
+    <value>Kattub teie puhastusega {1}. Seal juba käsitletud fotod skannitakse uuesti.</value>
+  </data>
+  <data name="Flow_OverlapsCleanups_other" xml:space="preserve">
+    <value>Kattub teie puhastustega {1}. Seal juba käsitletud fotod skannitakse uuesti.</value>
+  </data>
+  <data name="Flow_PickedPhotosLeftOut" xml:space="preserve">
+    <value>Mõned valitud fotod jäävad sellest vahemikust välja. Neid eiratakse ja nende päevade faile ei puudutata.</value>
+  </data>
+  <data name="Scan_Complete" xml:space="preserve">
+    <value>Skannimine on valmis</value>
+  </data>
+  <data name="Scan_Scanning_one" xml:space="preserve">
+    <value>Skannin {0:N0} sihtkohta…</value>
+  </data>
+  <data name="Scan_Scanning_other" xml:space="preserve">
+    <value>Skannin {0:N0} sihtkohta…</value>
+  </data>
+  <data name="Scan_Failed" xml:space="preserve">
+    <value>Skannimine nurjus: {0}</value>
+  </data>
+  <data name="Result_StagedFiles_one" xml:space="preserve">
+    <value>{0:N0} fail kõrvale pandud.</value>
+  </data>
+  <data name="Result_StagedFiles_other" xml:space="preserve">
+    <value>{0:N0} faili kõrvale pandud.</value>
+  </data>
+  <data name="Result_DeletedFiles_one" xml:space="preserve">
+    <value>{0:N0} fail kustutatud.</value>
+  </data>
+  <data name="Result_DeletedFiles_other" xml:space="preserve">
+    <value>{0:N0} faili kustutatud.</value>
+  </data>
+  <data name="Result_SomeFailed_one" xml:space="preserve">
+    <value>{0:N0} faili puhul nurjus. {1} jääb kogus olekusse „Tegutsemiseks valmis”, nii et saate seda kohe või hiljem uuesti proovida.</value>
+  </data>
+  <data name="Result_SomeFailed_other" xml:space="preserve">
+    <value>{0:N0} faili puhul nurjus. {1} jääb kogus olekusse „Tegutsemiseks valmis”, nii et saate neid kohe või hiljem uuesti proovida.</value>
+  </data>
+  <data name="Result_NowStaged" xml:space="preserve">
+    <value>{0} on nüüd kogus märgitud olekuga „Kõrvale pandud”.</value>
+  </data>
+  <data name="Result_NowDone" xml:space="preserve">
+    <value>{0} on nüüd kogus märgitud olekuga „Valmis”.</value>
+  </data>
+  <data name="Result_RecycleBin" xml:space="preserve">
+    <value>Prügikast</value>
+  </data>
+  <data name="Result_InNasRecycleBin" xml:space="preserve">
+    <value>Kustutatud. Kui NAS-i prügikast on sees, on need seal kaustas {0}</value>
+  </data>
+  <data name="Result_OpenNasRecycleBin" xml:space="preserve">
+    <value>Ava prügikast</value>
+  </data>
+  <data name="Result_DeletedPermanently" xml:space="preserve">
+    <value>Jäädavalt kustutatud, kui NAS-il pole oma prügikasti</value>
+  </data>
+  <data name="Result_MovedLabel" xml:space="preserve">
+    <value>Teisaldatud</value>
+  </data>
+  <data name="Result_DeletedLabel" xml:space="preserve">
+    <value>Kustutatud</value>
+  </data>
+  <data name="Result_NothingToRemove" xml:space="preserve">
+    <value>Midagi pole eemaldada.</value>
+  </data>
+  <data name="Result_MarkedDone" xml:space="preserve">
+    <value>{0} on nüüd kogus märgitud olekuga „Valmis”. Faile ei teisaldatud ega kustutatud.</value>
+  </data>
+  <data name="Scan_IphonePhotosInRange" xml:space="preserve">
+    <value>iPhone'i fotod vahemikus</value>
+  </data>
+  <data name="Scan_PhotosInRange" xml:space="preserve">
+    <value>Fotod vahemikus</value>
+  </data>
+  <data name="Scan_Starting" xml:space="preserve">
+    <value>Alustan…</value>
+  </data>
+  <data name="Scan_Percent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="Scan_Reading" xml:space="preserve">
+    <value>Loen …\{0}</value>
+  </data>
+  <data name="Scan_Matched" xml:space="preserve">
+    <value>Vastendatud pildistamise aja järgi, üks ühele ±2 s piires</value>
+  </data>
+  <data name="Review_TimelineExplained" xml:space="preserve">
+    <value>Uusimad eespool. Fotod, millel pole Google Photoses vastet, on tuhmid ja märgitud eemaldamiseks. Sarjad on virnas: klõpsake sarja, et näha selle kaadreid.</value>
+  </data>
+  <data name="Review_SkippedExplained" xml:space="preserve">
+    <value>Pildistamise ajata, ainult iPhone'i fotodele määratud kaustas teise kaameraga tehtud või ajavööndita vahemiku servade lähedal. PhotoRecull ei teisalda ega kustuta neid kunagi.</value>
+  </data>
+  <data name="Review_NothingSkipped" xml:space="preserve">
+    <value>Midagi ei jäetud vahele.</value>
+  </data>
+  <data name="Review_NothingToRemove" xml:space="preserve">
+    <value>Midagi pole eemaldada: igal fotol on Google Photoses vaste.</value>
+  </data>
+  <data name="Review_AllToRemove" xml:space="preserve">
+    <value>Iga foto selles vahemikus on märgitud eemaldamiseks. Nende ülevaatamiseks kuvage kõik fotod.</value>
+  </data>
+  <data name="Review_NoPhotos" xml:space="preserve">
+    <value>Selles vahemikus pole fotosid.</value>
+  </data>
+  <data name="Review_LocalTime" xml:space="preserve">
+    <value>Kohalik aeg ({0})</value>
+  </data>
+  <data name="Preview_BurstFrame" xml:space="preserve">
+    <value>Kaader {0}/{1}, {2} s jooksul</value>
+  </data>
+  <data name="Preview_NotABurst" xml:space="preserve">
+    <value>Ei</value>
+  </data>
+  <data name="Pattern_ReviewDay" xml:space="preserve">
+    <value>ddd, d. MMM</value>
+  </data>
+  <data name="Review_NoCaptureTime" xml:space="preserve">
+    <value>Pildistamise aeg puudub</value>
+  </data>
+  <data name="Review_ToActOn_one" xml:space="preserve">
+    <value>{0:N0} foto kõrvale panna või kustutada · {1}</value>
+  </data>
+  <data name="Review_ToActOn_other" xml:space="preserve">
+    <value>{0:N0} fotot kõrvale panna või kustutada · {1}</value>
+  </data>
+  <data name="Review_ToActOnWithFiles_one" xml:space="preserve">
+    <value>{0:N0} foto kõrvale panna või kustutada · faile: {2:N0} · {1}</value>
+  </data>
+  <data name="Review_ToActOnWithFiles_other" xml:space="preserve">
+    <value>{0:N0} fotot kõrvale panna või kustutada · faile: {2:N0} · {1}</value>
+  </data>
+  <data name="Review_KeptExcluded" xml:space="preserve">
+    <value>Teie alles jäetud, välja jäetud: {0:N0}</value>
+  </data>
+  <data name="Review_PressKeep" xml:space="preserve">
+    <value>Vajutage „Jäta alles” igal fotol, mille unustasite valida</value>
+  </data>
+  <data name="Review_CsvFileType" xml:space="preserve">
+    <value>CSV-fail</value>
+  </data>
+  <data name="Toast_Exported_one" xml:space="preserve">
+    <value>{0:N0} kandidaat eksporditi faili {1}.</value>
+  </data>
+  <data name="Toast_Exported_other" xml:space="preserve">
+    <value>{0:N0} kandidaati eksporditi faili {1}.</value>
+  </data>
+  <data name="Toast_ExportFailed" xml:space="preserve">
+    <value>Loendit ei saanud eksportida: {0}</value>
+  </data>
+  <data name="Preview_ToRemove" xml:space="preserve">
+    <value>Eemaldada · Google Photoses vastet pole</value>
+  </data>
+  <data name="Preview_KeptByYou" xml:space="preserve">
+    <value>Teie alles jäetud · ei panda kõrvale ega kustutata</value>
+  </data>
+  <data name="Preview_Skipped" xml:space="preserve">
+    <value>{0} · ei teisaldata ega kustutata kunagi</value>
+  </data>
+  <data name="Preview_Stays" xml:space="preserve">
+    <value>Jääb alles · vastab valitud fotole</value>
+  </data>
+  <data name="Preview_Position" xml:space="preserve">
+    <value>{0}/{1}</value>
+  </data>
+  <data name="Review_SkippedBecause" xml:space="preserve">
+    <value>Vahele jäetud · {0}</value>
+  </data>
+  <data name="Review_Stays" xml:space="preserve">
+    <value>Jääb alles</value>
+  </data>
+  <data name="Review_KeptByYou" xml:space="preserve">
+    <value>Teie alles jäetud</value>
+  </data>
+  <data name="Preview_TimeFromFileName" xml:space="preserve">
+    <value>Failinimi</value>
+  </data>
+  <data name="Preview_TimeFromVideo" xml:space="preserve">
+    <value>Video metaandmed</value>
+  </data>
+  <data name="Review_Undo" xml:space="preserve">
+    <value>Võta tagasi</value>
+  </data>
+  <data name="Review_Keep" xml:space="preserve">
+    <value>Jäta alles</value>
+  </data>
+  <data name="Review_ToRemoveFromStaysOn" xml:space="preserve">
+    <value>Eemaldada: {0} · jääb alles: {1}</value>
+  </data>
+  <data name="Pattern_PreviewWhen" xml:space="preserve">
+    <value>ddd, d. MMM yyyy, HH:mm:ss</value>
+  </data>
+  <data name="Preview_Unknown" xml:space="preserve">
+    <value>Teadmata</value>
+  </data>
+  <data name="Preview_LivePhotoType" xml:space="preserve">
+    <value>{0} + {1} (Live Photo)</value>
+  </data>
+  <data name="Review_BurstTitle_one" xml:space="preserve">
+    <value>Sari · {0:N0} kaader {1} s jooksul</value>
+  </data>
+  <data name="Review_BurstTitle_other" xml:space="preserve">
+    <value>Sari · {0:N0} kaadrit {1} s jooksul</value>
+  </data>
+  <data name="Review_BurstSpoken" xml:space="preserve">
+    <value>{0}, {1}. Kuva kaadrid</value>
+  </data>
+  <data name="Review_DayPhotos_one" xml:space="preserve">
+    <value>{0:N0} foto</value>
+  </data>
+  <data name="Review_DayPhotos_other" xml:space="preserve">
+    <value>{0:N0} fotot</value>
+  </data>
+  <data name="Staged_NoneLeft" xml:space="preserve">
+    <value>Kõrvale pandud fotosid ei jäänud.</value>
+  </data>
+  <data name="Staged_Summary" xml:space="preserve">
+    <value>Ootel: {0:N0} · {1} · {2}</value>
+  </data>
+  <data name="Staged_CantReach" xml:space="preserve">
+    <value>{0} pole kättesaadav. Sinna kõrvale pandud fotod ilmuvad siia, kui see on taas saadaval.</value>
+  </data>
+  <data name="Staged_NoneLeftDone" xml:space="preserve">
+    <value>Kõrvale pandud fotosid ei jäänud, nii et see puhastus on nüüd märgitud olekuga „Valmis”.</value>
+  </data>
+  <data name="Staged_MovedBack_one" xml:space="preserve">
+    <value>{0:N0} foto tagasi teisaldatud.</value>
+  </data>
+  <data name="Staged_MovedBack_other" xml:space="preserve">
+    <value>{0:N0} fotot tagasi teisaldatud.</value>
+  </data>
+  <data name="Staged_Deleted_one" xml:space="preserve">
+    <value>{0:N0} foto kustutatud.</value>
+  </data>
+  <data name="Staged_Deleted_other" xml:space="preserve">
+    <value>{0:N0} fotot kustutatud.</value>
+  </data>
+  <data name="Staged_FailedPhotos_one" xml:space="preserve">
+    <value>{0:N0} foto puhul nurjus: {1}</value>
+  </data>
+  <data name="Staged_FailedPhotos_other" xml:space="preserve">
+    <value>{0:N0} foto puhul nurjus: {1}</value>
+  </data>
+  <data name="Staged_From" xml:space="preserve">
+    <value>Asukohast {0}</value>
+  </data>
+  <data name="Staged_FromSubfolder" xml:space="preserve">
+    <value>Asukohast {0} · {1}</value>
+  </data>
+  <data name="Staged_DeleteTitle_one" xml:space="preserve">
+    <value>Kas kustutada {0:N0} kõrvale pandud foto?</value>
+  </data>
+  <data name="Staged_DeleteTitle_other" xml:space="preserve">
+    <value>Kas kustutada {0:N0} kõrvale pandud fotot?</value>
+  </data>
+  <data name="Staged_DeleteButton" xml:space="preserve">
+    <value>Kustuta</value>
+  </data>
+  <data name="Staged_DeletePermanentWarning" xml:space="preserve">
+    <value>Mõned kõrvalepaneku kaustad on võrgukettal, mis jätab Windowsi prügikasti vahele: seal kustutamine on jäädav, kui NAS-il pole ühiskausta jaoks oma prügikasti. Teisaldage esmalt tagasi iga foto, mida soovite alles jätta.</value>
+  </data>
+  <data name="Staged_DeleteToRecycleBin" xml:space="preserve">
+    <value>Need lähevad prügikasti. Teisaldage esmalt tagasi iga foto, mida soovite alles jätta.</value>
+  </data>
+  <data name="Confirm_FilesAndSize" xml:space="preserve">
+    <value>Faile: {0:N0} · {1}</value>
+  </data>
+  <data name="Stage_Title_one" xml:space="preserve">
+    <value>Kas panna {0:N0} foto kõrvale?</value>
+  </data>
+  <data name="Stage_Title_other" xml:space="preserve">
+    <value>Kas panna {0:N0} fotot kõrvale?</value>
+  </data>
+  <data name="Stage_Button_one" xml:space="preserve">
+    <value>Pane {0:N0} fail kõrvale</value>
+  </data>
+  <data name="Stage_Button_other" xml:space="preserve">
+    <value>Pane {0:N0} faili kõrvale</value>
+  </data>
+  <data name="Stage_Explained" xml:space="preserve">
+    <value>Kandidaadid teisaldatakse iga sihtkoha fotodest väljapoole ülevaatuskausta, et neid uuesti ei skannitaks ega kuvataks. Midagi ei kustutata. Kontrollige kausta, teisaldage vajalik tagasi ja kustutage see siis.</value>
+  </data>
+  <data name="Stage_Folder" xml:space="preserve">
+    <value>Kõrvalepaneku kaust</value>
+  </data>
+  <data name="Stage_FolderPlaceholder" xml:space="preserve">
+    <value>Kaust väljaspool sihtkohta {0}, et kõrvale pandud fotod sinna tagasi ei ilmuks</value>
+  </data>
+  <data name="Stage_InsideOtherTarget" xml:space="preserve">
+    <value>See on sihtkoha {0} kaustas, nii et selle järgmine skannimine leiaks need fotod.</value>
+  </data>
+  <data name="Delete_Title_one" xml:space="preserve">
+    <value>Kas kustutada {0:N0} foto?</value>
+  </data>
+  <data name="Delete_Title_other" xml:space="preserve">
+    <value>Kas kustutada {0:N0} fotot?</value>
+  </data>
+  <data name="Delete_StageInstead" xml:space="preserve">
+    <value>Pane hoopis kõrvale</value>
+  </data>
+  <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
+    <value>Kustutamine sihtkohas {0} jätab Windowsi prügikasti vahele, nii et see on jäädav, kui NAS-il pole ühiskausta jaoks oma prügikasti. Selle prügikasti kaust näitab, et see oli kunagi sees; kontrollige, kas on endiselt (Synologys: Control Panel › Shared Folder › Edit). Veenduge, et iga alles jäetud foto oleks valitud.</value>
+  </data>
+  <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
+    <value>Kustutamine sihtkohas {0} jätab Windowsi prügikasti vahele, nii et see on jäädav, kui NAS-il pole ühiskausta jaoks oma prügikasti. Et saaksite seda tagasi võtta, lülitage see esmalt sisse (Synologys: Control Panel › Shared Folder › Edit; QNAP-is: ühiskausta Network Recycle Bin). Veenduge, et iga alles jäetud foto oleks valitud.</value>
+  </data>
+  <data name="Delete_ToRecycleBin" xml:space="preserve">
+    <value>Kustutatud fotod lähevad prügikasti. Veenduge, et iga alles jäetud foto oleks valitud.</value>
+  </data>
+  <data name="Delete_PermanentShort" xml:space="preserve">
+    <value>Jäädav, kui NAS-i prügikast pole sees</value>
+  </data>
+  <data name="Delete_ToRecycleBinShort" xml:space="preserve">
+    <value>Läheb prügikasti</value>
+  </data>
+  <data name="Delete_KeptUntouched_one" xml:space="preserve">
+    <value>{0:N0} foto, mille märkisite „Jäta alles”, jääb puutumata. Google Photost ei muudeta.</value>
+  </data>
+  <data name="Delete_KeptUntouched_other" xml:space="preserve">
+    <value>{0:N0} fotot, mille märkisite „Jäta alles”, jäävad puutumata. Google Photost ei muudeta.</value>
+  </data>
+  <data name="Delete_GooglePhotosUnchanged" xml:space="preserve">
+    <value>Google Photost ei muudeta.</value>
+  </data>
+  <data name="Delete_HoldButton_one" xml:space="preserve">
+    <value>Hoidke all, et kustutada {0:N0} fail</value>
+  </data>
+  <data name="Delete_HoldButton_other" xml:space="preserve">
+    <value>Hoidke all, et kustutada {0:N0} faili</value>
+  </data>
+  <data name="Delete_HoldHelp" xml:space="preserve">
+    <value>Vajutage ja hoidke all või hoidke all tühikuklahvi. Varem lahti laskmine katkestab.</value>
+  </data>
+  <data name="Discard_Title" xml:space="preserve">
+    <value>Kas hüljata {0}?</value>
+  </data>
+  <data name="Discard_Explained" xml:space="preserve">
+    <value>PhotoRecull unustab selle puhastuse: selle valiku Google Photosest ja fotod, mille märkisite „Jäta alles”. Faile ei teisaldata ega kustutata. Selle päevi ei loeta enam puhastatuks ja nende jaoks saab alustada uue puhastuse.</value>
+  </data>
+  <data name="Step_Pick" xml:space="preserve">
+    <value>Valik</value>
+  </data>
+  <data name="Step_Range" xml:space="preserve">
+    <value>Vahemik</value>
+  </data>
+  <data name="Step_Scan" xml:space="preserve">
+    <value>Skannimine</value>
+  </data>
+  <data name="Step_Review" xml:space="preserve">
+    <value>Ülevaatus</value>
+  </data>
+  <data name="Step_Confirm" xml:space="preserve">
+    <value>Kinnitus</value>
+  </data>
+  <data name="Step_Result" xml:space="preserve">
+    <value>Tulemus</value>
+  </data>
+  <data name="Step_Spoken" xml:space="preserve">
+    <value>Samm {0}/{1}: {2}</value>
+  </data>
+  <data name="Hold_Spoken" xml:space="preserve">
+    <value>{0}. Kinnitamiseks vajutage ja hoidke all tühikuklahvi.</value>
+  </data>
+  <data name="Hold_KeepHolding" xml:space="preserve">
+    <value>Hoidke edasi… {0:0.0} s</value>
+  </data>
+  <data name="Bars_YourPick" xml:space="preserve">
+    <value>Teie valik</value>
+  </data>
+  <data name="Bars_CleanUp" xml:space="preserve">
+    <value>Puhastus</value>
+  </data>
+  <data name="Bars_NoValidRange" xml:space="preserve">
+    <value>Kehtivat vahemikku pole</value>
+  </data>
+  <data name="Review_TimelineTab" xml:space="preserve">
+    <value>Ajajoon · {0:N0}</value>
+  </data>
+  <data name="Review_SkippedTab" xml:space="preserve">
+    <value>Vahele jäetud · {0:N0}</value>
+  </data>
+  <data name="Preview_KeptUndo" xml:space="preserve">
+    <value>Alles · Võta tagasi (K)</value>
+  </data>
+  <data name="Preview_KeepThisPhoto" xml:space="preserve">
+    <value>Jäta see foto alles (K)</value>
+  </data>
+</root>

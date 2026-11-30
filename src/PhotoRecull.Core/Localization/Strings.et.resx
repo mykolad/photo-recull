@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Size_Bytes" xml:space="preserve">
+    <value>{0} B</value>
+  </data>
+  <data name="Size_Kilobytes" xml:space="preserve">
+    <value>{0} KB</value>
+  </data>
+  <data name="Size_Megabytes" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="Size_Gigabytes" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="Size_Terabytes" xml:space="preserve">
+    <value>{0} TB</value>
+  </data>
+  <data name="Pattern_DayMonthYear" xml:space="preserve">
+    <value>d. MMM yyyy</value>
+  </data>
+  <data name="Pattern_DayMonth" xml:space="preserve">
+    <value>d. MMM</value>
+  </data>
+  <data name="Date_Range" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Date_RangeUntilToday" xml:space="preserve">
+    <value>{0} – täna</value>
+  </data>
+  <data name="Review_AllStay_one" xml:space="preserve">
+    <value>{0} jääb alles</value>
+  </data>
+  <data name="Review_AllStay_other" xml:space="preserve">
+    <value>Kõik {0} jäävad alles</value>
+  </data>
+  <data name="Review_AllGo_one" xml:space="preserve">
+    <value>{0} eemaldatakse</value>
+  </data>
+  <data name="Review_AllGo_other" xml:space="preserve">
+    <value>Kõik {0} eemaldatakse</value>
+  </data>
+  <data name="Review_Stays_one" xml:space="preserve">
+    <value>{0} jääb alles</value>
+  </data>
+  <data name="Review_Stays_other" xml:space="preserve">
+    <value>{0} jäävad alles</value>
+  </data>
+  <data name="Review_Goes_one" xml:space="preserve">
+    <value>{0} eemaldatakse</value>
+  </data>
+  <data name="Review_Goes_other" xml:space="preserve">
+    <value>{0} eemaldatakse</value>
+  </data>
+  <data name="Review_ToRemove_one" xml:space="preserve">
+    <value>{0} eemaldamiseks</value>
+  </data>
+  <data name="Review_ToRemove_other" xml:space="preserve">
+    <value>{0} eemaldamiseks</value>
+  </data>
+  <data name="Review_SomeShown" xml:space="preserve">
+    <value>näidatud {0}/{1}</value>
+  </data>
+  <data name="Skipped_NoCaptureTime" xml:space="preserve">
+    <value>Pildistamise aeg puudub</value>
+  </data>
+  <data name="Skipped_NoRecordingStart" xml:space="preserve">
+    <value>Salvestuse algusaeg puudub</value>
+  </data>
+  <data name="Skipped_NotIphone" xml:space="preserve">
+    <value>Pole iPhone'iga pildistatud</value>
+  </data>
+  <data name="Skipped_NotIphoneCamera" xml:space="preserve">
+    <value>Pole iPhone'iga pildistatud ({0})</value>
+  </data>
+  <data name="Skipped_NoTimeZoneNearEdge" xml:space="preserve">
+    <value>Ajavöönd puudub ja foto võib olla tehtud veidi väljaspool vahemikku</value>
+  </data>
+  <data name="Fail_StageFolderInsideTarget" xml:space="preserve">
+    <value>Kõrvalepaneku kaust on sihtkoha kaustas, nii et järgmine skannimine leiaks need fotod uuesti</value>
+  </data>
+  <data name="Fail_Missing" xml:space="preserve">
+    <value>Puudub: pärast skannimist teisaldatud või kustutatud</value>
+  </data>
+  <data name="Fail_AccessDenied" xml:space="preserve">
+    <value>Juurdepääs keelatud</value>
+  </data>
+  <data name="Fail_Locked" xml:space="preserve">
+    <value>Lukus: seda kasutab mõni muu rakendus või OneDrive'i sünkroonimine</value>
+  </data>
+  <data name="Fail_NameTakenInStageFolder" xml:space="preserve">
+    <value>Kõrvalepaneku kaustas on juba sama nimega fail</value>
+  </data>
+  <data name="Fail_NameTakenInPlace" xml:space="preserve">
+    <value>Algses kohas on juba sama nimega fail</value>
+  </data>
+  <data name="Fail_LivePhotoVideoUnreachable" xml:space="preserve">
+    <value>Live Photo videole ei pääse juurde: {0}</value>
+  </data>
+  <data name="Fail_NoRecycleBin" xml:space="preserve">
+    <value>Ei kustutatud: sellel kettal pole prügikasti</value>
+  </data>
+  <data name="Fail_RecycleBinRefused" xml:space="preserve">
+    <value>Ei kustutatud: faili ei saanud prügikasti teisaldada</value>
+  </data>
+  <data name="Fail_RecycleBinError" xml:space="preserve">
+    <value>Prügikasti teisaldamine nurjus: {0}</value>
+  </data>
+  <data name="Takeout_NotAnExport" xml:space="preserve">
+    <value>See pole Google Takeouti kaust ega .zip-fail: {0}. Pakkige .tgz-eksport esmalt lahti või valige selle loomisel .zip.</value>
+  </data>
+  <data name="Takeout_InvalidJson" xml:space="preserve">
+    <value>Faili {0} ei saa lugeda: see pole kehtiv JSON. Eksportige uuesti või eemaldage fail, kui see pole Google Photose oma.</value>
+  </data>
+  <data name="Takeout_UnreadableCaptureTime" xml:space="preserve">
+    <value>Failist {0} ei saa pildistamise aega lugeda.</value>
+  </data>
+  <data name="Scan_FolderNotFound" xml:space="preserve">
+    <value>Kausta ei leitud: {0}</value>
+  </data>
+  <data name="Suggest_WholeMonths" xml:space="preserve">
+    <value>Terved kuud</value>
+  </data>
+  <data name="Suggest_PickedPhotosOnly" xml:space="preserve">
+    <value>Ainult valitud fotod</value>
+  </data>
+  <data name="Suggest_FromLastCleanup" xml:space="preserve">
+    <value>Alates viimasest puhastusest</value>
+  </data>
+</root>

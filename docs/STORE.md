@@ -203,6 +203,10 @@ In Partner Center, create a submission for PhotoRecull:
   demo library of Unsplash photos, as the website does, never your own photos: the site's
   `docs/assets/screenshots/review.jpg` and `library.png` qualify; add Review staged and
   History taken the same way (still to do).
+- **Store listings (German, Ukrainian, Estonian):** the package declares these languages, so
+  Partner Center offers a listing for each. Their text is in
+  [STORE-LISTINGS.md](STORE-LISTINGS.md). Until each has screenshots in its language, the
+  English screenshots can be reused.
 - **Submission options › Restricted capabilities:** the package uses `runFullTrust`, which
   every desktop (Win32) app needs. Partner Center may ask why: *"PhotoRecull is a desktop
   app that reads, moves and deletes photos in folders the user chooses, such as a OneDrive

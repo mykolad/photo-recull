@@ -1,0 +1,1359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Shell_Library" xml:space="preserve">
+    <value>Бібліотека</value>
+  </data>
+  <data name="Shell_History" xml:space="preserve">
+    <value>Історія</value>
+  </data>
+  <data name="Shell_Connected" xml:space="preserve">
+    <value>Під’єднано</value>
+  </data>
+  <data name="Shell_ManageTargets" xml:space="preserve">
+    <value>Керувати цілями</value>
+  </data>
+  <data name="CloseDuringRun_Title" xml:space="preserve">
+    <value>Фото ще переміщуються або видаляються</value>
+  </data>
+  <data name="CloseDuringRun_Text" xml:space="preserve">
+    <value>Якщо закрити зараз, дію буде перервано на півдорозі. Уже зроблене збережеться в Історії, а решту можна буде завершити пізніше. Усе одно закрити?</value>
+  </data>
+  <data name="CloseDuringRun_Close" xml:space="preserve">
+    <value>Усе одно закрити</value>
+  </data>
+  <data name="CloseDuringRun_KeepGoing" xml:space="preserve">
+    <value>Продовжити</value>
+  </data>
+  <data name="Toast_RunInterrupted" xml:space="preserve">
+    <value>Минулого разу відкладення або видалення було перервано. В Історії видно, що зроблено; відкрийте це очищення, щоб завершити решту.</value>
+  </data>
+  <data name="Purchase_Title" xml:space="preserve">
+    <value>Придбайте PhotoRecull, щоб очищати далі</value>
+  </data>
+  <data name="Purchase_Buy" xml:space="preserve">
+    <value>Придбати</value>
+  </data>
+  <data name="Purchase_BuyForPrice" xml:space="preserve">
+    <value>Придбати за {0}</value>
+  </data>
+  <data name="Purchase_NotNow" xml:space="preserve">
+    <value>Не зараз</value>
+  </data>
+  <data name="Purchase_Trial" xml:space="preserve">
+    <value>Безкоштовна пробна версія відкладає й видаляє в одному очищенні.</value>
+  </data>
+  <data name="Purchase_TrialUsedOn" xml:space="preserve">
+    <value>Безкоштовна пробна версія відкладає й видаляє в одному очищенні, і ви вже використали її для {0}.</value>
+  </data>
+  <data name="Purchase_WhatBuyingDoes" xml:space="preserve">
+    <value>Придбайте PhotoRecull один раз, щоб відкладати й видаляти в цьому очищенні та в усіх наступних. Він ваш на кожному ПК, де ви входите з тим самим обліковим записом Microsoft. Вибір, сканування й перегляд лишаються безкоштовними, і без придбання більше нічого не переміщується й не видаляється.</value>
+  </data>
+  <data name="Purchase_OpenSource" xml:space="preserve">
+    <value>PhotoRecull — програма з відкритим кодом: придбання підтримує її розвиток.</value>
+  </data>
+  <data name="Toast_Purchased" xml:space="preserve">
+    <value>Дякуємо за придбання PhotoRecull. Тепер кожне очищення може відкладати й видаляти.</value>
+  </data>
+  <data name="Toast_PurchaseFailed" xml:space="preserve">
+    <value>Придбання не відбулося.</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Налаштування PhotoRecull</value>
+  </data>
+  <data name="App_Tagline" xml:space="preserve">
+    <value>Повторюйте відбір із Google Фото на інших своїх копіях.</value>
+  </data>
+  <data name="Setup_GooglePhotosExplained" xml:space="preserve">
+    <value>PhotoRecull лише читає з Google. Залишені фото ви вибираєте у вікні вибору фото Google.</value>
+  </data>
+  <data name="Setup_CredentialsFile" xml:space="preserve">
+    <value>Файл облікових даних OAuth (збірка для розробників)</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Огляд…</value>
+  </data>
+  <data name="Setup_CredentialsFileHint" xml:space="preserve">
+    <value>credentials.json із вашого проєкту Google Cloud.</value>
+  </data>
+  <data name="Setup_SetupGuide" xml:space="preserve">
+    <value>Посібник із налаштування</value>
+  </data>
+  <data name="Common_SignInBrowser" xml:space="preserve">
+    <value>Браузер для входу</value>
+  </data>
+  <data name="Common_SignInBrowserHint" xml:space="preserve">
+    <value>Де відкриваються вхід у Google і вікно вибору фото.</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="Setup_FirstTarget" xml:space="preserve">
+    <value>Перша ціль</value>
+  </data>
+  <data name="Setup_FirstTargetExplained" xml:space="preserve">
+    <value>Де ще зберігаються резервні копії ваших фото з iPhone: OneDrive, NAS на кшталт Synology або будь-яка папка. Інші можна додати в Параметрах.</value>
+  </data>
+  <data name="Setup_Finish" xml:space="preserve">
+    <value>Завершити налаштування</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Параметри</value>
+  </data>
+  <data name="Settings_Source" xml:space="preserve">
+    <value>Джерело</value>
+  </data>
+  <data name="Settings_SourceExplained" xml:space="preserve">
+    <value>Де ви вибираєте залишені фото.</value>
+  </data>
+  <data name="Settings_SignOut" xml:space="preserve">
+    <value>Вийти</value>
+  </data>
+  <data name="Settings_SignIn" xml:space="preserve">
+    <value>Увійти</value>
+  </data>
+  <data name="Settings_Targets" xml:space="preserve">
+    <value>Цілі</value>
+  </data>
+  <data name="Settings_TargetsExplained" xml:space="preserve">
+    <value>Папки, куди потрапляють резервні копії ваших фото з iPhone, хоч яка програма їх туди кладе: «Альбом камери» в OneDrive, NAS або будь-яка папка, яку відкриває Провідник. Нове очищення може сканувати кожну з них.</value>
+  </data>
+  <data name="Settings_RemoveTarget" xml:space="preserve">
+    <value>Вилучити</value>
+  </data>
+  <data name="Settings_AddFolder" xml:space="preserve">
+    <value>Додати папку</value>
+  </data>
+  <data name="Settings_StoreCopy" xml:space="preserve">
+    <value>Ваша копія з Microsoft Store.</value>
+  </data>
+  <data name="Target_Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="Target_Name" xml:space="preserve">
+    <value>Назва</value>
+  </data>
+  <data name="Target_NamePlaceholder" xml:space="preserve">
+    <value>OneDrive, NAS, Dropbox…</value>
+  </data>
+  <data name="Target_NameExplained" xml:space="preserve">
+    <value>Як PhotoRecull називає цю папку. Пропонується з назви папки, доки ви не введете свою.</value>
+  </data>
+  <data name="Target_OnlyIphone" xml:space="preserve">
+    <value>Лише фото з iPhone (рекомендовано)</value>
+  </data>
+  <data name="Common_On" xml:space="preserve">
+    <value>Увімк.</value>
+  </data>
+  <data name="Common_Off" xml:space="preserve">
+    <value>Вимк.</value>
+  </data>
+  <data name="Target_OnlyIphoneExplained" xml:space="preserve">
+    <value>iPhone зберігає часовий пояс у кожному фото, тож вони точно збігаються з Google Фото. Вимкніть це, щоб очищати й фото з інших телефонів і камер: фото без часового поясу видаляється, лише якщо жодне із залишених вами фото не може ним бути.</value>
+  </data>
+  <data name="Library_DiscardTooltip" xml:space="preserve">
+    <value>Забути це очищення. Жодні файли не переміщуються й не видаляються.</value>
+  </data>
+  <data name="Library_Discard" xml:space="preserve">
+    <value>Відкинути</value>
+  </data>
+  <data name="Library_Title" xml:space="preserve">
+    <value>Бібліотека</value>
+  </data>
+  <data name="Library_NewCleanup" xml:space="preserve">
+    <value>Нове очищення</value>
+  </data>
+  <data name="Library_Coverage" xml:space="preserve">
+    <value>Охоплення</value>
+  </data>
+  <data name="Library_PreviousYear" xml:space="preserve">
+    <value>Попередній рік</value>
+  </data>
+  <data name="Library_NextYear" xml:space="preserve">
+    <value>Наступний рік</value>
+  </data>
+  <data name="Status_Done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Status_Staged" xml:space="preserve">
+    <value>Відкладено</value>
+  </data>
+  <data name="Status_ReadyToAct" xml:space="preserve">
+    <value>Готово до дії</value>
+  </data>
+  <data name="Status_Picked" xml:space="preserve">
+    <value>Вибрано</value>
+  </data>
+  <data name="Status_NotCleaned" xml:space="preserve">
+    <value>Не очищено</value>
+  </data>
+  <data name="Status_Today" xml:space="preserve">
+    <value>Сьогодні</value>
+  </data>
+  <data name="Library_Empty" xml:space="preserve">
+    <value>Ще немає очищень</value>
+  </data>
+  <data name="Library_EmptyExplained" xml:space="preserve">
+    <value>Почніть очищення: виберіть фото, які ви залишили в Google Фото, і PhotoRecull знайде видалені у ваших інших копіях.</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>Історія</value>
+  </data>
+  <data name="History_Explained" xml:space="preserve">
+    <value>Кожне відкладення й видалення, від найновішого. Вилучення запису лише забуває його; файли не змінюються.</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Ще жодне фото не було відкладено чи видалено.</value>
+  </data>
+  <data name="History_InterruptedTooltip" xml:space="preserve">
+    <value>Перервано на півдорозі. Відкрийте це очищення в Бібліотеці, щоб завершити решту.</value>
+  </data>
+  <data name="History_Interrupted" xml:space="preserve">
+    <value>Перервано</value>
+  </data>
+  <data name="History_OpenFolder" xml:space="preserve">
+    <value>Відкрити папку</value>
+  </data>
+  <data name="History_Remove" xml:space="preserve">
+    <value>Вилучити з Історії</value>
+  </data>
+  <data name="NewCleanup_Start" xml:space="preserve">
+    <value>Почати</value>
+  </data>
+  <data name="NewCleanup_Explained" xml:space="preserve">
+    <value>Далі ви покажете PhotoRecull фото, які залишили в Google Фото. Він запропонує за ними період, який можна змінити перед скануванням.</value>
+  </data>
+  <data name="NewCleanup_KeptPhotos" xml:space="preserve">
+    <value>Фото, які ви залишили</value>
+  </data>
+  <data name="NewCleanup_FromPicker" xml:space="preserve">
+    <value>Вибрати їх у Google Фото</value>
+  </data>
+  <data name="NewCleanup_FromPickerExplained" xml:space="preserve">
+    <value>У вікні вибору фото Google, у вашому браузері. Найкраще по місяцю за раз.</value>
+  </data>
+  <data name="NewCleanup_FromTakeout" xml:space="preserve">
+    <value>Використати експорт Google Takeout</value>
+  </data>
+  <data name="NewCleanup_FromTakeoutExplained" xml:space="preserve">
+    <value>Уся ваша бібліотека одразу, нічого не треба вибирати. Найкраще для очищення за роки.</value>
+  </data>
+  <data name="NewCleanup_Targets" xml:space="preserve">
+    <value>Повторити відбір на</value>
+  </data>
+  <data name="SignIn_FinishInBrowser" xml:space="preserve">
+    <value>Завершіть вхід у Google у {0}.</value>
+  </data>
+  <data name="Setup_ConnectedToGoogle" xml:space="preserve">
+    <value>Під’єднано до Google.</value>
+  </data>
+  <data name="Setup_SignInToOpenPicker" xml:space="preserve">
+    <value>Увійдіть у Google, щоб PhotoRecull міг відкрити вікно вибору фото.</value>
+  </data>
+  <data name="SignIn_WaitingForGoogle" xml:space="preserve">
+    <value>Очікування Google…</value>
+  </data>
+  <data name="SignIn_WithGoogle" xml:space="preserve">
+    <value>Увійти через Google</value>
+  </data>
+  <data name="Setup_NotAnOAuthClientFile" xml:space="preserve">
+    <value>Це не файл клієнта OAuth. Завантажте JSON клієнта Desktop app із Google Cloud Console.</value>
+  </data>
+  <data name="Setup_ChooseCredentialsFile" xml:space="preserve">
+    <value>Виберіть завантажений credentials.json.</value>
+  </data>
+  <data name="Setup_CredentialsFileNotFound" xml:space="preserve">
+    <value>Файл не знайдено. Виберіть завантажений credentials.json.</value>
+  </data>
+  <data name="SignIn_Failed" xml:space="preserve">
+    <value>Не вдалося увійти в Google: {0}</value>
+  </data>
+  <data name="Toast_SetupComplete" xml:space="preserve">
+    <value>Налаштування завершено. Почніть перше очищення.</value>
+  </data>
+  <data name="Settings_SignedIn" xml:space="preserve">
+    <value>Вхід виконано. Вийдіть, щоб вибирати фото з іншого облікового запису Google.</value>
+  </data>
+  <data name="Settings_NotSignedIn" xml:space="preserve">
+    <value>Вхід не виконано. Увійдіть тут, або вас попросять увійти, коли ви вибиратимете фото наступного разу.</value>
+  </data>
+  <data name="Settings_TargetOverlaps" xml:space="preserve">
+    <value>Не збережено: ця папка перетинається з папкою «{0}», тож її фото сканувалися б двічі.</value>
+  </data>
+  <data name="Settings_TargetSavedWhenFound" xml:space="preserve">
+    <value>Буде збережено, щойно папку знайдено.</value>
+  </data>
+  <data name="Settings_TargetStillUsing" xml:space="preserve">
+    <value>Використовується {0}, доки не знайдено нову папку.</value>
+  </data>
+  <data name="Settings_TargetSavedLast" xml:space="preserve">
+    <value>Збережено. Очищенню потрібна ціль, тож ця лишається, доки ви не додасте іншу.</value>
+  </data>
+  <data name="Settings_TargetSaved" xml:space="preserve">
+    <value>Збережено. Нові очищення можуть її використовувати.</value>
+  </data>
+  <data name="Target_FolderExplained" xml:space="preserve">
+    <value>Папка, куди потрапляють резервні копії ваших фото з iPhone: «Альбом камери» в OneDrive, папка на NAS або будь-яка інша папка, яку відкриває Провідник. Вкладені папки теж читаються.</value>
+  </data>
+  <data name="Target_CheckingFolder" xml:space="preserve">
+    <value>Перевірка папки…</value>
+  </data>
+  <data name="Target_FolderFound" xml:space="preserve">
+    <value>Папку знайдено · {0}</value>
+  </data>
+  <data name="Target_NetworkFolderNotFound" xml:space="preserve">
+    <value>Папку не знайдено. Перевірте шлях, чи ввімкнено NAS або сервер і чи може Провідник її відкрити.</value>
+  </data>
+  <data name="Target_FolderNotFound" xml:space="preserve">
+    <value>Папку не знайдено. Перевірте шлях і чи під’єднано або зіставлено її диск.</value>
+  </data>
+  <data name="Target_CantReadFolder" xml:space="preserve">
+    <value>Не вдалося прочитати цю папку: {0}</value>
+  </data>
+  <data name="Target_PhotosFromYear" xml:space="preserve">
+    <value>фото за {0}</value>
+  </data>
+  <data name="Target_PhotosFromYears" xml:space="preserve">
+    <value>фото за {0}–{1}</value>
+  </data>
+  <data name="Target_PhotosFromYearIn" xml:space="preserve">
+    <value>фото за {0} у {1}</value>
+  </data>
+  <data name="Target_PhotosFromYearsIn" xml:space="preserve">
+    <value>фото за {0}–{1} у {2}</value>
+  </data>
+  <data name="Target_Files" xml:space="preserve">
+    <value>файлів: {0:N0}</value>
+  </data>
+  <data name="Target_FilesAndFolders" xml:space="preserve">
+    <value>файлів: {0:N0}, папок: {1:N0}</value>
+  </data>
+  <data name="License_Purchased" xml:space="preserve">
+    <value>Придбано</value>
+  </data>
+  <data name="License_FreeTrial" xml:space="preserve">
+    <value>Безкоштовна пробна версія</value>
+  </data>
+  <data name="License_PurchasedExplained" xml:space="preserve">
+    <value>Дякуємо за придбання PhotoRecull. Кожне очищення може відкладати й видаляти.</value>
+  </data>
+  <data name="License_FreeCleanupIs" xml:space="preserve">
+    <value>Ваше безкоштовне очищення — {0}. Придбайте PhotoRecull, щоб відкладати й видаляти в кожному очищенні; вибір, сканування й перегляд лишаються безкоштовними.</value>
+  </data>
+  <data name="License_TrialExplained" xml:space="preserve">
+    <value>Вибір, сканування й перегляд безкоштовні. Відкладення й видалення безкоштовні в одному очищенні: у першому, де ви відкладете чи видалите.</value>
+  </data>
+  <data name="SignIn_SystemDefaultNamed" xml:space="preserve">
+    <value>Системний за замовчуванням ({0})</value>
+  </data>
+  <data name="SignIn_SystemDefault" xml:space="preserve">
+    <value>Системний за замовчуванням</value>
+  </data>
+  <data name="SignIn_CustomPath" xml:space="preserve">
+    <value>Власний шлях…</value>
+  </data>
+  <data name="SignIn_YourBrowser" xml:space="preserve">
+    <value>вашому браузері</value>
+  </data>
+  <data name="Library_AllCleaned" xml:space="preserve">
+    <value>Усе очищено</value>
+  </data>
+  <data name="Library_NotCleanedYet" xml:space="preserve">
+    <value>Ще не очищено: {0}</value>
+  </data>
+  <data name="Toast_CleanupNowDone" xml:space="preserve">
+    <value>{0} тепер має стан «Готово»: відкладених фото не лишилося.</value>
+  </data>
+  <data name="Toast_CleanupsNowDone_one" xml:space="preserve">
+    <value>{0} очищення тепер має стан «Готово»: відкладених фото не лишилося.</value>
+  </data>
+  <data name="Toast_CleanupsNowDone_few" xml:space="preserve">
+    <value>{0} очищення тепер мають стан «Готово»: відкладених фото не лишилося.</value>
+  </data>
+  <data name="Toast_CleanupsNowDone_many" xml:space="preserve">
+    <value>{0} очищень тепер мають стан «Готово»: відкладених фото не лишилося.</value>
+  </data>
+  <data name="Toast_CleanupsNowDone_other" xml:space="preserve">
+    <value>{0} очищення тепер мають стан «Готово»: відкладених фото не лишилося.</value>
+  </data>
+  <data name="Library_ContinueRange" xml:space="preserve">
+    <value>Продовжити {0}</value>
+  </data>
+  <data name="Toast_Discarded" xml:space="preserve">
+    <value>{0} відкинуто. Жодні файли не переміщено й не видалено.</value>
+  </data>
+  <data name="Toast_CantDiscard" xml:space="preserve">
+    <value>{0} не можна відкинути: у ньому вже переміщено або видалено файли.</value>
+  </data>
+  <data name="Library_Days_one" xml:space="preserve">
+    <value>{0} день</value>
+  </data>
+  <data name="Library_Days_few" xml:space="preserve">
+    <value>{0} дні</value>
+  </data>
+  <data name="Library_Days_many" xml:space="preserve">
+    <value>{0} днів</value>
+  </data>
+  <data name="Library_Days_other" xml:space="preserve">
+    <value>{0} дня</value>
+  </data>
+  <data name="Library_GapNotCleaned" xml:space="preserve">
+    <value>Ще не очищено</value>
+  </data>
+  <data name="Library_NotScanned" xml:space="preserve">
+    <value>Ще не скановано</value>
+  </data>
+  <data name="Library_Continue" xml:space="preserve">
+    <value>Продовжити</value>
+  </data>
+  <data name="Library_ToRemove" xml:space="preserve">
+    <value>До видалення: {0:N0}</value>
+  </data>
+  <data name="Library_ContinueReview" xml:space="preserve">
+    <value>Продовжити перегляд</value>
+  </data>
+  <data name="Library_StagedWaiting" xml:space="preserve">
+    <value>Відкладено, чекають на видалення: {0:N0}</value>
+  </data>
+  <data name="Library_ReviewStaged" xml:space="preserve">
+    <value>Переглянути відкладені</value>
+  </data>
+  <data name="Library_RemovedAndFreed" xml:space="preserve">
+    <value>Видалено: {0:N0} · Звільнено: {1}</value>
+  </data>
+  <data name="Library_RunAgain" xml:space="preserve">
+    <value>Запустити знову</value>
+  </data>
+  <data name="Library_PhotosPicked" xml:space="preserve">
+    <value>Вибрано фото: {0:N0}</value>
+  </data>
+  <data name="Library_DiscardRange" xml:space="preserve">
+    <value>Відкинути {0}</value>
+  </data>
+  <data name="History_RemoveTooltip" xml:space="preserve">
+    <value>Вилучити з Історії. Файли не змінюються.</value>
+  </data>
+  <data name="History_CheckingStaged" xml:space="preserve">
+    <value>Перевірка, чи фото ще відкладені…</value>
+  </data>
+  <data name="History_StillStaged" xml:space="preserve">
+    <value>Фото ще відкладені, або їхня папка недоступна. Спершу перегляньте їх через Бібліотеку.</value>
+  </data>
+  <data name="Pattern_HistoryWhen" xml:space="preserve">
+    <value>ddd, d MMM yyyy, HH:mm</value>
+  </data>
+  <data name="History_StagedPhotos_one" xml:space="preserve">
+    <value>Відкладено {0:N0} фото</value>
+  </data>
+  <data name="History_StagedPhotos_few" xml:space="preserve">
+    <value>Відкладено {0:N0} фото</value>
+  </data>
+  <data name="History_StagedPhotos_many" xml:space="preserve">
+    <value>Відкладено {0:N0} фото</value>
+  </data>
+  <data name="History_StagedPhotos_other" xml:space="preserve">
+    <value>Відкладено {0:N0} фото</value>
+  </data>
+  <data name="History_MovedBackPhotos_one" xml:space="preserve">
+    <value>Повернуто {0:N0} фото</value>
+  </data>
+  <data name="History_MovedBackPhotos_few" xml:space="preserve">
+    <value>Повернуто {0:N0} фото</value>
+  </data>
+  <data name="History_MovedBackPhotos_many" xml:space="preserve">
+    <value>Повернуто {0:N0} фото</value>
+  </data>
+  <data name="History_MovedBackPhotos_other" xml:space="preserve">
+    <value>Повернуто {0:N0} фото</value>
+  </data>
+  <data name="History_DeletedPhotos_one" xml:space="preserve">
+    <value>Видалено {0:N0} фото</value>
+  </data>
+  <data name="History_DeletedPhotos_few" xml:space="preserve">
+    <value>Видалено {0:N0} фото</value>
+  </data>
+  <data name="History_DeletedPhotos_many" xml:space="preserve">
+    <value>Видалено {0:N0} фото</value>
+  </data>
+  <data name="History_DeletedPhotos_other" xml:space="preserve">
+    <value>Видалено {0:N0} фото</value>
+  </data>
+  <data name="History_Freed" xml:space="preserve">
+    <value>Звільнено: {0}</value>
+  </data>
+  <data name="History_CleanupRange" xml:space="preserve">
+    <value>Очищення {0}</value>
+  </data>
+  <data name="History_Failed" xml:space="preserve">
+    <value>Не вдалося: {0:N0}</value>
+  </data>
+  <data name="History_MovedTo" xml:space="preserve">
+    <value>Переміщено в {0}</value>
+  </data>
+  <data name="History_MovedBackTo" xml:space="preserve">
+    <value>Повернуто в {0} і залишено</value>
+  </data>
+  <data name="History_ToRecycleBin" xml:space="preserve">
+    <value>Переміщено до Кошика</value>
+  </data>
+  <data name="History_DeletedOnNas" xml:space="preserve">
+    <value>Видалено на NAS (у його кошик, якщо його ввімкнено)</value>
+  </data>
+  <data name="Toast_StageFolderGone" xml:space="preserve">
+    <value>Папки відкладених уже немає.</value>
+  </data>
+  <data name="Shell_SourceSignedIn" xml:space="preserve">
+    <value>Джерело · Вхід виконано</value>
+  </data>
+  <data name="Shell_SourceNotSignedIn" xml:space="preserve">
+    <value>Джерело · Вхід не виконано</value>
+  </data>
+  <data name="Shell_TargetPath" xml:space="preserve">
+    <value>Ціль · {0}</value>
+  </data>
+  <data name="NewCleanup_StartAfterLast" xml:space="preserve">
+    <value>Ваше останнє очищення закінчується {0}. У вікні вибору починайте з {1}.</value>
+  </data>
+  <data name="History_RemoveTitle" xml:space="preserve">
+    <value>Вилучити з Історії?</value>
+  </data>
+  <data name="History_RemoveButton" xml:space="preserve">
+    <value>Вилучити</value>
+  </data>
+  <data name="History_RemoveText" xml:space="preserve">
+    <value>{0}, {1}. PhotoRecull забуде цей запис; жодні файли не повертаються й не видаляються.</value>
+  </data>
+  <data name="Coverage_SpokenEmpty" xml:space="preserve">
+    <value>Охоплення {0}: очищень немає</value>
+  </data>
+  <data name="Coverage_Spoken" xml:space="preserve">
+    <value>Охоплення {0}: {1}</value>
+  </data>
+  <data name="Common_Connected" xml:space="preserve">
+    <value>Під’єднано</value>
+  </data>
+  <data name="Common_NotConnected" xml:space="preserve">
+    <value>Не під’єднано</value>
+  </data>
+  <data name="Flow_UseSavedPick" xml:space="preserve">
+    <value>Використати збережену вибірку</value>
+  </data>
+  <data name="Flow_PickAgain" xml:space="preserve">
+    <value>Вибрати знову</value>
+  </data>
+  <data name="Flow_Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Flow_UseTakeout" xml:space="preserve">
+    <value>Використати експорт Google Takeout</value>
+  </data>
+  <data name="Flow_ChooseTakeoutZips" xml:space="preserve">
+    <value>Вибрати його файли .zip…</value>
+  </data>
+  <data name="Flow_ChooseTakeoutFolder" xml:space="preserve">
+    <value>Вибрати папку, куди його розпаковано…</value>
+  </data>
+  <data name="Flow_OpenPickerAgain" xml:space="preserve">
+    <value>Знову відкрити вікно вибору</value>
+  </data>
+  <data name="Flow_ReadingTakeout" xml:space="preserve">
+    <value>Читання експорту Google Takeout</value>
+  </data>
+  <data name="Flow_ReadingTakeoutExplained" xml:space="preserve">
+    <value>Читається лише час зйомки кожного фото, з файлу .json, який Takeout записує поруч. Велика бібліотека може забрати хвилину-дві.</value>
+  </data>
+  <data name="Flow_ReopenBrowser" xml:space="preserve">
+    <value>Знову відкрити браузер</value>
+  </data>
+  <data name="Flow_ChooseExport" xml:space="preserve">
+    <value>Вибрати експорт</value>
+  </data>
+  <data name="Flow_SelectInGooglePhotos" xml:space="preserve">
+    <value>Натомість вибрати в Google Фото</value>
+  </data>
+  <data name="Flow_RangeTitle" xml:space="preserve">
+    <value>Період для очищення</value>
+  </data>
+  <data name="Flow_RangeExplained" xml:space="preserve">
+    <value>Фото на ваших цілях у цьому періоді, яких немає у вашій вибірці, стають кандидатами на видалення. Пропозиція походить із вашої вибірки. За потреби змініть її.</value>
+  </data>
+  <data name="Flow_From" xml:space="preserve">
+    <value>Від</value>
+  </data>
+  <data name="Flow_To" xml:space="preserve">
+    <value>До</value>
+  </data>
+  <data name="Flow_Suggestions" xml:space="preserve">
+    <value>Пропозиції</value>
+  </data>
+  <data name="Flow_ScanTargets" xml:space="preserve">
+    <value>Сканувати цілі</value>
+  </data>
+  <data name="Flow_ScanExplained" xml:space="preserve">
+    <value>Час зйомки читається з назв файлів та EXIF, а тоді зіставляється один до одного з вашою вибіркою (±2 с).</value>
+  </data>
+  <data name="Scan_PhotoFilesFound" xml:space="preserve">
+    <value>Знайдено файлів фото</value>
+  </data>
+  <data name="Scan_Skipped" xml:space="preserve">
+    <value>Пропущено</value>
+  </data>
+  <data name="Flow_ReviewResults" xml:space="preserve">
+    <value>Переглянути результати</value>
+  </data>
+  <data name="Result_FailedLabel" xml:space="preserve">
+    <value>Не вдалося</value>
+  </data>
+  <data name="Result_Failures" xml:space="preserve">
+    <value>Помилки</value>
+  </data>
+  <data name="Result_RetryFailed" xml:space="preserve">
+    <value>Повторити невдалі</value>
+  </data>
+  <data name="Result_BackToLibrary" xml:space="preserve">
+    <value>Назад до Бібліотеки</value>
+  </data>
+  <data name="Result_ViewHistory" xml:space="preserve">
+    <value>Переглянути історію</value>
+  </data>
+  <data name="Review_ShowFilter" xml:space="preserve">
+    <value>Показати</value>
+  </data>
+  <data name="Review_FilterAll" xml:space="preserve">
+    <value>Усі фото</value>
+  </data>
+  <data name="Review_FilterHideToRemove" xml:space="preserve">
+    <value>Сховати фото до видалення</value>
+  </data>
+  <data name="Review_FilterOnlyToRemove" xml:space="preserve">
+    <value>Лише фото до видалення</value>
+  </data>
+  <data name="Review_TimeZone" xml:space="preserve">
+    <value>Часовий пояс</value>
+  </data>
+  <data name="Review_ExportCsv" xml:space="preserve">
+    <value>Експортувати список (CSV)</value>
+  </data>
+  <data name="Review_StackAgain" xml:space="preserve">
+    <value>Знову згорнути серію</value>
+  </data>
+  <data name="Review_Stack" xml:space="preserve">
+    <value>Згорнути</value>
+  </data>
+  <data name="Review_KeptBadge" xml:space="preserve">
+    <value>Залишено</value>
+  </data>
+  <data name="Review_ToRemove" xml:space="preserve">
+    <value>До видалення</value>
+  </data>
+  <data name="Review_VideoBadge" xml:space="preserve">
+    <value>Відео</value>
+  </data>
+  <data name="Review_Stay" xml:space="preserve">
+    <value>Залишаються</value>
+  </data>
+  <data name="Review_OpenOriginal" xml:space="preserve">
+    <value>Відкрити оригінал</value>
+  </data>
+  <data name="Review_ShowFrames" xml:space="preserve">
+    <value>Показати кадри</value>
+  </data>
+  <data name="Review_MarkAsDone" xml:space="preserve">
+    <value>Позначити як готове</value>
+  </data>
+  <data name="Review_Delete" xml:space="preserve">
+    <value>Видалити…</value>
+  </data>
+  <data name="Review_StageCandidates" xml:space="preserve">
+    <value>Відкласти кандидатів…</value>
+  </data>
+  <data name="Preview_PreviousTooltip" xml:space="preserve">
+    <value>Попереднє (←)</value>
+  </data>
+  <data name="Preview_Previous" xml:space="preserve">
+    <value>Попереднє фото</value>
+  </data>
+  <data name="Preview_NextTooltip" xml:space="preserve">
+    <value>Наступне (→)</value>
+  </data>
+  <data name="Preview_Next" xml:space="preserve">
+    <value>Наступне фото</value>
+  </data>
+  <data name="Preview_CloseTooltip" xml:space="preserve">
+    <value>Закрити (Esc)</value>
+  </data>
+  <data name="Preview_Close" xml:space="preserve">
+    <value>Закрити перегляд</value>
+  </data>
+  <data name="Preview_LocalTime" xml:space="preserve">
+    <value>Місцевий</value>
+  </data>
+  <data name="Preview_TimeFrom" xml:space="preserve">
+    <value>Час із</value>
+  </data>
+  <data name="Preview_TypeAndSize" xml:space="preserve">
+    <value>Тип · розмір</value>
+  </data>
+  <data name="Preview_Burst" xml:space="preserve">
+    <value>Серія</value>
+  </data>
+  <data name="Preview_Files" xml:space="preserve">
+    <value>Файли</value>
+  </data>
+  <data name="Preview_OpenOriginal" xml:space="preserve">
+    <value>Відкрити оригінал (O)</value>
+  </data>
+  <data name="Staged_Title" xml:space="preserve">
+    <value>Відкладені фото</value>
+  </data>
+  <data name="Staged_Checking" xml:space="preserve">
+    <value>Перевірка папок відкладених</value>
+  </data>
+  <data name="Staged_Explained" xml:space="preserve">
+    <value>Ці фото переміщено з ваших цілей, щоб переглянути востаннє. Поверніть ті, які хочете залишити, а решту видаліть.</value>
+  </data>
+  <data name="Staged_OpenPhoto" xml:space="preserve">
+    <value>Відкрити фото</value>
+  </data>
+  <data name="Staged_MoveBack" xml:space="preserve">
+    <value>Повернути</value>
+  </data>
+  <data name="Staged_MoveAllBack" xml:space="preserve">
+    <value>Повернути всі</value>
+  </data>
+  <data name="Staged_DeleteAll" xml:space="preserve">
+    <value>Видалити всі…</value>
+  </data>
+  <data name="Flow_RangeSetAfterPick" xml:space="preserve">
+    <value>період визначається після вибору</value>
+  </data>
+  <data name="Flow_SavedPickTitle_one" xml:space="preserve">
+    <value>Вибрано {0:N0} фото, {1}</value>
+  </data>
+  <data name="Flow_SavedPickTitle_few" xml:space="preserve">
+    <value>Вибрано {0:N0} фото, {1}</value>
+  </data>
+  <data name="Flow_SavedPickTitle_many" xml:space="preserve">
+    <value>Вибрано {0:N0} фото, {1}</value>
+  </data>
+  <data name="Flow_SavedPickTitle_other" xml:space="preserve">
+    <value>Вибрано {0:N0} фото, {1}</value>
+  </data>
+  <data name="Flow_SavedPickDetail" xml:space="preserve">
+    <value>Фото за {0} · зберігається лише час зйомки</value>
+  </data>
+  <data name="Flow_OnlyCaptureTimesStored" xml:space="preserve">
+    <value>Зберігається лише час зйомки</value>
+  </data>
+  <data name="Flow_UseSavedPickExplained" xml:space="preserve">
+    <value>Без браузера. Підходить, якщо за цей період у Google Фото нічого не змінилося після вибору.</value>
+  </data>
+  <data name="Flow_PickAgainExplained" xml:space="preserve">
+    <value>Відкриває вікно вибору Google Фото у {0} і замінює збережену вибірку.</value>
+  </data>
+  <data name="Flow_WaitingForPicker" xml:space="preserve">
+    <value>Очікування вікна вибору Google Фото у {0}</value>
+  </data>
+  <data name="Flow_SelectEveryKeptPhoto" xml:space="preserve">
+    <value>Виберіть кожне фото, яке ви залишили в Google Фото за період, який хочете очистити, а тоді натисніть «Готово» в браузері.</value>
+  </data>
+  <data name="Flow_SelectEveryKeptPhotoFrom" xml:space="preserve">
+    <value>Виберіть кожне фото за {0}, яке ви залишили в Google Фото, а тоді натисніть «Готово» в браузері.</value>
+  </data>
+  <data name="Flow_PickerHelpRange" xml:space="preserve">
+    <value>У вікні вибору немає фільтра за датою. Прокрутіть до {0} і виберіть кожне фото й відео, яке ви залишили.</value>
+  </data>
+  <data name="Flow_PickerHelp" xml:space="preserve">
+    <value>У вікні вибору немає фільтра за датою. PhotoRecull запропонує період за тим, що ви виберете.</value>
+  </data>
+  <data name="Flow_PickerHelpAfterLast" xml:space="preserve">
+    <value>У вікні вибору немає фільтра за датою. Ваше останнє очищення закінчується {0}, тож починайте з наступного дня. PhotoRecull запропонує період за тим, що ви виберете.</value>
+  </data>
+  <data name="Flow_ChooseYourTakeout" xml:space="preserve">
+    <value>Виберіть свій експорт Google Takeout</value>
+  </data>
+  <data name="Flow_OrUseTakeout" xml:space="preserve">
+    <value>Або використайте експорт Google Takeout</value>
+  </data>
+  <data name="Flow_TakeoutHelp" xml:space="preserve">
+    <value>Експорт Google Фото через Google Takeout містить кожне фото, яке ви залишили, тож нічого не треба вибирати. Створіть його на takeout.google.com (Google Фото, .zip), а тоді виберіть усі його файли .zip або папку, куди ви їх розпакували.</value>
+  </data>
+  <data name="Flow_SavedPickUnreadable" xml:space="preserve">
+    <value>Не вдалося прочитати збережену вибірку. Виберіть знову.</value>
+  </data>
+  <data name="Toast_PickCancelledSavedKept" xml:space="preserve">
+    <value>Вибір скасовано. Збережена вибірка не змінилася.</value>
+  </data>
+  <data name="Toast_PickCancelled" xml:space="preserve">
+    <value>Вибір скасовано. Нічого не змінилося.</value>
+  </data>
+  <data name="Flow_Reauthenticating" xml:space="preserve">
+    <value>Термін входу минув. Повторний вхід у {0}…</value>
+  </data>
+  <data name="Flow_NothingPicked" xml:space="preserve">
+    <value>Не вибрано жодного фото. Нічого не збережено.</value>
+  </data>
+  <data name="Flow_PickerTimedOut" xml:space="preserve">
+    <value>Час вікна вибору минув: ви не натиснули «Готово» вчасно. Нічого не збережено.</value>
+  </data>
+  <data name="Flow_CantReadPick" xml:space="preserve">
+    <value>Не вдалося прочитати вибірку з Google Фото: {0}</value>
+  </data>
+  <data name="Flow_TakeoutEmpty" xml:space="preserve">
+    <value>В експорті немає елементів Google Фото. Виберіть Google Фото, коли створюєте його, і виберіть кожен його файл .zip. Нічого не збережено.</value>
+  </data>
+  <data name="Toast_TakeoutRead_one" xml:space="preserve">
+    <value>Прочитано {0:N0} фото з експорту Google Takeout. Фото, які ви видалите з Google Фото після нього, і далі вважаються залишеними.</value>
+  </data>
+  <data name="Toast_TakeoutRead_few" xml:space="preserve">
+    <value>Прочитано {0:N0} фото з експорту Google Takeout. Фото, які ви видалите з Google Фото після нього, і далі вважаються залишеними.</value>
+  </data>
+  <data name="Toast_TakeoutRead_many" xml:space="preserve">
+    <value>Прочитано {0:N0} фото з експорту Google Takeout. Фото, які ви видалите з Google Фото після нього, і далі вважаються залишеними.</value>
+  </data>
+  <data name="Toast_TakeoutRead_other" xml:space="preserve">
+    <value>Прочитано {0:N0} фото з експорту Google Takeout. Фото, які ви видалите з Google Фото після нього, і далі вважаються залишеними.</value>
+  </data>
+  <data name="Flow_CantReadTakeout" xml:space="preserve">
+    <value>Не вдалося прочитати експорт Google Takeout: {0} Нічого не збережено.</value>
+  </data>
+  <data name="Flow_CantSavePick" xml:space="preserve">
+    <value>Не вдалося зберегти вибірку: {0}</value>
+  </data>
+  <data name="Flow_PhotosPicked_one" xml:space="preserve">
+    <value>Вибрано {0:N0} фото.</value>
+  </data>
+  <data name="Flow_PhotosPicked_few" xml:space="preserve">
+    <value>Вибрано {0:N0} фото.</value>
+  </data>
+  <data name="Flow_PhotosPicked_many" xml:space="preserve">
+    <value>Вибрано {0:N0} фото.</value>
+  </data>
+  <data name="Flow_PhotosPicked_other" xml:space="preserve">
+    <value>Вибрано {0:N0} фото.</value>
+  </data>
+  <data name="Flow_PickedEarliestLatest" xml:space="preserve">
+    <value>Найраніше — від {0}, найпізніше — від {1}. Зберігається лише час зйомки.</value>
+  </data>
+  <data name="Flow_OnlyCaptureTimesSaved" xml:space="preserve">
+    <value>Зберігається лише час зйомки.</value>
+  </data>
+  <data name="Flow_RangeInvalid" xml:space="preserve">
+    <value>Виберіть дату початку, не пізнішу за дату завершення.</value>
+  </data>
+  <data name="Flow_DaysOutsidePick" xml:space="preserve">
+    <value>У вашій вибірці немає фото за ці дні: {0}. Усе на ваших цілях за ці дні буде позначено до видалення. Якщо ви залишили фото з того часу, виберіть знову й додайте їх.</value>
+  </data>
+  <data name="Flow_OverlapsCleanups_one" xml:space="preserve">
+    <value>Перетинається з вашим очищенням {1}. Фото, уже оброблені там, буде скановано знову.</value>
+  </data>
+  <data name="Flow_OverlapsCleanups_few" xml:space="preserve">
+    <value>Перетинається з вашими очищеннями {1}. Фото, уже оброблені там, буде скановано знову.</value>
+  </data>
+  <data name="Flow_OverlapsCleanups_many" xml:space="preserve">
+    <value>Перетинається з вашими очищеннями {1}. Фото, уже оброблені там, буде скановано знову.</value>
+  </data>
+  <data name="Flow_OverlapsCleanups_other" xml:space="preserve">
+    <value>Перетинається з вашими очищеннями {1}. Фото, уже оброблені там, буде скановано знову.</value>
+  </data>
+  <data name="Flow_PickedPhotosLeftOut" xml:space="preserve">
+    <value>Деякі вибрані фото поза цим періодом. Їх не враховано, а файли за ті дні не змінюються.</value>
+  </data>
+  <data name="Scan_Complete" xml:space="preserve">
+    <value>Сканування завершено</value>
+  </data>
+  <data name="Scan_Scanning_one" xml:space="preserve">
+    <value>Сканування {0:N0} цілі…</value>
+  </data>
+  <data name="Scan_Scanning_few" xml:space="preserve">
+    <value>Сканування {0:N0} цілей…</value>
+  </data>
+  <data name="Scan_Scanning_many" xml:space="preserve">
+    <value>Сканування {0:N0} цілей…</value>
+  </data>
+  <data name="Scan_Scanning_other" xml:space="preserve">
+    <value>Сканування {0:N0} цілей…</value>
+  </data>
+  <data name="Scan_Failed" xml:space="preserve">
+    <value>Не вдалося просканувати: {0}</value>
+  </data>
+  <data name="Result_StagedFiles_one" xml:space="preserve">
+    <value>Відкладено {0:N0} файл.</value>
+  </data>
+  <data name="Result_StagedFiles_few" xml:space="preserve">
+    <value>Відкладено {0:N0} файли.</value>
+  </data>
+  <data name="Result_StagedFiles_many" xml:space="preserve">
+    <value>Відкладено {0:N0} файлів.</value>
+  </data>
+  <data name="Result_StagedFiles_other" xml:space="preserve">
+    <value>Відкладено {0:N0} файла.</value>
+  </data>
+  <data name="Result_DeletedFiles_one" xml:space="preserve">
+    <value>Видалено {0:N0} файл.</value>
+  </data>
+  <data name="Result_DeletedFiles_few" xml:space="preserve">
+    <value>Видалено {0:N0} файли.</value>
+  </data>
+  <data name="Result_DeletedFiles_many" xml:space="preserve">
+    <value>Видалено {0:N0} файлів.</value>
+  </data>
+  <data name="Result_DeletedFiles_other" xml:space="preserve">
+    <value>Видалено {0:N0} файла.</value>
+  </data>
+  <data name="Result_SomeFailed_one" xml:space="preserve">
+    <value>Не вдалося обробити {0:N0} файл. {1} лишається в Бібліотеці в стані «Готово до дії», тож його можна повторити зараз або пізніше.</value>
+  </data>
+  <data name="Result_SomeFailed_few" xml:space="preserve">
+    <value>Не вдалося обробити {0:N0} файли. {1} лишається в Бібліотеці в стані «Готово до дії», тож їх можна повторити зараз або пізніше.</value>
+  </data>
+  <data name="Result_SomeFailed_many" xml:space="preserve">
+    <value>Не вдалося обробити {0:N0} файлів. {1} лишається в Бібліотеці в стані «Готово до дії», тож їх можна повторити зараз або пізніше.</value>
+  </data>
+  <data name="Result_SomeFailed_other" xml:space="preserve">
+    <value>Не вдалося обробити {0:N0} файла. {1} лишається в Бібліотеці в стані «Готово до дії», тож їх можна повторити зараз або пізніше.</value>
+  </data>
+  <data name="Result_NowStaged" xml:space="preserve">
+    <value>{0} тепер у Бібліотеці має стан «Відкладено».</value>
+  </data>
+  <data name="Result_NowDone" xml:space="preserve">
+    <value>{0} тепер у Бібліотеці має стан «Готово».</value>
+  </data>
+  <data name="Result_RecycleBin" xml:space="preserve">
+    <value>Кошик</value>
+  </data>
+  <data name="Result_InNasRecycleBin" xml:space="preserve">
+    <value>Видалено. Якщо кошик NAS увімкнено, вони в {0} на ньому</value>
+  </data>
+  <data name="Result_OpenNasRecycleBin" xml:space="preserve">
+    <value>Відкрити кошик</value>
+  </data>
+  <data name="Result_DeletedPermanently" xml:space="preserve">
+    <value>Видалено остаточно, якщо NAS не має власного кошика</value>
+  </data>
+  <data name="Result_MovedLabel" xml:space="preserve">
+    <value>Переміщено</value>
+  </data>
+  <data name="Result_DeletedLabel" xml:space="preserve">
+    <value>Видалено</value>
+  </data>
+  <data name="Result_NothingToRemove" xml:space="preserve">
+    <value>Нічого видаляти.</value>
+  </data>
+  <data name="Result_MarkedDone" xml:space="preserve">
+    <value>{0} тепер у Бібліотеці має стан «Готово». Жодні файли не переміщено й не видалено.</value>
+  </data>
+  <data name="Scan_IphonePhotosInRange" xml:space="preserve">
+    <value>Фото з iPhone у періоді</value>
+  </data>
+  <data name="Scan_PhotosInRange" xml:space="preserve">
+    <value>Фото в періоді</value>
+  </data>
+  <data name="Scan_Starting" xml:space="preserve">
+    <value>Початок…</value>
+  </data>
+  <data name="Scan_Percent" xml:space="preserve">
+    <value>{0:0}%</value>
+  </data>
+  <data name="Scan_Reading" xml:space="preserve">
+    <value>Читання …\{0}</value>
+  </data>
+  <data name="Scan_Matched" xml:space="preserve">
+    <value>Зіставлено за часом зйомки, один до одного в межах ±2 с</value>
+  </data>
+  <data name="Review_TimelineExplained" xml:space="preserve">
+    <value>Спершу найновіші. Фото без відповідника в Google Фото приглушено й позначено до видалення. Серії згорнуто: клацніть серію, щоб побачити її кадри.</value>
+  </data>
+  <data name="Review_SkippedExplained" xml:space="preserve">
+    <value>Без часу зйомки, з іншої камери в папці лише для фото з iPhone або без часового поясу біля меж періоду. PhotoRecull ніколи їх не переміщує й не видаляє.</value>
+  </data>
+  <data name="Review_NothingSkipped" xml:space="preserve">
+    <value>Нічого не пропущено.</value>
+  </data>
+  <data name="Review_NothingToRemove" xml:space="preserve">
+    <value>Нічого видаляти: кожне фото має відповідник у Google Фото.</value>
+  </data>
+  <data name="Review_AllToRemove" xml:space="preserve">
+    <value>Кожне фото в цьому періоді позначено до видалення. Покажіть усі фото, щоб їх переглянути.</value>
+  </data>
+  <data name="Review_NoPhotos" xml:space="preserve">
+    <value>У цьому періоді немає фото.</value>
+  </data>
+  <data name="Review_LocalTime" xml:space="preserve">
+    <value>Місцевий час ({0})</value>
+  </data>
+  <data name="Preview_BurstFrame" xml:space="preserve">
+    <value>Кадр {0} з {1}, у межах {2} с</value>
+  </data>
+  <data name="Preview_NotABurst" xml:space="preserve">
+    <value>Ні</value>
+  </data>
+  <data name="Pattern_ReviewDay" xml:space="preserve">
+    <value>ddd, d MMM</value>
+  </data>
+  <data name="Review_NoCaptureTime" xml:space="preserve">
+    <value>Немає часу зйомки</value>
+  </data>
+  <data name="Review_ToActOn_one" xml:space="preserve">
+    <value>{0:N0} фото для відкладення чи видалення · {1}</value>
+  </data>
+  <data name="Review_ToActOn_few" xml:space="preserve">
+    <value>{0:N0} фото для відкладення чи видалення · {1}</value>
+  </data>
+  <data name="Review_ToActOn_many" xml:space="preserve">
+    <value>{0:N0} фото для відкладення чи видалення · {1}</value>
+  </data>
+  <data name="Review_ToActOn_other" xml:space="preserve">
+    <value>{0:N0} фото для відкладення чи видалення · {1}</value>
+  </data>
+  <data name="Review_ToActOnWithFiles_one" xml:space="preserve">
+    <value>{0:N0} фото для відкладення чи видалення · файлів: {2:N0} · {1}</value>
+  </data>
+  <data name="Review_ToActOnWithFiles_few" xml:space="preserve">
+    <value>{0:N0} фото для відкладення чи видалення · файлів: {2:N0} · {1}</value>
+  </data>
+  <data name="Review_ToActOnWithFiles_many" xml:space="preserve">
+    <value>{0:N0} фото для відкладення чи видалення · файлів: {2:N0} · {1}</value>
+  </data>
+  <data name="Review_ToActOnWithFiles_other" xml:space="preserve">
+    <value>{0:N0} фото для відкладення чи видалення · файлів: {2:N0} · {1}</value>
+  </data>
+  <data name="Review_KeptExcluded" xml:space="preserve">
+    <value>Залишено вами, виключено: {0:N0}</value>
+  </data>
+  <data name="Review_PressKeep" xml:space="preserve">
+    <value>Натисніть «Залишити» на кожному фото, яке ви забули вибрати</value>
+  </data>
+  <data name="Review_CsvFileType" xml:space="preserve">
+    <value>Файл CSV</value>
+  </data>
+  <data name="Toast_Exported_one" xml:space="preserve">
+    <value>Експортовано {0:N0} кандидата в {1}.</value>
+  </data>
+  <data name="Toast_Exported_few" xml:space="preserve">
+    <value>Експортовано {0:N0} кандидати в {1}.</value>
+  </data>
+  <data name="Toast_Exported_many" xml:space="preserve">
+    <value>Експортовано {0:N0} кандидатів у {1}.</value>
+  </data>
+  <data name="Toast_Exported_other" xml:space="preserve">
+    <value>Експортовано {0:N0} кандидата в {1}.</value>
+  </data>
+  <data name="Toast_ExportFailed" xml:space="preserve">
+    <value>Не вдалося експортувати список: {0}</value>
+  </data>
+  <data name="Preview_ToRemove" xml:space="preserve">
+    <value>До видалення · немає відповідника в Google Фото</value>
+  </data>
+  <data name="Preview_KeptByYou" xml:space="preserve">
+    <value>Залишено вами · не відкладається й не видаляється</value>
+  </data>
+  <data name="Preview_Skipped" xml:space="preserve">
+    <value>{0} · ніколи не переміщується й не видаляється</value>
+  </data>
+  <data name="Preview_Stays" xml:space="preserve">
+    <value>Залишається · збігається з вибраним фото</value>
+  </data>
+  <data name="Preview_Position" xml:space="preserve">
+    <value>{0} з {1}</value>
+  </data>
+  <data name="Review_SkippedBecause" xml:space="preserve">
+    <value>Пропущено · {0}</value>
+  </data>
+  <data name="Review_Stays" xml:space="preserve">
+    <value>Залишається</value>
+  </data>
+  <data name="Review_KeptByYou" xml:space="preserve">
+    <value>Залишено вами</value>
+  </data>
+  <data name="Preview_TimeFromFileName" xml:space="preserve">
+    <value>Назва файлу</value>
+  </data>
+  <data name="Preview_TimeFromVideo" xml:space="preserve">
+    <value>Метадані відео</value>
+  </data>
+  <data name="Review_Undo" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="Review_Keep" xml:space="preserve">
+    <value>Залишити</value>
+  </data>
+  <data name="Review_ToRemoveFromStaysOn" xml:space="preserve">
+    <value>До видалення з {0} · залишається на {1}</value>
+  </data>
+  <data name="Pattern_PreviewWhen" xml:space="preserve">
+    <value>ddd, d MMM yyyy, HH:mm:ss</value>
+  </data>
+  <data name="Preview_Unknown" xml:space="preserve">
+    <value>Невідомо</value>
+  </data>
+  <data name="Preview_LivePhotoType" xml:space="preserve">
+    <value>{0} + {1} (Live Photo)</value>
+  </data>
+  <data name="Review_BurstTitle_one" xml:space="preserve">
+    <value>Серія · {0:N0} кадр за {1} с</value>
+  </data>
+  <data name="Review_BurstTitle_few" xml:space="preserve">
+    <value>Серія · {0:N0} кадри за {1} с</value>
+  </data>
+  <data name="Review_BurstTitle_many" xml:space="preserve">
+    <value>Серія · {0:N0} кадрів за {1} с</value>
+  </data>
+  <data name="Review_BurstTitle_other" xml:space="preserve">
+    <value>Серія · {0:N0} кадру за {1} с</value>
+  </data>
+  <data name="Review_BurstSpoken" xml:space="preserve">
+    <value>{0}, {1}. Показати кадри</value>
+  </data>
+  <data name="Review_DayPhotos_one" xml:space="preserve">
+    <value>{0:N0} фото</value>
+  </data>
+  <data name="Review_DayPhotos_few" xml:space="preserve">
+    <value>{0:N0} фото</value>
+  </data>
+  <data name="Review_DayPhotos_many" xml:space="preserve">
+    <value>{0:N0} фото</value>
+  </data>
+  <data name="Review_DayPhotos_other" xml:space="preserve">
+    <value>{0:N0} фото</value>
+  </data>
+  <data name="Staged_NoneLeft" xml:space="preserve">
+    <value>Відкладених фото не лишилося.</value>
+  </data>
+  <data name="Staged_Summary" xml:space="preserve">
+    <value>Чекають: {0:N0} · {1} · {2}</value>
+  </data>
+  <data name="Staged_CantReach" xml:space="preserve">
+    <value>Немає доступу до {0}. Відкладені там фото з’являться тут, щойно доступ відновиться.</value>
+  </data>
+  <data name="Staged_NoneLeftDone" xml:space="preserve">
+    <value>Відкладених фото не лишилося, тож це очищення тепер має стан «Готово».</value>
+  </data>
+  <data name="Staged_MovedBack_one" xml:space="preserve">
+    <value>Повернуто {0:N0} фото.</value>
+  </data>
+  <data name="Staged_MovedBack_few" xml:space="preserve">
+    <value>Повернуто {0:N0} фото.</value>
+  </data>
+  <data name="Staged_MovedBack_many" xml:space="preserve">
+    <value>Повернуто {0:N0} фото.</value>
+  </data>
+  <data name="Staged_MovedBack_other" xml:space="preserve">
+    <value>Повернуто {0:N0} фото.</value>
+  </data>
+  <data name="Staged_Deleted_one" xml:space="preserve">
+    <value>Видалено {0:N0} фото.</value>
+  </data>
+  <data name="Staged_Deleted_few" xml:space="preserve">
+    <value>Видалено {0:N0} фото.</value>
+  </data>
+  <data name="Staged_Deleted_many" xml:space="preserve">
+    <value>Видалено {0:N0} фото.</value>
+  </data>
+  <data name="Staged_Deleted_other" xml:space="preserve">
+    <value>Видалено {0:N0} фото.</value>
+  </data>
+  <data name="Staged_FailedPhotos_one" xml:space="preserve">
+    <value>Не вдалося з {0:N0} фото: {1}</value>
+  </data>
+  <data name="Staged_FailedPhotos_few" xml:space="preserve">
+    <value>Не вдалося з {0:N0} фото: {1}</value>
+  </data>
+  <data name="Staged_FailedPhotos_many" xml:space="preserve">
+    <value>Не вдалося з {0:N0} фото: {1}</value>
+  </data>
+  <data name="Staged_FailedPhotos_other" xml:space="preserve">
+    <value>Не вдалося з {0:N0} фото: {1}</value>
+  </data>
+  <data name="Staged_From" xml:space="preserve">
+    <value>З {0}</value>
+  </data>
+  <data name="Staged_FromSubfolder" xml:space="preserve">
+    <value>З {0} · {1}</value>
+  </data>
+  <data name="Staged_DeleteTitle_one" xml:space="preserve">
+    <value>Видалити {0:N0} відкладене фото?</value>
+  </data>
+  <data name="Staged_DeleteTitle_few" xml:space="preserve">
+    <value>Видалити {0:N0} відкладені фото?</value>
+  </data>
+  <data name="Staged_DeleteTitle_many" xml:space="preserve">
+    <value>Видалити {0:N0} відкладених фото?</value>
+  </data>
+  <data name="Staged_DeleteTitle_other" xml:space="preserve">
+    <value>Видалити {0:N0} відкладені фото?</value>
+  </data>
+  <data name="Staged_DeleteButton" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="Staged_DeletePermanentWarning" xml:space="preserve">
+    <value>Деякі папки відкладених на мережевому диску, який оминає Кошик Windows: видалення там остаточне, якщо NAS не має власного кошика для спільної папки. Спершу поверніть кожне фото, яке хочете залишити.</value>
+  </data>
+  <data name="Staged_DeleteToRecycleBin" xml:space="preserve">
+    <value>Вони потрапляють до Кошика. Спершу поверніть кожне фото, яке хочете залишити.</value>
+  </data>
+  <data name="Confirm_FilesAndSize" xml:space="preserve">
+    <value>Файлів: {0:N0} · {1}</value>
+  </data>
+  <data name="Stage_Title_one" xml:space="preserve">
+    <value>Відкласти {0:N0} фото?</value>
+  </data>
+  <data name="Stage_Title_few" xml:space="preserve">
+    <value>Відкласти {0:N0} фото?</value>
+  </data>
+  <data name="Stage_Title_many" xml:space="preserve">
+    <value>Відкласти {0:N0} фото?</value>
+  </data>
+  <data name="Stage_Title_other" xml:space="preserve">
+    <value>Відкласти {0:N0} фото?</value>
+  </data>
+  <data name="Stage_Button_one" xml:space="preserve">
+    <value>Відкласти {0:N0} файл</value>
+  </data>
+  <data name="Stage_Button_few" xml:space="preserve">
+    <value>Відкласти {0:N0} файли</value>
+  </data>
+  <data name="Stage_Button_many" xml:space="preserve">
+    <value>Відкласти {0:N0} файлів</value>
+  </data>
+  <data name="Stage_Button_other" xml:space="preserve">
+    <value>Відкласти {0:N0} файла</value>
+  </data>
+  <data name="Stage_Explained" xml:space="preserve">
+    <value>Кандидати переміщуються в папку для перегляду поза фото кожної цілі, щоб їх не сканувати й не показувати знову. Нічого не видаляється. Перевірте папку, поверніть потрібне, а тоді видаліть її.</value>
+  </data>
+  <data name="Stage_Folder" xml:space="preserve">
+    <value>Папка відкладених</value>
+  </data>
+  <data name="Stage_FolderPlaceholder" xml:space="preserve">
+    <value>Папка поза {0}, щоб відкладені фото знову там не з’являлися</value>
+  </data>
+  <data name="Stage_InsideOtherTarget" xml:space="preserve">
+    <value>Ця папка всередині папки «{0}», тож її наступне сканування знайде ці фото.</value>
+  </data>
+  <data name="Delete_Title_one" xml:space="preserve">
+    <value>Видалити {0:N0} фото?</value>
+  </data>
+  <data name="Delete_Title_few" xml:space="preserve">
+    <value>Видалити {0:N0} фото?</value>
+  </data>
+  <data name="Delete_Title_many" xml:space="preserve">
+    <value>Видалити {0:N0} фото?</value>
+  </data>
+  <data name="Delete_Title_other" xml:space="preserve">
+    <value>Видалити {0:N0} фото?</value>
+  </data>
+  <data name="Delete_StageInstead" xml:space="preserve">
+    <value>Натомість відкласти</value>
+  </data>
+  <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
+    <value>Видалення на {0} оминає Кошик Windows, тож воно остаточне, якщо NAS не має власного кошика для спільної папки. Його папка кошика свідчить, що колись його було ввімкнено; перевірте, чи він досі ввімкнений (на Synology: Control Panel › Shared Folder › Edit). Переконайтеся, що вибрано кожне фото, яке ви залишили.</value>
+  </data>
+  <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
+    <value>Видалення на {0} оминає Кошик Windows, тож воно остаточне, якщо NAS не має власного кошика для спільної папки. Щоб мати змогу скасувати, спершу ввімкніть його (на Synology: Control Panel › Shared Folder › Edit; на QNAP: Network Recycle Bin спільної папки). Переконайтеся, що вибрано кожне фото, яке ви залишили.</value>
+  </data>
+  <data name="Delete_ToRecycleBin" xml:space="preserve">
+    <value>Видалені фото потрапляють до Кошика. Переконайтеся, що вибрано кожне фото, яке ви залишили.</value>
+  </data>
+  <data name="Delete_PermanentShort" xml:space="preserve">
+    <value>Остаточно, якщо кошик NAS не ввімкнено</value>
+  </data>
+  <data name="Delete_ToRecycleBinShort" xml:space="preserve">
+    <value>Потрапляє до Кошика</value>
+  </data>
+  <data name="Delete_KeptUntouched_one" xml:space="preserve">
+    <value>{0:N0} фото, позначене «Залишити», не змінюється. Google Фото не змінюється.</value>
+  </data>
+  <data name="Delete_KeptUntouched_few" xml:space="preserve">
+    <value>{0:N0} фото, позначені «Залишити», не змінюються. Google Фото не змінюється.</value>
+  </data>
+  <data name="Delete_KeptUntouched_many" xml:space="preserve">
+    <value>{0:N0} фото, позначених «Залишити», не змінюються. Google Фото не змінюється.</value>
+  </data>
+  <data name="Delete_KeptUntouched_other" xml:space="preserve">
+    <value>{0:N0} фото, позначені «Залишити», не змінюються. Google Фото не змінюється.</value>
+  </data>
+  <data name="Delete_GooglePhotosUnchanged" xml:space="preserve">
+    <value>Google Фото не змінюється.</value>
+  </data>
+  <data name="Delete_HoldButton_one" xml:space="preserve">
+    <value>Утримуйте, щоб видалити {0:N0} файл</value>
+  </data>
+  <data name="Delete_HoldButton_few" xml:space="preserve">
+    <value>Утримуйте, щоб видалити {0:N0} файли</value>
+  </data>
+  <data name="Delete_HoldButton_many" xml:space="preserve">
+    <value>Утримуйте, щоб видалити {0:N0} файлів</value>
+  </data>
+  <data name="Delete_HoldButton_other" xml:space="preserve">
+    <value>Утримуйте, щоб видалити {0:N0} файла</value>
+  </data>
+  <data name="Delete_HoldHelp" xml:space="preserve">
+    <value>Натисніть і втримуйте або втримуйте Пробіл. Якщо відпустити раніше, дію скасовано.</value>
+  </data>
+  <data name="Discard_Title" xml:space="preserve">
+    <value>Відкинути {0}?</value>
+  </data>
+  <data name="Discard_Explained" xml:space="preserve">
+    <value>PhotoRecull забуде це очищення: його вибірку з Google Фото й фото, які ви позначили «Залишити». Жодні файли не переміщуються й не видаляються. Його дні більше не вважаються очищеними, і для них можна почати нове очищення.</value>
+  </data>
+  <data name="Step_Pick" xml:space="preserve">
+    <value>Вибір</value>
+  </data>
+  <data name="Step_Range" xml:space="preserve">
+    <value>Період</value>
+  </data>
+  <data name="Step_Scan" xml:space="preserve">
+    <value>Сканування</value>
+  </data>
+  <data name="Step_Review" xml:space="preserve">
+    <value>Перегляд</value>
+  </data>
+  <data name="Step_Confirm" xml:space="preserve">
+    <value>Підтвердження</value>
+  </data>
+  <data name="Step_Result" xml:space="preserve">
+    <value>Результат</value>
+  </data>
+  <data name="Step_Spoken" xml:space="preserve">
+    <value>Крок {0} з {1}: {2}</value>
+  </data>
+  <data name="Hold_Spoken" xml:space="preserve">
+    <value>{0}. Натисніть і втримуйте Пробіл, щоб підтвердити.</value>
+  </data>
+  <data name="Hold_KeepHolding" xml:space="preserve">
+    <value>Утримуйте… {0:0.0} с</value>
+  </data>
+  <data name="Bars_YourPick" xml:space="preserve">
+    <value>Ваша вибірка</value>
+  </data>
+  <data name="Bars_CleanUp" xml:space="preserve">
+    <value>Очистити</value>
+  </data>
+  <data name="Bars_NoValidRange" xml:space="preserve">
+    <value>Некоректний період</value>
+  </data>
+  <data name="Review_TimelineTab" xml:space="preserve">
+    <value>Хронологія · {0:N0}</value>
+  </data>
+  <data name="Review_SkippedTab" xml:space="preserve">
+    <value>Пропущені · {0:N0}</value>
+  </data>
+  <data name="Preview_KeptUndo" xml:space="preserve">
+    <value>Залишено · Скасувати (K)</value>
+  </data>
+  <data name="Preview_KeepThisPhoto" xml:space="preserve">
+    <value>Залишити це фото (K)</value>
+  </data>
+</root>
