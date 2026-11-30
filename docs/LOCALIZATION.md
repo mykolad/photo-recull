@@ -39,7 +39,7 @@ The planned order is in [issue #68](https://github.com/mykolad/photo-recull/issu
     - review captions: "1 stays · 4 go";
     - notifications: "3 photos couldn't be moved".
 
-  Each plural string costs every translation up to four forms, so a count that reads as well with a label gets one.
+  Each plural string costs every translation one string per form its language has: one in Japanese, four in Ukrainian and Polish, six in Arabic. So a count that reads as well with a label gets one.
 - **Plurals have one string per plural form:** `Key_one`, `Key_few`, `Key_many`, `Key_other`, with the count as `{0}`.
   - English needs `_one` and `_other`.
   - Ukrainian and Polish need `_one`, `_few`, `_many` and `_other`.
