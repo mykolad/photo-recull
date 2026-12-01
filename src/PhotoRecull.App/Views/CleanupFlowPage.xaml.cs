@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Navigation;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.ViewModels;
 using FocusManager = Microsoft.UI.Xaml.Input.FocusManager;
 using VirtualKey = Windows.System.VirtualKey;
@@ -139,9 +140,9 @@ public sealed partial class CleanupFlowPage : Page
         bool discarded = ViewModel.Discard();
         ShellPage.Current?.ShowLibrary();
         if (discarded)
-            ShellPage.Current?.ShowToast($"Discarded {title}. No files were moved or deleted.");
+            ShellPage.Current?.ShowToast(AppText.Strings.Format("Toast_Discarded", title));
         else
-            ShellPage.Current?.ShowToast($"{title} can't be discarded: it has moved or deleted files.", InfoBarSeverity.Warning);
+            ShellPage.Current?.ShowToast(AppText.Strings.Format("Toast_CantDiscard", title), InfoBarSeverity.Warning);
     }
 
     private async Task ConfirmOnceAsync(Func<Task> confirm)

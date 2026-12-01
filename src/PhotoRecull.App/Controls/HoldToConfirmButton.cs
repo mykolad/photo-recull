@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Views;
 using VirtualKey = Windows.System.VirtualKey;
 
@@ -77,7 +78,7 @@ public sealed class HoldToConfirmButton : UserControl
         {
             _label = value;
             _text.Text = value;
-            AutomationProperties.SetName(this, $"{value}. Press and hold Space to confirm.");
+            AutomationProperties.SetName(this, AppText.Strings.Format("Hold_Spoken", value));
         }
     }
 
@@ -117,7 +118,7 @@ public sealed class HoldToConfirmButton : UserControl
             return;
         double progress = Math.Min(1, _held.Elapsed / HoldDuration);
         _fill.Width = ActualWidth * progress;
-        _text.Text = $"Keep holding… {(HoldDuration - _held.Elapsed).TotalSeconds:0.0} s";
+        _text.Text = AppText.Strings.Format("Hold_KeepHolding", (HoldDuration - _held.Elapsed).TotalSeconds);
         if (progress < 1)
             return;
         _timer.Stop();

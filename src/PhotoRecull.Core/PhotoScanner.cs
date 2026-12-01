@@ -4,6 +4,7 @@ using MetadataExtractor;
 using MetadataExtractor.Formats.Exif;
 using MetadataExtractor.Formats.Exif.Makernotes;
 using MetadataExtractor.Formats.QuickTime;
+using PhotoRecull.Core.Localization;
 
 namespace PhotoRecull.Core;
 
@@ -66,7 +67,7 @@ public static class PhotoScanner
         string folderPath, IProgress<ScanProgress>? progress = null, CancellationToken cancellationToken = default)
     {
         if (!System.IO.Directory.Exists(folderPath))
-            throw new DirectoryNotFoundException($"Folder not found: {folderPath}");
+            throw new DirectoryNotFoundException(CoreText.Strings.Format("Scan_FolderNotFound", folderPath));
 
         // Listing a large or network folder can take a while on its own, so a
         // cancel is honored between entries rather than only once reading starts.

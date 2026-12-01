@@ -516,4 +516,682 @@
   <data name="Common_NotConnected" xml:space="preserve">
     <value>[Ñöţ çöññéçţéđ ~~~~~~~]</value>
   </data>
+  <data name="Flow_UseSavedPick" xml:space="preserve">
+    <value>[Ûšé šåṽéđ þîçķ ~~~~~~~~]</value>
+  </data>
+  <data name="Flow_PickAgain" xml:space="preserve">
+    <value>[Þîçķ åĝåîñ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_Back" xml:space="preserve">
+    <value>[Ɓåçķ ~~~~]</value>
+  </data>
+  <data name="Flow_UseTakeout" xml:space="preserve">
+    <value>[Ûšé å Ĝööĝļé Ţåķéöûţ éẋþöŕţ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_ChooseTakeoutZips" xml:space="preserve">
+    <value>[Çĥööšé îţš .žîþ ƒîļéš… ~~~~~~~~]</value>
+  </data>
+  <data name="Flow_ChooseTakeoutFolder" xml:space="preserve">
+    <value>[Çĥööšé ţĥé ƒöļđéŕ îţ ŵåš éẋţŕåçţéđ ţö… ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_OpenPickerAgain" xml:space="preserve">
+    <value>[Öþéñ þîçķéŕ åĝåîñ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_ReadingTakeout" xml:space="preserve">
+    <value>[Ŕéåđîñĝ ţĥé Ĝööĝļé Ţåķéöûţ éẋþöŕţ ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_ReadingTakeoutExplained" xml:space="preserve">
+    <value>[Öñļý ţĥé çåþţûŕé ţîɱé öƒ éåçĥ þĥöţö îš ŕéåđ, ƒŕöɱ ţĥé .ĵšöñ ƒîļé Ţåķéöûţ ŵŕîţéš ñéẋţ ţö îţ. Å ļåŕĝé ļîƀŕåŕý çåñ ţåķé å ɱîñûţé öŕ ţŵö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_ReopenBrowser" xml:space="preserve">
+    <value>[Ŕéöþéñ ƀŕöŵšéŕ ~~~~~~~~]</value>
+  </data>
+  <data name="Flow_ChooseExport" xml:space="preserve">
+    <value>[Çĥööšé éẋþöŕţ ~~~~~~~]</value>
+  </data>
+  <data name="Flow_SelectInGooglePhotos" xml:space="preserve">
+    <value>[Šéļéçţ îñ Ĝööĝļé Þĥöţöš îñšţéåđ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_RangeTitle" xml:space="preserve">
+    <value>[Đåţé ŕåñĝé ţö çļéåñ ûþ ~~~~~~~~]</value>
+  </data>
+  <data name="Flow_RangeExplained" xml:space="preserve">
+    <value>[Þĥöţöš öñ ýöûŕ ţåŕĝéţš îñ ţĥîš ŕåñĝé ţĥåţ åŕéñ'ţ îñ ýöûŕ þîçķ ƀéçöɱé çåñđîđåţéš ƒöŕ ŕéɱöṽåļ. Ţĥé šûĝĝéšţîöñ çöɱéš ƒŕöɱ ýöûŕ þîçķ. Åđĵûšţ îţ îƒ ñééđéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_From" xml:space="preserve">
+    <value>[Ƒŕöɱ ~~~~]</value>
+  </data>
+  <data name="Flow_To" xml:space="preserve">
+    <value>[Ţö ~~]</value>
+  </data>
+  <data name="Flow_Suggestions" xml:space="preserve">
+    <value>[Šûĝĝéšţîöñš ~~~~~~]</value>
+  </data>
+  <data name="Flow_ScanTargets" xml:space="preserve">
+    <value>[Šçåñ ţåŕĝéţš ~~~~~~~]</value>
+  </data>
+  <data name="Flow_ScanExplained" xml:space="preserve">
+    <value>[Ŕéåđîñĝ çåþţûŕé ţîɱéš ƒŕöɱ ƒîļé ñåɱéš åñđ ÉẊÎƑ, ţĥéñ ɱåţçĥîñĝ öñé-ţö-öñé ţö ýöûŕ þîçķ (±2 š). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Scan_PhotoFilesFound" xml:space="preserve">
+    <value>[Þĥöţö ƒîļéš ƒöûñđ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Scan_Skipped" xml:space="preserve">
+    <value>[Šķîþþéđ ~~~~~~~]</value>
+  </data>
+  <data name="Flow_ReviewResults" xml:space="preserve">
+    <value>[Ŕéṽîéŵ ŕéšûļţš ~~~~~~~~]</value>
+  </data>
+  <data name="Result_FailedLabel" xml:space="preserve">
+    <value>[Ƒåîļéđ ~~~~~~]</value>
+  </data>
+  <data name="Result_Failures" xml:space="preserve">
+    <value>[Ƒåîļûŕéš ~~~~~~~~]</value>
+  </data>
+  <data name="Result_RetryFailed" xml:space="preserve">
+    <value>[Ŕéţŕý ƒåîļéđ ~~~~~~~]</value>
+  </data>
+  <data name="Result_BackToLibrary" xml:space="preserve">
+    <value>[Ɓåçķ ţö Ļîƀŕåŕý ~~~~~~~~~]</value>
+  </data>
+  <data name="Result_ViewHistory" xml:space="preserve">
+    <value>[Ṽîéŵ ĥîšţöŕý ~~~~~~~]</value>
+  </data>
+  <data name="Review_ShowFilter" xml:space="preserve">
+    <value>[Šĥöŵ ~~~~]</value>
+  </data>
+  <data name="Review_FilterAll" xml:space="preserve">
+    <value>[Åļļ þĥöţöš ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_FilterHideToRemove" xml:space="preserve">
+    <value>[Ĥîđé þĥöţöš ţö ŕéɱöṽé ~~~~~~~~]</value>
+  </data>
+  <data name="Review_FilterOnlyToRemove" xml:space="preserve">
+    <value>[Öñļý þĥöţöš ţö ŕéɱöṽé ~~~~~~~~]</value>
+  </data>
+  <data name="Review_TimeZone" xml:space="preserve">
+    <value>[Ţîɱé žöñé ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_ExportCsv" xml:space="preserve">
+    <value>[Éẋþöŕţ ļîšţ (ÇŠṼ) ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_StackAgain" xml:space="preserve">
+    <value>[Šţåçķ ţĥé ƀûŕšţ åĝåîñ ~~~~~~~~]</value>
+  </data>
+  <data name="Review_Stack" xml:space="preserve">
+    <value>[Šţåçķ ~~~~~]</value>
+  </data>
+  <data name="Review_KeptBadge" xml:space="preserve">
+    <value>[Ķéþţ ~~~~]</value>
+  </data>
+  <data name="Review_ToRemove" xml:space="preserve">
+    <value>[Ţö ŕéɱöṽé ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_VideoBadge" xml:space="preserve">
+    <value>[Ṽîđéö ~~~~~]</value>
+  </data>
+  <data name="Review_Stay" xml:space="preserve">
+    <value>[Šţåý ~~~~]</value>
+  </data>
+  <data name="Review_OpenOriginal" xml:space="preserve">
+    <value>[Öþéñ öŕîĝîñåļ ~~~~~~~]</value>
+  </data>
+  <data name="Review_ShowFrames" xml:space="preserve">
+    <value>[Šĥöŵ ƒŕåɱéš ~~~~~~]</value>
+  </data>
+  <data name="Review_MarkAsDone" xml:space="preserve">
+    <value>[Ṁåŕķ åš đöñé ~~~~~~~]</value>
+  </data>
+  <data name="Review_Delete" xml:space="preserve">
+    <value>[Đéļéţé… ~~~~~~~]</value>
+  </data>
+  <data name="Review_StageCandidates" xml:space="preserve">
+    <value>[Šţåĝé çåñđîđåţéš… ~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_PreviousTooltip" xml:space="preserve">
+    <value>[Þŕéṽîöûš (←) ~~~~~~~]</value>
+  </data>
+  <data name="Preview_Previous" xml:space="preserve">
+    <value>[Þŕéṽîöûš þĥöţö ~~~~~~~~]</value>
+  </data>
+  <data name="Preview_NextTooltip" xml:space="preserve">
+    <value>[Ñéẋţ (→) ~~~~~~~~]</value>
+  </data>
+  <data name="Preview_Next" xml:space="preserve">
+    <value>[Ñéẋţ þĥöţö ~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_CloseTooltip" xml:space="preserve">
+    <value>[Çļöšé (Éšç) ~~~~~~]</value>
+  </data>
+  <data name="Preview_Close" xml:space="preserve">
+    <value>[Çļöšé þŕéṽîéŵ ~~~~~~~]</value>
+  </data>
+  <data name="Preview_LocalTime" xml:space="preserve">
+    <value>[Ļöçåļ ~~~~~]</value>
+  </data>
+  <data name="Preview_TimeFrom" xml:space="preserve">
+    <value>[Ţîɱé ƒŕöɱ ~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_TypeAndSize" xml:space="preserve">
+    <value>[Ţýþé · šîžé ~~~~~~]</value>
+  </data>
+  <data name="Preview_Burst" xml:space="preserve">
+    <value>[Ɓûŕšţ ~~~~~]</value>
+  </data>
+  <data name="Preview_Files" xml:space="preserve">
+    <value>[Ƒîļéš ~~~~~]</value>
+  </data>
+  <data name="Preview_OpenOriginal" xml:space="preserve">
+    <value>[Öþéñ öŕîĝîñåļ (Ö) ~~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_Title" xml:space="preserve">
+    <value>[Šţåĝéđ þĥöţöš ~~~~~~~]</value>
+  </data>
+  <data name="Staged_Checking" xml:space="preserve">
+    <value>[Çĥéçķîñĝ ţĥé šţåĝé ƒöļđéŕš ~~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_Explained" xml:space="preserve">
+    <value>[Ţĥéšé þĥöţöš ŵéŕé ɱöṽéđ öûţ öƒ ýöûŕ ţåŕĝéţš ƒöŕ å ļåšţ ļööķ. Ṁöṽé ƀåçķ åñý ýöû ŵåñţ ţö ķééþ, ţĥéñ đéļéţé ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_OpenPhoto" xml:space="preserve">
+    <value>[Öþéñ ţĥé þĥöţö ~~~~~~~~]</value>
+  </data>
+  <data name="Staged_MoveBack" xml:space="preserve">
+    <value>[Ṁöṽé ƀåçķ ~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_MoveAllBack" xml:space="preserve">
+    <value>[Ṁöṽé åļļ ƀåçķ ~~~~~~~]</value>
+  </data>
+  <data name="Staged_DeleteAll" xml:space="preserve">
+    <value>[Đéļéţé åļļ… ~~~~~~]</value>
+  </data>
+  <data name="Flow_RangeSetAfterPick" xml:space="preserve">
+    <value>[đåţé ŕåñĝé îš šéţ åƒţéŕ ýöû þîçķ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_SavedPickTitle_one" xml:space="preserve">
+    <value>[Þîçķéđ {0:N0} þĥöţö öñ {1} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_SavedPickTitle_other" xml:space="preserve">
+    <value>[Þîçķéđ {0:N0} þĥöţöš öñ {1} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_SavedPickDetail" xml:space="preserve">
+    <value>[Þĥöţöš ƒŕöɱ {0} · öñļý çåþţûŕé ţîɱéš åŕé šţöŕéđ ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_OnlyCaptureTimesStored" xml:space="preserve">
+    <value>[Öñļý çåþţûŕé ţîɱéš åŕé šţöŕéđ ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_UseSavedPickExplained" xml:space="preserve">
+    <value>[Šķîþš ţĥé ƀŕöŵšéŕ. Ŕîĝĥţ ŵĥéñ ñöţĥîñĝ çĥåñĝéđ îñ Ĝööĝļé Þĥöţöš ƒöŕ ţĥîš þéŕîöđ šîñçé ţĥé þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_PickAgainExplained" xml:space="preserve">
+    <value>[Öþéñš Ĝööĝļé Þĥöţöš Þîçķéŕ îñ {0} åñđ ŕéþļåçéš ţĥé šåṽéđ þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_WaitingForPicker" xml:space="preserve">
+    <value>[Ŵåîţîñĝ ƒöŕ Ĝööĝļé Þĥöţöš Þîçķéŕ îñ {0} ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_SelectEveryKeptPhoto" xml:space="preserve">
+    <value>[Šéļéçţ éṽéŕý þĥöţö ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš ƒöŕ ţĥé þéŕîöđ ýöû ŵåñţ ţö çļéåñ ûþ, ţĥéñ çļîçķ Đöñé îñ ţĥé ƀŕöŵšéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_SelectEveryKeptPhotoFrom" xml:space="preserve">
+    <value>[Šéļéçţ éṽéŕý þĥöţö ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš ƒŕöɱ {0}, ţĥéñ çļîçķ Đöñé îñ ţĥé ƀŕöŵšéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_PickerHelpRange" xml:space="preserve">
+    <value>[Ţĥé þîçķéŕ ĥåš ñö đåţé ƒîļţéŕ. Šçŕöļļ ţö {0} åñđ šéļéçţ éṽéŕý þĥöţö åñđ ṽîđéö ýöû ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_PickerHelp" xml:space="preserve">
+    <value>[Ţĥé þîçķéŕ ĥåš ñö đåţé ƒîļţéŕ. ÞĥöţöŔéçûļļ šûĝĝéšţš å đåţé ŕåñĝé ƒŕöɱ ŵĥåţ ýöû þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_PickerHelpAfterLast" xml:space="preserve">
+    <value>[Ţĥé þîçķéŕ ĥåš ñö đåţé ƒîļţéŕ. Ýöûŕ ļåšţ çļéåñûþ éñđš öñ {0}, šö šţåŕţ ƒŕöɱ ţĥé đåý åƒţéŕ. ÞĥöţöŔéçûļļ šûĝĝéšţš å đåţé ŕåñĝé ƒŕöɱ ŵĥåţ ýöû þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_ChooseYourTakeout" xml:space="preserve">
+    <value>[Çĥööšé ýöûŕ Ĝööĝļé Ţåķéöûţ éẋþöŕţ ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_OrUseTakeout" xml:space="preserve">
+    <value>[Öŕ ûšé å Ĝööĝļé Ţåķéöûţ éẋþöŕţ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_TakeoutHelp" xml:space="preserve">
+    <value>[Å Ĝööĝļé Ţåķéöûţ éẋþöŕţ öƒ Ĝööĝļé Þĥöţöš ĥöļđš éṽéŕý þĥöţö ýöû ķéþţ, šö ţĥéŕé'š ñöţĥîñĝ ţö šéļéçţ. Çŕéåţé öñé åţ ţåķéöûţ.ĝööĝļé.çöɱ (Ĝööĝļé Þĥöţöš, .žîþ), ţĥéñ çĥööšé åļļ îţš .žîþ ƒîļéš, öŕ ţĥé ƒöļđéŕ ýöû éẋţŕåçţéđ ţĥéɱ ţö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_SavedPickUnreadable" xml:space="preserve">
+    <value>[Ţĥé šåṽéđ þîçķ çöûļđñ'ţ ƀé ŕéåđ. Þîçķ åĝåîñ. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Toast_PickCancelledSavedKept" xml:space="preserve">
+    <value>[Þîçķ çåñçéļļéđ. Ţĥé šåṽéđ þîçķ îš ûñçĥåñĝéđ. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Toast_PickCancelled" xml:space="preserve">
+    <value>[Þîçķ çåñçéļļéđ. Ñöţĥîñĝ çĥåñĝéđ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_Reauthenticating" xml:space="preserve">
+    <value>[Šîĝñ-îñ éẋþîŕéđ. Ŕé-åûţĥéñţîçåţîñĝ îñ {0}… ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_NothingPicked" xml:space="preserve">
+    <value>[Ñö þĥöţöš ŵéŕé þîçķéđ. Ñöţĥîñĝ ŵåš šåṽéđ. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_PickerTimedOut" xml:space="preserve">
+    <value>[Þîçķéŕ ţîɱéđ öûţ. Ýöû đîđ ñöţ çļîçķ Đöñé îñ ţîɱé. Ñöţĥîñĝ ŵåš šåṽéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_CantReadPick" xml:space="preserve">
+    <value>[Çöûļđñ'ţ ŕéåđ ţĥé þîçķ ƒŕöɱ Ĝööĝļé Þĥöţöš: {0} ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_TakeoutEmpty" xml:space="preserve">
+    <value>[Ţĥé éẋþöŕţ ĥåš ñö Ĝööĝļé Þĥöţöš îţéɱš. Çĥööšé Ĝööĝļé Þĥöţöš ŵĥéñ ýöû çŕéåţé îţ, åñđ çĥööšé éṽéŕý .žîþ ƒîļé öƒ îţ. Ñöţĥîñĝ ŵåš šåṽéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Toast_TakeoutRead_one" xml:space="preserve">
+    <value>[Ŕéåđ {0:N0} þĥöţö ƒŕöɱ ţĥé Ĝööĝļé Ţåķéöûţ éẋþöŕţ. Þĥöţöš ýöû đéļéţé ƒŕöɱ Ĝööĝļé Þĥöţöš åƒţéŕ îţ šţîļļ çöûñţ åš ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Toast_TakeoutRead_other" xml:space="preserve">
+    <value>[Ŕéåđ {0:N0} þĥöţöš ƒŕöɱ ţĥé Ĝööĝļé Ţåķéöûţ éẋþöŕţ. Þĥöţöš ýöû đéļéţé ƒŕöɱ Ĝööĝļé Þĥöţöš åƒţéŕ îţ šţîļļ çöûñţ åš ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_CantReadTakeout" xml:space="preserve">
+    <value>[Çöûļđñ'ţ ŕéåđ ţĥé Ĝööĝļé Ţåķéöûţ éẋþöŕţ: {0} Ñöţĥîñĝ ŵåš šåṽéđ. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_CantSavePick" xml:space="preserve">
+    <value>[Çöûļđñ'ţ šåṽé ţĥé þîçķ: {0} ~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_PhotosPicked_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö þîçķéđ. ~~~~~~~~]</value>
+  </data>
+  <data name="Flow_PhotosPicked_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš þîçķéđ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_PickedEarliestLatest" xml:space="preserve">
+    <value>[Ţĥé éåŕļîéšţ îš ƒŕöɱ {0}, ţĥé ļåţéšţ ƒŕöɱ {1}. Öñļý çåþţûŕé ţîɱéš åŕé šåṽéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_OnlyCaptureTimesSaved" xml:space="preserve">
+    <value>[Öñļý çåþţûŕé ţîɱéš åŕé šåṽéđ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_RangeInvalid" xml:space="preserve">
+    <value>[Çĥööšé å šţåŕţ đåţé öñ öŕ ƀéƒöŕé ţĥé éñđ đåţé. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_DaysOutsidePick" xml:space="preserve">
+    <value>[Ýöûŕ þîçķ ĥåš ñö þĥöţöš ƒöŕ ţĥéšé đåýš: {0}. Åñýţĥîñĝ öñ ýöûŕ ţåŕĝéţš ƒŕöɱ ţĥéɱ ŵîļļ ƀé ƒļåĝĝéđ ƒöŕ ŕéɱöṽåļ. Îƒ ýöû ķéþţ þĥöţöš ƒŕöɱ ţĥéñ, þîçķ åĝåîñ åñđ îñçļûđé ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_OverlapsCleanups_one" xml:space="preserve">
+    <value>[Öṽéŕļåþš ýöûŕ {1} çļéåñûþ. Þĥöţöš åļŕéåđý ĥåñđļéđ ţĥéŕé åŕé šçåññéđ åĝåîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_OverlapsCleanups_other" xml:space="preserve">
+    <value>[Öṽéŕļåþš ýöûŕ {1} çļéåñûþš. Þĥöţöš åļŕéåđý ĥåñđļéđ ţĥéŕé åŕé šçåññéđ åĝåîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_PickedPhotosLeftOut" xml:space="preserve">
+    <value>[Šöɱé þîçķéđ þĥöţöš åŕé öûţšîđé ţĥîš ŕåñĝé. Ţĥéý åŕé îĝñöŕéđ, åñđ ƒîļéš ƒŕöɱ ţĥöšé đåýš åŕé ñöţ ţöûçĥéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Scan_Complete" xml:space="preserve">
+    <value>[Šçåñ çöɱþļéţé ~~~~~~~]</value>
+  </data>
+  <data name="Scan_Scanning_one" xml:space="preserve">
+    <value>[Šçåññîñĝ {0:N0} ţåŕĝéţ… ~~~~~~~~~~]</value>
+  </data>
+  <data name="Scan_Scanning_other" xml:space="preserve">
+    <value>[Šçåññîñĝ {0:N0} ţåŕĝéţš… ~~~~~~~~~~]</value>
+  </data>
+  <data name="Scan_Failed" xml:space="preserve">
+    <value>[Çöûļđñ'ţ šçåñ: {0} ~~~~~~~~~]</value>
+  </data>
+  <data name="Result_StagedFiles_one" xml:space="preserve">
+    <value>[Šţåĝéđ {0:N0} ƒîļé. ~~~~~~~]</value>
+  </data>
+  <data name="Result_StagedFiles_other" xml:space="preserve">
+    <value>[Šţåĝéđ {0:N0} ƒîļéš. ~~~~~~~~]</value>
+  </data>
+  <data name="Result_DeletedFiles_one" xml:space="preserve">
+    <value>[Đéļéţéđ {0:N0} ƒîļé. ~~~~~~~~]</value>
+  </data>
+  <data name="Result_DeletedFiles_other" xml:space="preserve">
+    <value>[Đéļéţéđ {0:N0} ƒîļéš. ~~~~~~~~~]</value>
+  </data>
+  <data name="Result_SomeFailed_one" xml:space="preserve">
+    <value>[{0:N0} ƒîļé ƒåîļéđ. {1} šţåýš Ŕéåđý ţö åçţ îñ Ļîƀŕåŕý, šö ýöû çåñ ŕéţŕý îţ ñöŵ öŕ ļåţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Result_SomeFailed_other" xml:space="preserve">
+    <value>[{0:N0} ƒîļéš ƒåîļéđ. {1} šţåýš Ŕéåđý ţö åçţ îñ Ļîƀŕåŕý, šö ýöû çåñ ŕéţŕý ţĥéɱ ñöŵ öŕ ļåţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Result_NowStaged" xml:space="preserve">
+    <value>[{0} îš ñöŵ ɱåŕķéđ Šţåĝéđ îñ Ļîƀŕåŕý. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Result_NowDone" xml:space="preserve">
+    <value>[{0} îš ñöŵ ɱåŕķéđ Đöñé îñ Ļîƀŕåŕý. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Result_RecycleBin" xml:space="preserve">
+    <value>[Ŕéçýçļé Ɓîñ ~~~~~~]</value>
+  </data>
+  <data name="Result_InNasRecycleBin" xml:space="preserve">
+    <value>[Đéļéţéđ. Îƒ ţĥé ÑÅŠ'š ŕéçýçļé ƀîñ îš öñ, ţĥéý'ŕé îñ {0} öñ îţ ~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Result_OpenNasRecycleBin" xml:space="preserve">
+    <value>[Öþéñ ŕéçýçļé ƀîñ ~~~~~~~~~]</value>
+  </data>
+  <data name="Result_DeletedPermanently" xml:space="preserve">
+    <value>[Đéļéţéđ þéŕɱåñéñţļý, ûñļéšš ţĥé ÑÅŠ ķééþš îţš öŵñ ŕéçýçļé ƀîñ ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Result_MovedLabel" xml:space="preserve">
+    <value>[Ṁöṽéđ ~~~~~]</value>
+  </data>
+  <data name="Result_DeletedLabel" xml:space="preserve">
+    <value>[Đéļéţéđ ~~~~~~~]</value>
+  </data>
+  <data name="Result_NothingToRemove" xml:space="preserve">
+    <value>[Ñöţĥîñĝ ţö ŕéɱöṽé. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Result_MarkedDone" xml:space="preserve">
+    <value>[{0} îš ñöŵ ɱåŕķéđ Đöñé îñ Ļîƀŕåŕý. Ñö ƒîļéš ŵéŕé ɱöṽéđ öŕ đéļéţéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Scan_IphonePhotosInRange" xml:space="preserve">
+    <value>[îÞĥöñé þĥöţöš îñ ŕåñĝé ~~~~~~~~]</value>
+  </data>
+  <data name="Scan_PhotosInRange" xml:space="preserve">
+    <value>[Þĥöţöš îñ ŕåñĝé ~~~~~~~~~]</value>
+  </data>
+  <data name="Scan_Starting" xml:space="preserve">
+    <value>[Šţåŕţîñĝ… ~~~~~~~~~]</value>
+  </data>
+  <data name="Scan_Percent" xml:space="preserve">
+    <value>[{0:0}% ~~]</value>
+  </data>
+  <data name="Scan_Reading" xml:space="preserve">
+    <value>[Ŕéåđîñĝ …\{0} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Scan_Matched" xml:space="preserve">
+    <value>[Ṁåţçĥéđ ƀý çåþţûŕé ţîɱé, öñé-ţö-öñé ŵîţĥîñ ±2 š ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_TimelineExplained" xml:space="preserve">
+    <value>[Ñéŵéšţ ƒîŕšţ. Þĥöţöš ŵîţĥ ñö ɱåţçĥ îñ Ĝööĝļé Þĥöţöš åŕé đîɱɱéđ åñđ ɱåŕķéđ ţö ŕéɱöṽé. Ɓûŕšţš åŕé šţåçķéđ: çļîçķ öñé ţö šéé îţš ƒŕåɱéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_SkippedExplained" xml:space="preserve">
+    <value>[Ŵîţĥöûţ å çåþţûŕé ţîɱé, ƒŕöɱ åñöţĥéŕ çåɱéŕå îñ å ƒöļđéŕ šéţ ţö îÞĥöñé þĥöţöš öñļý, öŕ ŵîţĥöûţ å ţîɱé žöñé ñéåŕ ţĥé ŕåñĝé'š éđĝéš. ÞĥöţöŔéçûļļ ñéṽéŕ ɱöṽéš öŕ đéļéţéš ţĥéšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_NothingSkipped" xml:space="preserve">
+    <value>[Ñöţĥîñĝ ŵåš šķîþþéđ. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_NothingToRemove" xml:space="preserve">
+    <value>[Ñöţĥîñĝ ţö ŕéɱöṽé: éṽéŕý þĥöţö ɱåţçĥéđ öñé îñ Ĝööĝļé Þĥöţöš. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_AllToRemove" xml:space="preserve">
+    <value>[Éṽéŕý þĥöţö îñ ţĥîš ŕåñĝé îš ɱåŕķéđ ţö ŕéɱöṽé. Šĥöŵ åļļ þĥöţöš ţö ŕéṽîéŵ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_NoPhotos" xml:space="preserve">
+    <value>[Ñö þĥöţöš îñ ţĥîš ŕåñĝé. ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_LocalTime" xml:space="preserve">
+    <value>[Ļöçåļ ţîɱé ({0}) ~~~~~~~]</value>
+  </data>
+  <data name="Preview_BurstFrame" xml:space="preserve">
+    <value>[Ƒŕåɱé {0} öƒ {1}, ŵîţĥîñ {2} š ~~~~~~~~]</value>
+  </data>
+  <data name="Preview_NotABurst" xml:space="preserve">
+    <value>[Ñö ~~]</value>
+  </data>
+  <data name="Pattern_ReviewDay" xml:space="preserve">
+    <value>ddd d MMM</value>
+  </data>
+  <data name="Review_NoCaptureTime" xml:space="preserve">
+    <value>[Ñö çåþţûŕé ţîɱé ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_ToActOn_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö ţö šţåĝé öŕ đéļéţé · {1} ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_ToActOn_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš ţö šţåĝé öŕ đéļéţé · {1} ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_ToActOnWithFiles_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö ţö šţåĝé öŕ đéļéţé · ƒîļéš: {2:N0} · {1} ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_ToActOnWithFiles_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš ţö šţåĝé öŕ đéļéţé · ƒîļéš: {2:N0} · {1} ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_KeptExcluded" xml:space="preserve">
+    <value>[Ķéþţ ƀý ýöû, éẋçļûđéđ: {0:N0} ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_PressKeep" xml:space="preserve">
+    <value>[Þŕéšš Ķééþ öñ åñý þĥöţö ýöû ƒöŕĝöţ ţö þîçķ ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_CsvFileType" xml:space="preserve">
+    <value>[ÇŠṼ ƒîļé ~~~~~~~~]</value>
+  </data>
+  <data name="Toast_Exported_one" xml:space="preserve">
+    <value>[Éẋþöŕţéđ {0:N0} çåñđîđåţé ţö {1}. ~~~~~~~~~]</value>
+  </data>
+  <data name="Toast_Exported_other" xml:space="preserve">
+    <value>[Éẋþöŕţéđ {0:N0} çåñđîđåţéš ţö {1}. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Toast_ExportFailed" xml:space="preserve">
+    <value>[Çöûļđñ'ţ éẋþöŕţ ţĥé ļîšţ: {0} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_ToRemove" xml:space="preserve">
+    <value>[Ţö ŕéɱöṽé · ñö ɱåţçĥ îñ Ĝööĝļé Þĥöţöš ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_KeptByYou" xml:space="preserve">
+    <value>[Ķéþţ ƀý ýöû · ñöţ šţåĝéđ öŕ đéļéţéđ ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_Skipped" xml:space="preserve">
+    <value>[{0} · ñéṽéŕ ɱöṽéđ öŕ đéļéţéđ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_Stays" xml:space="preserve">
+    <value>[Šţåýš · ɱåţçĥéđ å þîçķéđ þĥöţö ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_Position" xml:space="preserve">
+    <value>[{0} öƒ {1} ~~~~]</value>
+  </data>
+  <data name="Review_SkippedBecause" xml:space="preserve">
+    <value>[Šķîþþéđ · {0} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_Stays" xml:space="preserve">
+    <value>[Šţåýš ~~~~~]</value>
+  </data>
+  <data name="Review_KeptByYou" xml:space="preserve">
+    <value>[Ķéþţ ƀý ýöû ~~~~~~]</value>
+  </data>
+  <data name="Preview_TimeFromFileName" xml:space="preserve">
+    <value>[Ƒîļé ñåɱé ~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_TimeFromVideo" xml:space="preserve">
+    <value>[Ṽîđéö ɱéţåđåţå ~~~~~~~~]</value>
+  </data>
+  <data name="Review_Undo" xml:space="preserve">
+    <value>[Ûñđö ~~~~]</value>
+  </data>
+  <data name="Review_Keep" xml:space="preserve">
+    <value>[Ķééþ ~~~~]</value>
+  </data>
+  <data name="Review_ToRemoveFromStaysOn" xml:space="preserve">
+    <value>[Ţö ŕéɱöṽé ƒŕöɱ {0} · šţåýš öñ {1} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Pattern_PreviewWhen" xml:space="preserve">
+    <value>ddd d MMM yyyy, HH:mm:ss</value>
+  </data>
+  <data name="Preview_Unknown" xml:space="preserve">
+    <value>[Ûñķñöŵñ ~~~~~~~]</value>
+  </data>
+  <data name="Preview_LivePhotoType" xml:space="preserve">
+    <value>[{0} + {1} (Ļîṽé Þĥöţö) ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_BurstTitle_one" xml:space="preserve">
+    <value>[Ɓûŕšţ · {0:N0} ƒŕåɱé ŵîţĥîñ {1} š ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_BurstTitle_other" xml:space="preserve">
+    <value>[Ɓûŕšţ · {0:N0} ƒŕåɱéš ŵîţĥîñ {1} š ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_BurstSpoken" xml:space="preserve">
+    <value>[{0}, {1}. Šĥöŵ ƒŕåɱéš ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_DayPhotos_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö ~~~~~~]</value>
+  </data>
+  <data name="Review_DayPhotos_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš ~~~~~~~]</value>
+  </data>
+  <data name="Staged_NoneLeft" xml:space="preserve">
+    <value>[Ñö šţåĝéđ þĥöţöš åŕé ļéƒţ. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_Summary" xml:space="preserve">
+    <value>[Ŵåîţîñĝ: {0:N0} · {1} · {2} ~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_CantReach" xml:space="preserve">
+    <value>[Çåñ'ţ ŕéåçĥ {0}. Îţš šţåĝéđ þĥöţöš šĥöŵ ĥéŕé öñçé îţ'š ƀåçķ. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_NoneLeftDone" xml:space="preserve">
+    <value>[Ñö šţåĝéđ þĥöţöš åŕé ļéƒţ, šö ţĥîš çļéåñûþ îš ñöŵ ɱåŕķéđ Đöñé. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_MovedBack_one" xml:space="preserve">
+    <value>[Ṁöṽéđ ƀåçķ {0:N0} þĥöţö. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_MovedBack_other" xml:space="preserve">
+    <value>[Ṁöṽéđ ƀåçķ {0:N0} þĥöţöš. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_Deleted_one" xml:space="preserve">
+    <value>[Đéļéţéđ {0:N0} þĥöţö. ~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_Deleted_other" xml:space="preserve">
+    <value>[Đéļéţéđ {0:N0} þĥöţöš. ~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_FailedPhotos_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö ƒåîļéđ: {1} ~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_FailedPhotos_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš ƒåîļéđ: {1} ~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_From" xml:space="preserve">
+    <value>[Ƒŕöɱ {0} ~~~~~]</value>
+  </data>
+  <data name="Staged_FromSubfolder" xml:space="preserve">
+    <value>[Ƒŕöɱ {0} · {1} ~~~~~~~~]</value>
+  </data>
+  <data name="Staged_DeleteTitle_one" xml:space="preserve">
+    <value>[Đéļéţé {0:N0} šţåĝéđ þĥöţö? ~~~~~~~~]</value>
+  </data>
+  <data name="Staged_DeleteTitle_other" xml:space="preserve">
+    <value>[Đéļéţé {0:N0} šţåĝéđ þĥöţöš? ~~~~~~~~]</value>
+  </data>
+  <data name="Staged_DeleteButton" xml:space="preserve">
+    <value>[Đéļéţé ~~~~~~]</value>
+  </data>
+  <data name="Staged_DeletePermanentWarning" xml:space="preserve">
+    <value>[Šöɱé šţåĝé ƒöļđéŕš åŕé öñ å ñéţŵöŕķ đŕîṽé, ŵĥîçĥ šķîþš ţĥé Ŵîñđöŵš Ŕéçýçļé Ɓîñ: đéļéţîñĝ ţĥéŕé îš þéŕɱåñéñţ ûñļéšš ţĥé ÑÅŠ ķééþš îţš öŵñ ŕéçýçļé ƀîñ ƒöŕ ţĥé šĥåŕéđ ƒöļđéŕ. Ṁöṽé ƀåçķ åñý þĥöţö ýöû ŵåñţ ţö ķééþ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_DeleteToRecycleBin" xml:space="preserve">
+    <value>[Ţĥéý ĝö ţö ţĥé Ŕéçýçļé Ɓîñ. Ṁöṽé ƀåçķ åñý þĥöţö ýöû ŵåñţ ţö ķééþ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Confirm_FilesAndSize" xml:space="preserve">
+    <value>[Ƒîļéš: {0:N0} · {1} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Stage_Title_one" xml:space="preserve">
+    <value>[Šţåĝé {0:N0} þĥöţö? ~~~~~~~]</value>
+  </data>
+  <data name="Stage_Title_other" xml:space="preserve">
+    <value>[Šţåĝé {0:N0} þĥöţöš? ~~~~~~~~]</value>
+  </data>
+  <data name="Stage_Button_one" xml:space="preserve">
+    <value>[Šţåĝé {0:N0} ƒîļé ~~~~~~]</value>
+  </data>
+  <data name="Stage_Button_other" xml:space="preserve">
+    <value>[Šţåĝé {0:N0} ƒîļéš ~~~~~~~]</value>
+  </data>
+  <data name="Stage_Explained" xml:space="preserve">
+    <value>[Çåñđîđåţéš ɱöṽé ţö å ŕéṽîéŵ ƒöļđéŕ öûţšîđé éåçĥ ţåŕĝéţ'š þĥöţöš, šö ţĥéý åŕéñ'ţ šçåññéđ öŕ šĥöŵñ åĝåîñ. Ñöţĥîñĝ îš đéļéţéđ. Çĥéçķ ţĥé ƒöļđéŕ, ɱöṽé ƀåçķ åñýţĥîñĝ ýöû ñééđ, ţĥéñ đéļéţé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Stage_Folder" xml:space="preserve">
+    <value>[Šţåĝé ƒöļđéŕ ~~~~~~~]</value>
+  </data>
+  <data name="Stage_FolderPlaceholder" xml:space="preserve">
+    <value>[Å ƒöļđéŕ öûţšîđé {0}, šö šţåĝéđ þĥöţöš đöñ'ţ šĥöŵ ûþ ţĥéŕé åĝåîñ ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Stage_InsideOtherTarget" xml:space="preserve">
+    <value>[Ţĥîš îš îñšîđé {0}'š ƒöļđéŕ, šö îţš ñéẋţ šçåñ ŵöûļđ ƒîñđ ţĥéšé þĥöţöš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Delete_Title_one" xml:space="preserve">
+    <value>[Đéļéţé {0:N0} þĥöţö? ~~~~~~~~]</value>
+  </data>
+  <data name="Delete_Title_other" xml:space="preserve">
+    <value>[Đéļéţé {0:N0} þĥöţöš? ~~~~~~~~~]</value>
+  </data>
+  <data name="Delete_StageInstead" xml:space="preserve">
+    <value>[Šţåĝé îñšţéåđ ~~~~~~~]</value>
+  </data>
+  <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
+    <value>[Đéļéţîñĝ öñ {0} šķîþš ţĥé Ŵîñđöŵš Ŕéçýçļé Ɓîñ, šö îţ'š þéŕɱåñéñţ ûñļéšš ţĥé ÑÅŠ ķééþš îţš öŵñ ŕéçýçļé ƀîñ ƒöŕ ţĥé šĥåŕéđ ƒöļđéŕ. Îţš ŕéçýçļé ƀîñ ƒöļđéŕ šĥöŵš îţ ŵåš ţûŕñéđ öñ öñçé; çĥéçķ îţ šţîļļ îš (öñ Šýñöļöĝý: Çöñţŕöļ Þåñéļ › Šĥåŕéđ Ƒöļđéŕ › Éđîţ). Ṁåķé šûŕé éṽéŕý þĥöţö ýöû ķéþţ ŵåš þîçķéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
+    <value>[Đéļéţîñĝ öñ {0} šķîþš ţĥé Ŵîñđöŵš Ŕéçýçļé Ɓîñ, šö îţ'š þéŕɱåñéñţ ûñļéšš ţĥé ÑÅŠ ķééþš îţš öŵñ ŕéçýçļé ƀîñ ƒöŕ ţĥé šĥåŕéđ ƒöļđéŕ. Ţö ƀé åƀļé ţö ûñđö îţ, ţûŕñ îţ öñ ƒîŕšţ (öñ Šýñöļöĝý: Çöñţŕöļ Þåñéļ › Šĥåŕéđ Ƒöļđéŕ › Éđîţ; öñ ǪÑÅÞ: ţĥé šĥåŕéđ ƒöļđéŕ'š Ñéţŵöŕķ Ŕéçýçļé Ɓîñ). Ṁåķé šûŕé éṽéŕý þĥöţö ýöû ķéþţ ŵåš þîçķéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Delete_ToRecycleBin" xml:space="preserve">
+    <value>[Đéļéţéđ þĥöţöš ĝö ţö ţĥé Ŕéçýçļé Ɓîñ. Ṁåķé šûŕé éṽéŕý þĥöţö ýöû ķéþţ ŵåš þîçķéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Delete_PermanentShort" xml:space="preserve">
+    <value>[Þéŕɱåñéñţ ûñļéšš ţĥé ÑÅŠ'š ŕéçýçļé ƀîñ îš öñ ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Delete_ToRecycleBinShort" xml:space="preserve">
+    <value>[Ĝöéš ţö ţĥé Ŕéçýçļé Ɓîñ ~~~~~~~~~]</value>
+  </data>
+  <data name="Delete_KeptUntouched_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö ýöû ɱåŕķéđ Ķééþ šţåýš ûñţöûçĥéđ. Ĝööĝļé Þĥöţöš îš ñöţ çĥåñĝéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Delete_KeptUntouched_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš ýöû ɱåŕķéđ Ķééþ šţåý ûñţöûçĥéđ. Ĝööĝļé Þĥöţöš îš ñöţ çĥåñĝéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Delete_GooglePhotosUnchanged" xml:space="preserve">
+    <value>[Ĝööĝļé Þĥöţöš îš ñöţ çĥåñĝéđ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Delete_HoldButton_one" xml:space="preserve">
+    <value>[Ĥöļđ ţö đéļéţé {0:N0} ƒîļé ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Delete_HoldButton_other" xml:space="preserve">
+    <value>[Ĥöļđ ţö đéļéţé {0:N0} ƒîļéš ~~~~~~~~]</value>
+  </data>
+  <data name="Delete_HoldHelp" xml:space="preserve">
+    <value>[Þŕéšš åñđ ĥöļđ, öŕ ĥöļđ Šþåçé. Ŕéļéåšîñĝ éåŕļý çåñçéļš. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Discard_Title" xml:space="preserve">
+    <value>[Đîšçåŕđ {0}? ~~~~~~~~~]</value>
+  </data>
+  <data name="Discard_Explained" xml:space="preserve">
+    <value>[ÞĥöţöŔéçûļļ ƒöŕĝéţš ţĥîš çļéåñûþ: îţš þîçķ ƒŕöɱ Ĝööĝļé Þĥöţöš åñđ ţĥé þĥöţöš ýöû ɱåŕķéđ Ķééþ. Ñö ƒîļéš åŕé ɱöṽéđ öŕ đéļéţéđ. Îţš đåýš ñö ļöñĝéŕ çöûñţ åš çļéåñéđ ûþ, åñđ ýöû çåñ šţåŕţ å ñéŵ çļéåñûþ ƒöŕ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Step_Pick" xml:space="preserve">
+    <value>[Þîçķ ~~~~]</value>
+  </data>
+  <data name="Step_Range" xml:space="preserve">
+    <value>[Ŕåñĝé ~~~~~]</value>
+  </data>
+  <data name="Step_Scan" xml:space="preserve">
+    <value>[Šçåñ ~~~~]</value>
+  </data>
+  <data name="Step_Review" xml:space="preserve">
+    <value>[Ŕéṽîéŵ ~~~~~~]</value>
+  </data>
+  <data name="Step_Confirm" xml:space="preserve">
+    <value>[Çöñƒîŕɱ ~~~~~~~]</value>
+  </data>
+  <data name="Step_Result" xml:space="preserve">
+    <value>[Ŕéšûļţ ~~~~~~]</value>
+  </data>
+  <data name="Step_Spoken" xml:space="preserve">
+    <value>[Šţéþ {0} öƒ {1}: {2} ~~~~~~]</value>
+  </data>
+  <data name="Hold_Spoken" xml:space="preserve">
+    <value>[{0}. Þŕéšš åñđ ĥöļđ Šþåçé ţö çöñƒîŕɱ. ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Hold_KeepHolding" xml:space="preserve">
+    <value>[Ķééþ ĥöļđîñĝ… {0:0.0} š ~~~~~~~~~]</value>
+  </data>
+  <data name="Bars_YourPick" xml:space="preserve">
+    <value>[Ýöûŕ þîçķ ~~~~~~~~~]</value>
+  </data>
+  <data name="Bars_CleanUp" xml:space="preserve">
+    <value>[Çļéåñ ûþ ~~~~~~~~]</value>
+  </data>
+  <data name="Bars_NoValidRange" xml:space="preserve">
+    <value>[Ñö ṽåļîđ ŕåñĝé ~~~~~~~~]</value>
+  </data>
+  <data name="Review_TimelineTab" xml:space="preserve">
+    <value>[Ţîɱéļîñé · {0:N0} ~~~~~~]</value>
+  </data>
+  <data name="Review_SkippedTab" xml:space="preserve">
+    <value>[Šķîþþéđ · {0:N0} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_KeptUndo" xml:space="preserve">
+    <value>[Ķéþţ · Ûñđö (Ķ) ~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_KeepThisPhoto" xml:space="preserve">
+    <value>[Ķééþ ţĥîš þĥöţö (Ķ) ~~~~~~~~~~~]</value>
+  </data>
 </root>

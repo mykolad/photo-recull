@@ -45,7 +45,9 @@ public static class XamlFunctions
     public static Brush DoneOrPrimaryBrush(bool isDone) =>
         ThemeBrush(isDone ? "SystemFillColorSuccessBrush" : "TextFillColorPrimaryBrush");
 
-    public static string TabText(string label, int count) => $"{label} · {count:N0}";
+    public static string TimelineTabText(int count) => AppText.Strings.Format("Review_TimelineTab", count);
+
+    public static string SkippedTabText(int count) => AppText.Strings.Format("Review_SkippedTab", count);
 
     public static Thickness BurstPadding(bool isBurst) => isBurst ? new Thickness(10, 8, 10, 10) : new Thickness(0);
 
@@ -72,7 +74,7 @@ public static class XamlFunctions
     public static Brush KeepButtonForeground(bool isKept) =>
         ThemeBrush(isKept ? "PillDoneForeground" : "TextFillColorPrimaryBrush");
 
-    public static string PreviewKeepText(bool isKept) => isKept ? "Kept · Undo (K)" : "Keep this photo (K)";
+    public static string PreviewKeepText(bool isKept) => isKept ? AppText.Strings.Get("Preview_KeptUndo") : AppText.Strings.Get("Preview_KeepThisPhoto");
 
     public static bool CanAct(bool hasCandidates, bool isActing) => hasCandidates && !isActing;
 

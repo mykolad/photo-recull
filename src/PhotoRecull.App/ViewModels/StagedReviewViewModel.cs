@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.UI.Xaml.Media;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.App.Views;
 using PhotoRecull.Core;
@@ -67,9 +68,9 @@ public sealed partial class StagedReviewViewModel : ObservableObject
     public bool HasPhotos => Photos.Count > 0;
 
     public string Summary => Photos.Count == 0
-        ? "No staged photos are left."
-        : $"{PhotoCount(Photos.Count)} waiting · {FileSizeText.Format(Photos.Sum(p => p.Photo.SizeBytes))} · "
-            + string.Join(", ", Photos.Select(p => p.Photo.Target.Name).Distinct());
+        ? AppText.Strings.Get("Staged_NoneLeft")
+        : AppText.Strings.Format("Staged_Summary", Photos.Count, FileSizeText.Format(Photos.Sum(p => p.Photo.SizeBytes)),
+            string.Join(", ", Photos.Select(p => p.Photo.Target.Name).Distinct()));
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(MoveAllBackCommand))]
@@ -103,7 +104,7 @@ public sealed partial class StagedReviewViewModel : ObservableObject
         foreach (var photo in inventory.Photos)
             Photos.Add(new StagedTileViewModel(photo, MoveBack));
         UnreachableMessage = inventory.UnreachableFolders.Count == 0 ? null
-            : $"Can't reach {string.Join(", ", inventory.UnreachableFolders)}. Its staged photos show here once it's back.";
+            : AppText.Strings.Format("Staged_CantReach", string.Join(", ", inventory.UnreachableFolders));
         OnPropertyChanged(nameof(HasPhotos));
         OnPropertyChanged(nameof(Summary));
         MoveAllBackCommand.NotifyCanExecuteChanged();
@@ -117,7 +118,7 @@ public sealed partial class StagedReviewViewModel : ObservableObject
         _cleanup = done;
         AppServices.Database.SaveCleanup(_cleanup);
         ResultHasFailures = false;
-        ResultMessage = "No staged photos are left, so this cleanup is now marked Done.";
+        ResultMessage = AppText.Strings.Get("Staged_NoneLeftDone");
     }
 
     [RelayCommand(CanExecute = nameof(CanAct))]
@@ -191,10 +192,11 @@ public sealed partial class StagedReviewViewModel : ObservableObject
             };
             AppServices.Database.CompleteRunsWithCleanup(_cleanup, runs);
 
-            var verb = action == CleanupAction.MovedBack ? "Moved back" : "Deleted";
             ResultHasFailures = failed > 0;
-            ResultMessage = $"{verb} {PhotoCount(succeeded)}." + (failed > 0
-                ? $" {PhotoCount(failed)} failed: {string.Join("; ", runs.SelectMany(r => AppServices.Database.LoadRunFiles(r.Id)).Where(f => !f.Succeeded).Select(f => $"{Path.GetFileName(f.Path)} ({f.FailureReason})").Take(3))}"
+            ResultMessage = (action == CleanupAction.MovedBack
+                ? AppText.Strings.Plural("Staged_MovedBack", succeeded)
+                : AppText.Strings.Plural("Staged_Deleted", succeeded)) + (failed > 0
+                ? " " + AppText.Strings.Plural("Staged_FailedPhotos", failed, string.Join("; ", runs.SelectMany(r => AppServices.Database.LoadRunFiles(r.Id)).Where(f => !f.Succeeded).Select(f => $"{Path.GetFileName(f.Path)} ({f.FailureReason})").Take(3)))
                 : "");
             if (Show(remaining).IsVerifiedEmpty)
                 AllHandled?.Invoke(this, EventArgs.Empty);
@@ -218,8 +220,6 @@ public sealed partial class StagedReviewViewModel : ObservableObject
             ? FileActions.MoveToRecycleBin(files, onPhotoDone, ownerWindow)
             : FileActions.DeletePermanently(files, onPhotoDone);
     }
-
-    private static string PhotoCount(int count) => count == 1 ? "1 photo" : $"{count:N0} photos";
 }
 
 public sealed partial class StagedTileViewModel(StagedPhoto photo, Action<StagedTileViewModel> moveBack) : ObservableObject
@@ -237,7 +237,9 @@ public sealed partial class StagedTileViewModel(StagedPhoto photo, Action<Staged
         {
             var below = Path.GetRelativePath(Photo.Target.FolderPath, Path.GetDirectoryName(Photo.OriginalPath)!);
             var target = Photo.Target.Name;
-            return below == "." || below.StartsWith("..", StringComparison.Ordinal) ? $"From {target}" : $"From {target} · {below}";
+            return below == "." || below.StartsWith("..", StringComparison.Ordinal)
+                ? AppText.Strings.Format("Staged_From", target)
+                : AppText.Strings.Format("Staged_FromSubfolder", target, below);
         }
     }
     public string Details => (Photo.StagedVideoPath is null ? "" : "Live Photo · ") + FileSizeText.Format(Photo.SizeBytes);

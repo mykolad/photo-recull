@@ -87,4 +87,55 @@
   <data name="Skipped_NoTimeZoneNearEdge" xml:space="preserve">
     <value>[Ñö ţîɱé žöñé, åñđ îţ çöûļđ ƀé ƒŕöɱ ĵûšţ öûţšîđé ţĥé ŕåñĝé ~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Fail_StageFolderInsideTarget" xml:space="preserve">
+    <value>[Ţĥé šţåĝé ƒöļđéŕ îš îñšîđé ţĥé ţåŕĝéţ'š ƒöļđéŕ, šö ţĥé ñéẋţ šçåñ ŵöûļđ ƒîñđ ţĥéšé þĥöţöš åĝåîñ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fail_Missing" xml:space="preserve">
+    <value>[Ṁîššîñĝ: ɱöṽéđ öŕ đéļéţéđ šîñçé ţĥé šçåñ ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fail_AccessDenied" xml:space="preserve">
+    <value>[Åççéšš đéñîéđ ~~~~~~~]</value>
+  </data>
+  <data name="Fail_Locked" xml:space="preserve">
+    <value>[Ļöçķéđ: åñöţĥéŕ åþþ öŕ ÖñéĐŕîṽé šýñç îš ûšîñĝ îţ ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fail_NameTakenInStageFolder" xml:space="preserve">
+    <value>[Å ƒîļé ŵîţĥ ţĥîš ñåɱé îš åļŕéåđý îñ ţĥé šţåĝé ƒöļđéŕ ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fail_NameTakenInPlace" xml:space="preserve">
+    <value>[Å ƒîļé ŵîţĥ ţĥîš ñåɱé îš åļŕéåđý ƀåçķ îñ îţš þļåçé ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fail_LivePhotoVideoUnreachable" xml:space="preserve">
+    <value>[Çåñ'ţ ŕéåçĥ îţš Ļîṽé Þĥöţö ṽîđéö: {0} ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fail_NoRecycleBin" xml:space="preserve">
+    <value>[Ñöţ đéļéţéđ: ţĥîš đŕîṽé ĥåš ñö Ŕéçýçļé Ɓîñ ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fail_RecycleBinRefused" xml:space="preserve">
+    <value>[Ñöţ đéļéţéđ: îţ çöûļđñ'ţ ĝö ţö ţĥé Ŕéçýçļé Ɓîñ ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Fail_RecycleBinError" xml:space="preserve">
+    <value>[Çöûļđñ'ţ ɱöṽé ţö ţĥé Ŕéçýçļé Ɓîñ: {0} ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_NotAnExport" xml:space="preserve">
+    <value>[Ñöţ å Ĝööĝļé Ţåķéöûţ ƒöļđéŕ öŕ .žîþ ƒîļé: {0}. Éẋţŕåçţ å .ţĝž éẋþöŕţ ƒîŕšţ, öŕ çĥööšé .žîþ ŵĥéñ ýöû çŕéåţé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_InvalidJson" xml:space="preserve">
+    <value>[Çåñ'ţ ŕéåđ {0}: îţ îšñ'ţ ṽåļîđ ĴŠÖÑ. Éẋþöŕţ åĝåîñ, öŕ ŕéɱöṽé îţ îƒ îţ îšñ'ţ Ĝööĝļé Þĥöţöš'. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_UnreadableCaptureTime" xml:space="preserve">
+    <value>[Çåñ'ţ ŕéåđ ţĥé çåþţûŕé ţîɱé îñ {0}. ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Scan_FolderNotFound" xml:space="preserve">
+    <value>[Ƒöļđéŕ ñöţ ƒöûñđ: {0} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Suggest_WholeMonths" xml:space="preserve">
+    <value>[Ŵĥöļé ɱöñţĥš ~~~~~~~]</value>
+  </data>
+  <data name="Suggest_PickedPhotosOnly" xml:space="preserve">
+    <value>[Þîçķéđ þĥöţöš öñļý ~~~~~~~~~~]</value>
+  </data>
+  <data name="Suggest_FromLastCleanup" xml:space="preserve">
+    <value>[Ƒŕöɱ ļåšţ çļéåñûþ ~~~~~~~~~~]</value>
+  </data>
 </root>

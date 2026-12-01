@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using PhotoRecull.App.Localization;
 using PhotoRecull.App.ViewModels;
 
 namespace PhotoRecull.App.Views;
@@ -17,7 +18,7 @@ public sealed partial class StagedReviewPage : Page
         ViewModel.AllHandled += (_, _) =>
         {
             ShellPage.Current?.ShowLibrary();
-            ShellPage.Current?.ShowToast($"{ViewModel.Title} is now marked Done in Library. {ViewModel.ResultMessage}");
+            ShellPage.Current?.ShowToast($"{AppText.Strings.Format("Result_NowDone", ViewModel.Title)} {ViewModel.ResultMessage}");
         };
         ViewModel.PropertyChanged += (_, args) =>
         {
@@ -51,9 +52,9 @@ public sealed partial class StagedReviewPage : Page
             if (!await ViewModel.MayDeleteAsync(id => PurchaseDialog.AllowActAsync(XamlRoot, id)))
                 return;
             int count = ViewModel.Photos.Count;
-            var dialog = ConfirmDialogContent.Create(XamlRoot, $"Delete {count:N0} staged photo{(count == 1 ? "" : "s")}?");
-            dialog.PrimaryButtonText = "Delete";
-            dialog.CloseButtonText = "Cancel";
+            var dialog = ConfirmDialogContent.Create(XamlRoot, AppText.Strings.Plural("Staged_DeleteTitle", count));
+            dialog.PrimaryButtonText = AppText.Strings.Get("Staged_DeleteButton");
+            dialog.CloseButtonText = AppText.Strings.Get("Common_Cancel");
             dialog.DefaultButton = ContentDialogButton.Close;
             dialog.Content = new InfoBar
             {
@@ -61,8 +62,8 @@ public sealed partial class StagedReviewPage : Page
                 IsClosable = false,
                 Severity = ViewModel.DeletesArePermanent ? InfoBarSeverity.Error : InfoBarSeverity.Warning,
                 Message = ViewModel.DeletesArePermanent
-                    ? "Some stage folders are on a network drive, which skips the Windows Recycle Bin: deleting there is permanent unless the NAS keeps its own recycle bin for the shared folder. Move back any photo you want to keep first."
-                    : "They go to the Recycle Bin. Move back any photo you want to keep first.",
+                    ? AppText.Strings.Get("Staged_DeletePermanentWarning")
+                    : AppText.Strings.Get("Staged_DeleteToRecycleBin"),
             };
             if (await dialog.ShowAsync() == ContentDialogResult.Primary)
                 await ViewModel.DeleteAllAsync();
