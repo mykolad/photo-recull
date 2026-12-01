@@ -1,0 +1,17 @@
+name: An idea
+description: Something PhotoRecull could do, or do better.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+      description: What you'd like PhotoRecull to do, and what it would make easier.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: App details
+      description: Filled in by "Report a problem" in the app's Settings.
+      render: text

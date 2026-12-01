@@ -99,6 +99,9 @@
   <data name="Common_Cancel" xml:space="preserve">
     <value>[Çåñçéļ ~~~~~~]</value>
   </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>[Çļöšé ~~~~~]</value>
+  </data>
   <data name="Setup_FirstTarget" xml:space="preserve">
     <value>[Ƒîŕšţ ţåŕĝéţ ~~~~~~~]</value>
   </data>
@@ -137,6 +140,18 @@
   </data>
   <data name="Settings_StoreCopy" xml:space="preserve">
     <value>[Ýöûŕ çöþý ƒŕöɱ ţĥé Ṁîçŕöšöƒţ Šţöŕé. ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Settings_AppVersion" xml:space="preserve">
+    <value>[ÞĥöţöŔéçûļļ {0} ~~~~~~~]</value>
+  </data>
+  <data name="Settings_StoreBuild" xml:space="preserve">
+    <value>[Ƒŕöɱ ţĥé Ṁîçŕöšöƒţ Šţöŕé ~~~~~~~~~]</value>
+  </data>
+  <data name="Settings_OpenSourceBuild" xml:space="preserve">
+    <value>[Öþéñ-šöûŕçé ƀûîļđ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Settings_ReportProblem" xml:space="preserve">
+    <value>[Ŕéþöŕţ å þŕöƀļéɱ ~~~~~~~~~]</value>
   </data>
   <data name="Target_Folder" xml:space="preserve">
     <value>[Ƒöļđéŕ ~~~~~~]</value>
@@ -1199,5 +1214,44 @@
   </data>
   <data name="Preview_KeepThisPhoto" xml:space="preserve">
     <value>[Ķééþ ţĥîš þĥöţö (Ķ) ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Report_Title" xml:space="preserve">
+    <value>[Ŕéþöŕţ å þŕöƀļéɱ ~~~~~~~~~]</value>
+  </data>
+  <data name="Report_Intro" xml:space="preserve">
+    <value>[Öñ ĜîţĤûƀ, ýöûŕ ŕéþöŕţ îš þûƀļîç åñđ ñééđš å ĜîţĤûƀ åççöûñţ. Ɓý éɱåîļ, öñļý ţĥé đéṽéļöþéŕ ŕéåđš îţ. Éîţĥéŕ ŵåý, îţ öþéñš îñ ýöûŕ ƀŕöŵšéŕ öŕ ɱåîļ åþþ, åñđ ñöţĥîñĝ îš šéñţ ûñţîļ ýöû šéñđ îţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Report_Topic" xml:space="preserve">
+    <value>[Ŵĥåţ'š îţ åƀöûţ? ~~~~~~~~~]</value>
+  </data>
+  <data name="Report_TopicBug" xml:space="preserve">
+    <value>[Šöɱéţĥîñĝ đöéšñ'ţ ŵöŕķ ~~~~~~~~]</value>
+  </data>
+  <data name="Report_TopicTranslation" xml:space="preserve">
+    <value>[Å ţŕåñšļåţîöñ îš ŵŕöñĝ öŕ ûñçļéåŕ ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Report_TopicIdea" xml:space="preserve">
+    <value>[Åñ îđéå ~~~~~~~]</value>
+  </data>
+  <data name="Report_Details" xml:space="preserve">
+    <value>[Ƒîļļéđ îñ ƒöŕ ýöû ~~~~~~~~~~]</value>
+  </data>
+  <data name="Report_NothingPersonal" xml:space="preserve">
+    <value>[Ñö ƒöļđéŕ, ƒîļé ñåɱé, þĥöţö öŕ åççöûñţ îš îñçļûđéđ. Ţĥé đéţåîļš šţåý îñ Éñĝļîšĥ, ƒöŕ ţĥé đéṽéļöþéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Report_EmailAddress" xml:space="preserve">
+    <value>[Ţĥé éɱåîļ åđđŕéšš îš {0}. ~~~~~~~~]</value>
+  </data>
+  <data name="Report_OnGitHub" xml:space="preserve">
+    <value>[Ŕéþöŕţ öñ ĜîţĤûƀ ~~~~~~~~~]</value>
+  </data>
+  <data name="Report_ByEmail" xml:space="preserve">
+    <value>[Šéñđ åñ éɱåîļ ~~~~~~~]</value>
+  </data>
+  <data name="Report_NoMailApp" xml:space="preserve">
+    <value>[Ñö ɱåîļ åþþ öþéñéđ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Report_NoMailAppExplained" xml:space="preserve">
+    <value>[Çöþý ţĥé åđđŕéšš åñđ ţĥé đéţåîļš îñţö åñ éɱåîļ, îñ åñý ɱåîļ åþþ öŕ ŵéƀšîţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
 </root>

@@ -4,7 +4,7 @@ title: Privacy Policy
 
 # Privacy Policy
 
-*Effective date: 27 November 2026*
+*Effective date: 1 December 2026*
 
 PhotoRecull is open-source software that runs entirely on your own computer. It has no
 servers, no accounts and no analytics. This policy explains what data it accesses and what
@@ -101,6 +101,28 @@ client, so there's nothing to set up. The command-line app, and the Windows app 
 source, sign in through a Google Cloud project and OAuth client you create yourself (see
 [Setup](SETUP.md)). Google's handling of that project is covered by Google's own privacy
 policy. What PhotoRecull reads and stores is the same either way.
+
+## Reporting a problem
+
+The Windows app's **Settings → Report a problem** opens a bug report, a translation fix or an
+idea outside the app: as a new issue on GitHub, in your browser, or as a new email to
+[photorecull-support@googlegroups.com](mailto:photorecull-support@googlegroups.com), in your
+mail app. PhotoRecull sends nothing itself. A report goes to GitHub or by email only when you
+send it there, and contains what you saw in it before sending.
+
+To help find the problem, PhotoRecull fills in:
+- the app's version, and whether it's the Microsoft Store app or built from source;
+- the Windows version, and the app's display language;
+- for each backup folder, whether it's in OneDrive, on a network folder or on your computer,
+  and which photos it includes (iPhone, iPhone and Android, or all).
+
+It never fills in folder paths, file names, photo metadata, your Google account, or anything
+from the app's database.
+
+On GitHub, a report is public and held by GitHub under the
+[GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+By email, it goes to PhotoRecull's support group on Google Groups, whose conversations only
+the developer can read.
 
 ## Changes
 
