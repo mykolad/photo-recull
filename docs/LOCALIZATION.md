@@ -20,12 +20,12 @@ The command line stays in English.
 | Pseudo (longer text) | `Strings.qps-ploc.resx` | Generated, for testing |
 | Pseudo (mirrored) | `Strings.qps-plocm.resx` | Generated, for testing |
 | German | `Strings.de.resx` | Machine-translated |
-| Ukrainian | `Strings.uk.resx` | Machine-translated, to be reviewed by the maintainer |
-| Estonian | `Strings.et.resx` | Machine-translated, to be partly reviewed by the maintainer |
+| Ukrainian | `Strings.uk.resx` | Reviewed by the maintainer |
+| Estonian | `Strings.et.resx` | Partly reviewed: checked by the maintainer, who isn't a native speaker |
 
 When a language is added, its row says how it was made and checked:
-- **Reviewed:** a fluent speaker read every screen.
-- **Partly reviewed:** a speaker checked the main screens.
+- **Reviewed:** a fluent speaker read every string.
+- **Partly reviewed:** someone who knows the language, but isn't fluent, read the strings.
 - **Machine-translated:** not yet read by a fluent speaker. Corrections are welcome as a GitHub issue or a pull request.
 
 The planned order is in [issue #68](https://github.com/mykolad/photo-recull/issues/68). The Store
