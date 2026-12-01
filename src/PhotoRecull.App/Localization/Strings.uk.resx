@@ -99,6 +99,9 @@
   <data name="Common_Cancel" xml:space="preserve">
     <value>Скасувати</value>
   </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Закрити</value>
+  </data>
   <data name="Setup_FirstTarget" xml:space="preserve">
     <value>Перша ціль</value>
   </data>
@@ -137,6 +140,18 @@
   </data>
   <data name="Settings_StoreCopy" xml:space="preserve">
     <value>Ваша копія з Microsoft Store.</value>
+  </data>
+  <data name="Settings_AppVersion" xml:space="preserve">
+    <value>PhotoRecull {0}</value>
+  </data>
+  <data name="Settings_StoreBuild" xml:space="preserve">
+    <value>З Microsoft Store</value>
+  </data>
+  <data name="Settings_OpenSourceBuild" xml:space="preserve">
+    <value>Версія з відкритим кодом</value>
+  </data>
+  <data name="Settings_ReportProblem" xml:space="preserve">
+    <value>Повідомити про проблему</value>
   </data>
   <data name="Target_Folder" xml:space="preserve">
     <value>Папка</value>
@@ -1361,5 +1376,44 @@
   </data>
   <data name="Preview_KeepThisPhoto" xml:space="preserve">
     <value>Залишити це фото (K)</value>
+  </data>
+  <data name="Report_Title" xml:space="preserve">
+    <value>Повідомити про проблему</value>
+  </data>
+  <data name="Report_Intro" xml:space="preserve">
+    <value>На GitHub ваше повідомлення публічне, і для нього потрібен обліковий запис GitHub. Електронною поштою його читає лише розробник. В обох випадках воно відкриється у вашому браузері чи поштовій програмі, і нічого не надсилається, доки ви самі його там не надішлете.</value>
+  </data>
+  <data name="Report_Topic" xml:space="preserve">
+    <value>Про що йдеться?</value>
+  </data>
+  <data name="Report_TopicBug" xml:space="preserve">
+    <value>Щось не працює</value>
+  </data>
+  <data name="Report_TopicTranslation" xml:space="preserve">
+    <value>Переклад неправильний або незрозумілий</value>
+  </data>
+  <data name="Report_TopicIdea" xml:space="preserve">
+    <value>Ідея</value>
+  </data>
+  <data name="Report_Details" xml:space="preserve">
+    <value>Заповнено за вас</value>
+  </data>
+  <data name="Report_NothingPersonal" xml:space="preserve">
+    <value>Жодних папок, назв файлів, фото чи облікових записів не додано. Відомості залишаються англійською, для розробника.</value>
+  </data>
+  <data name="Report_EmailAddress" xml:space="preserve">
+    <value>Адреса електронної пошти: {0}.</value>
+  </data>
+  <data name="Report_OnGitHub" xml:space="preserve">
+    <value>Повідомити на GitHub</value>
+  </data>
+  <data name="Report_ByEmail" xml:space="preserve">
+    <value>Надіслати лист</value>
+  </data>
+  <data name="Report_NoMailApp" xml:space="preserve">
+    <value>Поштова програма не відкрилася</value>
+  </data>
+  <data name="Report_NoMailAppExplained" xml:space="preserve">
+    <value>Скопіюйте адресу й відомості в лист у будь-якій поштовій програмі чи на сайті.</value>
   </data>
 </root>

@@ -99,6 +99,9 @@
   <data name="Common_Cancel" xml:space="preserve">
     <value>Abbrechen</value>
   </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
   <data name="Setup_FirstTarget" xml:space="preserve">
     <value>Erstes Ziel</value>
   </data>
@@ -137,6 +140,18 @@
   </data>
   <data name="Settings_StoreCopy" xml:space="preserve">
     <value>Ihr Exemplar aus dem Microsoft Store.</value>
+  </data>
+  <data name="Settings_AppVersion" xml:space="preserve">
+    <value>PhotoRecull {0}</value>
+  </data>
+  <data name="Settings_StoreBuild" xml:space="preserve">
+    <value>Aus dem Microsoft Store</value>
+  </data>
+  <data name="Settings_OpenSourceBuild" xml:space="preserve">
+    <value>Open-Source-Build</value>
+  </data>
+  <data name="Settings_ReportProblem" xml:space="preserve">
+    <value>Problem melden</value>
   </data>
   <data name="Target_Folder" xml:space="preserve">
     <value>Ordner</value>
@@ -1199,5 +1214,44 @@
   </data>
   <data name="Preview_KeepThisPhoto" xml:space="preserve">
     <value>Dieses Foto behalten (K)</value>
+  </data>
+  <data name="Report_Title" xml:space="preserve">
+    <value>Problem melden</value>
+  </data>
+  <data name="Report_Intro" xml:space="preserve">
+    <value>Auf GitHub ist Ihre Meldung öffentlich, und Sie brauchen ein GitHub-Konto. Per E-Mail liest sie nur der Entwickler. In beiden Fällen öffnet sie sich in Ihrem Browser oder E-Mail-Programm, und nichts wird gesendet, bevor Sie es dort senden.</value>
+  </data>
+  <data name="Report_Topic" xml:space="preserve">
+    <value>Worum geht es?</value>
+  </data>
+  <data name="Report_TopicBug" xml:space="preserve">
+    <value>Etwas funktioniert nicht</value>
+  </data>
+  <data name="Report_TopicTranslation" xml:space="preserve">
+    <value>Eine Übersetzung ist falsch oder unklar</value>
+  </data>
+  <data name="Report_TopicIdea" xml:space="preserve">
+    <value>Eine Idee</value>
+  </data>
+  <data name="Report_Details" xml:space="preserve">
+    <value>Für Sie ausgefüllt</value>
+  </data>
+  <data name="Report_NothingPersonal" xml:space="preserve">
+    <value>Kein Ordner, Dateiname, Foto oder Konto ist enthalten. Die Angaben bleiben für den Entwickler auf Englisch.</value>
+  </data>
+  <data name="Report_EmailAddress" xml:space="preserve">
+    <value>Die E-Mail-Adresse ist {0}.</value>
+  </data>
+  <data name="Report_OnGitHub" xml:space="preserve">
+    <value>Auf GitHub melden</value>
+  </data>
+  <data name="Report_ByEmail" xml:space="preserve">
+    <value>E-Mail senden</value>
+  </data>
+  <data name="Report_NoMailApp" xml:space="preserve">
+    <value>Kein E-Mail-Programm geöffnet</value>
+  </data>
+  <data name="Report_NoMailAppExplained" xml:space="preserve">
+    <value>Kopieren Sie die Adresse und die Angaben in eine E-Mail, in einem beliebigen E-Mail-Programm oder auf einer Website.</value>
   </data>
 </root>

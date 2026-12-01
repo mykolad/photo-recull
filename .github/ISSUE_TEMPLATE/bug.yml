@@ -1,0 +1,30 @@
+name: Something doesn't work
+description: A bug, a crash, or something that does what you didn't expect.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Everything here is public, so please leave out folder paths, file names, email addresses and screenshots that show personal photos.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be repeated?
+      description: The steps that lead to it, if you know them.
+      placeholder: |
+        1. Open a cleanup for September 2026
+        2. Choose Stage
+        3. ...
+  - type: textarea
+    id: details
+    attributes:
+      label: App details
+      description: Filled in by "Report a problem" in the app's Settings. Otherwise, the version shown there, and your Windows version.
+      render: text

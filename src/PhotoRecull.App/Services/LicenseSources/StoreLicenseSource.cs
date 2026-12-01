@@ -25,6 +25,8 @@ internal sealed class StoreLicenseSource : ILicenseSource
 
     private StoreContext? _context;
 
+    public bool IsStoreBuild => true;
+
     public bool IsLimited => true;
 
     public async Task<bool> IsPurchasedAsync()
