@@ -150,17 +150,20 @@
   <data name="Target_NameExplained" xml:space="preserve">
     <value>Wie PhotoRecull diesen Ordner nennt. Wird aus dem Ordner vorgeschlagen, bis Sie selbst einen eingeben.</value>
   </data>
-  <data name="Target_OnlyIphone" xml:space="preserve">
-    <value>Nur iPhone-Fotos (empfohlen)</value>
+  <data name="Target_Photos" xml:space="preserve">
+    <value>Zu bereinigende Fotos</value>
   </data>
-  <data name="Common_On" xml:space="preserve">
-    <value>Ein</value>
+  <data name="Target_PhotosIphone" xml:space="preserve">
+    <value>iPhone-Fotos (empfohlen)</value>
   </data>
-  <data name="Common_Off" xml:space="preserve">
-    <value>Aus</value>
+  <data name="Target_PhotosPhones" xml:space="preserve">
+    <value>iPhone- und Android-Fotos</value>
   </data>
-  <data name="Target_OnlyIphoneExplained" xml:space="preserve">
-    <value>iPhones speichern die Zeitzone mit jedem Foto, daher passen sie genau zu Google Fotos. Schalten Sie dies aus, um auch Fotos anderer Smartphones und Kameras zu bereinigen: Ein Foto ohne Zeitzone wird nur entfernt, wenn keines Ihrer behaltenen Fotos es sein könnte.</value>
+  <data name="Target_PhotosAll" xml:space="preserve">
+    <value>Alle Fotos</value>
+  </data>
+  <data name="Target_PhotosExplained" xml:space="preserve">
+    <value>iPhones speichern die Zeitzone mit jedem Foto, daher passen sie genau zu Google Fotos. Viele Android-Smartphones und Kameras tun das nicht: Ein Foto ohne Zeitzone wird nur entfernt, wenn keines Ihrer behaltenen Fotos es sein könnte. Fotos von Kameras, die hier nicht gewählt sind, bleiben unberührt.</value>
   </data>
   <data name="Library_DiscardTooltip" xml:space="preserve">
     <value>Diese Bereinigung vergessen. Es werden keine Dateien verschoben oder gelöscht.</value>
@@ -878,6 +881,9 @@
   </data>
   <data name="Scan_IphonePhotosInRange" xml:space="preserve">
     <value>iPhone-Fotos im Zeitraum</value>
+  </data>
+  <data name="Scan_PhonePhotosInRange" xml:space="preserve">
+    <value>Smartphone-Fotos im Zeitraum</value>
   </data>
   <data name="Scan_PhotosInRange" xml:space="preserve">
     <value>Fotos im Zeitraum</value>

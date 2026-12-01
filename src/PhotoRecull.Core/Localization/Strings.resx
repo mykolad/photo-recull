@@ -108,6 +108,14 @@
     <value>Not taken with an iPhone ({0})</value>
     <comment>Why a photo was skipped, with the camera that took it. {0}: the camera's make and model, e.g. Google Pixel 8.</comment>
   </data>
+  <data name="Skipped_NotPhone" xml:space="preserve">
+    <value>Not taken with an iPhone or Android phone</value>
+    <comment>Why a photo was skipped: its folder is set to phone photos only, and it's from another camera.</comment>
+  </data>
+  <data name="Skipped_NotPhoneCamera" xml:space="preserve">
+    <value>Not taken with an iPhone or Android phone ({0})</value>
+    <comment>Same, with the camera that took it. {0}: its make and model, e.g. Canon EOS R6.</comment>
+  </data>
   <data name="Skipped_NoTimeZoneNearEdge" xml:space="preserve">
     <value>No time zone, and it could be from just outside the range</value>
     <comment>Why a photo was skipped: it has no time zone, so it may have been taken just before or after the dates being cleaned up.</comment>

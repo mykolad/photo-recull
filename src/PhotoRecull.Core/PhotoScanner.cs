@@ -37,6 +37,15 @@ public record PhotoFile(
 
     // Make and model from the photo's metadata ("Google Pixel 8"), when it has them.
     public string? Camera { get; init; }
+
+    // iPhone, Android phone, other camera or unknown. A PhotoFile made without one
+    // (a staged photo, a test) is an iPhone's when IsIphone says so.
+    public CameraGroup Group
+    {
+        get => _group ?? (IsIphone ? CameraGroup.Iphone : CameraGroup.Unknown);
+        init => _group = value;
+    }
+    private readonly CameraGroup? _group;
 }
 
 /// <summary>
@@ -110,9 +119,10 @@ public static class PhotoScanner
             if (liveVideo is not null)
                 sizeBytes += SizeOrZeroIfGone(liveVideo);
             var fileName = System.IO.Path.GetFileName(file);
-            var (isIphone, timestamp, source, inWholeSeconds, offsetGuessed, camera) = ClassifyFile(file, fileName);
-            results.Add(new PhotoFile(file, fileName, timestamp, isIphone, source)
+            var (group, timestamp, source, inWholeSeconds, offsetGuessed, camera) = ClassifyFile(file, fileName);
+            results.Add(new PhotoFile(file, fileName, timestamp, group == CameraGroup.Iphone, source)
             {
+                Group = group,
                 SizeBytes = sizeBytes,
                 LivePhotoVideoPath = liveVideo,
                 TimestampInWholeSeconds = inWholeSeconds,
@@ -174,7 +184,7 @@ public static class PhotoScanner
         }
     }
 
-    private static (bool IsIphone, DateTimeOffset? Timestamp, string? Source, bool InWholeSeconds, bool OffsetGuessed, string? Camera) ClassifyFile(
+    private static (CameraGroup Group, DateTimeOffset? Timestamp, string? Source, bool InWholeSeconds, bool OffsetGuessed, string? Camera) ClassifyFile(
         string path, string fileName)
     {
         // Fast path: filename matches the iOS upload pattern → definitely iPhone, parse timestamp from name
@@ -182,7 +192,7 @@ public static class PhotoScanner
         if (match.Success)
         {
             var ts = ParseFilenameTimestamp(match);
-            return (true, ts, "filename", false, false, null);
+            return (CameraGroup.Iphone, ts, "filename", false, false, null);
         }
 
         // Fallback: read EXIF (or a video's QuickTime metadata) to check Make/Model and get timestamp
@@ -190,14 +200,14 @@ public static class PhotoScanner
         {
             var dirs = ImageMetadataReader.ReadMetadata(path);
             if (dirs.OfType<QuickTimeMetadataHeaderDirectory>().FirstOrDefault() is { } quickTime)
-                return ClassifyVideo(quickTime);
+                return ClassifyVideo(quickTime, fileName);
 
             var ifd0 = dirs.OfType<ExifIfd0Directory>().FirstOrDefault();
             var subIfd = dirs.OfType<ExifSubIfdDirectory>().FirstOrDefault();
 
             var make = ifd0?.GetString(ExifDirectoryBase.TagMake)?.Trim();
             var model = ifd0?.GetString(ExifDirectoryBase.TagModel)?.Trim();
-            bool isIphone = IsIphone(make, model);
+            var group = CameraGroups.Of(make, model, fileName);
             var subSecond = subIfd?.GetString(ExifDirectoryBase.TagSubsecondTimeOriginal);
             var offset = subIfd?.GetString(ExifDirectoryBase.TagTimeZoneOriginal);
             DateTimeOffset? timestamp = subIfd is null
@@ -211,11 +221,11 @@ public static class PhotoScanner
             }
             string? source = timestamp.HasValue ? "exif" : null;
 
-            return (isIphone, timestamp, source, string.IsNullOrEmpty(subSecond), offsetGuessed, CameraName(make, model));
+            return (group, timestamp, source, string.IsNullOrEmpty(subSecond), offsetGuessed, CameraName(make, model));
         }
         catch
         {
-            return (false, null, null, false, false, null);
+            return (CameraGroups.Of(null, null, fileName), null, null, false, false, null);
         }
     }
 
@@ -224,16 +234,16 @@ public static class PhotoScanner
     // a fallback: it's when the file was written, so a long video's end, which
     // would match nothing and make a kept video look deleted. Without a start
     // time the video is skipped and left alone.
-    private static (bool IsIphone, DateTimeOffset? Timestamp, string? Source, bool InWholeSeconds, bool OffsetGuessed, string? Camera) ClassifyVideo(
-        QuickTimeMetadataHeaderDirectory quickTime)
+    private static (CameraGroup Group, DateTimeOffset? Timestamp, string? Source, bool InWholeSeconds, bool OffsetGuessed, string? Camera) ClassifyVideo(
+        QuickTimeMetadataHeaderDirectory quickTime, string fileName)
     {
         var make = quickTime.GetString(QuickTimeMetadataHeaderDirectory.TagMake)?.Trim();
         var model = quickTime.GetString(QuickTimeMetadataHeaderDirectory.TagModel)?.Trim();
-        bool isIphone = IsIphone(make, model);
+        var group = CameraGroups.Of(make, model, fileName);
         DateTimeOffset? timestamp = quickTime.TryGetDateTime(QuickTimeMetadataHeaderDirectory.TagCreationDate, out var started)
             ? new DateTimeOffset(started).ToUniversalTime()
             : null;
-        return (isIphone, timestamp, timestamp.HasValue ? "video" : null, true, false, CameraName(make, model));
+        return (group, timestamp, timestamp.HasValue ? "video" : null, true, false, CameraName(make, model));
     }
 
     // "Google" and "Pixel 8" → "Google Pixel 8"; a model that already starts with
@@ -264,10 +274,6 @@ public static class PhotoScanner
 
         return new DateTimeOffset(year, month, day, hour, min, sec, ms, TimeSpan.Zero);
     }
-
-    private static bool IsIphone(string? make, string? model) =>
-        string.Equals(make, "Apple", StringComparison.OrdinalIgnoreCase)
-        && (model ?? "").Contains("iPhone", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// Combines DateTimeOriginal ("2026:04:11 10:33:33"), SubSecTimeOriginal

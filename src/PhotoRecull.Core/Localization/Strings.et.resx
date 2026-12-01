@@ -84,6 +84,12 @@
   <data name="Skipped_NotIphoneCamera" xml:space="preserve">
     <value>Pole iPhone'iga pildistatud ({0})</value>
   </data>
+  <data name="Skipped_NotPhone" xml:space="preserve">
+    <value>Pole iPhone'i ega Android-telefoniga pildistatud</value>
+  </data>
+  <data name="Skipped_NotPhoneCamera" xml:space="preserve">
+    <value>Pole iPhone'i ega Android-telefoniga pildistatud ({0})</value>
+  </data>
   <data name="Skipped_NoTimeZoneNearEdge" xml:space="preserve">
     <value>Ajavöönd puudub ja foto võib olla tehtud veidi väljaspool vahemikku</value>
   </data>

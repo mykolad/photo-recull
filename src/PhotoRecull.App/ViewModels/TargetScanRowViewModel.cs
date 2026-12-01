@@ -31,7 +31,12 @@ public sealed partial class TargetScanRowViewModel(TargetSettings target) : Obse
     [ObservableProperty]
     public partial string PhotosInRangeText { get; set; } = "–";
 
-    public string PhotosInRangeLabel => Target.OnlyIphonePhotos ? AppText.Strings.Get("Scan_IphonePhotosInRange") : AppText.Strings.Get("Scan_PhotosInRange");
+    public string PhotosInRangeLabel => Target.PhotoFilter switch
+    {
+        PhotoFilter.IphoneOnly => AppText.Strings.Get("Scan_IphonePhotosInRange"),
+        PhotoFilter.Phones => AppText.Strings.Get("Scan_PhonePhotosInRange"),
+        _ => AppText.Strings.Get("Scan_PhotosInRange"),
+    };
 
     [ObservableProperty]
     public partial string SkippedText { get; set; } = "–";

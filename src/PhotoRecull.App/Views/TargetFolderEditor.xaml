@@ -37,14 +37,16 @@
             Text="{l:Loc Key=Target_NameExplained}"
             Style="{StaticResource SecondaryCaptionTextBlockStyle}"
             TextWrapping="Wrap" />
-        <ToggleSwitch
+        <RadioButtons
             Margin="0,8,0,0"
-            Header="{l:Loc Key=Target_OnlyIphone}"
-            OnContent="{l:Loc Key=Common_On}"
-            OffContent="{l:Loc Key=Common_Off}"
-            IsOn="{x:Bind Folder.OnlyIphonePhotos, Mode=TwoWay}" />
+            Header="{l:Loc Key=Target_Photos}"
+            SelectedIndex="{x:Bind Folder.PhotoFilterIndex, Mode=TwoWay}">
+            <RadioButton Content="{l:Loc Key=Target_PhotosIphone}" />
+            <RadioButton Content="{l:Loc Key=Target_PhotosPhones}" />
+            <RadioButton Content="{l:Loc Key=Target_PhotosAll}" />
+        </RadioButtons>
         <TextBlock
-            Text="{l:Loc Key=Target_OnlyIphoneExplained}"
+            Text="{l:Loc Key=Target_PhotosExplained}"
             Style="{StaticResource SecondaryCaptionTextBlockStyle}"
             TextWrapping="Wrap" />
     </StackPanel>

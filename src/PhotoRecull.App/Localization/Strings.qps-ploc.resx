@@ -150,17 +150,20 @@
   <data name="Target_NameExplained" xml:space="preserve">
     <value>[Ŵĥåţ ÞĥöţöŔéçûļļ çåļļš ţĥîš ƒöļđéŕ. Šûĝĝéšţéđ ƒŕöɱ ţĥé ƒöļđéŕ ûñţîļ ýöû ţýþé öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
-  <data name="Target_OnlyIphone" xml:space="preserve">
-    <value>[Öñļý îÞĥöñé þĥöţöš (ŕéçöɱɱéñđéđ) ~~~~~~~~~~~~]</value>
+  <data name="Target_Photos" xml:space="preserve">
+    <value>[Þĥöţöš ţö çļéåñ ûþ ~~~~~~~~~~]</value>
   </data>
-  <data name="Common_On" xml:space="preserve">
-    <value>[Öñ ~~]</value>
+  <data name="Target_PhotosIphone" xml:space="preserve">
+    <value>[îÞĥöñé þĥöţöš (ŕéçöɱɱéñđéđ) ~~~~~~~~~~]</value>
   </data>
-  <data name="Common_Off" xml:space="preserve">
-    <value>[Öƒƒ ~~~]</value>
+  <data name="Target_PhotosPhones" xml:space="preserve">
+    <value>[îÞĥöñé åñđ Åñđŕöîđ þĥöţöš ~~~~~~~~~~]</value>
   </data>
-  <data name="Target_OnlyIphoneExplained" xml:space="preserve">
-    <value>[îÞĥöñéš šåṽé ţĥé ţîɱé žöñé ŵîţĥ éåçĥ þĥöţö, šö ţĥéý ɱåţçĥ Ĝööĝļé Þĥöţöš éẋåçţļý. Ţûŕñ ţĥîš öƒƒ ţö çļéåñ ûþ þĥöţöš ƒŕöɱ öţĥéŕ þĥöñéš åñđ çåɱéŕåš ţöö: å þĥöţö ŵîţĥöûţ å ţîɱé žöñé îš öñļý ŕéɱöṽéđ ŵĥéñ ñö þĥöţö ýöû ķéþţ çöûļđ ƀé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  <data name="Target_PhotosAll" xml:space="preserve">
+    <value>[Åļļ þĥöţöš ~~~~~~~~~~]</value>
+  </data>
+  <data name="Target_PhotosExplained" xml:space="preserve">
+    <value>[îÞĥöñéš šåṽé ţĥé ţîɱé žöñé ŵîţĥ éåçĥ þĥöţö, šö ţĥéý ɱåţçĥ Ĝööĝļé Þĥöţöš éẋåçţļý. Ṁåñý Åñđŕöîđ þĥöñéš åñđ çåɱéŕåš đöñ'ţ: å þĥöţö ŵîţĥöûţ å ţîɱé žöñé îš öñļý ŕéɱöṽéđ ŵĥéñ ñö þĥöţö ýöû ķéþţ çöûļđ ƀé îţ. Þĥöţöš ƒŕöɱ çåɱéŕåš ñöţ çĥöšéñ ĥéŕé åŕé ļéƒţ åļöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Library_DiscardTooltip" xml:space="preserve">
     <value>[Ƒöŕĝéţ ţĥîš çļéåñûþ. Ñö ƒîļéš åŕé ɱöṽéđ öŕ đéļéţéđ. ~~~~~~~~~~~~~~~~~~~~]</value>
@@ -878,6 +881,9 @@
   </data>
   <data name="Scan_IphonePhotosInRange" xml:space="preserve">
     <value>[îÞĥöñé þĥöţöš îñ ŕåñĝé ~~~~~~~~]</value>
+  </data>
+  <data name="Scan_PhonePhotosInRange" xml:space="preserve">
+    <value>[Þĥöñé þĥöţöš îñ ŕåñĝé ~~~~~~~~]</value>
   </data>
   <data name="Scan_PhotosInRange" xml:space="preserve">
     <value>[Þĥöţöš îñ ŕåñĝé ~~~~~~~~~]</value>

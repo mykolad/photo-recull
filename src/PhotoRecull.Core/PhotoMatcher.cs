@@ -31,8 +31,9 @@ public static class PhotoMatcher
     private static readonly TimeSpan EarliestOffset = TimeSpan.FromHours(-12);
     private static readonly TimeSpan LatestOffset = TimeSpan.FromHours(14);
 
-    // onlyIphonePhotos leaves photos from other cameras skipped, as a target does
-    // by default. A photo whose time zone had to be guessed (TimestampOffsetGuessed)
+    // photos says which cameras' photos take part (a target's PhotoFilter, iPhone
+    // photos by default); the others are skipped and left alone. A photo whose time
+    // zone had to be guessed (TimestampOffsetGuessed)
     // doesn't take part in the one-to-one matching: it stays whenever any Google
     // photo in timestampsAtAnyOffset (the whole pick, by default the same
     // timestamps) could be it, in its guessed time zone or any other. Without a
@@ -47,9 +48,9 @@ public static class PhotoMatcher
     // time zone was guessed too.
     public static MatchResult Match(
         IEnumerable<DateTimeOffset> googleTimestamps,
-        List<PhotoFile> photos,
+        List<PhotoFile> targetPhotos,
         int toleranceSeconds = 2,
-        bool onlyIphonePhotos = true,
+        PhotoFilter photos = PhotoFilter.IphoneOnly,
         IEnumerable<DateTimeOffset>? timestampsAtAnyOffset = null,
         IEnumerable<DateTime>? keptClockTimesWithoutZone = null,
         IEnumerable<DateTimeOffset>? keptVideoTimestamps = null,
@@ -61,9 +62,9 @@ public static class PhotoMatcher
 
         var known = new List<PhotoFile>();
         var guessed = new List<PhotoFile>();
-        foreach (var p in photos)
+        foreach (var p in targetPhotos)
         {
-            if (!p.Timestamp.HasValue || (onlyIphonePhotos && !p.IsIphone))
+            if (!p.Timestamp.HasValue || !photos.Includes(p))
                 skipped.Add(p);
             else
                 (p.TimestampOffsetGuessed ? guessed : known).Add(p);
@@ -135,13 +136,17 @@ public static class PhotoMatcher
     private static DateTime[] SortedClockTimes(IEnumerable<DateTime>? clockTimes) =>
         (clockTimes ?? []).Select(c => DateTime.SpecifyKind(c, DateTimeKind.Unspecified)).Order().ToArray();
 
-    // onlyIphonePhotos as the target had it when the photos were matched.
-    public static string WhySkipped(PhotoFile photo, bool onlyIphonePhotos = true) =>
-        photo.Timestamp is null
-            ? (PhotoScanner.IsVideo(photo.Path) ? CoreText.Strings.Get("Skipped_NoRecordingStart") : CoreText.Strings.Get("Skipped_NoCaptureTime"))
-        : onlyIphonePhotos && !photo.IsIphone
-            ? (photo.Camera is { } camera ? CoreText.Strings.Format("Skipped_NotIphoneCamera", camera) : CoreText.Strings.Get("Skipped_NotIphone"))
-        : CoreText.Strings.Get("Skipped_NoTimeZoneNearEdge");
+    // photos as the target had it when the photos were matched.
+    public static string WhySkipped(PhotoFile photo, PhotoFilter photos = PhotoFilter.IphoneOnly)
+    {
+        if (photo.Timestamp is null)
+            return PhotoScanner.IsVideo(photo.Path) ? CoreText.Strings.Get("Skipped_NoRecordingStart") : CoreText.Strings.Get("Skipped_NoCaptureTime");
+        if (photos.Includes(photo))
+            return CoreText.Strings.Get("Skipped_NoTimeZoneNearEdge");
+        if (photos == PhotoFilter.Phones)
+            return photo.Camera is { } phoneCamera ? CoreText.Strings.Format("Skipped_NotPhoneCamera", phoneCamera) : CoreText.Strings.Get("Skipped_NotPhone");
+        return photo.Camera is { } camera ? CoreText.Strings.Format("Skipped_NotIphoneCamera", camera) : CoreText.Strings.Get("Skipped_NotIphone");
+    }
 
     // The photo's clock time is where it was taken; a Google photo is it in some
     // time zone when the two are a whole number of 15-minute steps apart, within

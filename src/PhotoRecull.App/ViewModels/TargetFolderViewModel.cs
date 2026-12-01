@@ -24,7 +24,7 @@ public sealed partial class TargetFolderViewModel : ObservableObject
         _otherTargetNames = otherTargetNames;
         _isNameTyped = saved is not null;
         Name = saved?.Name ?? "";
-        OnlyIphonePhotos = saved?.OnlyIphonePhotos ?? true;
+        PhotoFilterIndex = (int)(saved?.PhotoFilter ?? PhotoFilter.IphoneOnly);
         FolderPath = saved?.FolderPath ?? suggestedFolderPath;
         if (!_isNameTyped)
             SuggestName();
@@ -44,8 +44,9 @@ public sealed partial class TargetFolderViewModel : ObservableObject
     [ObservableProperty]
     public partial string Name { get; set; } = "";
 
+    // The PhotoFilter, as the index of the choice in the editor: iPhone, phones, all.
     [ObservableProperty]
-    public partial bool OnlyIphonePhotos { get; set; } = true;
+    public partial int PhotoFilterIndex { get; set; }
 
     partial void OnNameChanged(string value)
     {
@@ -69,12 +70,10 @@ public sealed partial class TargetFolderViewModel : ObservableObject
     [ObservableProperty]
     public partial bool IsCheckingFolder { get; set; }
 
-    public TargetSettings Settings => new(
+    public TargetSettings Settings => new TargetSettings(
         string.IsNullOrWhiteSpace(Name) ? SyncTargets.SuggestedName(FolderPath, _otherTargetNames()) : Name.Trim(),
         FolderPath.Trim())
-    {
-        OnlyIphonePhotos = OnlyIphonePhotos,
-    };
+        .WithPhotoFilter(Enum.IsDefined((PhotoFilter)PhotoFilterIndex) ? (PhotoFilter)PhotoFilterIndex : PhotoFilter.IphoneOnly);
 
     [RelayCommand]
     private async Task BrowseFolderAsync()

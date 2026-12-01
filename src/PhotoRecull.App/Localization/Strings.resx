@@ -196,21 +196,25 @@
     <value>What PhotoRecull calls this folder. Suggested from the folder until you type one.</value>
     <comment>Under the name field.</comment>
   </data>
-  <data name="Target_OnlyIphone" xml:space="preserve">
-    <value>Only iPhone photos (recommended)</value>
-    <comment>Label of an on/off switch: whether only iPhone photos in this folder are cleaned up.</comment>
+  <data name="Target_Photos" xml:space="preserve">
+    <value>Photos to clean up</value>
+    <comment>Label above the choice of which photos in this backup folder a cleanup considers.</comment>
   </data>
-  <data name="Common_On" xml:space="preserve">
-    <value>On</value>
-    <comment>Text next to an on/off switch when it's on. Use Windows' word.</comment>
+  <data name="Target_PhotosIphone" xml:space="preserve">
+    <value>iPhone photos (recommended)</value>
+    <comment>Choice: only photos taken with an iPhone.</comment>
   </data>
-  <data name="Common_Off" xml:space="preserve">
-    <value>Off</value>
-    <comment>Text next to an on/off switch when it's off. Use Windows' word.</comment>
+  <data name="Target_PhotosPhones" xml:space="preserve">
+    <value>iPhone and Android photos</value>
+    <comment>Choice: photos taken with an iPhone or an Android phone.</comment>
   </data>
-  <data name="Target_OnlyIphoneExplained" xml:space="preserve">
-    <value>iPhones save the time zone with each photo, so they match Google Photos exactly. Turn this off to clean up photos from other phones and cameras too: a photo without a time zone is only removed when no photo you kept could be it.</value>
-    <comment>Under the 'Only iPhone photos' switch: why it's recommended, and what turning it off does.</comment>
+  <data name="Target_PhotosAll" xml:space="preserve">
+    <value>All photos</value>
+    <comment>Choice: photos from any phone or camera.</comment>
+  </data>
+  <data name="Target_PhotosExplained" xml:space="preserve">
+    <value>iPhones save the time zone with each photo, so they match Google Photos exactly. Many Android phones and cameras don't: a photo without a time zone is only removed when no photo you kept could be it. Photos from cameras not chosen here are left alone.</value>
+    <comment>Under the choice of which photos to clean up.</comment>
   </data>
   <data name="Library_DiscardTooltip" xml:space="preserve">
     <value>Forget this cleanup. No files are moved or deleted.</value>
@@ -1167,6 +1171,10 @@
   <data name="Scan_IphonePhotosInRange" xml:space="preserve">
     <value>iPhone photos in range</value>
     <comment>Scan step: label under a number, for a folder set to iPhone photos only.</comment>
+  </data>
+  <data name="Scan_PhonePhotosInRange" xml:space="preserve">
+    <value>Phone photos in range</value>
+    <comment>Scan step: label under a number, for a folder set to iPhone and Android photos.</comment>
   </data>
   <data name="Scan_PhotosInRange" xml:space="preserve">
     <value>Photos in range</value>

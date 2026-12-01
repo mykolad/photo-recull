@@ -150,17 +150,20 @@
   <data name="Target_NameExplained" xml:space="preserve">
     <value>Kuidas PhotoRecull seda kausta nimetab. Pakutakse kausta järgi, kuni sisestate oma nime.</value>
   </data>
-  <data name="Target_OnlyIphone" xml:space="preserve">
-    <value>Ainult iPhone'i fotod (soovitatav)</value>
+  <data name="Target_Photos" xml:space="preserve">
+    <value>Puhastatavad fotod</value>
   </data>
-  <data name="Common_On" xml:space="preserve">
-    <value>Sees</value>
+  <data name="Target_PhotosIphone" xml:space="preserve">
+    <value>iPhone'i fotod (soovitatav)</value>
   </data>
-  <data name="Common_Off" xml:space="preserve">
-    <value>Väljas</value>
+  <data name="Target_PhotosPhones" xml:space="preserve">
+    <value>iPhone'i ja Androidi fotod</value>
   </data>
-  <data name="Target_OnlyIphoneExplained" xml:space="preserve">
-    <value>iPhone salvestab iga fotoga ajavööndi, nii et need vastavad Google Photosele täpselt. Lülitage see välja, et puhastada ka teiste telefonide ja kaamerate fotosid: ajavööndita foto eemaldatakse ainult siis, kui ükski teie alles jäetud foto ei saa see olla.</value>
+  <data name="Target_PhotosAll" xml:space="preserve">
+    <value>Kõik fotod</value>
+  </data>
+  <data name="Target_PhotosExplained" xml:space="preserve">
+    <value>iPhone salvestab iga fotoga ajavööndi, nii et need vastavad Google Photosele täpselt. Paljud Android-telefonid ja kaamerad seda ei tee: ajavööndita foto eemaldatakse ainult siis, kui ükski teie alles jäetud foto ei saa see olla. Siin valimata kaamerate fotosid ei puudutata.</value>
   </data>
   <data name="Library_DiscardTooltip" xml:space="preserve">
     <value>Unusta see puhastus. Faile ei teisaldata ega kustutata.</value>
@@ -878,6 +881,9 @@
   </data>
   <data name="Scan_IphonePhotosInRange" xml:space="preserve">
     <value>iPhone'i fotod vahemikus</value>
+  </data>
+  <data name="Scan_PhonePhotosInRange" xml:space="preserve">
+    <value>Telefonifotod vahemikus</value>
   </data>
   <data name="Scan_PhotosInRange" xml:space="preserve">
     <value>Fotod vahemikus</value>
