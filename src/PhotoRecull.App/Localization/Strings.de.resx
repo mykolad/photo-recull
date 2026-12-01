@@ -1,0 +1,1197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Shell_Library" xml:space="preserve">
+    <value>Bibliothek</value>
+  </data>
+  <data name="Shell_History" xml:space="preserve">
+    <value>Verlauf</value>
+  </data>
+  <data name="Shell_Connected" xml:space="preserve">
+    <value>Verbunden</value>
+  </data>
+  <data name="Shell_ManageTargets" xml:space="preserve">
+    <value>Ziele verwalten</value>
+  </data>
+  <data name="CloseDuringRun_Title" xml:space="preserve">
+    <value>Fotos werden noch verschoben oder gelöscht</value>
+  </data>
+  <data name="CloseDuringRun_Text" xml:space="preserve">
+    <value>Wenn Sie jetzt schließen, bricht der Vorgang mittendrin ab. Was bisher erledigt ist, bleibt im Verlauf, und der Rest lässt sich später abschließen. Trotzdem schließen?</value>
+  </data>
+  <data name="CloseDuringRun_Close" xml:space="preserve">
+    <value>Trotzdem schließen</value>
+  </data>
+  <data name="CloseDuringRun_KeepGoing" xml:space="preserve">
+    <value>Weitermachen</value>
+  </data>
+  <data name="Toast_RunInterrupted" xml:space="preserve">
+    <value>Ein Auslagern oder Löschen wurde beim letzten Mal unterbrochen. Der Verlauf zeigt, was erledigt wurde; öffnen Sie die Bereinigung, um den Rest abzuschließen.</value>
+  </data>
+  <data name="Purchase_Title" xml:space="preserve">
+    <value>PhotoRecull kaufen, um weiter zu bereinigen</value>
+  </data>
+  <data name="Purchase_Buy" xml:space="preserve">
+    <value>Kaufen</value>
+  </data>
+  <data name="Purchase_BuyForPrice" xml:space="preserve">
+    <value>Für {0} kaufen</value>
+  </data>
+  <data name="Purchase_NotNow" xml:space="preserve">
+    <value>Nicht jetzt</value>
+  </data>
+  <data name="Purchase_Trial" xml:space="preserve">
+    <value>Die kostenlose Testversion lagert in einer Bereinigung aus und löscht dort.</value>
+  </data>
+  <data name="Purchase_TrialUsedOn" xml:space="preserve">
+    <value>Die kostenlose Testversion lagert in einer Bereinigung aus und löscht dort, und Sie haben sie für {0} genutzt.</value>
+  </data>
+  <data name="Purchase_WhatBuyingDoes" xml:space="preserve">
+    <value>Kaufen Sie PhotoRecull einmal, um in dieser und jeder weiteren Bereinigung auszulagern und zu löschen. Es gehört Ihnen auf jedem PC, auf dem Sie sich mit demselben Microsoft-Konto anmelden. Auswählen, Scannen und Überprüfen bleiben kostenlos, und ohne Kauf wird nichts weiter verschoben oder gelöscht.</value>
+  </data>
+  <data name="Purchase_OpenSource" xml:space="preserve">
+    <value>PhotoRecull ist Open Source: Mit dem Kauf unterstützen Sie die Weiterentwicklung.</value>
+  </data>
+  <data name="Toast_Purchased" xml:space="preserve">
+    <value>Danke, dass Sie PhotoRecull gekauft haben. Jede Bereinigung kann jetzt auslagern und löschen.</value>
+  </data>
+  <data name="Toast_PurchaseFailed" xml:space="preserve">
+    <value>Der Kauf wurde nicht abgeschlossen.</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>PhotoRecull einrichten</value>
+  </data>
+  <data name="App_Tagline" xml:space="preserve">
+    <value>Übertragen Sie Ihr Aussortieren in Google Fotos auf Ihre anderen Kopien.</value>
+  </data>
+  <data name="Setup_GooglePhotosExplained" xml:space="preserve">
+    <value>PhotoRecull liest nur bei Google. Die behaltenen Fotos wählen Sie in der Fotoauswahl von Google aus.</value>
+  </data>
+  <data name="Setup_CredentialsFile" xml:space="preserve">
+    <value>OAuth-Anmeldedatei (Entwickler-Build)</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Durchsuchen…</value>
+  </data>
+  <data name="Setup_CredentialsFileHint" xml:space="preserve">
+    <value>credentials.json aus Ihrem Google Cloud-Projekt.</value>
+  </data>
+  <data name="Setup_SetupGuide" xml:space="preserve">
+    <value>Einrichtungsanleitung</value>
+  </data>
+  <data name="Common_SignInBrowser" xml:space="preserve">
+    <value>Anmeldebrowser</value>
+  </data>
+  <data name="Common_SignInBrowserHint" xml:space="preserve">
+    <value>Wo die Google-Anmeldung und die Fotoauswahl geöffnet werden.</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Setup_FirstTarget" xml:space="preserve">
+    <value>Erstes Ziel</value>
+  </data>
+  <data name="Setup_FirstTargetExplained" xml:space="preserve">
+    <value>Wo Ihre iPhone-Fotos noch gesichert werden: OneDrive, ein NAS wie Synology oder ein beliebiger Ordner. Weitere können Sie in den Einstellungen hinzufügen.</value>
+  </data>
+  <data name="Setup_Finish" xml:space="preserve">
+    <value>Einrichtung abschließen</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Settings_Source" xml:space="preserve">
+    <value>Quelle</value>
+  </data>
+  <data name="Settings_SourceExplained" xml:space="preserve">
+    <value>Wo Sie die behaltenen Fotos auswählen.</value>
+  </data>
+  <data name="Settings_SignOut" xml:space="preserve">
+    <value>Abmelden</value>
+  </data>
+  <data name="Settings_SignIn" xml:space="preserve">
+    <value>Anmelden</value>
+  </data>
+  <data name="Settings_Targets" xml:space="preserve">
+    <value>Ziele</value>
+  </data>
+  <data name="Settings_TargetsExplained" xml:space="preserve">
+    <value>Ordner, in denen Ihre iPhone-Fotos gesichert werden, egal mit welcher App: OneDrives „Eigene Aufnahmen“, ein NAS oder jeder Ordner, den der Datei-Explorer öffnen kann. Eine neue Bereinigung kann jeden davon scannen.</value>
+  </data>
+  <data name="Settings_RemoveTarget" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="Settings_AddFolder" xml:space="preserve">
+    <value>Ordner hinzufügen</value>
+  </data>
+  <data name="Settings_StoreCopy" xml:space="preserve">
+    <value>Ihr Exemplar aus dem Microsoft Store.</value>
+  </data>
+  <data name="Target_Folder" xml:space="preserve">
+    <value>Ordner</value>
+  </data>
+  <data name="Target_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Target_NamePlaceholder" xml:space="preserve">
+    <value>OneDrive, NAS, Dropbox…</value>
+  </data>
+  <data name="Target_NameExplained" xml:space="preserve">
+    <value>Wie PhotoRecull diesen Ordner nennt. Wird aus dem Ordner vorgeschlagen, bis Sie selbst einen eingeben.</value>
+  </data>
+  <data name="Target_OnlyIphone" xml:space="preserve">
+    <value>Nur iPhone-Fotos (empfohlen)</value>
+  </data>
+  <data name="Common_On" xml:space="preserve">
+    <value>Ein</value>
+  </data>
+  <data name="Common_Off" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="Target_OnlyIphoneExplained" xml:space="preserve">
+    <value>iPhones speichern die Zeitzone mit jedem Foto, daher passen sie genau zu Google Fotos. Schalten Sie dies aus, um auch Fotos anderer Smartphones und Kameras zu bereinigen: Ein Foto ohne Zeitzone wird nur entfernt, wenn keines Ihrer behaltenen Fotos es sein könnte.</value>
+  </data>
+  <data name="Library_DiscardTooltip" xml:space="preserve">
+    <value>Diese Bereinigung vergessen. Es werden keine Dateien verschoben oder gelöscht.</value>
+  </data>
+  <data name="Library_Discard" xml:space="preserve">
+    <value>Verwerfen</value>
+  </data>
+  <data name="Library_Title" xml:space="preserve">
+    <value>Bibliothek</value>
+  </data>
+  <data name="Library_NewCleanup" xml:space="preserve">
+    <value>Neue Bereinigung</value>
+  </data>
+  <data name="Library_Coverage" xml:space="preserve">
+    <value>Abdeckung</value>
+  </data>
+  <data name="Library_PreviousYear" xml:space="preserve">
+    <value>Vorheriges Jahr</value>
+  </data>
+  <data name="Library_NextYear" xml:space="preserve">
+    <value>Nächstes Jahr</value>
+  </data>
+  <data name="Status_Done" xml:space="preserve">
+    <value>Erledigt</value>
+  </data>
+  <data name="Status_Staged" xml:space="preserve">
+    <value>Ausgelagert</value>
+  </data>
+  <data name="Status_ReadyToAct" xml:space="preserve">
+    <value>Bereit</value>
+  </data>
+  <data name="Status_Picked" xml:space="preserve">
+    <value>Ausgewählt</value>
+  </data>
+  <data name="Status_NotCleaned" xml:space="preserve">
+    <value>Nicht bereinigt</value>
+  </data>
+  <data name="Status_Today" xml:space="preserve">
+    <value>Heute</value>
+  </data>
+  <data name="Library_Empty" xml:space="preserve">
+    <value>Noch keine Bereinigungen</value>
+  </data>
+  <data name="Library_EmptyExplained" xml:space="preserve">
+    <value>Starten Sie eine Bereinigung: Wählen Sie die behaltenen Fotos in Google Fotos aus, und PhotoRecull findet die gelöschten in Ihren anderen Kopien.</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>Verlauf</value>
+  </data>
+  <data name="History_Explained" xml:space="preserve">
+    <value>Jedes Auslagern und Löschen, das neueste zuerst. Ein Eintrag wird beim Entfernen nur vergessen; Dateien bleiben unberührt.</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Es wurden noch keine Fotos ausgelagert oder gelöscht.</value>
+  </data>
+  <data name="History_InterruptedTooltip" xml:space="preserve">
+    <value>Mittendrin abgebrochen. Öffnen Sie die Bereinigung in der Bibliothek, um den Rest abzuschließen.</value>
+  </data>
+  <data name="History_Interrupted" xml:space="preserve">
+    <value>Unterbrochen</value>
+  </data>
+  <data name="History_OpenFolder" xml:space="preserve">
+    <value>Ordner öffnen</value>
+  </data>
+  <data name="History_Remove" xml:space="preserve">
+    <value>Aus dem Verlauf entfernen</value>
+  </data>
+  <data name="NewCleanup_Start" xml:space="preserve">
+    <value>Starten</value>
+  </data>
+  <data name="NewCleanup_Explained" xml:space="preserve">
+    <value>Als Nächstes zeigen Sie PhotoRecull die Fotos, die Sie in Google Fotos behalten haben. Daraus wird ein Zeitraum vorgeschlagen, den Sie vor dem Scannen anpassen können.</value>
+  </data>
+  <data name="NewCleanup_KeptPhotos" xml:space="preserve">
+    <value>Die behaltenen Fotos</value>
+  </data>
+  <data name="NewCleanup_FromPicker" xml:space="preserve">
+    <value>In Google Fotos auswählen</value>
+  </data>
+  <data name="NewCleanup_FromPickerExplained" xml:space="preserve">
+    <value>In der Fotoauswahl von Google, in Ihrem Browser. Am besten monatsweise.</value>
+  </data>
+  <data name="NewCleanup_FromTakeout" xml:space="preserve">
+    <value>Einen Google Takeout-Export verwenden</value>
+  </data>
+  <data name="NewCleanup_FromTakeoutExplained" xml:space="preserve">
+    <value>Ihre ganze Mediathek auf einmal, ohne Auswahl. Am besten, um Jahre zu bereinigen.</value>
+  </data>
+  <data name="NewCleanup_Targets" xml:space="preserve">
+    <value>Aussortieren wiederholen auf</value>
+  </data>
+  <data name="SignIn_FinishInBrowser" xml:space="preserve">
+    <value>Schließen Sie die Google-Anmeldung in {0} ab.</value>
+  </data>
+  <data name="Setup_ConnectedToGoogle" xml:space="preserve">
+    <value>Mit Google verbunden.</value>
+  </data>
+  <data name="Setup_SignInToOpenPicker" xml:space="preserve">
+    <value>Melden Sie sich bei Google an, damit PhotoRecull die Fotoauswahl öffnen kann.</value>
+  </data>
+  <data name="SignIn_WaitingForGoogle" xml:space="preserve">
+    <value>Warten auf Google…</value>
+  </data>
+  <data name="SignIn_WithGoogle" xml:space="preserve">
+    <value>Über Google anmelden</value>
+  </data>
+  <data name="Setup_NotAnOAuthClientFile" xml:space="preserve">
+    <value>Das ist keine OAuth-Clientdatei. Laden Sie die JSON-Datei des Desktop-App-Clients in der Google Cloud Console herunter.</value>
+  </data>
+  <data name="Setup_ChooseCredentialsFile" xml:space="preserve">
+    <value>Wählen Sie die heruntergeladene credentials.json aus.</value>
+  </data>
+  <data name="Setup_CredentialsFileNotFound" xml:space="preserve">
+    <value>Datei nicht gefunden. Wählen Sie die heruntergeladene credentials.json aus.</value>
+  </data>
+  <data name="SignIn_Failed" xml:space="preserve">
+    <value>Anmeldung bei Google fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Toast_SetupComplete" xml:space="preserve">
+    <value>Einrichtung abgeschlossen. Starten Sie Ihre erste Bereinigung.</value>
+  </data>
+  <data name="Settings_SignedIn" xml:space="preserve">
+    <value>Angemeldet. Melden Sie sich ab, um Fotos aus einem anderen Google-Konto auszuwählen.</value>
+  </data>
+  <data name="Settings_NotSignedIn" xml:space="preserve">
+    <value>Nicht angemeldet. Melden Sie sich hier an, oder Sie werden beim nächsten Auswählen gefragt.</value>
+  </data>
+  <data name="Settings_TargetOverlaps" xml:space="preserve">
+    <value>Nicht gespeichert: Dieser Ordner überschneidet sich mit dem von {0}, daher würden seine Fotos doppelt gescannt.</value>
+  </data>
+  <data name="Settings_TargetSavedWhenFound" xml:space="preserve">
+    <value>Wird gespeichert, sobald der Ordner gefunden ist.</value>
+  </data>
+  <data name="Settings_TargetStillUsing" xml:space="preserve">
+    <value>{0} wird weiter verwendet, bis der neue Ordner gefunden ist.</value>
+  </data>
+  <data name="Settings_TargetSavedLast" xml:space="preserve">
+    <value>Gespeichert. Eine Bereinigung braucht ein Ziel, daher bleibt dieses, bis Sie ein weiteres hinzufügen.</value>
+  </data>
+  <data name="Settings_TargetSaved" xml:space="preserve">
+    <value>Gespeichert. Neue Bereinigungen können es verwenden.</value>
+  </data>
+  <data name="Target_FolderExplained" xml:space="preserve">
+    <value>Der Ordner, in dem Ihre iPhone-Fotos gesichert werden: OneDrives „Eigene Aufnahmen“, ein NAS-Ordner oder jeder andere Ordner, den der Datei-Explorer öffnen kann. Unterordner werden ebenfalls gelesen.</value>
+  </data>
+  <data name="Target_CheckingFolder" xml:space="preserve">
+    <value>Ordner wird geprüft…</value>
+  </data>
+  <data name="Target_FolderFound" xml:space="preserve">
+    <value>Ordner gefunden · {0}</value>
+  </data>
+  <data name="Target_NetworkFolderNotFound" xml:space="preserve">
+    <value>Ordner nicht gefunden. Prüfen Sie den Pfad, ob das NAS oder der Server eingeschaltet ist und ob der Datei-Explorer ihn öffnen kann.</value>
+  </data>
+  <data name="Target_FolderNotFound" xml:space="preserve">
+    <value>Ordner nicht gefunden. Prüfen Sie den Pfad und ob das Laufwerk verbunden oder zugeordnet ist.</value>
+  </data>
+  <data name="Target_CantReadFolder" xml:space="preserve">
+    <value>Dieser Ordner kann nicht gelesen werden: {0}</value>
+  </data>
+  <data name="Target_PhotosFromYear" xml:space="preserve">
+    <value>Fotos aus {0}</value>
+  </data>
+  <data name="Target_PhotosFromYears" xml:space="preserve">
+    <value>Fotos aus {0}–{1}</value>
+  </data>
+  <data name="Target_PhotosFromYearIn" xml:space="preserve">
+    <value>Fotos aus {0} in {1}</value>
+  </data>
+  <data name="Target_PhotosFromYearsIn" xml:space="preserve">
+    <value>Fotos aus {0}–{1} in {2}</value>
+  </data>
+  <data name="Target_Files" xml:space="preserve">
+    <value>Dateien: {0:N0}</value>
+  </data>
+  <data name="Target_FilesAndFolders" xml:space="preserve">
+    <value>Dateien: {0:N0}, Ordner: {1:N0}</value>
+  </data>
+  <data name="License_Purchased" xml:space="preserve">
+    <value>Gekauft</value>
+  </data>
+  <data name="License_FreeTrial" xml:space="preserve">
+    <value>Kostenlose Testversion</value>
+  </data>
+  <data name="License_PurchasedExplained" xml:space="preserve">
+    <value>Danke, dass Sie PhotoRecull gekauft haben. Jede Bereinigung kann auslagern und löschen.</value>
+  </data>
+  <data name="License_FreeCleanupIs" xml:space="preserve">
+    <value>Ihre kostenlose Bereinigung ist {0}. Kaufen Sie PhotoRecull, um in jeder Bereinigung auszulagern und zu löschen; Auswählen, Scannen und Überprüfen bleiben kostenlos.</value>
+  </data>
+  <data name="License_TrialExplained" xml:space="preserve">
+    <value>Auswählen, Scannen und Überprüfen sind kostenlos. Auslagern und Löschen sind in einer Bereinigung kostenlos: in der ersten, in der Sie auslagern oder löschen.</value>
+  </data>
+  <data name="SignIn_SystemDefaultNamed" xml:space="preserve">
+    <value>Systemstandard ({0})</value>
+  </data>
+  <data name="SignIn_SystemDefault" xml:space="preserve">
+    <value>Systemstandard</value>
+  </data>
+  <data name="SignIn_CustomPath" xml:space="preserve">
+    <value>Eigener Pfad…</value>
+  </data>
+  <data name="SignIn_YourBrowser" xml:space="preserve">
+    <value>Ihrem Browser</value>
+  </data>
+  <data name="Library_AllCleaned" xml:space="preserve">
+    <value>Alles ist bereinigt</value>
+  </data>
+  <data name="Library_NotCleanedYet" xml:space="preserve">
+    <value>Noch nicht bereinigt: {0}</value>
+  </data>
+  <data name="Toast_CleanupNowDone" xml:space="preserve">
+    <value>{0} ist jetzt erledigt: Es sind keine ausgelagerten Fotos mehr übrig.</value>
+  </data>
+  <data name="Toast_CleanupsNowDone_one" xml:space="preserve">
+    <value>{0} Bereinigung ist jetzt erledigt: Es sind keine ausgelagerten Fotos mehr übrig.</value>
+  </data>
+  <data name="Toast_CleanupsNowDone_other" xml:space="preserve">
+    <value>{0} Bereinigungen sind jetzt erledigt: Es sind keine ausgelagerten Fotos mehr übrig.</value>
+  </data>
+  <data name="Library_ContinueRange" xml:space="preserve">
+    <value>{0} fortsetzen</value>
+  </data>
+  <data name="Toast_Discarded" xml:space="preserve">
+    <value>{0} verworfen. Es wurden keine Dateien verschoben oder gelöscht.</value>
+  </data>
+  <data name="Toast_CantDiscard" xml:space="preserve">
+    <value>{0} kann nicht verworfen werden: Es wurden bereits Dateien verschoben oder gelöscht.</value>
+  </data>
+  <data name="Library_Days_one" xml:space="preserve">
+    <value>{0} Tag</value>
+  </data>
+  <data name="Library_Days_other" xml:space="preserve">
+    <value>{0} Tage</value>
+  </data>
+  <data name="Library_GapNotCleaned" xml:space="preserve">
+    <value>Noch nicht bereinigt</value>
+  </data>
+  <data name="Library_NotScanned" xml:space="preserve">
+    <value>Noch nicht gescannt</value>
+  </data>
+  <data name="Library_Continue" xml:space="preserve">
+    <value>Fortsetzen</value>
+  </data>
+  <data name="Library_ToRemove" xml:space="preserve">
+    <value>Zu entfernen: {0:N0}</value>
+  </data>
+  <data name="Library_ContinueReview" xml:space="preserve">
+    <value>Überprüfung fortsetzen</value>
+  </data>
+  <data name="Library_StagedWaiting" xml:space="preserve">
+    <value>Ausgelagert, warten auf Löschen: {0:N0}</value>
+  </data>
+  <data name="Library_ReviewStaged" xml:space="preserve">
+    <value>Ausgelagerte prüfen</value>
+  </data>
+  <data name="Library_RemovedAndFreed" xml:space="preserve">
+    <value>Entfernt: {0:N0} · Freigegeben: {1}</value>
+  </data>
+  <data name="Library_RunAgain" xml:space="preserve">
+    <value>Erneut ausführen</value>
+  </data>
+  <data name="Library_PhotosPicked" xml:space="preserve">
+    <value>Ausgewählte Fotos: {0:N0}</value>
+  </data>
+  <data name="Library_DiscardRange" xml:space="preserve">
+    <value>{0} verwerfen</value>
+  </data>
+  <data name="History_RemoveTooltip" xml:space="preserve">
+    <value>Aus dem Verlauf entfernen. Dateien bleiben unberührt.</value>
+  </data>
+  <data name="History_CheckingStaged" xml:space="preserve">
+    <value>Es wird geprüft, ob die Fotos noch ausgelagert sind…</value>
+  </data>
+  <data name="History_StillStaged" xml:space="preserve">
+    <value>Die Fotos sind noch ausgelagert, oder ihr Ordner ist nicht erreichbar. Prüfen Sie sie zuerst über die Bibliothek.</value>
+  </data>
+  <data name="Pattern_HistoryWhen" xml:space="preserve">
+    <value>ddd, d. MMM yyyy, HH:mm</value>
+  </data>
+  <data name="History_StagedPhotos_one" xml:space="preserve">
+    <value>{0:N0} Foto ausgelagert</value>
+  </data>
+  <data name="History_StagedPhotos_other" xml:space="preserve">
+    <value>{0:N0} Fotos ausgelagert</value>
+  </data>
+  <data name="History_MovedBackPhotos_one" xml:space="preserve">
+    <value>{0:N0} Foto zurückverschoben</value>
+  </data>
+  <data name="History_MovedBackPhotos_other" xml:space="preserve">
+    <value>{0:N0} Fotos zurückverschoben</value>
+  </data>
+  <data name="History_DeletedPhotos_one" xml:space="preserve">
+    <value>{0:N0} Foto gelöscht</value>
+  </data>
+  <data name="History_DeletedPhotos_other" xml:space="preserve">
+    <value>{0:N0} Fotos gelöscht</value>
+  </data>
+  <data name="History_Freed" xml:space="preserve">
+    <value>Freigegeben: {0}</value>
+  </data>
+  <data name="History_CleanupRange" xml:space="preserve">
+    <value>Bereinigung {0}</value>
+  </data>
+  <data name="History_Failed" xml:space="preserve">
+    <value>Fehlgeschlagen: {0:N0}</value>
+  </data>
+  <data name="History_MovedTo" xml:space="preserve">
+    <value>Verschoben nach {0}</value>
+  </data>
+  <data name="History_MovedBackTo" xml:space="preserve">
+    <value>Zurück nach {0} und behalten</value>
+  </data>
+  <data name="History_ToRecycleBin" xml:space="preserve">
+    <value>In den Papierkorb verschoben</value>
+  </data>
+  <data name="History_DeletedOnNas" xml:space="preserve">
+    <value>Auf dem NAS gelöscht (in seinen Papierkorb, falls aktiviert)</value>
+  </data>
+  <data name="Toast_StageFolderGone" xml:space="preserve">
+    <value>Der Auslagerungsordner ist nicht mehr vorhanden.</value>
+  </data>
+  <data name="Shell_SourceSignedIn" xml:space="preserve">
+    <value>Quelle · Angemeldet</value>
+  </data>
+  <data name="Shell_SourceNotSignedIn" xml:space="preserve">
+    <value>Quelle · Nicht angemeldet</value>
+  </data>
+  <data name="Shell_TargetPath" xml:space="preserve">
+    <value>Ziel · {0}</value>
+  </data>
+  <data name="NewCleanup_StartAfterLast" xml:space="preserve">
+    <value>Ihre letzte Bereinigung endet am {0}. Beginnen Sie in der Fotoauswahl ab dem {1}.</value>
+  </data>
+  <data name="History_RemoveTitle" xml:space="preserve">
+    <value>Aus dem Verlauf entfernen?</value>
+  </data>
+  <data name="History_RemoveButton" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="History_RemoveText" xml:space="preserve">
+    <value>{0}, {1}. PhotoRecull vergisst diesen Eintrag; es werden keine Dateien zurückverschoben oder gelöscht.</value>
+  </data>
+  <data name="Coverage_SpokenEmpty" xml:space="preserve">
+    <value>Abdeckung {0}: keine Bereinigungen</value>
+  </data>
+  <data name="Coverage_Spoken" xml:space="preserve">
+    <value>Abdeckung {0}: {1}</value>
+  </data>
+  <data name="Common_Connected" xml:space="preserve">
+    <value>Verbunden</value>
+  </data>
+  <data name="Common_NotConnected" xml:space="preserve">
+    <value>Nicht verbunden</value>
+  </data>
+  <data name="Flow_UseSavedPick" xml:space="preserve">
+    <value>Gespeicherte Auswahl verwenden</value>
+  </data>
+  <data name="Flow_PickAgain" xml:space="preserve">
+    <value>Erneut auswählen</value>
+  </data>
+  <data name="Flow_Back" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Flow_UseTakeout" xml:space="preserve">
+    <value>Einen Google Takeout-Export verwenden</value>
+  </data>
+  <data name="Flow_ChooseTakeoutZips" xml:space="preserve">
+    <value>Seine .zip-Dateien auswählen…</value>
+  </data>
+  <data name="Flow_ChooseTakeoutFolder" xml:space="preserve">
+    <value>Den Ordner auswählen, in den er entpackt wurde…</value>
+  </data>
+  <data name="Flow_OpenPickerAgain" xml:space="preserve">
+    <value>Fotoauswahl erneut öffnen</value>
+  </data>
+  <data name="Flow_ReadingTakeout" xml:space="preserve">
+    <value>Google Takeout-Export wird gelesen</value>
+  </data>
+  <data name="Flow_ReadingTakeoutExplained" xml:space="preserve">
+    <value>Gelesen wird nur die Aufnahmezeit jedes Fotos, aus der .json-Datei, die Takeout daneben schreibt. Bei einer großen Mediathek kann das ein, zwei Minuten dauern.</value>
+  </data>
+  <data name="Flow_ReopenBrowser" xml:space="preserve">
+    <value>Browser erneut öffnen</value>
+  </data>
+  <data name="Flow_ChooseExport" xml:space="preserve">
+    <value>Export auswählen</value>
+  </data>
+  <data name="Flow_SelectInGooglePhotos" xml:space="preserve">
+    <value>Stattdessen in Google Fotos auswählen</value>
+  </data>
+  <data name="Flow_RangeTitle" xml:space="preserve">
+    <value>Zu bereinigender Zeitraum</value>
+  </data>
+  <data name="Flow_RangeExplained" xml:space="preserve">
+    <value>Fotos auf Ihren Zielen in diesem Zeitraum, die nicht in Ihrer Auswahl sind, werden zu Kandidaten zum Entfernen. Der Vorschlag stammt aus Ihrer Auswahl. Passen Sie ihn bei Bedarf an.</value>
+  </data>
+  <data name="Flow_From" xml:space="preserve">
+    <value>Von</value>
+  </data>
+  <data name="Flow_To" xml:space="preserve">
+    <value>Bis</value>
+  </data>
+  <data name="Flow_Suggestions" xml:space="preserve">
+    <value>Vorschläge</value>
+  </data>
+  <data name="Flow_ScanTargets" xml:space="preserve">
+    <value>Ziele scannen</value>
+  </data>
+  <data name="Flow_ScanExplained" xml:space="preserve">
+    <value>Aufnahmezeiten werden aus Dateinamen und EXIF gelesen und dann eins zu eins Ihrer Auswahl zugeordnet (±2 s).</value>
+  </data>
+  <data name="Scan_PhotoFilesFound" xml:space="preserve">
+    <value>Gefundene Fotodateien</value>
+  </data>
+  <data name="Scan_Skipped" xml:space="preserve">
+    <value>Übersprungen</value>
+  </data>
+  <data name="Flow_ReviewResults" xml:space="preserve">
+    <value>Ergebnisse prüfen</value>
+  </data>
+  <data name="Result_FailedLabel" xml:space="preserve">
+    <value>Fehlgeschlagen</value>
+  </data>
+  <data name="Result_Failures" xml:space="preserve">
+    <value>Fehler</value>
+  </data>
+  <data name="Result_RetryFailed" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="Result_BackToLibrary" xml:space="preserve">
+    <value>Zurück zur Bibliothek</value>
+  </data>
+  <data name="Result_ViewHistory" xml:space="preserve">
+    <value>Verlauf anzeigen</value>
+  </data>
+  <data name="Review_ShowFilter" xml:space="preserve">
+    <value>Anzeigen</value>
+  </data>
+  <data name="Review_FilterAll" xml:space="preserve">
+    <value>Alle Fotos</value>
+  </data>
+  <data name="Review_FilterHideToRemove" xml:space="preserve">
+    <value>Zu entfernende ausblenden</value>
+  </data>
+  <data name="Review_FilterOnlyToRemove" xml:space="preserve">
+    <value>Nur zu entfernende</value>
+  </data>
+  <data name="Review_TimeZone" xml:space="preserve">
+    <value>Zeitzone</value>
+  </data>
+  <data name="Review_ExportCsv" xml:space="preserve">
+    <value>Liste exportieren (CSV)</value>
+  </data>
+  <data name="Review_StackAgain" xml:space="preserve">
+    <value>Serie wieder stapeln</value>
+  </data>
+  <data name="Review_Stack" xml:space="preserve">
+    <value>Stapeln</value>
+  </data>
+  <data name="Review_KeptBadge" xml:space="preserve">
+    <value>Behalten</value>
+  </data>
+  <data name="Review_ToRemove" xml:space="preserve">
+    <value>Zu entfernen</value>
+  </data>
+  <data name="Review_VideoBadge" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Review_Stay" xml:space="preserve">
+    <value>Bleiben</value>
+  </data>
+  <data name="Review_OpenOriginal" xml:space="preserve">
+    <value>Original öffnen</value>
+  </data>
+  <data name="Review_ShowFrames" xml:space="preserve">
+    <value>Bilder anzeigen</value>
+  </data>
+  <data name="Review_MarkAsDone" xml:space="preserve">
+    <value>Als erledigt markieren</value>
+  </data>
+  <data name="Review_Delete" xml:space="preserve">
+    <value>Löschen…</value>
+  </data>
+  <data name="Review_StageCandidates" xml:space="preserve">
+    <value>Kandidaten auslagern…</value>
+  </data>
+  <data name="Preview_PreviousTooltip" xml:space="preserve">
+    <value>Vorheriges (←)</value>
+  </data>
+  <data name="Preview_Previous" xml:space="preserve">
+    <value>Vorheriges Foto</value>
+  </data>
+  <data name="Preview_NextTooltip" xml:space="preserve">
+    <value>Nächstes (→)</value>
+  </data>
+  <data name="Preview_Next" xml:space="preserve">
+    <value>Nächstes Foto</value>
+  </data>
+  <data name="Preview_CloseTooltip" xml:space="preserve">
+    <value>Schließen (Esc)</value>
+  </data>
+  <data name="Preview_Close" xml:space="preserve">
+    <value>Vorschau schließen</value>
+  </data>
+  <data name="Preview_LocalTime" xml:space="preserve">
+    <value>Lokal</value>
+  </data>
+  <data name="Preview_TimeFrom" xml:space="preserve">
+    <value>Zeit aus</value>
+  </data>
+  <data name="Preview_TypeAndSize" xml:space="preserve">
+    <value>Typ · Größe</value>
+  </data>
+  <data name="Preview_Burst" xml:space="preserve">
+    <value>Serie</value>
+  </data>
+  <data name="Preview_Files" xml:space="preserve">
+    <value>Dateien</value>
+  </data>
+  <data name="Preview_OpenOriginal" xml:space="preserve">
+    <value>Original öffnen (O)</value>
+  </data>
+  <data name="Staged_Title" xml:space="preserve">
+    <value>Ausgelagerte Fotos</value>
+  </data>
+  <data name="Staged_Checking" xml:space="preserve">
+    <value>Auslagerungsordner werden geprüft</value>
+  </data>
+  <data name="Staged_Explained" xml:space="preserve">
+    <value>Diese Fotos wurden für einen letzten Blick aus Ihren Zielen verschoben. Verschieben Sie zurück, was Sie behalten möchten, und löschen Sie dann den Rest.</value>
+  </data>
+  <data name="Staged_OpenPhoto" xml:space="preserve">
+    <value>Foto öffnen</value>
+  </data>
+  <data name="Staged_MoveBack" xml:space="preserve">
+    <value>Zurückverschieben</value>
+  </data>
+  <data name="Staged_MoveAllBack" xml:space="preserve">
+    <value>Alle zurückverschieben</value>
+  </data>
+  <data name="Staged_DeleteAll" xml:space="preserve">
+    <value>Alle löschen…</value>
+  </data>
+  <data name="Flow_RangeSetAfterPick" xml:space="preserve">
+    <value>Zeitraum wird nach der Auswahl festgelegt</value>
+  </data>
+  <data name="Flow_SavedPickTitle_one" xml:space="preserve">
+    <value>{0:N0} Foto ausgewählt am {1}</value>
+  </data>
+  <data name="Flow_SavedPickTitle_other" xml:space="preserve">
+    <value>{0:N0} Fotos ausgewählt am {1}</value>
+  </data>
+  <data name="Flow_SavedPickDetail" xml:space="preserve">
+    <value>Fotos aus {0} · gespeichert werden nur Aufnahmezeiten</value>
+  </data>
+  <data name="Flow_OnlyCaptureTimesStored" xml:space="preserve">
+    <value>Gespeichert werden nur Aufnahmezeiten</value>
+  </data>
+  <data name="Flow_UseSavedPickExplained" xml:space="preserve">
+    <value>Ohne Browser. Richtig, wenn sich in Google Fotos für diesen Zeitraum seit der Auswahl nichts geändert hat.</value>
+  </data>
+  <data name="Flow_PickAgainExplained" xml:space="preserve">
+    <value>Öffnet die Fotoauswahl von Google in {0} und ersetzt die gespeicherte Auswahl.</value>
+  </data>
+  <data name="Flow_WaitingForPicker" xml:space="preserve">
+    <value>Warten auf die Fotoauswahl von Google in {0}</value>
+  </data>
+  <data name="Flow_SelectEveryKeptPhoto" xml:space="preserve">
+    <value>Wählen Sie jedes Foto aus, das Sie in Google Fotos für den zu bereinigenden Zeitraum behalten haben, und klicken Sie dann im Browser auf „Fertig“.</value>
+  </data>
+  <data name="Flow_SelectEveryKeptPhotoFrom" xml:space="preserve">
+    <value>Wählen Sie jedes Foto aus {0} aus, das Sie in Google Fotos behalten haben, und klicken Sie dann im Browser auf „Fertig“.</value>
+  </data>
+  <data name="Flow_PickerHelpRange" xml:space="preserve">
+    <value>Die Fotoauswahl hat keinen Datumsfilter. Scrollen Sie zu {0} und wählen Sie jedes behaltene Foto und Video aus.</value>
+  </data>
+  <data name="Flow_PickerHelp" xml:space="preserve">
+    <value>Die Fotoauswahl hat keinen Datumsfilter. PhotoRecull schlägt anhand Ihrer Auswahl einen Zeitraum vor.</value>
+  </data>
+  <data name="Flow_PickerHelpAfterLast" xml:space="preserve">
+    <value>Die Fotoauswahl hat keinen Datumsfilter. Ihre letzte Bereinigung endet am {0}, beginnen Sie also am Tag danach. PhotoRecull schlägt anhand Ihrer Auswahl einen Zeitraum vor.</value>
+  </data>
+  <data name="Flow_ChooseYourTakeout" xml:space="preserve">
+    <value>Wählen Sie Ihren Google Takeout-Export aus</value>
+  </data>
+  <data name="Flow_OrUseTakeout" xml:space="preserve">
+    <value>Oder einen Google Takeout-Export verwenden</value>
+  </data>
+  <data name="Flow_TakeoutHelp" xml:space="preserve">
+    <value>Ein Google Takeout-Export von Google Fotos enthält jedes behaltene Foto, daher gibt es nichts auszuwählen. Erstellen Sie einen auf takeout.google.com (Google Fotos, .zip) und wählen Sie dann alle .zip-Dateien oder den Ordner, in den Sie sie entpackt haben.</value>
+  </data>
+  <data name="Flow_SavedPickUnreadable" xml:space="preserve">
+    <value>Die gespeicherte Auswahl konnte nicht gelesen werden. Wählen Sie erneut aus.</value>
+  </data>
+  <data name="Toast_PickCancelledSavedKept" xml:space="preserve">
+    <value>Auswahl abgebrochen. Die gespeicherte Auswahl bleibt unverändert.</value>
+  </data>
+  <data name="Toast_PickCancelled" xml:space="preserve">
+    <value>Auswahl abgebrochen. Nichts wurde geändert.</value>
+  </data>
+  <data name="Flow_Reauthenticating" xml:space="preserve">
+    <value>Anmeldung abgelaufen. Erneute Anmeldung in {0}…</value>
+  </data>
+  <data name="Flow_NothingPicked" xml:space="preserve">
+    <value>Es wurden keine Fotos ausgewählt. Nichts wurde gespeichert.</value>
+  </data>
+  <data name="Flow_PickerTimedOut" xml:space="preserve">
+    <value>Zeitüberschreitung in der Fotoauswahl: Sie haben nicht rechtzeitig auf „Fertig“ geklickt. Nichts wurde gespeichert.</value>
+  </data>
+  <data name="Flow_CantReadPick" xml:space="preserve">
+    <value>Die Auswahl konnte nicht aus Google Fotos gelesen werden: {0}</value>
+  </data>
+  <data name="Flow_TakeoutEmpty" xml:space="preserve">
+    <value>Der Export enthält keine Elemente aus Google Fotos. Wählen Sie beim Erstellen Google Fotos, und wählen Sie jede seiner .zip-Dateien aus. Nichts wurde gespeichert.</value>
+  </data>
+  <data name="Toast_TakeoutRead_one" xml:space="preserve">
+    <value>{0:N0} Foto aus dem Google Takeout-Export gelesen. Fotos, die Sie danach in Google Fotos löschen, gelten weiter als behalten.</value>
+  </data>
+  <data name="Toast_TakeoutRead_other" xml:space="preserve">
+    <value>{0:N0} Fotos aus dem Google Takeout-Export gelesen. Fotos, die Sie danach in Google Fotos löschen, gelten weiter als behalten.</value>
+  </data>
+  <data name="Flow_CantReadTakeout" xml:space="preserve">
+    <value>Der Google Takeout-Export konnte nicht gelesen werden: {0} Nichts wurde gespeichert.</value>
+  </data>
+  <data name="Flow_CantSavePick" xml:space="preserve">
+    <value>Die Auswahl konnte nicht gespeichert werden: {0}</value>
+  </data>
+  <data name="Flow_PhotosPicked_one" xml:space="preserve">
+    <value>{0:N0} Foto ausgewählt.</value>
+  </data>
+  <data name="Flow_PhotosPicked_other" xml:space="preserve">
+    <value>{0:N0} Fotos ausgewählt.</value>
+  </data>
+  <data name="Flow_PickedEarliestLatest" xml:space="preserve">
+    <value>Das früheste ist vom {0}, das späteste vom {1}. Gespeichert werden nur Aufnahmezeiten.</value>
+  </data>
+  <data name="Flow_OnlyCaptureTimesSaved" xml:space="preserve">
+    <value>Gespeichert werden nur Aufnahmezeiten.</value>
+  </data>
+  <data name="Flow_RangeInvalid" xml:space="preserve">
+    <value>Wählen Sie ein Startdatum, das am oder vor dem Enddatum liegt.</value>
+  </data>
+  <data name="Flow_DaysOutsidePick" xml:space="preserve">
+    <value>Ihre Auswahl enthält keine Fotos für diese Tage: {0}. Alles auf Ihren Zielen von diesen Tagen wird zum Entfernen markiert. Wenn Sie Fotos von damals behalten haben, wählen Sie erneut aus und nehmen Sie sie auf.</value>
+  </data>
+  <data name="Flow_OverlapsCleanups_one" xml:space="preserve">
+    <value>Überschneidet sich mit Ihrer Bereinigung {1}. Dort bereits behandelte Fotos werden erneut gescannt.</value>
+  </data>
+  <data name="Flow_OverlapsCleanups_other" xml:space="preserve">
+    <value>Überschneidet sich mit Ihren Bereinigungen {1}. Dort bereits behandelte Fotos werden erneut gescannt.</value>
+  </data>
+  <data name="Flow_PickedPhotosLeftOut" xml:space="preserve">
+    <value>Einige ausgewählte Fotos liegen außerhalb dieses Zeitraums. Sie werden ignoriert, und Dateien von diesen Tagen bleiben unberührt.</value>
+  </data>
+  <data name="Scan_Complete" xml:space="preserve">
+    <value>Scan abgeschlossen</value>
+  </data>
+  <data name="Scan_Scanning_one" xml:space="preserve">
+    <value>{0:N0} Ziel wird gescannt…</value>
+  </data>
+  <data name="Scan_Scanning_other" xml:space="preserve">
+    <value>{0:N0} Ziele werden gescannt…</value>
+  </data>
+  <data name="Scan_Failed" xml:space="preserve">
+    <value>Scannen fehlgeschlagen: {0}</value>
+  </data>
+  <data name="Result_StagedFiles_one" xml:space="preserve">
+    <value>{0:N0} Datei ausgelagert.</value>
+  </data>
+  <data name="Result_StagedFiles_other" xml:space="preserve">
+    <value>{0:N0} Dateien ausgelagert.</value>
+  </data>
+  <data name="Result_DeletedFiles_one" xml:space="preserve">
+    <value>{0:N0} Datei gelöscht.</value>
+  </data>
+  <data name="Result_DeletedFiles_other" xml:space="preserve">
+    <value>{0:N0} Dateien gelöscht.</value>
+  </data>
+  <data name="Result_SomeFailed_one" xml:space="preserve">
+    <value>Bei {0:N0} Datei ist es fehlgeschlagen. {1} bleibt in der Bibliothek „Bereit“, sodass Sie es jetzt oder später erneut versuchen können.</value>
+  </data>
+  <data name="Result_SomeFailed_other" xml:space="preserve">
+    <value>Bei {0:N0} Dateien ist es fehlgeschlagen. {1} bleibt in der Bibliothek „Bereit“, sodass Sie es jetzt oder später erneut versuchen können.</value>
+  </data>
+  <data name="Result_NowStaged" xml:space="preserve">
+    <value>{0} ist in der Bibliothek jetzt als „Ausgelagert“ markiert.</value>
+  </data>
+  <data name="Result_NowDone" xml:space="preserve">
+    <value>{0} ist in der Bibliothek jetzt als „Erledigt“ markiert.</value>
+  </data>
+  <data name="Result_RecycleBin" xml:space="preserve">
+    <value>Papierkorb</value>
+  </data>
+  <data name="Result_InNasRecycleBin" xml:space="preserve">
+    <value>Gelöscht. Wenn der Papierkorb des NAS aktiviert ist, liegen sie dort in {0}</value>
+  </data>
+  <data name="Result_OpenNasRecycleBin" xml:space="preserve">
+    <value>Papierkorb öffnen</value>
+  </data>
+  <data name="Result_DeletedPermanently" xml:space="preserve">
+    <value>Endgültig gelöscht, außer das NAS hat einen eigenen Papierkorb</value>
+  </data>
+  <data name="Result_MovedLabel" xml:space="preserve">
+    <value>Verschoben</value>
+  </data>
+  <data name="Result_DeletedLabel" xml:space="preserve">
+    <value>Gelöscht</value>
+  </data>
+  <data name="Result_NothingToRemove" xml:space="preserve">
+    <value>Nichts zu entfernen.</value>
+  </data>
+  <data name="Result_MarkedDone" xml:space="preserve">
+    <value>{0} ist in der Bibliothek jetzt als „Erledigt“ markiert. Es wurden keine Dateien verschoben oder gelöscht.</value>
+  </data>
+  <data name="Scan_IphonePhotosInRange" xml:space="preserve">
+    <value>iPhone-Fotos im Zeitraum</value>
+  </data>
+  <data name="Scan_PhotosInRange" xml:space="preserve">
+    <value>Fotos im Zeitraum</value>
+  </data>
+  <data name="Scan_Starting" xml:space="preserve">
+    <value>Wird gestartet…</value>
+  </data>
+  <data name="Scan_Percent" xml:space="preserve">
+    <value>{0:0} %</value>
+  </data>
+  <data name="Scan_Reading" xml:space="preserve">
+    <value>Lese …\{0}</value>
+  </data>
+  <data name="Scan_Matched" xml:space="preserve">
+    <value>Nach Aufnahmezeit zugeordnet, eins zu eins innerhalb von ±2 s</value>
+  </data>
+  <data name="Review_TimelineExplained" xml:space="preserve">
+    <value>Neueste zuerst. Fotos ohne Gegenstück in Google Fotos sind abgeblendet und zum Entfernen markiert. Serien sind gestapelt: Klicken Sie auf eine, um ihre Bilder zu sehen.</value>
+  </data>
+  <data name="Review_SkippedExplained" xml:space="preserve">
+    <value>Ohne Aufnahmezeit, von einer anderen Kamera in einem Ordner nur für iPhone-Fotos oder ohne Zeitzone nahe den Rändern des Zeitraums. PhotoRecull verschiebt oder löscht diese nie.</value>
+  </data>
+  <data name="Review_NothingSkipped" xml:space="preserve">
+    <value>Nichts wurde übersprungen.</value>
+  </data>
+  <data name="Review_NothingToRemove" xml:space="preserve">
+    <value>Nichts zu entfernen: Jedes Foto hat ein Gegenstück in Google Fotos.</value>
+  </data>
+  <data name="Review_AllToRemove" xml:space="preserve">
+    <value>Jedes Foto in diesem Zeitraum ist zum Entfernen markiert. Zeigen Sie alle Fotos an, um sie zu prüfen.</value>
+  </data>
+  <data name="Review_NoPhotos" xml:space="preserve">
+    <value>Keine Fotos in diesem Zeitraum.</value>
+  </data>
+  <data name="Review_LocalTime" xml:space="preserve">
+    <value>Ortszeit ({0})</value>
+  </data>
+  <data name="Preview_BurstFrame" xml:space="preserve">
+    <value>Bild {0} von {1}, innerhalb von {2} s</value>
+  </data>
+  <data name="Preview_NotABurst" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="Pattern_ReviewDay" xml:space="preserve">
+    <value>ddd, d. MMM</value>
+  </data>
+  <data name="Review_NoCaptureTime" xml:space="preserve">
+    <value>Keine Aufnahmezeit</value>
+  </data>
+  <data name="Review_ToActOn_one" xml:space="preserve">
+    <value>{0:N0} Foto zum Auslagern oder Löschen · {1}</value>
+  </data>
+  <data name="Review_ToActOn_other" xml:space="preserve">
+    <value>{0:N0} Fotos zum Auslagern oder Löschen · {1}</value>
+  </data>
+  <data name="Review_ToActOnWithFiles_one" xml:space="preserve">
+    <value>{0:N0} Foto zum Auslagern oder Löschen · Dateien: {2:N0} · {1}</value>
+  </data>
+  <data name="Review_ToActOnWithFiles_other" xml:space="preserve">
+    <value>{0:N0} Fotos zum Auslagern oder Löschen · Dateien: {2:N0} · {1}</value>
+  </data>
+  <data name="Review_KeptExcluded" xml:space="preserve">
+    <value>Von Ihnen behalten, ausgenommen: {0:N0}</value>
+  </data>
+  <data name="Review_PressKeep" xml:space="preserve">
+    <value>Klicken Sie bei jedem Foto, das Sie vergessen haben auszuwählen, auf „Behalten“</value>
+  </data>
+  <data name="Review_CsvFileType" xml:space="preserve">
+    <value>CSV-Datei</value>
+  </data>
+  <data name="Toast_Exported_one" xml:space="preserve">
+    <value>{0:N0} Kandidat nach {1} exportiert.</value>
+  </data>
+  <data name="Toast_Exported_other" xml:space="preserve">
+    <value>{0:N0} Kandidaten nach {1} exportiert.</value>
+  </data>
+  <data name="Toast_ExportFailed" xml:space="preserve">
+    <value>Die Liste konnte nicht exportiert werden: {0}</value>
+  </data>
+  <data name="Preview_ToRemove" xml:space="preserve">
+    <value>Zu entfernen · kein Gegenstück in Google Fotos</value>
+  </data>
+  <data name="Preview_KeptByYou" xml:space="preserve">
+    <value>Von Ihnen behalten · wird nicht ausgelagert oder gelöscht</value>
+  </data>
+  <data name="Preview_Skipped" xml:space="preserve">
+    <value>{0} · wird nie verschoben oder gelöscht</value>
+  </data>
+  <data name="Preview_Stays" xml:space="preserve">
+    <value>Bleibt · passt zu einem ausgewählten Foto</value>
+  </data>
+  <data name="Preview_Position" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="Review_SkippedBecause" xml:space="preserve">
+    <value>Übersprungen · {0}</value>
+  </data>
+  <data name="Review_Stays" xml:space="preserve">
+    <value>Bleibt</value>
+  </data>
+  <data name="Review_KeptByYou" xml:space="preserve">
+    <value>Von Ihnen behalten</value>
+  </data>
+  <data name="Preview_TimeFromFileName" xml:space="preserve">
+    <value>Dateiname</value>
+  </data>
+  <data name="Preview_TimeFromVideo" xml:space="preserve">
+    <value>Video-Metadaten</value>
+  </data>
+  <data name="Review_Undo" xml:space="preserve">
+    <value>Rückgängig</value>
+  </data>
+  <data name="Review_Keep" xml:space="preserve">
+    <value>Behalten</value>
+  </data>
+  <data name="Review_ToRemoveFromStaysOn" xml:space="preserve">
+    <value>Aus {0} zu entfernen · bleibt auf {1}</value>
+  </data>
+  <data name="Pattern_PreviewWhen" xml:space="preserve">
+    <value>ddd, d. MMM yyyy, HH:mm:ss</value>
+  </data>
+  <data name="Preview_Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="Preview_LivePhotoType" xml:space="preserve">
+    <value>{0} + {1} (Live Photo)</value>
+  </data>
+  <data name="Review_BurstTitle_one" xml:space="preserve">
+    <value>Serie · {0:N0} Bild in {1} s</value>
+  </data>
+  <data name="Review_BurstTitle_other" xml:space="preserve">
+    <value>Serie · {0:N0} Bilder in {1} s</value>
+  </data>
+  <data name="Review_BurstSpoken" xml:space="preserve">
+    <value>{0}, {1}. Bilder anzeigen</value>
+  </data>
+  <data name="Review_DayPhotos_one" xml:space="preserve">
+    <value>{0:N0} Foto</value>
+  </data>
+  <data name="Review_DayPhotos_other" xml:space="preserve">
+    <value>{0:N0} Fotos</value>
+  </data>
+  <data name="Staged_NoneLeft" xml:space="preserve">
+    <value>Es sind keine ausgelagerten Fotos mehr übrig.</value>
+  </data>
+  <data name="Staged_Summary" xml:space="preserve">
+    <value>Wartend: {0:N0} · {1} · {2}</value>
+  </data>
+  <data name="Staged_CantReach" xml:space="preserve">
+    <value>{0} ist nicht erreichbar. Die dort ausgelagerten Fotos erscheinen hier, sobald es wieder verfügbar ist.</value>
+  </data>
+  <data name="Staged_NoneLeftDone" xml:space="preserve">
+    <value>Es sind keine ausgelagerten Fotos mehr übrig, daher ist diese Bereinigung jetzt als „Erledigt“ markiert.</value>
+  </data>
+  <data name="Staged_MovedBack_one" xml:space="preserve">
+    <value>{0:N0} Foto zurückverschoben.</value>
+  </data>
+  <data name="Staged_MovedBack_other" xml:space="preserve">
+    <value>{0:N0} Fotos zurückverschoben.</value>
+  </data>
+  <data name="Staged_Deleted_one" xml:space="preserve">
+    <value>{0:N0} Foto gelöscht.</value>
+  </data>
+  <data name="Staged_Deleted_other" xml:space="preserve">
+    <value>{0:N0} Fotos gelöscht.</value>
+  </data>
+  <data name="Staged_FailedPhotos_one" xml:space="preserve">
+    <value>Bei {0:N0} Foto fehlgeschlagen: {1}</value>
+  </data>
+  <data name="Staged_FailedPhotos_other" xml:space="preserve">
+    <value>Bei {0:N0} Fotos fehlgeschlagen: {1}</value>
+  </data>
+  <data name="Staged_From" xml:space="preserve">
+    <value>Aus {0}</value>
+  </data>
+  <data name="Staged_FromSubfolder" xml:space="preserve">
+    <value>Aus {0} · {1}</value>
+  </data>
+  <data name="Staged_DeleteTitle_one" xml:space="preserve">
+    <value>{0:N0} ausgelagertes Foto löschen?</value>
+  </data>
+  <data name="Staged_DeleteTitle_other" xml:space="preserve">
+    <value>{0:N0} ausgelagerte Fotos löschen?</value>
+  </data>
+  <data name="Staged_DeleteButton" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Staged_DeletePermanentWarning" xml:space="preserve">
+    <value>Einige Auslagerungsordner liegen auf einem Netzlaufwerk, das den Windows-Papierkorb umgeht: Dort ist das Löschen endgültig, außer das NAS hat einen eigenen Papierkorb für den freigegebenen Ordner. Verschieben Sie zuerst jedes Foto zurück, das Sie behalten möchten.</value>
+  </data>
+  <data name="Staged_DeleteToRecycleBin" xml:space="preserve">
+    <value>Sie kommen in den Papierkorb. Verschieben Sie zuerst jedes Foto zurück, das Sie behalten möchten.</value>
+  </data>
+  <data name="Confirm_FilesAndSize" xml:space="preserve">
+    <value>Dateien: {0:N0} · {1}</value>
+  </data>
+  <data name="Stage_Title_one" xml:space="preserve">
+    <value>{0:N0} Foto auslagern?</value>
+  </data>
+  <data name="Stage_Title_other" xml:space="preserve">
+    <value>{0:N0} Fotos auslagern?</value>
+  </data>
+  <data name="Stage_Button_one" xml:space="preserve">
+    <value>{0:N0} Datei auslagern</value>
+  </data>
+  <data name="Stage_Button_other" xml:space="preserve">
+    <value>{0:N0} Dateien auslagern</value>
+  </data>
+  <data name="Stage_Explained" xml:space="preserve">
+    <value>Die Kandidaten werden in einen Prüfordner außerhalb der Fotos jedes Ziels verschoben, damit sie nicht erneut gescannt oder angezeigt werden. Nichts wird gelöscht. Prüfen Sie den Ordner, verschieben Sie zurück, was Sie brauchen, und löschen Sie ihn dann.</value>
+  </data>
+  <data name="Stage_Folder" xml:space="preserve">
+    <value>Auslagerungsordner</value>
+  </data>
+  <data name="Stage_FolderPlaceholder" xml:space="preserve">
+    <value>Ein Ordner außerhalb von {0}, damit ausgelagerte Fotos dort nicht wieder auftauchen</value>
+  </data>
+  <data name="Stage_InsideOtherTarget" xml:space="preserve">
+    <value>Dieser liegt im Ordner von {0}, daher würde dessen nächster Scan diese Fotos finden.</value>
+  </data>
+  <data name="Delete_Title_one" xml:space="preserve">
+    <value>{0:N0} Foto löschen?</value>
+  </data>
+  <data name="Delete_Title_other" xml:space="preserve">
+    <value>{0:N0} Fotos löschen?</value>
+  </data>
+  <data name="Delete_StageInstead" xml:space="preserve">
+    <value>Stattdessen auslagern</value>
+  </data>
+  <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
+    <value>Das Löschen auf {0} umgeht den Windows-Papierkorb und ist daher endgültig, außer das NAS hat einen eigenen Papierkorb für den freigegebenen Ordner. Sein Papierkorb-Ordner zeigt, dass er einmal aktiviert war; prüfen Sie, ob er es noch ist (bei Synology: Systemsteuerung › Freigegebener Ordner › Bearbeiten). Achten Sie darauf, dass jedes behaltene Foto ausgewählt wurde.</value>
+  </data>
+  <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
+    <value>Das Löschen auf {0} umgeht den Windows-Papierkorb und ist daher endgültig, außer das NAS hat einen eigenen Papierkorb für den freigegebenen Ordner. Um es rückgängig machen zu können, aktivieren Sie ihn zuerst (bei Synology: Systemsteuerung › Freigegebener Ordner › Bearbeiten; bei QNAP: der Netzwerk-Papierkorb des freigegebenen Ordners). Achten Sie darauf, dass jedes behaltene Foto ausgewählt wurde.</value>
+  </data>
+  <data name="Delete_ToRecycleBin" xml:space="preserve">
+    <value>Gelöschte Fotos kommen in den Papierkorb. Achten Sie darauf, dass jedes behaltene Foto ausgewählt wurde.</value>
+  </data>
+  <data name="Delete_PermanentShort" xml:space="preserve">
+    <value>Endgültig, außer der Papierkorb des NAS ist aktiviert</value>
+  </data>
+  <data name="Delete_ToRecycleBinShort" xml:space="preserve">
+    <value>Kommt in den Papierkorb</value>
+  </data>
+  <data name="Delete_KeptUntouched_one" xml:space="preserve">
+    <value>{0:N0} Foto, das Sie auf „Behalten“ gesetzt haben, bleibt unberührt. Google Fotos wird nicht verändert.</value>
+  </data>
+  <data name="Delete_KeptUntouched_other" xml:space="preserve">
+    <value>{0:N0} Fotos, die Sie auf „Behalten“ gesetzt haben, bleiben unberührt. Google Fotos wird nicht verändert.</value>
+  </data>
+  <data name="Delete_GooglePhotosUnchanged" xml:space="preserve">
+    <value>Google Fotos wird nicht verändert.</value>
+  </data>
+  <data name="Delete_HoldButton_one" xml:space="preserve">
+    <value>Halten, um {0:N0} Datei zu löschen</value>
+  </data>
+  <data name="Delete_HoldButton_other" xml:space="preserve">
+    <value>Halten, um {0:N0} Dateien zu löschen</value>
+  </data>
+  <data name="Delete_HoldHelp" xml:space="preserve">
+    <value>Gedrückt halten oder die Leertaste halten. Früheres Loslassen bricht ab.</value>
+  </data>
+  <data name="Discard_Title" xml:space="preserve">
+    <value>{0} verwerfen?</value>
+  </data>
+  <data name="Discard_Explained" xml:space="preserve">
+    <value>PhotoRecull vergisst diese Bereinigung: ihre Auswahl aus Google Fotos und die Fotos, die Sie auf „Behalten“ gesetzt haben. Es werden keine Dateien verschoben oder gelöscht. Ihre Tage gelten nicht mehr als bereinigt, und Sie können für sie eine neue Bereinigung starten.</value>
+  </data>
+  <data name="Step_Pick" xml:space="preserve">
+    <value>Auswahl</value>
+  </data>
+  <data name="Step_Range" xml:space="preserve">
+    <value>Zeitraum</value>
+  </data>
+  <data name="Step_Scan" xml:space="preserve">
+    <value>Scan</value>
+  </data>
+  <data name="Step_Review" xml:space="preserve">
+    <value>Prüfen</value>
+  </data>
+  <data name="Step_Confirm" xml:space="preserve">
+    <value>Bestätigen</value>
+  </data>
+  <data name="Step_Result" xml:space="preserve">
+    <value>Ergebnis</value>
+  </data>
+  <data name="Step_Spoken" xml:space="preserve">
+    <value>Schritt {0} von {1}: {2}</value>
+  </data>
+  <data name="Hold_Spoken" xml:space="preserve">
+    <value>{0}. Zum Bestätigen die Leertaste gedrückt halten.</value>
+  </data>
+  <data name="Hold_KeepHolding" xml:space="preserve">
+    <value>Weiter halten… {0:0.0} s</value>
+  </data>
+  <data name="Bars_YourPick" xml:space="preserve">
+    <value>Ihre Auswahl</value>
+  </data>
+  <data name="Bars_CleanUp" xml:space="preserve">
+    <value>Bereinigen</value>
+  </data>
+  <data name="Bars_NoValidRange" xml:space="preserve">
+    <value>Kein gültiger Zeitraum</value>
+  </data>
+  <data name="Review_TimelineTab" xml:space="preserve">
+    <value>Zeitleiste · {0:N0}</value>
+  </data>
+  <data name="Review_SkippedTab" xml:space="preserve">
+    <value>Übersprungen · {0:N0}</value>
+  </data>
+  <data name="Preview_KeptUndo" xml:space="preserve">
+    <value>Behalten · Rückgängig (K)</value>
+  </data>
+  <data name="Preview_KeepThisPhoto" xml:space="preserve">
+    <value>Dieses Foto behalten (K)</value>
+  </data>
+</root>

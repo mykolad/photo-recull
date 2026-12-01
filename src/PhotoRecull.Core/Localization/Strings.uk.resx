@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Size_Bytes" xml:space="preserve">
+    <value>{0} Б</value>
+  </data>
+  <data name="Size_Kilobytes" xml:space="preserve">
+    <value>{0} КБ</value>
+  </data>
+  <data name="Size_Megabytes" xml:space="preserve">
+    <value>{0} МБ</value>
+  </data>
+  <data name="Size_Gigabytes" xml:space="preserve">
+    <value>{0} ГБ</value>
+  </data>
+  <data name="Size_Terabytes" xml:space="preserve">
+    <value>{0} ТБ</value>
+  </data>
+  <data name="Pattern_DayMonthYear" xml:space="preserve">
+    <value>d MMM yyyy</value>
+  </data>
+  <data name="Pattern_DayMonth" xml:space="preserve">
+    <value>d MMM</value>
+  </data>
+  <data name="Date_Range" xml:space="preserve">
+    <value>{0} – {1}</value>
+  </data>
+  <data name="Date_RangeUntilToday" xml:space="preserve">
+    <value>{0} – сьогодні</value>
+  </data>
+  <data name="Review_AllStay_one" xml:space="preserve">
+    <value>{0} залишається</value>
+  </data>
+  <data name="Review_AllStay_few" xml:space="preserve">
+    <value>Усі {0} залишаються</value>
+  </data>
+  <data name="Review_AllStay_many" xml:space="preserve">
+    <value>Усі {0} залишаються</value>
+  </data>
+  <data name="Review_AllStay_other" xml:space="preserve">
+    <value>Усі {0} залишаються</value>
+  </data>
+  <data name="Review_AllGo_one" xml:space="preserve">
+    <value>{0} видаляється</value>
+  </data>
+  <data name="Review_AllGo_few" xml:space="preserve">
+    <value>Усі {0} видаляються</value>
+  </data>
+  <data name="Review_AllGo_many" xml:space="preserve">
+    <value>Усі {0} видаляються</value>
+  </data>
+  <data name="Review_AllGo_other" xml:space="preserve">
+    <value>Усі {0} видаляються</value>
+  </data>
+  <data name="Review_Stays_one" xml:space="preserve">
+    <value>{0} залишається</value>
+  </data>
+  <data name="Review_Stays_few" xml:space="preserve">
+    <value>{0} залишаються</value>
+  </data>
+  <data name="Review_Stays_many" xml:space="preserve">
+    <value>{0} залишаються</value>
+  </data>
+  <data name="Review_Stays_other" xml:space="preserve">
+    <value>{0} залишаються</value>
+  </data>
+  <data name="Review_Goes_one" xml:space="preserve">
+    <value>{0} видаляється</value>
+  </data>
+  <data name="Review_Goes_few" xml:space="preserve">
+    <value>{0} видаляються</value>
+  </data>
+  <data name="Review_Goes_many" xml:space="preserve">
+    <value>{0} видаляються</value>
+  </data>
+  <data name="Review_Goes_other" xml:space="preserve">
+    <value>{0} видаляються</value>
+  </data>
+  <data name="Review_ToRemove_one" xml:space="preserve">
+    <value>{0} до видалення</value>
+  </data>
+  <data name="Review_ToRemove_few" xml:space="preserve">
+    <value>{0} до видалення</value>
+  </data>
+  <data name="Review_ToRemove_many" xml:space="preserve">
+    <value>{0} до видалення</value>
+  </data>
+  <data name="Review_ToRemove_other" xml:space="preserve">
+    <value>{0} до видалення</value>
+  </data>
+  <data name="Review_SomeShown" xml:space="preserve">
+    <value>показано {0} з {1}</value>
+  </data>
+  <data name="Skipped_NoCaptureTime" xml:space="preserve">
+    <value>Немає часу зйомки</value>
+  </data>
+  <data name="Skipped_NoRecordingStart" xml:space="preserve">
+    <value>Немає часу початку запису</value>
+  </data>
+  <data name="Skipped_NotIphone" xml:space="preserve">
+    <value>Знято не на iPhone</value>
+  </data>
+  <data name="Skipped_NotIphoneCamera" xml:space="preserve">
+    <value>Знято не на iPhone ({0})</value>
+  </data>
+  <data name="Skipped_NoTimeZoneNearEdge" xml:space="preserve">
+    <value>Немає часового поясу, тож фото могло бути зняте трохи поза межами періоду</value>
+  </data>
+  <data name="Fail_StageFolderInsideTarget" xml:space="preserve">
+    <value>Папка відкладених усередині папки цілі, тож наступне сканування знову знайде ці фото</value>
+  </data>
+  <data name="Fail_Missing" xml:space="preserve">
+    <value>Відсутній: переміщений або видалений після сканування</value>
+  </data>
+  <data name="Fail_AccessDenied" xml:space="preserve">
+    <value>Доступ заборонено</value>
+  </data>
+  <data name="Fail_Locked" xml:space="preserve">
+    <value>Заблоковано: файл використовує інша програма або синхронізація OneDrive</value>
+  </data>
+  <data name="Fail_NameTakenInStageFolder" xml:space="preserve">
+    <value>У папці відкладених уже є файл із такою назвою</value>
+  </data>
+  <data name="Fail_NameTakenInPlace" xml:space="preserve">
+    <value>На його місці вже є файл із такою назвою</value>
+  </data>
+  <data name="Fail_LivePhotoVideoUnreachable" xml:space="preserve">
+    <value>Немає доступу до відео Live Photo: {0}</value>
+  </data>
+  <data name="Fail_NoRecycleBin" xml:space="preserve">
+    <value>Не видалено: на цьому диску немає Кошика</value>
+  </data>
+  <data name="Fail_RecycleBinRefused" xml:space="preserve">
+    <value>Не видалено: файл не вдалося перемістити до Кошика</value>
+  </data>
+  <data name="Fail_RecycleBinError" xml:space="preserve">
+    <value>Не вдалося перемістити до Кошика: {0}</value>
+  </data>
+  <data name="Takeout_NotAnExport" xml:space="preserve">
+    <value>Це не папка Google Takeout і не файл .zip: {0}. Спершу розпакуйте експорт .tgz або виберіть .zip, коли створюєте його.</value>
+  </data>
+  <data name="Takeout_InvalidJson" xml:space="preserve">
+    <value>Не вдалося прочитати {0}: це некоректний JSON. Експортуйте ще раз або вилучіть файл, якщо він не з Google Фото.</value>
+  </data>
+  <data name="Takeout_UnreadableCaptureTime" xml:space="preserve">
+    <value>Не вдалося прочитати час зйомки в {0}.</value>
+  </data>
+  <data name="Scan_FolderNotFound" xml:space="preserve">
+    <value>Папку не знайдено: {0}</value>
+  </data>
+  <data name="Suggest_WholeMonths" xml:space="preserve">
+    <value>Цілі місяці</value>
+  </data>
+  <data name="Suggest_PickedPhotosOnly" xml:space="preserve">
+    <value>Лише вибрані фото</value>
+  </data>
+  <data name="Suggest_FromLastCleanup" xml:space="preserve">
+    <value>Від останнього очищення</value>
+  </data>
+</root>

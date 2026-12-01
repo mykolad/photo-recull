@@ -26,8 +26,13 @@
     <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
   </Dependencies>
 
+  <!-- The Store lists these as the app's languages; each needs its Store listing
+       (docs/STORE-LISTINGS.md). The text itself is in Localization/Strings.*.resx. -->
   <Resources>
     <Resource Language="en-us" />
+    <Resource Language="de-de" />
+    <Resource Language="uk-ua" />
+    <Resource Language="et-ee" />
   </Resources>
 
   <Applications>

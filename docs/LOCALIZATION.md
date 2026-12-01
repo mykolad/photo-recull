@@ -19,13 +19,17 @@ The command line stays in English.
 | English | `Strings.resx` | Source |
 | Pseudo (longer text) | `Strings.qps-ploc.resx` | Generated, for testing |
 | Pseudo (mirrored) | `Strings.qps-plocm.resx` | Generated, for testing |
+| German | `Strings.de.resx` | Machine-translated |
+| Ukrainian | `Strings.uk.resx` | Machine-translated, to be reviewed by the maintainer |
+| Estonian | `Strings.et.resx` | Machine-translated, to be partly reviewed by the maintainer |
 
 When a language is added, its row says how it was made and checked:
 - **Reviewed:** a fluent speaker read every screen.
 - **Partly reviewed:** a speaker checked the main screens.
 - **Machine-translated:** not yet read by a fluent speaker. Corrections are welcome as a GitHub issue or a pull request.
 
-The planned order is in [issue #68](https://github.com/mykolad/photo-recull/issues/68).
+The planned order is in [issue #68](https://github.com/mykolad/photo-recull/issues/68). The Store
+listing's translations are in [STORE-LISTINGS.md](STORE-LISTINGS.md).
 
 ## Rules for strings
 
@@ -81,35 +85,39 @@ Look each one up when adding a language:
 
 Add a column for each language as it's translated, with the source.
 
-**Other products' names:**
+**Other products' names.** Entries marked † are a best guess, not yet checked against
+that product in the language:
 
-| English | Where it appears |
-|---|---|
-| Recycle Bin | Windows' Recycle Bin |
-| File Explorer | Windows |
-| Pictures | Windows' Pictures folder |
-| Camera Roll | OneDrive's folder for phone uploads, under Pictures |
-| OneDrive | Product name, not translated |
-| Google Photos | Product name, not translated |
-| Photos Picker | Google's window for choosing photos |
-| Google Takeout | Product name, not translated |
-| Synology Photos | Product name, not translated |
-| Shared Folder | Synology DSM, Control Panel |
-| Enable Recycle Bin | Synology DSM, a shared folder's settings |
-| `#recycle`, `@Recycle` | Folder names on a NAS, never translated |
-| Microsoft Store | Product name, Microsoft translates its surroundings |
+| English | Where it appears | German | Ukrainian | Estonian |
+|---|---|---|---|---|
+| Recycle Bin | Windows' Recycle Bin | Papierkorb | Кошик | Prügikast |
+| File Explorer | Windows | Datei-Explorer | Провідник | failihaldur † |
+| Pictures | Windows' Pictures folder | Bilder | Зображення | Pildid |
+| Camera Roll | OneDrive's folder for phone uploads, under Pictures | Eigene Aufnahmen † | Альбом камери † | kaamerarull † |
+| Settings | Windows' name for a settings page | Einstellungen | Параметри | Sätted |
+| OneDrive | Product name, not translated | OneDrive | OneDrive | OneDrive |
+| Google Photos | Google's name in the language | Google Fotos | Google Фото | Google Photos † |
+| Photos Picker | Google's window for choosing photos | Fotoauswahl von Google | вікно вибору фото Google | Google'i fotovalija |
+| Done (the Picker's button) | Google's Photos Picker | Fertig † | Готово † | Valmis † |
+| Google Takeout | Product name, not translated | Google Takeout | Google Takeout | Google Takeout |
+| Synology Photos | Product name, not translated | Synology Photos | Synology Photos | Synology Photos |
+| Control Panel › Shared Folder › Edit | Synology DSM | Systemsteuerung › Freigegebener Ordner › Bearbeiten † | English: DSM has no Ukrainian | English: DSM has no Estonian |
+| `#recycle`, `@Recycle` | Folder names on a NAS, never translated | | | |
+| Live Photo | Apple's name, not translated | Live Photo | Live Photo | Live Photo |
 
-**PhotoRecull's own words** (choose one translation for each, and use it everywhere):
+**PhotoRecull's own words**, one translation each, used everywhere:
 
-| English | Meaning |
-|---|---|
-| cleanup | One date range, cleaned up in the backups |
-| target | A backup folder PhotoRecull cleans up |
-| pick | The photos chosen in the Photos Picker |
-| stage | Move photos to a review folder, from which they can be moved back |
-| keep | Mark a photo so it stays, though it looks deleted |
-| review | The timeline of what will stay and what will go |
-| stays, goes, to remove | Captions in review |
+| English | Meaning | German | Ukrainian | Estonian |
+|---|---|---|---|---|
+| cleanup | One date range, cleaned up in the backups | Bereinigung | очищення | puhastus |
+| target | A backup folder PhotoRecull cleans up | Ziel | ціль | sihtkoht |
+| pick | The photos chosen in the Photos Picker | Auswahl | вибірка | valik |
+| stage | Move photos to a review folder, from which they can be moved back | auslagern (ausgelagert, Auslagerungsordner) | відкласти (відкладено, папка відкладених) | kõrvale panema (kõrvale pandud, kõrvalepaneku kaust) |
+| keep | Mark a photo so it stays, though it looks deleted | behalten | залишити | alles jätma |
+| review | The timeline of what will stay and what will go | Überprüfung, prüfen | перегляд | ülevaatus |
+| stays, goes, to remove | Captions in review | bleibt, entfällt, zu entfernen | залишається, видаляється, до видалення | jääb alles, eemaldatakse, eemaldamiseks |
+| burst | Photos taken in quick succession | Serie | серія | sari |
+| Library, History | The app's pages | Bibliothek, Verlauf | Бібліотека, Історія | Kogu, Ajalugu |
 
 ## Not translated
 
