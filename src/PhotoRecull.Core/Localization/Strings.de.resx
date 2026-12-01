@@ -84,6 +84,12 @@
   <data name="Skipped_NotIphoneCamera" xml:space="preserve">
     <value>Nicht mit einem iPhone aufgenommen ({0})</value>
   </data>
+  <data name="Skipped_NotPhone" xml:space="preserve">
+    <value>Nicht mit einem iPhone oder Android-Smartphone aufgenommen</value>
+  </data>
+  <data name="Skipped_NotPhoneCamera" xml:space="preserve">
+    <value>Nicht mit einem iPhone oder Android-Smartphone aufgenommen ({0})</value>
+  </data>
   <data name="Skipped_NoTimeZoneNearEdge" xml:space="preserve">
     <value>Keine Zeitzone, und es könnte knapp außerhalb des Zeitraums aufgenommen sein</value>
   </data>

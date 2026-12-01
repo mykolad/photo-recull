@@ -114,7 +114,7 @@ public class LivePhotoAndVideoTests : IDisposable
         Assert.False(video.IsIphone);
         Assert.Equal(started, video.Timestamp);
         Assert.Equal([video], PhotoMatcher.Match([started], [video]).Skipped);
-        Assert.Equal([video], PhotoMatcher.Match([started], [video], onlyIphonePhotos: false).Matched);
+        Assert.Equal([video], PhotoMatcher.Match([started], [video], photos: PhotoFilter.All).Matched);
     }
 
     [Fact]

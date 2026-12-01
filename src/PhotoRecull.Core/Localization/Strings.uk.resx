@@ -114,6 +114,12 @@
   <data name="Skipped_NotIphoneCamera" xml:space="preserve">
     <value>Знято не на iPhone ({0})</value>
   </data>
+  <data name="Skipped_NotPhone" xml:space="preserve">
+    <value>Знято не на iPhone чи Android-телефон</value>
+  </data>
+  <data name="Skipped_NotPhoneCamera" xml:space="preserve">
+    <value>Знято не на iPhone чи Android-телефон ({0})</value>
+  </data>
   <data name="Skipped_NoTimeZoneNearEdge" xml:space="preserve">
     <value>Немає часового поясу, тож фото могло бути зняте трохи поза межами періоду</value>
   </data>

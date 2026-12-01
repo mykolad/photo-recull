@@ -16,7 +16,7 @@ You must supply `--path`. The **mode** defaults to a dry run; pass `--stage` or
 | `--path <folder>` | **Required.** The folder your iPhone photos are backed up to. |
 | `--target <name>` | What messages call the folder. Default: told from the folder (OneDrive, Synology Photos, the NAS's name, or the folder's own name). |
 | `--onedrive <folder>` | Same as `--target onedrive --path <folder>`. |
-| `--all-cameras` | Match photos from any phone or camera, not only iPhones. See [How matching works](#how-matching-works). |
+| `--cameras <which>` | Which photos to match: `iphone` (the default), `phones` (iPhone and Android) or `all` (any phone or camera). The others are skipped and left alone. `--all-cameras` is the same as `--cameras all`. See [How matching works](#how-matching-works). |
 
 Any folder works, whichever app backs up to it, as long as it holds the original photo
 files. It's read with its subfolders; ones named after dates (`2026\01`, or `2026-01`)
@@ -207,9 +207,11 @@ NAS's API.
 
 - OneDrive iPhone photos are detected by filename (`YYYYMMDD_hhmmssSSS_iOS.ext`); other
   photos (such as Synology's `IMG_1234.HEIC`) by EXIF (`Make=Apple`, `Model` contains
-  `iPhone`), and videos by their QuickTime metadata. By default other cameras' files are
-  skipped; `--all-cameras` (or turning off "Only iPhone photos" for a folder in the app)
-  matches them too.
+  `iPhone`), and videos by their QuickTime metadata. Android phones are told by their
+  maker in EXIF (Google, Samsung, Xiaomi, OnePlus and others), or, without one, by the
+  names their camera apps give (`PXL_…`, `IMG_20260411_103333.jpg`). By default other
+  cameras' files are skipped; `--cameras phones` adds Android phones, and `--cameras all`
+  every camera. In the app, each folder has the same choice under "Photos to clean up".
 - Capture time is normalized to UTC: OneDrive filenames encode UTC directly; EXIF times
   use `DateTimeOriginal` + `OffsetTimeOriginal` + `SubSecTimeOriginal`; videos use the
   time recording started (Apple's `creationdate`). Videos without it, and files without

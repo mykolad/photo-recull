@@ -79,7 +79,7 @@ public sealed partial class ReviewTileViewModel : ObservableObject
 
     private string CopyMarkText(ReviewCopy copy) => copy.Kind switch
     {
-        ReviewTileKind.Skipped => AppText.Strings.Format("Review_SkippedBecause", PhotoMatcher.WhySkipped(copy.Photo, copy.Target.OnlyIphonePhotos)),
+        ReviewTileKind.Skipped => AppText.Strings.Format("Review_SkippedBecause", PhotoMatcher.WhySkipped(copy.Photo, copy.Target.PhotoFilter)),
         ReviewTileKind.Match => AppText.Strings.Get("Review_Stays"),
         _ => IsKept ? AppText.Strings.Get("Review_KeptByYou") : AppText.Strings.Get("Review_ToRemove"),
     };
@@ -127,7 +127,7 @@ public sealed partial class ReviewTileViewModel : ObservableObject
     public bool IsMarkedToRemove => Mark == ReviewMark.ToRemove;
 
     public string MarkText => Kind == ReviewTileKind.Skipped
-        ? AppText.Strings.Format("Review_SkippedBecause", PhotoMatcher.WhySkipped(Copies[0].Photo, Copies[0].Target.OnlyIphonePhotos))
+        ? AppText.Strings.Format("Review_SkippedBecause", PhotoMatcher.WhySkipped(Copies[0].Photo, Copies[0].Target.PhotoFilter))
         : Mark switch
         {
             ReviewMark.ToRemove when StaysSomewhere => AppText.Strings.Format("Review_ToRemoveFromStaysOn",

@@ -84,6 +84,12 @@
   <data name="Skipped_NotIphoneCamera" xml:space="preserve">
     <value>[Ñöţ ţåķéñ ŵîţĥ åñ îÞĥöñé ({0}) ~~~~~~~~~~]</value>
   </data>
+  <data name="Skipped_NotPhone" xml:space="preserve">
+    <value>[Ñöţ ţåķéñ ŵîţĥ åñ îÞĥöñé öŕ Åñđŕöîđ þĥöñé ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Skipped_NotPhoneCamera" xml:space="preserve">
+    <value>[Ñöţ ţåķéñ ŵîţĥ åñ îÞĥöñé öŕ Åñđŕöîđ þĥöñé ({0}) ~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Skipped_NoTimeZoneNearEdge" xml:space="preserve">
     <value>[Ñö ţîɱé žöñé, åñđ îţ çöûļđ ƀé ƒŕöɱ ĵûšţ öûţšîđé ţĥé ŕåñĝé ~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>

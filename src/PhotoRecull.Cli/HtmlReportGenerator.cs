@@ -23,7 +23,7 @@ public static class HtmlReportGenerator
         string targetFolder,
         DateOnly? fromDate,
         DateOnly? toDate,
-        bool onlyIphonePhotos = true)
+        PhotoFilter photos = PhotoFilter.IphoneOnly)
     {
         var sb = new StringBuilder(512 * 1024);
 
@@ -207,7 +207,12 @@ public static class HtmlReportGenerator
             """);
         sb.AppendLine("""  <main class="timeline">""");
         if (displayed.Count == 0)
-            sb.AppendLine("    <p>No iPhone photos in this range.</p>");
+            sb.AppendLine(photos switch
+            {
+                PhotoFilter.IphoneOnly => "    <p>No iPhone photos in this range.</p>",
+                PhotoFilter.Phones => "    <p>No iPhone or Android photos in this range.</p>",
+                _ => "    <p>No photos in this range.</p>",
+            });
         var toRemove = result.Unmatched.ToHashSet();
         ReviewMark MarkOf(PhotoFile p) => toRemove.Contains(p) ? ReviewMark.ToRemove : ReviewMark.Stays;
         foreach (var day in ReviewTimeline.NewestFirst(displayed, MarkOf, ReviewFilter.All, TimeZoneInfo.Utc))
@@ -237,7 +242,7 @@ public static class HtmlReportGenerator
             sb.AppendLine("""    <ul class="skipped-list" style="margin-top:12px">""");
             foreach (var p in result.Skipped.OrderBy(x => x.FileName))
             {
-                var reason = HtmlEncode(PhotoMatcher.WhySkipped(p, onlyIphonePhotos));
+                var reason = HtmlEncode(PhotoMatcher.WhySkipped(p, photos));
                 sb.AppendLine(CultureInfo.InvariantCulture, $"""      <li>{HtmlEncode(p.FileName)}<span>{reason}</span></li>""");
             }
             sb.AppendLine("    </ul>");

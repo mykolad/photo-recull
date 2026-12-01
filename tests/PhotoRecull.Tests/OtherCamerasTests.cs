@@ -30,7 +30,7 @@ public class OtherCamerasTests : IDisposable
         var photo = OtherCameraPhoto(ClockTime, offsetGuessed: false);
 
         Assert.Equal([photo], PhotoMatcher.Match([ClockTime], [photo]).Skipped);
-        Assert.Equal([photo], PhotoMatcher.Match([ClockTime], [photo], onlyIphonePhotos: false).Matched);
+        Assert.Equal([photo], PhotoMatcher.Match([ClockTime], [photo], photos: PhotoFilter.All).Matched);
     }
 
     [Fact]
@@ -41,7 +41,7 @@ public class OtherCamerasTests : IDisposable
             .Select(i => OtherCameraPhoto(ClockTime.AddMilliseconds(400 * i), offsetGuessed: true, $"PXL_{i}.jpg"))
             .ToList();
 
-        var result = PhotoMatcher.Match([frames[1].Timestamp!.Value], frames, onlyIphonePhotos: false);
+        var result = PhotoMatcher.Match([frames[1].Timestamp!.Value], frames, photos: PhotoFilter.All);
 
         Assert.Equal(frames, result.Matched);
         Assert.Empty(result.Unmatched);
@@ -53,7 +53,7 @@ public class OtherCamerasTests : IDisposable
         var picked = OtherCameraPhoto(ClockTime, offsetGuessed: true, "PXL_1.jpg");
         var notPicked = OtherCameraPhoto(ClockTime, offsetGuessed: true, "DSC_1.jpg") with { Camera = "Canon EOS R6" };
 
-        var result = PhotoMatcher.Match([ClockTime], [notPicked, picked], onlyIphonePhotos: false);
+        var result = PhotoMatcher.Match([ClockTime], [notPicked, picked], photos: PhotoFilter.All);
 
         Assert.Equal(2, result.Matched.Count);
         Assert.Empty(result.Unmatched);
@@ -67,7 +67,7 @@ public class OtherCamerasTests : IDisposable
         var photo = OtherCameraPhoto(ClockTime, offsetGuessed: true);
         var inNewYork = new DateTimeOffset(2026, 10, 25, 16, 23, 5, TimeSpan.Zero);
 
-        Assert.Equal([photo], PhotoMatcher.Match([inNewYork], [photo], onlyIphonePhotos: false).Matched);
+        Assert.Equal([photo], PhotoMatcher.Match([inNewYork], [photo], photos: PhotoFilter.All).Matched);
     }
 
     [Fact]
@@ -77,7 +77,7 @@ public class OtherCamerasTests : IDisposable
         var photo = OtherCameraPhoto(ClockTime, offsetGuessed: true);
         var inNewYork = new DateTimeOffset(2026, 10, 25, 16, 23, 5, TimeSpan.Zero);
 
-        var result = PhotoMatcher.Match([], [photo], onlyIphonePhotos: false, timestampsAtAnyOffset: [inNewYork]);
+        var result = PhotoMatcher.Match([], [photo], photos: PhotoFilter.All, timestampsAtAnyOffset: [inNewYork]);
 
         Assert.Equal([photo], result.Matched);
     }
@@ -90,7 +90,7 @@ public class OtherCamerasTests : IDisposable
         var iphone = new PhotoFile(@"C:\fake\IMG_1.HEIC", "IMG_1.HEIC", ClockTime.AddSeconds(1), IsIphone: true, TimestampSource: "exif");
         var guessed = OtherCameraPhoto(ClockTime, offsetGuessed: true);
 
-        var result = PhotoMatcher.Match([ClockTime], [guessed, iphone], onlyIphonePhotos: false);
+        var result = PhotoMatcher.Match([ClockTime], [guessed, iphone], photos: PhotoFilter.All);
 
         Assert.Equal([iphone, guessed], result.Matched);
         Assert.Empty(result.Unmatched);
@@ -102,7 +102,7 @@ public class OtherCamerasTests : IDisposable
         var pixel = OtherCameraPhoto(ClockTime, offsetGuessed: true, "PXL_1.jpg");
         var canon = OtherCameraPhoto(ClockTime.AddSeconds(1), offsetGuessed: true, "DSC_1.jpg") with { Camera = "Canon EOS R6" };
 
-        var result = PhotoMatcher.Match([ClockTime.AddSeconds(1)], [pixel, canon], onlyIphonePhotos: false);
+        var result = PhotoMatcher.Match([ClockTime.AddSeconds(1)], [pixel, canon], photos: PhotoFilter.All);
 
         Assert.Equal(2, result.Matched.Count);
         Assert.Empty(result.Unmatched);
@@ -115,13 +115,13 @@ public class OtherCamerasTests : IDisposable
         var justAfterMidnight = OtherCameraPhoto(new DateTimeOffset(2026, 8, 1, 0, 30, 0, TimeSpan.Zero), offsetGuessed: true, "PXL_1.jpg");
         var midMonth = OtherCameraPhoto(new DateTimeOffset(2026, 8, 15, 12, 0, 0, TimeSpan.Zero), offsetGuessed: true, "PXL_2.jpg");
         var known = OtherCameraPhoto(new DateTimeOffset(2026, 8, 1, 0, 30, 0, TimeSpan.Zero), offsetGuessed: false, "PXL_3.jpg");
-        var match = PhotoMatcher.Match([], [justAfterMidnight, midMonth, known], onlyIphonePhotos: false);
+        var match = PhotoMatcher.Match([], [justAfterMidnight, midMonth, known], photos: PhotoFilter.All);
 
         var result = DateRangeFilter.SetAsideGuessedPhotosNearTheEdges(match, new DateOnly(2026, 8, 1), new DateOnly(2026, 8, 31));
 
         Assert.Equal([justAfterMidnight], result.Skipped);
         Assert.Equal([known, midMonth], result.Unmatched.OrderBy(p => p.Timestamp));
-        Assert.Equal("No time zone, and it could be from just outside the range", PhotoMatcher.WhySkipped(justAfterMidnight, onlyIphonePhotos: false));
+        Assert.Equal("No time zone, and it could be from just outside the range", PhotoMatcher.WhySkipped(justAfterMidnight, photos: PhotoFilter.All));
     }
 
     [Fact]
@@ -130,7 +130,7 @@ public class OtherCamerasTests : IDisposable
         var photo = OtherCameraPhoto(ClockTime, offsetGuessed: true);
         var twentyMinutesLater = ClockTime.AddMinutes(20).AddSeconds(30);
 
-        Assert.Equal([photo], PhotoMatcher.Match([twentyMinutesLater], [photo], onlyIphonePhotos: false).Unmatched);
+        Assert.Equal([photo], PhotoMatcher.Match([twentyMinutesLater], [photo], photos: PhotoFilter.All).Unmatched);
     }
 
     [Theory]

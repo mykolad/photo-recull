@@ -31,7 +31,7 @@ public static class CleanupScanner
         });
         var match = DateRangeFilter.SetAsideGuessedPhotosNearTheEdges(
             PhotoMatcher.Match(pickedInRange, photosInRange,
-                onlyIphonePhotos: target.OnlyIphonePhotos, timestampsAtAnyOffset: pickedTimestamps),
+                photos: target.Photos, timestampsAtAnyOffset: pickedTimestamps),
             firstDay, lastDay, captureDayTimeZone);
         return new TargetScanResult(target, allPhotos.Count, match);
     }

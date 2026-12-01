@@ -130,7 +130,7 @@ public class FolderSourceTests : IDisposable
         var video = GuessedCopy(new DateTime(2026, 10, 25, 11, 23, 5), "IMG_0042.MOV");
         var frame = GuessedCopy(new DateTime(2026, 10, 25, 11, 23, 5), "IMG_0043.JPG");
 
-        var result = PhotoMatcher.Match([], [video, frame], onlyIphonePhotos: false,
+        var result = PhotoMatcher.Match([], [video, frame], photos: PhotoFilter.All,
             keptVideoClockTimesWithoutZone: [new DateTime(2026, 10, 25, 11, 23, 5)]);
 
         Assert.Equal([video], result.Matched);
@@ -177,7 +177,7 @@ public class FolderSourceTests : IDisposable
         var sameClock = GuessedCopy(new DateTime(2026, 10, 25, 11, 23, 5), "DSC_1.JPG");
         var otherClock = GuessedCopy(new DateTime(2026, 10, 25, 15, 0, 0), "DSC_2.JPG");
 
-        var result = PhotoMatcher.Match([], [sameClock, otherClock], onlyIphonePhotos: false,
+        var result = PhotoMatcher.Match([], [sameClock, otherClock], photos: PhotoFilter.All,
             keptClockTimesWithoutZone: [new DateTime(2026, 10, 25, 11, 23, 5)]);
 
         Assert.Equal([sameClock], result.Matched);

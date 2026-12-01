@@ -30,7 +30,7 @@ bool deleteMode         = false;
 bool assumeYes          = false;
 bool wantStage          = false;   // --stage given (folder may be defaulted)
 bool wantHtml           = false;   // --report given (file may be defaulted)
-bool allCameras         = false;   // --all-cameras: not only iPhone photos
+PhotoFilter cameras     = PhotoFilter.IphoneOnly;   // --cameras iphone|phones|all (--all-cameras: all)
 List<string> takeoutPaths = [];    // --takeout <zip or folder>, any number: instead of the picker
 string? sourceFolder    = null;    // --source-folder <folder>: a library folder as what you kept, instead of Google Photos
 
@@ -58,7 +58,16 @@ for (int i = 0; i < args.Length; i++)
         case "--no-report":   noReport        = true;      break;
         case "--dry-run":     dryRun          = true;      break;
         case "--delete":      deleteMode      = true;      break;
-        case "--all-cameras": allCameras      = true;      break;
+        case "--all-cameras": cameras         = PhotoFilter.All; break;
+        case "--cameras":
+            if (i + 1 >= args.Length || ParseCameras(args[i + 1]) is not { } chosen)
+            {
+                Console.Error.WriteLine("ERROR: --cameras needs iphone, phones or all after it.");
+                return 1;
+            }
+            cameras = chosen;
+            i++;
+            break;
         case "--takeout":
             if (i + 1 >= args.Length || args[i + 1].StartsWith("--", StringComparison.Ordinal))
             {
@@ -344,7 +353,7 @@ else
 // Step 2: Scan the target folder, then apply date range filter
 // ---------------------------------------------------------------------------
 
-ISyncTarget target = SyncTargets.Create(new TargetSettings(targetDisplayName, targetFolder) { OnlyIphonePhotos = !allCameras });
+ISyncTarget target = SyncTargets.Create(new TargetSettings(targetDisplayName, targetFolder).WithPhotoFilter(cameras));
 
 Console.Write($"Scanning {target.DisplayName} folder... ");
 List<PhotoFile> targetPhotos;
@@ -379,7 +388,7 @@ catch (Exception ex)
 
 Console.WriteLine("Matching photos...");
 var result = DateRangeFilter.SetAsideGuessedPhotosNearTheEdges(
-    PhotoMatcher.Match(googleTimestamps, targetPhotos, onlyIphonePhotos: target.OnlyIphonePhotos,
+    PhotoMatcher.Match(googleTimestamps, targetPhotos, photos: target.Photos,
         keptClockTimesWithoutZone: keptClockTimesWithoutZone,
         keptVideoTimestamps: keptVideoTimestamps,
         keptVideoClockTimesWithoutZone: keptVideoClockTimesWithoutZone), fromDate, toDate);
@@ -391,7 +400,7 @@ var result = DateRangeFilter.SetAsideGuessedPhotosNearTheEdges(
 Console.WriteLine();
 Console.WriteLine("=== RESULTS ===");
 Console.WriteLine($"  Date range            : {rangeLabel}");
-Console.WriteLine($"  {(target.OnlyIphonePhotos ? "iPhone photos scanned" : "Photos scanned       ")} : {result.Matched.Count + result.Unmatched.Count}");
+Console.WriteLine($"  {target.Photos switch { PhotoFilter.IphoneOnly => "iPhone photos scanned", PhotoFilter.Phones => "Phone photos scanned ", _ => "Photos scanned       " }} : {result.Matched.Count + result.Unmatched.Count}");
 Console.WriteLine($"  Skipped               : {result.Skipped.Count}");
 Console.WriteLine($"  Matched (keep)        : {result.Matched.Count}");
 Console.WriteLine($"  Unmatched (candidates): {result.Unmatched.Count}");
@@ -434,7 +443,7 @@ if (wantHtml || (dryRun && !noReport))
 {
     var htmlPath = outputHtml ?? $"{DefaultLabel(fromDate, toDate)}.html";
     Console.Write("Generating HTML report (decoding HEIC thumbnails)... ");
-    HtmlReportGenerator.Write(htmlPath, result, target.DisplayName, target.FolderPath, fromDate, toDate, target.OnlyIphonePhotos);
+    HtmlReportGenerator.Write(htmlPath, result, target.DisplayName, target.FolderPath, fromDate, toDate, target.Photos);
     Console.WriteLine("done.");
     Console.WriteLine($"HTML report saved to: {Path.GetFullPath(htmlPath)}");
     // The report is a local file with no Google login — always use the default browser.
@@ -453,7 +462,7 @@ if (dryRun)
 {
     Console.WriteLine("\nDry run complete. No files were moved or deleted.");
     if (result.Unmatched.Count > 0)
-        PrintNextSteps(targetName, targetFolder, allCameras, fromDate, toDate, useTakeout || useSourceFolder ? null : effectiveCache, stageFolder, takeoutPaths, sourceFolder);
+        PrintNextSteps(targetName, targetFolder, cameras, fromDate, toDate, useTakeout || useSourceFolder ? null : effectiveCache, stageFolder, takeoutPaths, sourceFolder);
     return 0;
 }
 
@@ -564,10 +573,13 @@ static void PrintHelp()
                                   from the folder (OneDrive, Synology Photos, the
                                   NAS's name, or the folder's own name).
           --onedrive <folder>     Same as --target onedrive --path <folder>
-          --all-cameras           Match photos from any phone or camera, not only
-                                  iPhones. A photo saved without its time zone
-                                  is only a candidate when no picked photo could
-                                  be it in any time zone.
+          --cameras <which>       Which photos to match: iphone (the default),
+                                  phones (iPhone and Android) or all (any phone
+                                  or camera). The others are skipped and left
+                                  alone. A photo saved without its time zone is
+                                  only a candidate when no picked photo could be
+                                  it in any time zone.
+          --all-cameras           Same as --cameras all
 
         DATE RANGE (optional — process one month at a time):
           --from <date>           Start date: YYYY-MM or YYYY-MM-DD
@@ -665,7 +677,7 @@ static bool IsWholeMonth(DateOnly from, DateOnly to) =>
     && to.Day == DateTime.DaysInMonth(to.Year, to.Month);
 
 // After a dry run, print the exact command to move the candidates to staging.
-static void PrintNextSteps(string? targetName, string targetFolder, bool allCameras, DateOnly? from, DateOnly? to,
+static void PrintNextSteps(string? targetName, string targetFolder, PhotoFilter cameras, DateOnly? from, DateOnly? to,
     string? effectiveCache, string? stageFolder, List<string> takeoutPaths, string? sourceFolder)
 {
     var stageDir = stageFolder ?? $"_staged_{DefaultLabel(from, to)}";
@@ -675,7 +687,7 @@ static void PrintNextSteps(string? targetName, string targetFolder, bool allCame
         var c = "dotnet run --project src/PhotoRecull.Cli --"
             + (targetName is not null ? $" --target \"{targetName}\"" : "")
             + $" --path \"{targetFolder}\""
-            + (allCameras ? " --all-cameras" : "");
+            + cameras switch { PhotoFilter.Phones => " --cameras phones", PhotoFilter.All => " --cameras all", _ => "" };
         if (from.HasValue) c += $" --from {from:yyyy-MM-dd}";
         if (to.HasValue)   c += $" --to {to:yyyy-MM-dd}";
         foreach (var takeout in takeoutPaths) c += $" --takeout \"{takeout}\"";
@@ -698,3 +710,11 @@ static void PrintNextSteps(string? targetName, string targetFolder, bool allCame
         ? $"  Both reuse the cached pick in {effectiveCache} — no re-picking (use --repick to refresh)."
         : "  (you used --no-cache, so these re-open the picker; drop --no-cache to reuse the pick.)");
 }
+
+static PhotoFilter? ParseCameras(string value) => value.ToLowerInvariant() switch
+{
+    "iphone" or "iphones" => PhotoFilter.IphoneOnly,
+    "phones" or "phone" => PhotoFilter.Phones,
+    "all" => PhotoFilter.All,
+    _ => null,
+};

@@ -130,8 +130,8 @@ PhotoRecull reads each photo's capture time and matches it to Google Photos for 
   </div>
 </div>
 
-iPhone photos by default, since an iPhone saves the time zone with each photo; other
-phones and cameras can be turned on for any folder. PhotoRecull runs on Windows 10 and 11.
+iPhone photos by default, since an iPhone saves the time zone with each photo; Android
+phones, or every camera, can be chosen for any folder. PhotoRecull runs on Windows 10 and 11.
 
 ## Pricing
 
@@ -197,8 +197,8 @@ copies stay; the command-line version can compare with iCloud Photos' folder ins
 
 **What about photos from other phones or cameras?**
 By default PhotoRecull only touches iPhone photos: an iPhone saves the time zone with its
-photos, so they match Google Photos exactly. You can turn that off for any folder to include
-other phones and cameras. A photo saved without its time zone (some cameras, older iPhones)
+photos, so they match Google Photos exactly. For any folder you can choose iPhone and
+Android photos, or all photos, instead; photos from cameras not chosen are left alone. A photo saved without its time zone (some cameras, older iPhones)
 stays whenever one of the photos you kept could be it, in any time zone, so a burst from
 such a camera stays whole when you kept one frame. It's only removed when none of the
 photos you kept could be it.

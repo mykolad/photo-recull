@@ -48,7 +48,7 @@ public class CleanupScannerTests
     {
         public string DisplayName => "Test";
 
-        public bool OnlyIphonePhotos => true;
+        public PhotoFilter Photos => PhotoFilter.IphoneOnly;
 
         public string FolderPath => @"C:\fake";
 
