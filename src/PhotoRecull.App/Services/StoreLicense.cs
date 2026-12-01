@@ -17,6 +17,9 @@ public enum PurchaseOutcome
 /// </summary>
 internal interface ILicenseSource
 {
+    /// <summary>Whether this is the Microsoft Store build, whether or not it's limited.</summary>
+    bool IsStoreBuild { get; }
+
     /// <summary>Whether this build can be a trial at all, so Settings shows its license.</summary>
     bool IsLimited { get; }
 
@@ -49,6 +52,9 @@ internal static partial class StoreLicense
         Environment.GetEnvironmentVariable("PHOTORECULL_SIMULATE_TRIAL") == "1";
 
     public static bool IsLimitedBuild => Source.IsLimited;
+
+    // Not IsLimitedBuild: an open-source build simulating the trial is still the open-source build.
+    public static bool IsStoreBuild => Source.IsStoreBuild;
 
     // Until the license is read, a copy counts as bought: nobody who paid is ever held back by
     // a license that's slow to read, and the purchase gate reads it again before deciding.

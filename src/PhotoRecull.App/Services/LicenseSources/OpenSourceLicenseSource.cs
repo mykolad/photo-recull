@@ -16,6 +16,8 @@ internal sealed class OpenSourceLicenseSource : ILicenseSource
 {
     private bool _simulatedPurchase;
 
+    public bool IsStoreBuild => false;
+
     public bool IsLimited => StoreLicense.SimulatesTrial;
 
     public Task<bool> IsPurchasedAsync() => Task.FromResult(!StoreLicense.SimulatesTrial || _simulatedPurchase);

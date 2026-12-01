@@ -10,7 +10,7 @@ namespace PhotoRecull.App.Services;
 internal static class AppInfo
 {
     /// <summary>The Store build is the packaged, paid one; every other build is the open-source app.</summary>
-    public static bool IsStoreBuild => StoreLicense.IsLimitedBuild;
+    public static bool IsStoreBuild => StoreLicense.IsStoreBuild;
 
     /// <summary>
     /// The package's version in the Store build, which is the version the Store shows; the
