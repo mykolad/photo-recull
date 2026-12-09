@@ -40,6 +40,12 @@ public sealed partial class SettingsViewModel
 
     public LicenseSettingsViewModel License { get; } = new();
 
+    public string AppVersionText => AppText.Strings.Format("Settings_AppVersion", AppInfo.Version);
+
+    public string AppBuildText => AppInfo.IsStoreBuild
+        ? AppText.Strings.Get("Settings_StoreBuild")
+        : AppText.Strings.Get("Settings_OpenSourceBuild");
+
     private bool _isClosed;
 
     // A folder check still running when the page is left would otherwise save

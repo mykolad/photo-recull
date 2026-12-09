@@ -1,0 +1,33 @@
+name: A translation is wrong or unclear
+description: Text in the app that's wrongly translated, unclear, or cut off.
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping with PhotoRecull's translations. Everything here is public, so please leave out folder paths, file names and screenshots that show personal photos.
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: uk-UA
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where is it?
+      description: The page or dialog, and the text as the app shows it.
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What should it say?
+      description: A better translation, or what's wrong with this one.
+  - type: textarea
+    id: details
+    attributes:
+      label: App details
+      description: Filled in by "Report a problem" in the app's Settings.
+      render: text

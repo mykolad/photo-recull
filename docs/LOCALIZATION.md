@@ -26,7 +26,7 @@ The command line stays in English.
 When a language is added, its row says how it was made and checked:
 - **Reviewed:** a fluent speaker read every string.
 - **Partly reviewed:** someone who knows the language, but isn't fluent, read the strings.
-- **Machine-translated:** not yet read by a fluent speaker. Corrections are welcome as a GitHub issue or a pull request.
+- **Machine-translated:** not yet read by a fluent speaker. Corrections are welcome as a GitHub issue (the app's **Settings › Report a problem** opens one) or a pull request.
 
 The planned order is in [issue #68](https://github.com/mykolad/photo-recull/issues/68). The Store
 listing's translations are in [STORE-LISTINGS.md](STORE-LISTINGS.md).
