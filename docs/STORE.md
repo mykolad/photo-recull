@@ -80,9 +80,10 @@ which `-p:PhotoRecullPackage=true` compiles in instead of the open-source one.
 On GitHub: Actions › **Store package** › Run workflow, with a version like `1.0.0`. Or
 push a tag `v1.0.0`. The workflow stamps the version (the Store wants the fourth part to
 be 0), builds an x64 and an Arm64 package with the built-in Google client, bundles them
-into `PhotoRecull_<version>.msixbundle`, and uploads the bundle and both packages as an
-artifact. Upload the bundle: the Store gives each PC the package for its architecture, so
-Windows on Arm runs PhotoRecull natively.
+into `PhotoRecull_<version>.msixbundle`, and uploads the bundle as an artifact. Upload the
+bundle: the Store gives each PC only the package for its architecture, so Windows on Arm
+runs PhotoRecull natively. The bundle is a zip, so either package can be taken out of it
+if needed.
 
 Locally, with the client in `GoogleOAuthClient.local.props`, one architecture at a time
 (`x64` or `ARM64`):
