@@ -1,0 +1,6 @@
+blank_issues_enabled: true
+contact_links:
+  # GitHub takes only web links here, so this is the privacy policy's Contact section, with the address.
+  - name: Email instead
+    url: https://photorecull.com/privacy#contact
+    about: "For a report you'd rather not make public, or without a GitHub account: photorecull-support@googlegroups.com. Only the developer reads it."

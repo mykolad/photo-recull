@@ -128,6 +128,10 @@
     <value>Cancel</value>
     <comment>Button or link that cancels what's in progress.</comment>
   </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Close</value>
+    <comment>Button that closes a dialog without doing anything else.</comment>
+  </data>
   <data name="Setup_FirstTarget" xml:space="preserve">
     <value>First target</value>
     <comment>Setup page: heading of the card for the first backup folder. A 'target' is a backup folder PhotoRecull cleans up.</comment>
@@ -179,6 +183,22 @@
   <data name="Settings_StoreCopy" xml:space="preserve">
     <value>Your copy from the Microsoft Store.</value>
     <comment>Settings page, under 'PhotoRecull': this section is about the copy bought or tried from the Microsoft Store.</comment>
+  </data>
+  <data name="Settings_AppVersion" xml:space="preserve">
+    <value>PhotoRecull {0}</value>
+    <comment>Settings page, the About card's title. {0} is the app's version number, such as 1.0.0.</comment>
+  </data>
+  <data name="Settings_StoreBuild" xml:space="preserve">
+    <value>From the Microsoft Store</value>
+    <comment>Settings page, under the version: this copy is the Microsoft Store app.</comment>
+  </data>
+  <data name="Settings_OpenSourceBuild" xml:space="preserve">
+    <value>Open-source build</value>
+    <comment>Settings page, under the version: this copy was built from the open-source code, not installed from the Store.</comment>
+  </data>
+  <data name="Settings_ReportProblem" xml:space="preserve">
+    <value>Report a problem</value>
+    <comment>Settings page, button that opens the Report a problem dialog, for a bug, a wrong translation or an idea.</comment>
   </data>
   <data name="Target_Folder" xml:space="preserve">
     <value>Folder</value>
@@ -1595,5 +1615,57 @@
   <data name="Preview_KeepThisPhoto" xml:space="preserve">
     <value>Keep this photo (K)</value>
     <comment>Preview button: keeps the photo. (K) is its keyboard key.</comment>
+  </data>
+  <data name="Report_Title" xml:space="preserve">
+    <value>Report a problem</value>
+    <comment>Report a problem dialog: title.</comment>
+  </data>
+  <data name="Report_Intro" xml:space="preserve">
+    <value>On GitHub, your report is public and needs a GitHub account. By email, only the developer reads it. Either way, it opens in your browser or mail app, and nothing is sent until you send it there.</value>
+    <comment>Report a problem dialog: the two ways to report, GitHub (public) or email (private), and that PhotoRecull sends nothing itself.</comment>
+  </data>
+  <data name="Report_Topic" xml:space="preserve">
+    <value>What's it about?</value>
+    <comment>Report a problem dialog: heading over the choice of what the report is about.</comment>
+  </data>
+  <data name="Report_TopicBug" xml:space="preserve">
+    <value>Something doesn't work</value>
+    <comment>Report a problem dialog: choice, the report is about a bug.</comment>
+  </data>
+  <data name="Report_TopicTranslation" xml:space="preserve">
+    <value>A translation is wrong or unclear</value>
+    <comment>Report a problem dialog: choice, the report is about a wrong or unclear translation in the app.</comment>
+  </data>
+  <data name="Report_TopicIdea" xml:space="preserve">
+    <value>An idea</value>
+    <comment>Report a problem dialog: choice, the report is a suggestion for the app.</comment>
+  </data>
+  <data name="Report_Details" xml:space="preserve">
+    <value>Filled in for you</value>
+    <comment>Report a problem dialog: heading over the app's version, Windows version, language and kinds of backup folders, which the report includes.</comment>
+  </data>
+  <data name="Report_NothingPersonal" xml:space="preserve">
+    <value>No folder, file name, photo or account is included. The details stay in English, for the developer.</value>
+    <comment>Report a problem dialog: what the filled-in details never contain. They are always in English, so the developer can read them.</comment>
+  </data>
+  <data name="Report_EmailAddress" xml:space="preserve">
+    <value>The email address is {0}.</value>
+    <comment>Report a problem dialog: the support email address, as text to copy. {0} is the address.</comment>
+  </data>
+  <data name="Report_OnGitHub" xml:space="preserve">
+    <value>Report on GitHub</value>
+    <comment>Report a problem dialog: button that opens GitHub's new-issue page in the browser.</comment>
+  </data>
+  <data name="Report_ByEmail" xml:space="preserve">
+    <value>Send an email</value>
+    <comment>Report a problem dialog: button that opens a new email in the user's mail app.</comment>
+  </data>
+  <data name="Report_NoMailApp" xml:space="preserve">
+    <value>No mail app opened</value>
+    <comment>Title of the dialog shown when Windows opened no mail app for the email.</comment>
+  </data>
+  <data name="Report_NoMailAppExplained" xml:space="preserve">
+    <value>Copy the address and the details into an email, in any mail app or website.</value>
+    <comment>Dialog shown when Windows opened no mail app: what to do instead. The address and the details are shown below it.</comment>
   </data>
 </root>

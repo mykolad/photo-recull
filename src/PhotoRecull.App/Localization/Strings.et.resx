@@ -99,6 +99,9 @@
   <data name="Common_Cancel" xml:space="preserve">
     <value>Loobu</value>
   </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Sulge</value>
+  </data>
   <data name="Setup_FirstTarget" xml:space="preserve">
     <value>Esimene sihtkoht</value>
   </data>
@@ -137,6 +140,18 @@
   </data>
   <data name="Settings_StoreCopy" xml:space="preserve">
     <value>Teie Microsoft Store'ist saadud koopia.</value>
+  </data>
+  <data name="Settings_AppVersion" xml:space="preserve">
+    <value>PhotoRecull {0}</value>
+  </data>
+  <data name="Settings_StoreBuild" xml:space="preserve">
+    <value>Microsoft Store'ist</value>
+  </data>
+  <data name="Settings_OpenSourceBuild" xml:space="preserve">
+    <value>Avatud lähtekoodiga versioon</value>
+  </data>
+  <data name="Settings_ReportProblem" xml:space="preserve">
+    <value>Teata probleemist</value>
   </data>
   <data name="Target_Folder" xml:space="preserve">
     <value>Kaust</value>
@@ -1199,5 +1214,44 @@
   </data>
   <data name="Preview_KeepThisPhoto" xml:space="preserve">
     <value>Jäta see foto alles (K)</value>
+  </data>
+  <data name="Report_Title" xml:space="preserve">
+    <value>Teata probleemist</value>
+  </data>
+  <data name="Report_Intro" xml:space="preserve">
+    <value>GitHubis on teie teade avalik ja selleks on vaja GitHubi kontot. E-postiga loeb seda ainult arendaja. Mõlemal juhul avaneb see teie brauseris või e-posti rakenduses ja midagi ei saadeta enne, kui te selle seal ise saadate.</value>
+  </data>
+  <data name="Report_Topic" xml:space="preserve">
+    <value>Millega on tegu?</value>
+  </data>
+  <data name="Report_TopicBug" xml:space="preserve">
+    <value>Midagi ei tööta</value>
+  </data>
+  <data name="Report_TopicTranslation" xml:space="preserve">
+    <value>Tõlge on vale või ebaselge</value>
+  </data>
+  <data name="Report_TopicIdea" xml:space="preserve">
+    <value>Idee</value>
+  </data>
+  <data name="Report_Details" xml:space="preserve">
+    <value>Teie eest täidetud</value>
+  </data>
+  <data name="Report_NothingPersonal" xml:space="preserve">
+    <value>Kaustu, failinimesid, fotosid ega kontosid ei lisata. Andmed jäävad arendaja jaoks inglise keelde.</value>
+  </data>
+  <data name="Report_EmailAddress" xml:space="preserve">
+    <value>E-posti aadress on {0}.</value>
+  </data>
+  <data name="Report_OnGitHub" xml:space="preserve">
+    <value>Teata GitHubis</value>
+  </data>
+  <data name="Report_ByEmail" xml:space="preserve">
+    <value>Saada e-kiri</value>
+  </data>
+  <data name="Report_NoMailApp" xml:space="preserve">
+    <value>E-posti rakendus ei avanenud</value>
+  </data>
+  <data name="Report_NoMailAppExplained" xml:space="preserve">
+    <value>Kopeerige aadress ja andmed e-kirja mis tahes e-posti rakenduses või veebisaidil.</value>
   </data>
 </root>

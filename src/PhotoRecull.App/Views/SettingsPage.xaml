@@ -144,12 +144,13 @@
                 </StackPanel>
             </Button>
 
-            <StackPanel Spacing="4" Margin="0,16,0,0" Visibility="{x:Bind ViewModel.License.IsVisible, Mode=OneWay}">
+            <StackPanel Spacing="4" Margin="0,16,0,0">
                 <TextBlock Text="PhotoRecull" Style="{StaticResource BodyStrongTextBlockStyle}" />
                 <TextBlock
                     Text="{l:Loc Key=Settings_StoreCopy}"
                     Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                    TextWrapping="Wrap" />
+                    TextWrapping="Wrap"
+                    Visibility="{x:Bind ViewModel.License.IsVisible, Mode=OneWay}" />
             </StackPanel>
 
             <Border Style="{StaticResource CardBorderStyle}" Visibility="{x:Bind ViewModel.License.IsVisible, Mode=OneWay}">
@@ -174,6 +175,32 @@
                         Content="{x:Bind ViewModel.License.BuyButtonText, Mode=OneWay}"
                         Command="{x:Bind ViewModel.License.BuyCommand}"
                         Visibility="{x:Bind ViewModel.License.IsBuyVisible, Mode=OneWay}" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <Grid Padding="20,16" ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="32" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE946;" FontSize="24" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock
+                            Text="{x:Bind ViewModel.AppVersionText}"
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            IsTextSelectionEnabled="True" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.AppBuildText}"
+                            Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button
+                        Grid.Column="2"
+                        VerticalAlignment="Center"
+                        Content="{l:Loc Key=Settings_ReportProblem}"
+                        Click="OnReportProblemClick" />
                 </Grid>
             </Border>
         </StackPanel>
