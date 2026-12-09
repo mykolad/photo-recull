@@ -90,10 +90,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: store-package
-          # The bundle, which is what to upload, and the packages in it. Not the Windows App
-          # SDK runtime packages built next to them: those are for installing locally, and the
-          # Store installs that runtime itself.
-          path: |
-            artifacts/PhotoRecull_*.msixbundle
-            artifacts/store/*/PhotoRecull.App_*.msix
+          # Only the bundle, which is what to upload. The x64 and Arm64 packages are inside it,
+          # so uploading them too would double the download. Nor the Windows App SDK runtime
+          # packages built next to them: those are for installing locally, and the Store
+          # installs that runtime itself.
+          path: artifacts/PhotoRecull_*.msixbundle
           retention-days: 30
