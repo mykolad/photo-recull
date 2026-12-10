@@ -18,7 +18,17 @@
         </Style>
 
         <DataTemplate x:Key="LibraryCardTemplate" x:DataType="vm:LibraryCardViewModel">
-            <Grid MinHeight="184">
+            <Grid
+                MinHeight="184"
+                Tag="{x:Bind}"
+                Background="Transparent"
+                Tapped="OnCardTapped"
+                PointerEntered="OnCardPointerEntered"
+                PointerPressed="OnCardPointerPressed"
+                PointerReleased="OnCardPointerEntered"
+                PointerExited="OnCardPointerExited"
+                PointerCanceled="OnCardPointerExited"
+                PointerCaptureLost="OnCardPointerExited">
                 <Rectangle
                     RadiusX="8"
                     RadiusY="8"
@@ -30,6 +40,7 @@
                     Style="{StaticResource CardBorderStyle}"
                     BorderBrush="{x:Bind views:XamlFunctions.CardBorderBrush(IsReadyToAct)}"
                     Visibility="{x:Bind views:XamlFunctions.CollapsedWhenTrue(IsNotCleanedGap)}" />
+                <Border x:Name="CardPointerHighlight" CornerRadius="8" IsHitTestVisible="False" />
                 <Grid Padding="16,14" RowSpacing="2">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -76,6 +87,7 @@
                         <HyperlinkButton
                             Grid.Column="1"
                             Padding="8,4"
+                            Tag="{x:Bind}"
                             Click="OnDiscardClick"
                             Visibility="{x:Bind CanBeDiscarded}"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
