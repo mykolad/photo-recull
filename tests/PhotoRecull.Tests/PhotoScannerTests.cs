@@ -54,13 +54,24 @@ public class PhotoScannerTests
     [Fact]
     public void ClassifyFile_OnlineOnlyIosCameraFile_TimestampParsedFromFilename()
     {
-        var (_, timestamp, source, inWholeSeconds, offsetGuessed, _) = PhotoScanner.ClassifyFile(IosCameraFile, Path.GetFileName(IosCameraFile), isOnlineOnly: true);
+        var (_, timestamp, source, inWholeSeconds, offsetGuessed, _) = PhotoScanner.ClassifyFile(IosCameraFile, Path.GetFileName(IosCameraFile), leaveInCloud: true);
 
         Assert.Equal("filename", source);
         Assert.False(inWholeSeconds);
         Assert.Equal(ExpectedUtc, timestamp);
         Assert.True(offsetGuessed);
     }
+
+    // An online-only photo is downloaded and read when its name is within a day of the scan's days.
+    [Theory]
+    [InlineData("20261031_235959000_iOS.heic", true)]
+    [InlineData("20261101_120000000_iOS.heic", true)]
+    [InlineData("20261211_000000000_iOS.png", true)]
+    [InlineData("20261030_235959000_iOS.heic", false)]
+    [InlineData("20261212_000000000_iOS.heic", false)]
+    [InlineData("IMG_20261115_120000.jpg", false)]  // not a OneDrive name: read whatever its date
+    public void IsNamedWithin_TheScansDaysGiveOrTakeADay(string fileName, bool expected) =>
+        Assert.Equal(expected, PhotoScanner.IsNamedWithin(fileName, (new DateOnly(2026, 11, 1), new DateOnly(2026, 12, 10))));
 
     [Theory]
     [InlineData(0x400000, true)]  // RecallOnDataAccess: OneDrive's online-only file

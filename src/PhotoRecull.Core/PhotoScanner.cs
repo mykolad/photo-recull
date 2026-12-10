@@ -92,11 +92,14 @@ public static class PhotoScanner
             if (IsPhotoOrVideo(file))
                 photoFiles.Add(file);
         }
-        return ReadPhotos(photoFiles, progress, cancellationToken);
+        return ReadPhotos(photoFiles, progress, cancellationToken: cancellationToken);
     }
 
+    // downloadDays: an online-only OneDrive photo whose name is from these days is read,
+    // which downloads it, for its exact capture time; others are matched by their name.
     public static List<PhotoFile> ReadPhotos(
-        IReadOnlyList<string> photoFiles, IProgress<ScanProgress>? progress = null, CancellationToken cancellationToken = default)
+        IReadOnlyList<string> photoFiles, IProgress<ScanProgress>? progress = null,
+        (DateOnly First, DateOnly Last)? downloadDays = null, CancellationToken cancellationToken = default)
     {
         var liveVideoByStill = LivePhotoVideoByStill(photoFiles, cancellationToken);
         var liveVideos = liveVideoByStill.Values.ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -110,12 +113,12 @@ public static class PhotoScanner
 
             progress?.Report(new ScanProgress(FilesChecked: i + 1, FilesTotal: filesToRead.Count, CurrentFile: file));
             long sizeBytes;
-            bool isOnlineOnly;
+            bool leaveInCloud;
             try
             {
                 var info = new FileInfo(file);
                 sizeBytes = info.Length;
-                isOnlineOnly = IsOnlineOnly(info.Attributes);
+                leaveInCloud = IsOnlineOnly(info.Attributes) && !IsNamedWithin(System.IO.Path.GetFileName(file), downloadDays);
             }
             catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
             {
@@ -127,7 +130,7 @@ public static class PhotoScanner
             if (liveVideo is not null)
                 sizeBytes += SizeOrZeroIfGone(liveVideo);
             var fileName = System.IO.Path.GetFileName(file);
-            var (group, timestamp, source, inWholeSeconds, offsetGuessed, camera) = ClassifyFile(file, fileName, isOnlineOnly);
+            var (group, timestamp, source, inWholeSeconds, offsetGuessed, camera) = ClassifyFile(file, fileName, leaveInCloud);
             results.Add(new PhotoFile(file, fileName, timestamp, group == CameraGroup.Iphone, source)
             {
                 Group = group,
@@ -203,17 +206,18 @@ public static class PhotoScanner
     }
 
     internal static (CameraGroup Group, DateTimeOffset? Timestamp, string? Source, bool InWholeSeconds, bool OffsetGuessed, string? Camera) ClassifyFile(
-        string path, string fileName, bool isOnlineOnly)
+        string path, string fileName, bool leaveInCloud)
     {
         // A OneDrive iPhone upload's name has its capture time: UTC when the photo saved
         // a time zone, but the clock time as if it were UTC when it didn't (screenshots,
         // images saved from other apps). Its own metadata says which, so it's read, unless
-        // the file is online-only: reading would download it. A video's name is its
+        // it's left in the cloud: online-only and from outside the scan's days, where
+        // reading would download it for nothing. A video's name is its
         // recording start, which a Live Photo's video shares with its still only by name.
         var match = IosCameraRegex.Match(fileName);
         if (match.Success)
         {
-            if (!isOnlineOnly && !IsVideo(path))
+            if (!leaveInCloud && !IsVideo(path))
             {
                 var fromMetadata = ClassifyByMetadata(path, fileName);
                 if (fromMetadata.Timestamp.HasValue)
@@ -225,7 +229,7 @@ public static class PhotoScanner
             // Online-only, the name is UTC or the clock time in some time zone, so it's
             // matched like a photo whose time zone is a guess: at any offset, UTC's included.
             var ts = ParseFilenameTimestamp(match);
-            return (CameraGroup.Iphone, ts, "filename", false, isOnlineOnly, null);
+            return (CameraGroup.Iphone, ts, "filename", false, leaveInCloud, null);
         }
 
         return ClassifyByMetadata(path, fileName);
@@ -233,6 +237,16 @@ public static class PhotoScanner
 
     // OneDrive's Files On-Demand: the file's contents are in the cloud, and reading them
     // downloads it (RecallOnDataAccess, RecallOnOpen, or Offline on older Windows).
+    // The name's date is UTC or the clock time where the photo was taken, so within a
+    // day of the photo's own day.
+    internal static bool IsNamedWithin(string fileName, (DateOnly First, DateOnly Last)? days)
+    {
+        if (days is not var (first, last) || IosCameraRegex.Match(fileName) is not { Success: true } match)
+            return false;
+        var nameDay = DateOnly.FromDateTime(ParseFilenameTimestamp(match).UtcDateTime);
+        return nameDay >= first.AddDays(-1) && nameDay <= last.AddDays(1);
+    }
+
     private static bool IsOnlineOnly(string path)
     {
         try

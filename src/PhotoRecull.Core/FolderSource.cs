@@ -44,7 +44,7 @@ public static class FolderSource
         // The whole library, whatever range is being cleaned up: a kept photo filed in an
         // album folder named after another month still keeps its copies. Reading more can
         // only keep more.
-        var photos = PhotoScanner.ReadPhotos(FolderTarget.ListLibraryFiles(folder, cancellationToken), progress, cancellationToken);
+        var photos = PhotoScanner.ReadPhotos(FolderTarget.ListLibraryFiles(folder, cancellationToken), progress, cancellationToken: cancellationToken);
 
         var timestamps = new List<DateTimeOffset>();
         var clockTimes = new List<DateTime>();
