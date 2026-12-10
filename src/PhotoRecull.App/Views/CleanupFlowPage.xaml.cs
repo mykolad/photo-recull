@@ -2,7 +2,9 @@ using System.ComponentModel;
 using System.Globalization;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using PhotoRecull.App.Localization;
 using PhotoRecull.App.ViewModels;
@@ -71,8 +73,38 @@ public sealed partial class CleanupFlowPage : Page
         {
             ReviewTabs.SelectedItem = TimelineTab;
             if (ViewModel.Review is { } review)
+            {
                 review.PropertyChanged += OnReviewPropertyChanged;
+                review.BurstToggled += OnBurstToggled;
+            }
         }
+    }
+
+    // Opening or stacking a burst rebuilds its day's rows, which takes away the button
+    // that was clicked, and the timeline jumped to the top. It stays where it was, and
+    // focus goes to the burst's new button (its Stack button, or its stacked cell).
+    private void OnBurstToggled(object? sender, ReviewStackViewModel burst)
+    {
+        var offset = ReviewTimelineScroller.VerticalOffset;
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            ReviewTimelineScroller.UpdateLayout();
+            ButtonFor(burst, ReviewTimelineScroller)?.Focus(FocusState.Programmatic);
+            ReviewTimelineScroller.ChangeView(null, offset, null, disableAnimation: true);
+        });
+    }
+
+    private static ButtonBase? ButtonFor(ReviewStackViewModel burst, DependencyObject parent)
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is ButtonBase { Tag: ReviewStackViewModel tagged } button && tagged == burst)
+                return button;
+            if (ButtonFor(burst, child) is { } found)
+                return found;
+        }
+        return null;
     }
 
     private Control? _focusedBeforePreview;

@@ -202,7 +202,11 @@ public sealed partial class ReviewViewModel : ObservableObject
         else
             _expandedBursts.Remove(stack.Frames[0].FullPath);
         stack.Day.RebuildSegments();
+        BurstToggled?.Invoke(this, stack);
     }
+
+    // After a burst opened or stacked again, its day's rows were built anew.
+    public event EventHandler<ReviewStackViewModel>? BurstToggled;
 
     // ---------------------------------------------------------------- keep overrides
 
