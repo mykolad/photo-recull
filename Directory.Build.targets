@@ -1,0 +1,33 @@
+<Project>
+
+  <!--
+    CI's style check, after each project's build. `dotnet format style` catches what EnforceCodeStyleInBuild doesn't
+    report, such as the order of usings, so a build that passes here passes CI's check too. It runs only when the
+    project's code or .editorconfig changed since its check last passed, so a build with nothing changed costs nothing.
+
+    Skipped in Visual Studio's background builds, in CI (its own step checks the whole solution), for the Store
+    package, and with -p:SkipStyleCheck=true.
+  -->
+  <PropertyGroup>
+    <SkipStyleCheck Condition="'$(SkipStyleCheck)' == '' and ('$(DesignTimeBuild)' == 'true' or '$(CI)' == 'true' or '$(PhotoRecullPackage)' == 'true')">true</SkipStyleCheck>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <StyleCheckInput Include="**\*.cs" Exclude="bin\**;obj\**" />
+    <StyleCheckInput Include="$(MSBuildThisFileDirectory).editorconfig" />
+  </ItemGroup>
+
+  <Target Name="CheckCodeStyle" AfterTargets="Build" Condition="'$(SkipStyleCheck)' != 'true'"
+          Inputs="@(StyleCheckInput)" Outputs="$(IntermediateOutputPath)style-check.passed">
+    <Message Importance="high" Text="$(MSBuildProjectName): checking code style (dotnet format style)" />
+    <!-- Each line that doesn't match is reported as a build error of its own, with its file and line. -->
+    <Exec Command="dotnet format style &quot;$(MSBuildProjectFullPath)&quot; --verify-no-changes --no-restore --exclude-diagnostics IDE0051 IDE0052"
+          IgnoreExitCode="true">
+      <Output TaskParameter="ExitCode" PropertyName="StyleCheckExitCode" />
+    </Exec>
+    <Error Condition="'$(StyleCheckExitCode)' != '0'"
+           Text="$(MSBuildProjectName) doesn't match the code style in .editorconfig: fix what dotnet format reported above. -p:SkipStyleCheck=true builds without the check." />
+    <Touch Files="$(IntermediateOutputPath)style-check.passed" AlwaysCreate="true" />
+  </Target>
+
+</Project>

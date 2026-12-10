@@ -1,8 +1,9 @@
 root = true
 
 # The repository's C# style: what the code already follows. The build enforces every rule marked warning
-# (EnforceCodeStyleInBuild, and warnings are errors); CI's `dotnet format style --verify-no-changes` catches those the
-# build doesn't report.
+# (EnforceCodeStyleInBuild, and warnings are errors); `dotnet format style --verify-no-changes` catches those the
+# build doesn't report, such as the order of usings. It runs after each project's build (Directory.Build.targets),
+# and in CI.
 [*.cs]
 indent_style = space
 indent_size = 4
