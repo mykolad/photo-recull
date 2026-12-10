@@ -96,7 +96,68 @@ The package lands in `artifacts/store/`.
 
 ## Try the package before uploading
 
-The Store signs what you upload, so the built package isn't signed. To run it locally:
+The Store signs what you upload, so the built package isn't signed, and Windows won't
+install an unsigned package, even in Developer Mode (error `0x800B010A`). There are two
+ways to run it.
+
+### Your library is shared with `dotnet run`
+
+A packaged app's new files in `AppData` go to its own folder,
+`%LOCALAPPDATA%\Packages\53119mykolad.PhotoRecull_…\LocalCache`, but files and folders
+already in `AppData` are used in place. So on a PC that has run `dotnet run`, the
+installed app opens that copy's library, `%LOCALAPPDATA%\PhotoRecull`: its cleanups, its
+settings and its Google sign-in. Whatever you do in the installed app happens to that
+library, and the trial counts its cleanups.
+
+To start at Setup the way a new customer does, close PhotoRecull and set the library aside:
+
+```powershell
+Rename-Item "$env:LOCALAPPDATA\PhotoRecull" PhotoRecull.dev
+```
+
+When you're done, uninstall PhotoRecull, which deletes the library it made, then put
+yours back:
+
+```powershell
+Rename-Item "$env:LOCALAPPDATA\PhotoRecull.dev" PhotoRecull
+```
+
+### The workflow's bundle, signed with a test certificate
+
+This tests exactly what you'll upload, with the built-in Google client.
+
+1. Download the **store-package** artifact from the workflow run and unzip it.
+2. Make a test certificate with the package's publisher name, and sign a copy of the
+   bundle with it. `signtool` comes with the Windows SDK; a build of the package also
+   leaves one in the NuGet cache.
+   ```powershell
+   $bundle = "$env:USERPROFILE\Downloads\store-package\PhotoRecull_1.0.0.0.msixbundle"
+   $cert = New-SelfSignedCertificate -Type Custom -Subject 'CN=15C476D5-4965-4FA2-9B11-2A4E6839B433' -FriendlyName 'PhotoRecull local test' -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}') -NotAfter (Get-Date).AddDays(30)
+   Export-Certificate -Cert $cert -FilePath "$env:TEMP\PhotoRecull-test.cer"
+   $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin", "$env:USERPROFILE\.nuget\packages\microsoft.windows.sdk.buildtools" -Recurse -Filter signtool.exe -ErrorAction SilentlyContinue | Where-Object { $_.Directory.Name -eq 'x64' } | Select-Object -Last 1
+   $signed = $bundle -replace '\.msixbundle$', '-test-signed.msixbundle'
+   Copy-Item $bundle $signed
+   & $signtool.FullName sign /fd SHA256 /sha1 $cert.Thumbprint $signed
+   ```
+3. Trust the certificate. This needs an administrator prompt:
+   ```powershell
+   Start-Process powershell -Verb RunAs -Wait -ArgumentList '-NoProfile', '-Command', "Import-Certificate -FilePath '$env:TEMP\PhotoRecull-test.cer' -CertStoreLocation Cert:\LocalMachine\TrustedPeople"
+   ```
+4. Install it: `Add-AppxPackage $signed`. Windows installs only this PC's architecture from
+   the bundle. It needs the Windows App SDK runtime, which the Store installs with the app;
+   if Windows says it's missing, install the Windows App SDK runtime from Microsoft, or
+   build the package locally once (below), which leaves it in `artifacts\store`.
+5. Afterwards, uninstall PhotoRecull and remove the certificate. Uninstall it before
+   installing from the Store too: both copies have the same name and version, so the Store
+   could take the test copy for its own.
+   ```powershell
+   Start-Process powershell -Verb RunAs -Wait -ArgumentList '-NoProfile', '-Command', "Get-ChildItem Cert:\LocalMachine\TrustedPeople | Where-Object { `$_.Subject -eq 'CN=15C476D5-4965-4FA2-9B11-2A4E6839B433' -and `$_.Issuer -eq `$_.Subject } | Remove-Item"
+   Get-ChildItem Cert:\CurrentUser\My | Where-Object FriendlyName -eq 'PhotoRecull local test' | Remove-Item
+   ```
+
+### A local build, registered from its folder
+
+This needs `GoogleOAuthClient.local.props`, or a `credentials.json` chosen in Setup.
 
 1. Turn on **Developer Mode** (Settings › System › For developers).
 2. Build the package as above, for this PC's architecture (`x64`, or `ARM64` on Windows on
@@ -114,8 +175,8 @@ The Store signs what you upload, so the built package isn't signed. To run it lo
    $manifest = Get-ChildItem src\PhotoRecull.App\bin\$arch\Release -Recurse -Filter AppxManifest.xml | Select-Object -First 1
    Add-AppxPackage -Register $manifest.FullName
    ```
-4. Start PhotoRecull from the Start menu. The packaged app keeps its own settings and
-   library, apart from a `dotnet run` copy, so it starts at Setup.
+4. Start PhotoRecull from the Start menu. It starts at Setup only if there's no `dotnet run`
+   library (see above).
 5. Remove it afterwards: Settings › Apps › Installed apps › PhotoRecull › Uninstall.
 
 Then go through the release checklist below.
