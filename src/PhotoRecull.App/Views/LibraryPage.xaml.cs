@@ -1,5 +1,8 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using PhotoRecull.App.ViewModels;
 
 namespace PhotoRecull.App.Views;
@@ -46,6 +49,44 @@ public sealed partial class LibraryPage : Page
     private void ShowCoverageForSelectedYear() =>
         Coverage.Show(ViewModel.CoverageYear, ViewModel.CoverageSegments, ViewModel.NotCleanedGaps, ViewModel.Today);
 
+    // A click anywhere on a card does what its action link does, except on the card's own
+    // buttons (Discard). The link stays the keyboard's and screen readers' way in.
+    // The card's view model comes in its Tag: ItemsRepeater leaves DataContext unset.
+    private void OnCardTapped(object sender, TappedRoutedEventArgs e)
+    {
+        var card = (FrameworkElement)sender;
+        if (IsWithinButton(e.OriginalSource as DependencyObject, card)
+            || card.Tag is not LibraryCardViewModel { ActionCommand: { } action }
+            || !action.CanExecute(null))
+            return;
+        e.Handled = true;
+        action.Execute(null);
+    }
+
+    private static bool IsWithinButton(DependencyObject? element, FrameworkElement card)
+    {
+        for (; element is not null && element != card; element = VisualTreeHelper.GetParent(element))
+            if (element is ButtonBase)
+                return true;
+        return false;
+    }
+
+    // The hover and press shading of Windows' clickable cards.
+    private void OnCardPointerEntered(object sender, PointerRoutedEventArgs e) =>
+        HighlightCard(sender, "SubtleFillColorSecondaryBrush");
+
+    private void OnCardPointerPressed(object sender, PointerRoutedEventArgs e) =>
+        HighlightCard(sender, "SubtleFillColorTertiaryBrush");
+
+    private void OnCardPointerExited(object sender, PointerRoutedEventArgs e) =>
+        HighlightCard(sender, null);
+
+    private static void HighlightCard(object card, string? brushKey)
+    {
+        if (((FrameworkElement)card).FindName("CardPointerHighlight") is Border highlight)
+            highlight.Background = brushKey is null ? null : XamlFunctions.ThemeBrush(brushKey);
+    }
+
     // WinUI allows one open ContentDialog; a quick second click while the first
     // is opening would otherwise throw.
     private bool _isConfirmingDiscard;
@@ -53,7 +94,7 @@ public sealed partial class LibraryPage : Page
     private async void OnDiscardClick(object sender, RoutedEventArgs e)
     {
         if (_isConfirmingDiscard
-            || (sender as FrameworkElement)?.DataContext is not LibraryCardViewModel { Cleanup: { } cleanup } card)
+            || (sender as FrameworkElement)?.Tag is not LibraryCardViewModel { Cleanup: { } cleanup } card)
             return;
         _isConfirmingDiscard = true;
         try

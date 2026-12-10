@@ -16,7 +16,7 @@ public sealed partial class HistoryPage : Page
 
     private async void OnRemoveClick(object sender, RoutedEventArgs e)
     {
-        if (_isConfirmingRemove || (sender as FrameworkElement)?.DataContext is not HistoryRunViewModel run)
+        if (_isConfirmingRemove || (sender as FrameworkElement)?.Tag is not HistoryRunViewModel run)
             return;
         _isConfirmingRemove = true;
         try

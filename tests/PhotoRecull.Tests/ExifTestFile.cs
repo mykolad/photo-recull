@@ -43,6 +43,51 @@ internal static class ExifTestFile
         File.WriteAllBytes(path, [0xFF, 0xD8, 0xFF, 0xE1, .. U16((ushort)(app1.Length + 2)), .. app1, 0xFF, 0xD9]);
     }
 
+    // An iPhone screenshot: a PNG whose eXIf chunk has the capture time and "Screenshot",
+    // and no make, model or time zone.
+    public static void WriteIphoneScreenshotPng(string path, string dateTimeOriginal)
+    {
+        const int ifd0Offset = 8;
+        int exifIfdOffset = ifd0Offset + IfdSize(1, 0);
+        var tiff = new List<byte>();
+        tiff.AddRange("MM"u8.ToArray());
+        tiff.AddRange(U16(42));
+        tiff.AddRange(U32(ifd0Offset));
+        tiff.AddRange(Ifd(ifd0Offset, [(0x8769, Long, U32((uint)exifIfdOffset))]));
+        tiff.AddRange(Ifd(exifIfdOffset,
+        [
+            (0x9003, Ascii, AsciiZ(dateTimeOriginal)),
+            (0x9286, Undefined, [.. "ASCII\0\0\0"u8, .. "Screenshot"u8]),
+        ]));
+
+        byte[] oneByOnePixelRgb = [.. U32(1), .. U32(1), 8, 2, 0, 0, 0];
+        File.WriteAllBytes(path,
+        [
+            0x89, .. "PNG\r\n"u8, 0x1A, (byte)'\n',
+            .. PngChunk("IHDR", oneByOnePixelRgb),
+            .. PngChunk("eXIf", [.. tiff]),
+            .. PngChunk("IEND", []),
+        ]);
+    }
+
+    private static byte[] PngChunk(string type, byte[] data)
+    {
+        byte[] typeAndData = [.. Encoding.ASCII.GetBytes(type), .. data];
+        return [.. U32((uint)data.Length), .. typeAndData, .. U32(Crc32(typeAndData))];
+    }
+
+    private static uint Crc32(byte[] bytes)
+    {
+        uint crc = 0xFFFFFFFF;
+        foreach (byte b in bytes)
+        {
+            crc ^= b;
+            for (int bit = 0; bit < 8; bit++)
+                crc = (crc & 1) != 0 ? (crc >> 1) ^ 0xEDB88320 : crc >> 1;
+        }
+        return ~crc;
+    }
+
     // "Apple iOS", a version and byte order, then an IFD whose offsets count from
     // the start of the maker note.
     private static byte[] AppleMakerNote(string contentIdentifier)
