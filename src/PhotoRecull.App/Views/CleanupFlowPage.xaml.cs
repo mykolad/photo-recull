@@ -1,10 +1,12 @@
 using System.ComponentModel;
+using System.Globalization;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Navigation;
 using PhotoRecull.App.Localization;
 using PhotoRecull.App.ViewModels;
+using PhotoRecull.Core.Localization;
 using FocusManager = Microsoft.UI.Xaml.Input.FocusManager;
 using VirtualKey = Windows.System.VirtualKey;
 
@@ -15,12 +17,23 @@ public sealed partial class CleanupFlowPage : Page
     public CleanupFlowPage()
     {
         InitializeComponent();
+        UseRegionalDateFormat(RangeFromPicker);
+        UseRegionalDateFormat(RangeToPicker);
         // The flow needs the width, so the pane collapses to icons while it's open.
         Loaded += (_, _) => ShellPage.Current?.CollapseNavigationPane();
         KeyDown += OnPreviewKeyDown;
     }
 
     public CleanupFlowViewModel ViewModel { get; private set; } = null!;
+
+    // The date and the calendar's first day of the week as Windows' regional format has them
+    // (CurrentCulture, with the user's own short date), like every other number in the app.
+    private static void UseRegionalDateFormat(CalendarDatePicker picker)
+    {
+        var regionalFormat = CultureInfo.CurrentCulture;
+        picker.DateFormat = WindowsDatePattern.ShortDate(regionalFormat);
+        picker.FirstDayOfWeek = (Windows.Globalization.DayOfWeek)regionalFormat.DateTimeFormat.FirstDayOfWeek;
+    }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {

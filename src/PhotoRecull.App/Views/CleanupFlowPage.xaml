@@ -214,8 +214,8 @@
                             </StackPanel>
                             <controls:RangeComparisonBars x:Name="ComparisonBars" />
                             <StackPanel Orientation="Horizontal" Spacing="16">
-                                <CalendarDatePicker Header="{l:Loc Key=Flow_From}" Width="180" Date="{x:Bind ViewModel.RangeFrom, Mode=TwoWay}" />
-                                <CalendarDatePicker Header="{l:Loc Key=Flow_To}" Width="180" Date="{x:Bind ViewModel.RangeTo, Mode=TwoWay}" />
+                                <CalendarDatePicker x:Name="RangeFromPicker" Header="{l:Loc Key=Flow_From}" Width="180" Date="{x:Bind ViewModel.RangeFrom, Mode=TwoWay}" />
+                                <CalendarDatePicker x:Name="RangeToPicker" Header="{l:Loc Key=Flow_To}" Width="180" Date="{x:Bind ViewModel.RangeTo, Mode=TwoWay}" />
                             </StackPanel>
                             <StackPanel Spacing="6">
                                 <TextBlock Text="{l:Loc Key=Flow_Suggestions}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
