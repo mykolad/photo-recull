@@ -208,11 +208,12 @@ public static class PhotoScanner
         // A OneDrive iPhone upload's name has its capture time: UTC when the photo saved
         // a time zone, but the clock time as if it were UTC when it didn't (screenshots,
         // images saved from other apps). Its own metadata says which, so it's read, unless
-        // the file is online-only: reading would download it.
+        // the file is online-only: reading would download it. A video's name is its
+        // recording start, which a Live Photo's video shares with its still only by name.
         var match = IosCameraRegex.Match(fileName);
         if (match.Success)
         {
-            if (!isOnlineOnly)
+            if (!isOnlineOnly && !IsVideo(path))
             {
                 var fromMetadata = ClassifyByMetadata(path, fileName);
                 if (fromMetadata.Timestamp.HasValue)
