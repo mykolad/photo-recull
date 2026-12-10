@@ -43,7 +43,7 @@ internal static partial class DebugScreenshot
 
     // PHOTORECULL_DEBUG_OPEN_CLEANUP=<step>:<cleanup id> opens that cleanup's flow
     // and drives it to the step (waiting | range | scan | review | review-expanded |
-    // preview | stage | staged | staged-moveback) using its saved pick, without signing in to Google, so each
+    // preview | purchase | stage | staged | staged-moveback) using its saved pick, without signing in to Google, so each
     // step can be captured.
     public static (string Step, Guid CleanupId)? RequestedCleanupStep()
     {
@@ -66,7 +66,7 @@ internal static partial class DebugScreenshot
                 await flow.ContinueFromSavedPickCommand.ExecuteAsync(null);
                 await flow.ScanTargetsCommand.ExecuteAsync(null);
                 break;
-            case "review" or "review-expanded" or "preview" or "stage":
+            case "review" or "review-expanded" or "preview" or "purchase" or "stage":
                 await flow.ContinueFromSavedPickCommand.ExecuteAsync(null);
                 await flow.ScanTargetsCommand.ExecuteAsync(null);
                 flow.ReviewResultsCommand.Execute(null);
