@@ -17,7 +17,13 @@ public sealed class FolderGoogleTokenStore(string folder) : EncryptedGoogleToken
         File.WriteAllText(Path.Combine(folder, storedKey), value);
     }
 
-    protected override void Remove(string storedKey) => File.Delete(Path.Combine(folder, storedKey));
+    // Before the first sign-in the folder doesn't exist yet, and File.Delete throws
+    // for a missing folder, though not for a missing file.
+    protected override void Remove(string storedKey)
+    {
+        if (Directory.Exists(folder))
+            File.Delete(Path.Combine(folder, storedKey));
+    }
 
     protected override void RemoveAll()
     {

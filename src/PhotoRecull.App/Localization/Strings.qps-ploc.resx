@@ -297,6 +297,12 @@
   <data name="SignIn_Failed" xml:space="preserve">
     <value>[Çöûļđñ'ţ šîĝñ îñ ţö Ĝööĝļé: {0} ~~~~~~~~~~~]</value>
   </data>
+  <data name="SignIn_SignInAgain" xml:space="preserve">
+    <value>[Ĝööĝļé Þĥöţöš šîĝñ-îñ đîđñ'ţ ŵöŕķ. Šîĝñ îñ åĝåîñ ţö çöñţîñûé. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="SignIn_AppCantSignIn" xml:space="preserve">
+    <value>[ÞĥöţöŔéçûļļ çåñ'ţ šîĝñ îñ ţö Ĝööĝļé ŕîĝĥţ ñöŵ. Îţ îšñ'ţ ýöûŕ åççöûñţ: þļéåšé ŕéþöŕţ ţĥé þŕöƀļéɱ šö îţ çåñ ƀé ƒîẋéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Toast_SetupComplete" xml:space="preserve">
     <value>[Šéţûþ çöɱþļéţé. Šţåŕţ ýöûŕ ƒîŕšţ çļéåñûþ. ~~~~~~~~~~~~~~~~]</value>
   </data>
@@ -554,6 +560,9 @@
   </data>
   <data name="Flow_OpenPickerAgain" xml:space="preserve">
     <value>[Öþéñ þîçķéŕ åĝåîñ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_SignInAgain" xml:space="preserve">
+    <value>[Šîĝñ îñ åĝåîñ ~~~~~~~]</value>
   </data>
   <data name="Flow_ReadingTakeout" xml:space="preserve">
     <value>[Ŕéåđîñĝ ţĥé Ĝööĝļé Ţåķéöûţ éẋþöŕţ ~~~~~~~~~~~~~]</value>

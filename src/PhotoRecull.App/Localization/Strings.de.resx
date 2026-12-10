@@ -297,6 +297,12 @@
   <data name="SignIn_Failed" xml:space="preserve">
     <value>Anmeldung bei Google fehlgeschlagen: {0}</value>
   </data>
+  <data name="SignIn_SignInAgain" xml:space="preserve">
+    <value>Die Anmeldung bei Google Fotos hat nicht funktioniert. Melden Sie sich erneut an, um fortzufahren.</value>
+  </data>
+  <data name="SignIn_AppCantSignIn" xml:space="preserve">
+    <value>PhotoRecull kann sich gerade nicht bei Google anmelden. Das liegt nicht an Ihrem Konto: Bitte melden Sie das Problem, damit es behoben werden kann.</value>
+  </data>
   <data name="Toast_SetupComplete" xml:space="preserve">
     <value>Einrichtung abgeschlossen. Starten Sie Ihre erste Bereinigung.</value>
   </data>
@@ -554,6 +560,9 @@
   </data>
   <data name="Flow_OpenPickerAgain" xml:space="preserve">
     <value>Fotoauswahl erneut öffnen</value>
+  </data>
+  <data name="Flow_SignInAgain" xml:space="preserve">
+    <value>Erneut anmelden</value>
   </data>
   <data name="Flow_ReadingTakeout" xml:space="preserve">
     <value>Google Takeout-Export wird gelesen</value>

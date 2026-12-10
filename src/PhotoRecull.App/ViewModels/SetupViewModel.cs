@@ -129,6 +129,11 @@ public sealed partial class SetupViewModel : ObservableObject
         {
             GoogleConnection = GoogleConnection.NotConnected;
         }
+        catch (GoogleSignInException ex)
+        {
+            GoogleConnection = GoogleConnection.NotConnected;
+            SignInError = GoogleSignInText.For(ex.Problem);
+        }
         catch (Exception ex)
         {
             GoogleConnection = GoogleConnection.NotConnected;
