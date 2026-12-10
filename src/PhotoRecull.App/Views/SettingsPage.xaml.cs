@@ -35,7 +35,7 @@ public sealed partial class SettingsPage : Page
     public void Show(SettingsItem item)
     {
         var savedRows = ViewModel.Targets.Where(row => row.Saved is not null).ToList();
-        if (item.TargetIndex is not int savedIndex || savedIndex >= savedRows.Count)
+        if (item.TargetIndex is not int savedIndex || savedIndex < 0 || savedIndex >= savedRows.Count)
         {
             SettingsScroller.ChangeView(null, 0, null);
             return;

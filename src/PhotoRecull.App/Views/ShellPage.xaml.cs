@@ -39,7 +39,7 @@ public sealed partial class ShellPage : Page
         else if (DebugScreenshot.RequestedPage() == "settings")
             Navigation.Loaded += (_, _) => Navigation.SelectedItem = Navigation.SettingsItem;
         else if (DebugScreenshot.RequestedPage() is ['s', 'e', 't', 't', 'i', 'n', 'g', 's', ':', .. var targetNumber])
-            Navigation.Loaded += (_, _) => { _settingsItemToShow = new SettingsItem(int.Parse(targetNumber, System.Globalization.CultureInfo.InvariantCulture)); Navigation.SelectedItem = Navigation.SettingsItem; };
+            Navigation.Loaded += (_, _) => { _settingsItemToShow = new SettingsItem(int.TryParse(targetNumber, System.Globalization.CultureInfo.InvariantCulture, out int index) ? index : null); Navigation.SelectedItem = Navigation.SettingsItem; };
         else if (DebugScreenshot.RequestedPage() == "history")
             Navigation.Loaded += (_, _) => ShowHistory();
 #endif
