@@ -30,6 +30,7 @@ internal static class DebugScreenshot
     }
 
     // PHOTORECULL_DEBUG_OPEN_PAGE=settings|history opens that page instead of Library.
+    // PHOTORECULL_DEBUG_OPEN_PAGE=settings | settings:<target index> | history
     public static string? RequestedPage() => Environment.GetEnvironmentVariable("PHOTORECULL_DEBUG_OPEN_PAGE");
 
     // PHOTORECULL_DEBUG_OPEN_CLEANUP=<step>:<cleanup id> opens that cleanup's flow

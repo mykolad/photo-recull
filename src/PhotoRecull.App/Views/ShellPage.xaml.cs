@@ -8,7 +8,8 @@ using PhotoRecull.Core.Settings;
 
 namespace PhotoRecull.App.Views;
 
-public sealed record ConnectedServiceRow(string Glyph, string Name, string Detail);
+// TargetIndex is the target's place in the settings, or null for Google Photos.
+public sealed record ConnectedServiceRow(string Glyph, string Name, string Detail, int? TargetIndex);
 
 public sealed partial class ShellPage : Page
 {
@@ -37,6 +38,8 @@ public sealed partial class ShellPage : Page
                 AppServices.Database.LoadSettings().Targets));
         else if (DebugScreenshot.RequestedPage() == "settings")
             Navigation.Loaded += (_, _) => Navigation.SelectedItem = Navigation.SettingsItem;
+        else if (DebugScreenshot.RequestedPage() is ['s', 'e', 't', 't', 'i', 'n', 'g', 's', ':', .. var targetNumber])
+            Navigation.Loaded += (_, _) => { _settingsItemToShow = new SettingsItem(int.TryParse(targetNumber, System.Globalization.CultureInfo.InvariantCulture, out int index) ? index : null); Navigation.SelectedItem = Navigation.SettingsItem; };
         else if (DebugScreenshot.RequestedPage() == "history")
             Navigation.Loaded += (_, _) => ShowHistory();
 #endif
@@ -64,10 +67,10 @@ public sealed partial class ShellPage : Page
         var settings = AppServices.Database.LoadSettings();
         var rows = new List<ConnectedServiceRow>
         {
-            new("", "Google Photos", AppServices.Google.IsSignedIn ? AppText.Strings.Get("Shell_SourceSignedIn") : AppText.Strings.Get("Shell_SourceNotSignedIn")),
+            new("", "Google Photos", AppServices.Google.IsSignedIn ? AppText.Strings.Get("Shell_SourceSignedIn") : AppText.Strings.Get("Shell_SourceNotSignedIn"), TargetIndex: null),
         };
-        rows.AddRange(settings.Targets.Select(t =>
-            new ConnectedServiceRow(TargetGlyph(t), t.Name, AppText.Strings.Format("Shell_TargetPath", t.FolderPath))));
+        rows.AddRange(settings.Targets.Select((t, index) =>
+            new ConnectedServiceRow(TargetGlyph(t), t.Name, AppText.Strings.Format("Shell_TargetPath", t.FolderPath), index)));
         ConnectedServicesList.ItemsSource = rows;
     }
 
@@ -79,6 +82,12 @@ public sealed partial class ShellPage : Page
 
     private void OnNavigationSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
+        if (args.IsSettingsSelected && ContentFrame.CurrentSourcePageType != typeof(SettingsPage))
+        {
+            ContentFrame.Navigate(typeof(SettingsPage), _settingsItemToShow);
+            _settingsItemToShow = null;
+            return;
+        }
         var page = args.IsSettingsSelected
             ? typeof(SettingsPage)
             : (args.SelectedItem as NavigationViewItem)?.Tag switch
@@ -116,7 +125,10 @@ public sealed partial class ShellPage : Page
 
     public void SetNavigationLocked(bool isLocked)
     {
-        LibraryItem.IsEnabled = HistoryItem.IsEnabled = ManageTargetsButton.IsEnabled = !isLocked;
+        _isNavigationLocked = isLocked;
+        LibraryItem.IsEnabled = HistoryItem.IsEnabled = !isLocked;
+        for (int i = 0; ConnectedServicesList.TryGetElement(i) is { } element; i++)
+            ((Control)element).IsEnabled = !isLocked;
         if (Navigation.SettingsItem is NavigationViewItem settingsItem)
             settingsItem.IsEnabled = !isLocked;
     }
@@ -162,8 +174,25 @@ public sealed partial class ShellPage : Page
 
     public void CollapseNavigationPane() => Navigation.IsPaneOpen = false;
 
-    private void OnManageTargetsClick(object sender, Microsoft.UI.Xaml.RoutedEventArgs e) =>
+    private bool _isNavigationLocked;
+
+    // Set while Settings opens from a Connected link, to show that item.
+    private SettingsItem? _settingsItemToShow;
+
+    private void OnConnectedServiceClick(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+    {
+        var item = new SettingsItem(((ConnectedServiceRow)((Control)sender).Tag).TargetIndex);
+        if (ContentFrame.Content is SettingsPage openSettings)
+        {
+            openSettings.Show(item);
+            return;
+        }
+        _settingsItemToShow = item;
         Navigation.SelectedItem = Navigation.SettingsItem;
+    }
+
+    private void OnConnectedServicePrepared(Microsoft.UI.Xaml.Controls.ItemsRepeater sender, ItemsRepeaterElementPreparedEventArgs args) =>
+        ((Control)args.Element).IsEnabled = !_isNavigationLocked;
 
     private void OnPaneOpening(NavigationView sender, object args) =>
         ConnectedPanel.Visibility = Microsoft.UI.Xaml.Visibility.Visible;

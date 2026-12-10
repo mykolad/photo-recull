@@ -24,10 +24,6 @@
     <value>Connected</value>
     <comment>Heading in the navigation pane, above the Google account and backup folders PhotoRecull uses.</comment>
   </data>
-  <data name="Shell_ManageTargets" xml:space="preserve">
-    <value>Manage targets</value>
-    <comment>Link under the navigation pane's Connected list: opens Settings to add or change backup folders (targets).</comment>
-  </data>
   <data name="CloseDuringRun_Title" xml:space="preserve">
     <value>Photos are still being moved or deleted</value>
     <comment>Title of the dialog shown when the window is closed during a stage or delete.</comment>
