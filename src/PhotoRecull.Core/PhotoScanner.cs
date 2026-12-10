@@ -191,11 +191,33 @@ public static class PhotoScanner
         var match = IosCameraRegex.Match(fileName);
         if (match.Success)
         {
+            if (OneDriveNameMayBeClockTime(fileName))
+            {
+                var fromMetadata = ClassifyByMetadata(path, fileName);
+                if (fromMetadata.Timestamp.HasValue)
+                {
+                    fromMetadata.Group = CameraGroup.Iphone;
+                    return fromMetadata;
+                }
+            }
             var ts = ParseFilenameTimestamp(match);
             return (CameraGroup.Iphone, ts, "filename", false, false, null);
         }
 
-        // Fallback: read EXIF (or a video's QuickTime metadata) to check Make/Model and get timestamp
+        return ClassifyByMetadata(path, fileName);
+    }
+
+    // iOS saves a screenshot's capture time without a time zone, and OneDrive names
+    // it with that clock time as if it were UTC, so the name is off by the time zone
+    // the screenshot was taken in. Only PNGs are read for it: reading a OneDrive file
+    // downloads it when it's online-only, and photos and videos are large.
+    private static bool OneDriveNameMayBeClockTime(string fileName) =>
+        System.IO.Path.GetExtension(fileName).Equals(".png", StringComparison.OrdinalIgnoreCase);
+
+    // EXIF, or a video's QuickTime metadata: make and model, and the capture time.
+    private static (CameraGroup Group, DateTimeOffset? Timestamp, string? Source, bool InWholeSeconds, bool OffsetGuessed, string? Camera) ClassifyByMetadata(
+        string path, string fileName)
+    {
         try
         {
             var dirs = ImageMetadataReader.ReadMetadata(path);
@@ -260,7 +282,8 @@ public static class PhotoScanner
 
     /// <summary>
     /// The OneDrive filename encodes UTC time: 20260411_073333208_iOS.heic
-    /// → 2026-04-11 07:33:33.208 UTC
+    /// → 2026-04-11 07:33:33.208 UTC. A screenshot's is its clock time instead
+    /// (<see cref="OneDriveNameMayBeClockTime"/>).
     /// </summary>
     private static DateTimeOffset ParseFilenameTimestamp(Match m)
     {
