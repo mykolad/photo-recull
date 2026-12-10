@@ -1,16 +1,19 @@
 #if DEBUG
-using System.Runtime.InteropServices.WindowsRuntime;
+using System.Runtime.InteropServices;
 using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Media.Imaging;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
+using Windows.Graphics;
 using Windows.Graphics.Imaging;
 using Windows.Storage.Streams;
 
 namespace PhotoRecull.App.Services;
 
-// Lets a developer (or an agent) check a screen without a visible desktop, for
-// example while the PC is locked: the app renders its own window content to a
+// Lets a developer (or an agent) check a screen without clicking through the app:
+// the app opens the requested screen, saves its window as it is drawn to a
 // PNG and exits. Debug builds only.
-internal static class DebugScreenshot
+internal static partial class DebugScreenshot
 {
     public static void CaptureIfRequested(Window window, FrameworkElement root)
     {
@@ -18,13 +21,18 @@ internal static class DebugScreenshot
         if (string.IsNullOrEmpty(outputPath))
             return;
 
+        var handle = WinRT.Interop.WindowNative.GetWindowHandle(window);
+        ResizeIfRequested(window, handle);
         root.Loaded += async (_, _) =>
         {
             var delaySeconds = int.TryParse(Environment.GetEnvironmentVariable("PHOTORECULL_CAPTURE_DELAY_SECONDS"), out var seconds)
                 ? seconds
                 : 3;
             await Task.Delay(TimeSpan.FromSeconds(delaySeconds));
-            await SavePngAsync(root, outputPath);
+            await GrowToContentHeightAsync(window, handle, root);
+            HideFocusRectangle(root);
+            await Task.Delay(TimeSpan.FromSeconds(0.5));
+            await SaveWindowPngAsync(handle, outputPath);
             window.Close();
         };
     }
@@ -73,21 +81,221 @@ internal static class DebugScreenshot
         }
     }
 
-    private static async Task SavePngAsync(UIElement element, string outputPath)
+    // PHOTORECULL_CAPTURE_SIZE=<width>x<height> in effective pixels, like the
+    // window's own 1280x800 design size.
+    private static void ResizeIfRequested(Window window, IntPtr handle)
     {
-        var bitmap = new RenderTargetBitmap();
-        await bitmap.RenderAsync(element);
-        var pixels = await bitmap.GetPixelsAsync();
+        var size = Environment.GetEnvironmentVariable("PHOTORECULL_CAPTURE_SIZE")?.Split('x');
+        if (size is [var width, var height] && int.TryParse(width, out var w) && int.TryParse(height, out var h))
+        {
+            var scale = GetDpiForWindow(handle) / 96.0;
+            window.AppWindow.Resize(new SizeInt32((int)(w * scale), (int)(h * scale)));
+        }
+    }
+
+    // PHOTORECULL_CAPTURE_FULL_HEIGHT=1 makes the window as tall as the page's content,
+    // so the screenshot shows what is otherwise scrolled out of view. Lists realize
+    // more items as the window grows, so it grows until nothing is left to scroll.
+    private static async Task GrowToContentHeightAsync(Window window, IntPtr handle, FrameworkElement root)
+    {
+        if (Environment.GetEnvironmentVariable("PHOTORECULL_CAPTURE_FULL_HEIGHT") != "1")
+            return;
+        AllowTallerThanScreen(handle);
+        window.AppWindow.Move(new PointInt32(window.AppWindow.Position.X, 0));
+        var scale = root.XamlRoot.RasterizationScale;
+        for (var attempt = 0; attempt < 6; attempt++)
+        {
+            var hiddenHeight = ScrollViewersIn(root)
+                .Where(s => s.ViewportHeight > 200 && IsShown(s))
+                .Select(s => s.ScrollableHeight)
+                .DefaultIfEmpty(0)
+                .Max();
+            if (hiddenHeight < 1)
+                return;
+            var size = window.AppWindow.Size;
+            var height = Math.Min(size.Height + (int)Math.Ceiling(hiddenHeight * scale), MaximumCaptureHeight);
+            if (height == size.Height)
+                return;
+            window.AppWindow.Resize(new SizeInt32(size.Width, height));
+            await Task.Delay(TimeSpan.FromSeconds(1.5));
+        }
+    }
+
+    private const int MaximumCaptureHeight = 16000;
+
+    // Windows keeps a window no taller than the screen, which would cut a long page short.
+    private static unsafe void AllowTallerThanScreen(IntPtr handle) =>
+        SetWindowSubclass(handle, &RaiseMaximumSize, 1, 0);
+
+    [UnmanagedCallersOnly]
+    private static IntPtr RaiseMaximumSize(IntPtr handle, uint message, IntPtr wParam, IntPtr lParam, nuint id, nuint data)
+    {
+        var result = DefSubclassProc(handle, message, wParam, lParam);
+        if (message == WmGetMinMaxInfo)
+        {
+            // MINMAXINFO.ptMaxTrackSize: the largest size the window can be resized to.
+            Marshal.WriteInt32(lParam, 32, MaximumCaptureHeight * 2);
+            Marshal.WriteInt32(lParam, 36, MaximumCaptureHeight * 2);
+        }
+        return result;
+    }
+
+    private const uint WmGetMinMaxInfo = 0x0024;
+
+    [LibraryImport("comctl32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static unsafe partial bool SetWindowSubclass(IntPtr handle,
+        delegate* unmanaged<IntPtr, uint, IntPtr, IntPtr, nuint, nuint, IntPtr> subclassProc, nuint id, nuint data);
+
+    [LibraryImport("comctl32.dll")]
+    private static partial IntPtr DefSubclassProc(IntPtr handle, uint message, IntPtr wParam, IntPtr lParam);
+
+
+    // A page the flow has moved past can stay in the window, hidden.
+    private static bool IsShown(UIElement element)
+    {
+        for (DependencyObject? current = element; current is not null; current = VisualTreeHelper.GetParent(current))
+        {
+            if (current is UIElement { Visibility: not Visibility.Visible } or UIElement { Opacity: 0 })
+                return false;
+        }
+        return true;
+    }
+    private static IEnumerable<ScrollViewer> ScrollViewersIn(DependencyObject parent)
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is ScrollViewer scrollViewer)
+                yield return scrollViewer;
+            foreach (var nested in ScrollViewersIn(child))
+                yield return nested;
+        }
+    }
+
+    // A launch without a mouse click leaves keyboard focus on the first control,
+    // drawing a focus rectangle a person starting the app wouldn't see.
+    private static void HideFocusRectangle(FrameworkElement root)
+    {
+        if (FocusManager.GetFocusedElement(root.XamlRoot) is Control focused)
+            focused.Focus(FocusState.Pointer);
+    }
+
+    // PrintWindow asks Windows for the window as it is composed on screen: the title
+    // bar buttons and Mica included, text laid out as the person sees it, and parts
+    // beyond the screen's edge drawn too.
+    private static async Task SaveWindowPngAsync(IntPtr handle, string outputPath)
+    {
+        GetWindowRect(handle, out var window);
+        // The window's rectangle includes the invisible borders used for resizing;
+        // the extended frame bounds are what's drawn.
+        DwmGetWindowAttribute(handle, DwmwaExtendedFrameBounds, out var visible, Marshal.SizeOf<Rect>());
+        int fullWidth = window.Right - window.Left, fullHeight = window.Bottom - window.Top;
+        int left = visible.Left - window.Left, top = visible.Top - window.Top;
+        int width = visible.Right - visible.Left, height = visible.Bottom - visible.Top;
+
+        var pixels = new byte[width * height * 4];
+        var screen = GetDC(IntPtr.Zero);
+        var memory = CreateCompatibleDC(screen);
+        var info = new BitmapInfoHeader
+        {
+            Size = Marshal.SizeOf<BitmapInfoHeader>(), Width = fullWidth, Height = -fullHeight, Planes = 1, BitCount = 32,
+        };
+        var bitmap = IntPtr.Zero;
+        var previous = IntPtr.Zero;
+        // A failure throws rather than saving an empty PNG: the app then exits without
+        // one, so whoever asked for the screenshot sees it's missing.
+        try
+        {
+            if (memory == IntPtr.Zero)
+                throw new InvalidOperationException("Couldn't create a drawing context for the screenshot.");
+            bitmap = CreateDIBSection(memory, ref info, 0, out var bits, IntPtr.Zero, 0);
+            if (bitmap == IntPtr.Zero || bits == IntPtr.Zero)
+                throw new InvalidOperationException("Couldn't allocate the screenshot's bitmap.");
+            previous = SelectObject(memory, bitmap);
+            if (previous == IntPtr.Zero)
+                throw new InvalidOperationException("Couldn't select the screenshot's bitmap.");
+            if (!PrintWindow(handle, memory, PwRenderFullContent))
+                throw new InvalidOperationException("Windows couldn't draw the window for the screenshot.");
+            for (var row = 0; row < height; row++)
+                Marshal.Copy(bits + ((top + row) * fullWidth + left) * 4, pixels, row * width * 4, width * 4);
+        }
+        finally
+        {
+            if (previous != IntPtr.Zero)
+                SelectObject(memory, previous);
+            if (bitmap != IntPtr.Zero)
+                DeleteObject(bitmap);
+            if (memory != IntPtr.Zero)
+                DeleteDC(memory);
+            _ = ReleaseDC(IntPtr.Zero, screen);
+        }
+        for (var alpha = 3; alpha < pixels.Length; alpha += 4)
+            pixels[alpha] = 255;
 
         using var stream = new InMemoryRandomAccessStream();
         var encoder = await BitmapEncoder.CreateAsync(BitmapEncoder.PngEncoderId, stream);
-        encoder.SetPixelData(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Premultiplied,
-            (uint)bitmap.PixelWidth, (uint)bitmap.PixelHeight, 96, 96, pixels.ToArray());
+        var dpi = GetDpiForWindow(handle);
+        encoder.SetPixelData(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Ignore, (uint)width, (uint)height, dpi, dpi, pixels);
         await encoder.FlushAsync();
 
         stream.Seek(0);
         await using var file = File.Create(outputPath);
         await stream.AsStreamForRead().CopyToAsync(file);
     }
+
+    private const uint PwRenderFullContent = 2;
+    private const int DwmwaExtendedFrameBounds = 9;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Rect
+    {
+        public int Left, Top, Right, Bottom;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct BitmapInfoHeader
+    {
+        public int Size, Width, Height;
+        public short Planes, BitCount;
+        public int Compression, SizeImage, XPelsPerMeter, YPelsPerMeter, ClrUsed, ClrImportant;
+    }
+
+    [LibraryImport("user32.dll")]
+    private static partial uint GetDpiForWindow(IntPtr hwnd);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool GetWindowRect(IntPtr hwnd, out Rect rect);
+
+    [LibraryImport("dwmapi.dll")]
+    private static partial int DwmGetWindowAttribute(IntPtr hwnd, int attribute, out Rect value, int size);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool PrintWindow(IntPtr hwnd, IntPtr hdc, uint flags);
+
+    [LibraryImport("user32.dll")]
+    private static partial IntPtr GetDC(IntPtr hwnd);
+
+    [LibraryImport("user32.dll")]
+    private static partial int ReleaseDC(IntPtr hwnd, IntPtr hdc);
+
+    [LibraryImport("gdi32.dll")]
+    private static partial IntPtr CreateCompatibleDC(IntPtr hdc);
+
+    [LibraryImport("gdi32.dll")]
+    private static partial IntPtr CreateDIBSection(IntPtr hdc, ref BitmapInfoHeader info, uint usage, out IntPtr bits, IntPtr section, uint offset);
+
+    [LibraryImport("gdi32.dll")]
+    private static partial IntPtr SelectObject(IntPtr hdc, IntPtr gdiObject);
+
+    [LibraryImport("gdi32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool DeleteObject(IntPtr gdiObject);
+
+    [LibraryImport("gdi32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool DeleteDC(IntPtr hdc);
 }
 #endif
