@@ -35,6 +35,11 @@ public record PhotoFile(
     // keeping that offset. PhotoMatcher never lets a wrong guess remove a photo.
     public bool TimestampOffsetGuessed { get; init; }
 
+    // A time read from a OneDrive name, without the file's metadata to say whether the
+    // name is UTC: the name read as the clock time in the PC's time zone. PhotoMatcher
+    // keeps the photo when either time was kept.
+    public DateTimeOffset? TimestampIfNameIsClockTime { get; init; }
+
     // Make and model from the photo's metadata ("Google Pixel 8"), when it has them.
     public string? Camera { get; init; }
 
@@ -105,9 +110,12 @@ public static class PhotoScanner
 
             progress?.Report(new ScanProgress(FilesChecked: i + 1, FilesTotal: filesToRead.Count, CurrentFile: file));
             long sizeBytes;
+            bool isOnlineOnly;
             try
             {
-                sizeBytes = new FileInfo(file).Length;
+                var info = new FileInfo(file);
+                sizeBytes = info.Length;
+                isOnlineOnly = IsOnlineOnly(info.Attributes);
             }
             catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
             {
@@ -119,7 +127,7 @@ public static class PhotoScanner
             if (liveVideo is not null)
                 sizeBytes += SizeOrZeroIfGone(liveVideo);
             var fileName = System.IO.Path.GetFileName(file);
-            var (group, timestamp, source, inWholeSeconds, offsetGuessed, camera) = ClassifyFile(file, fileName);
+            var (group, timestamp, source, inWholeSeconds, offsetGuessed, camera) = ClassifyFile(file, fileName, isOnlineOnly);
             results.Add(new PhotoFile(file, fileName, timestamp, group == CameraGroup.Iphone, source)
             {
                 Group = group,
@@ -127,6 +135,7 @@ public static class PhotoScanner
                 LivePhotoVideoPath = liveVideo,
                 TimestampInWholeSeconds = inWholeSeconds,
                 TimestampOffsetGuessed = offsetGuessed,
+                TimestampIfNameIsClockTime = source == "filename" ? NameReadAsClockTime(timestamp!.Value) : null,
                 Camera = camera,
             });
         }
@@ -184,14 +193,17 @@ public static class PhotoScanner
         }
     }
 
-    private static (CameraGroup Group, DateTimeOffset? Timestamp, string? Source, bool InWholeSeconds, bool OffsetGuessed, string? Camera) ClassifyFile(
-        string path, string fileName)
+    internal static (CameraGroup Group, DateTimeOffset? Timestamp, string? Source, bool InWholeSeconds, bool OffsetGuessed, string? Camera) ClassifyFile(
+        string path, string fileName, bool isOnlineOnly)
     {
-        // Fast path: filename matches the iOS upload pattern → definitely iPhone, parse timestamp from name
+        // A OneDrive iPhone upload's name has its capture time: UTC when the photo saved
+        // a time zone, but the clock time as if it were UTC when it didn't (screenshots,
+        // images saved from other apps). Its own metadata says which, so it's read, unless
+        // the file is online-only: reading would download it.
         var match = IosCameraRegex.Match(fileName);
         if (match.Success)
         {
-            if (OneDriveNameMayBeClockTime(fileName))
+            if (!isOnlineOnly)
             {
                 var fromMetadata = ClassifyByMetadata(path, fileName);
                 if (fromMetadata.Timestamp.HasValue)
@@ -207,12 +219,22 @@ public static class PhotoScanner
         return ClassifyByMetadata(path, fileName);
     }
 
-    // iOS saves a screenshot's capture time without a time zone, and OneDrive names
-    // it with that clock time as if it were UTC, so the name is off by the time zone
-    // the screenshot was taken in. Only PNGs are read for it: reading a OneDrive file
-    // downloads it when it's online-only, and photos and videos are large.
-    private static bool OneDriveNameMayBeClockTime(string fileName) =>
-        System.IO.Path.GetExtension(fileName).Equals(".png", StringComparison.OrdinalIgnoreCase);
+    // OneDrive's Files On-Demand: the file's contents are in the cloud, and reading them
+    // downloads it (RecallOnDataAccess, RecallOnOpen, or Offline on older Windows).
+    internal static bool IsOnlineOnly(FileAttributes attributes) =>
+        ((int)attributes & (RecallOnDataAccess | RecallOnOpen | (int)FileAttributes.Offline)) != 0;
+
+    private const int RecallOnOpen = 0x40000;
+    private const int RecallOnDataAccess = 0x400000;
+
+    // A time from a OneDrive name could be the clock time in the PC's time zone rather
+    // than UTC (see ClassifyFile): that reading, when it's another moment.
+    internal static DateTimeOffset? NameReadAsClockTime(DateTimeOffset nameTime)
+    {
+        var clock = DateTime.SpecifyKind(nameTime.UtcDateTime, DateTimeKind.Unspecified);
+        var offset = TimeZoneInfo.Local.GetUtcOffset(clock);
+        return offset == TimeSpan.Zero ? null : new DateTimeOffset(clock, offset);
+    }
 
     // EXIF, or a video's QuickTime metadata: make and model, and the capture time.
     private static (CameraGroup Group, DateTimeOffset? Timestamp, string? Source, bool InWholeSeconds, bool OffsetGuessed, string? Camera) ClassifyByMetadata(
@@ -283,7 +305,7 @@ public static class PhotoScanner
     /// <summary>
     /// The OneDrive filename encodes UTC time: 20260411_073333208_iOS.heic
     /// → 2026-04-11 07:33:33.208 UTC. A screenshot's is its clock time instead
-    /// (<see cref="OneDriveNameMayBeClockTime"/>).
+    /// (see ClassifyFile).
     /// </summary>
     private static DateTimeOffset ParseFilenameTimestamp(Match m)
     {

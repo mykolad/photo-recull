@@ -254,4 +254,29 @@ public class PhotoMatcherTests
         Assert.Empty(result.Matched);
         Assert.Equal(2, result.Unmatched.Count);
     }
+
+    // -----------------------------------------------------------------------
+    // A OneDrive name that may be its clock time (an online-only file)
+    // -----------------------------------------------------------------------
+
+    [Fact]
+    public void Match_NameReadAsClockTimeWasKept_FileIsMatched()
+    {
+        var clockTimeReading = Base.AddHours(-2);
+        var photo = IphonePhoto(Base) with { TimestampIfNameIsClockTime = clockTimeReading };
+
+        var result = PhotoMatcher.Match(GoogleSet(clockTimeReading), [photo]);
+
+        Assert.Single(result.Matched);
+    }
+
+    [Fact]
+    public void Match_NeitherReadingOfTheNameWasKept_FileIsUnmatched()
+    {
+        var photo = IphonePhoto(Base) with { TimestampIfNameIsClockTime = Base.AddHours(-2) };
+
+        var result = PhotoMatcher.Match(GoogleSet(Base.AddHours(-1)), [photo]);
+
+        Assert.Single(result.Unmatched);
+    }
 }

@@ -34,6 +34,19 @@ public sealed class OneDriveScreenshotTests : IDisposable
         Assert.True(oneDrive.IsIphone);
     }
 
+    // Not only screenshots: any photo saved without a time zone is named that way.
+    [Fact]
+    public void AOneDriveJpegWithoutATimeZone_IsAtItsClockTime()
+    {
+        ExifTestFile.WriteIphoneJpeg(Path.Combine(_folder, "20261208_195239000_iOS.jpg"), ClockTime, offset: null, contentIdentifier: null);
+
+        var photo = Scanned("20261208_195239000_iOS.jpg");
+
+        Assert.Equal(new DateTimeOffset(Clock, TimeZoneInfo.Local.GetUtcOffset(Clock)), photo.Timestamp);
+        Assert.True(photo.TimestampOffsetGuessed);
+        Assert.True(photo.IsIphone);
+    }
+
     [Fact]
     public void AOneDrivePngWithoutACaptureTime_IsAtItsNamesUtcTime()
     {
@@ -44,6 +57,7 @@ public sealed class OneDriveScreenshotTests : IDisposable
         Assert.Equal(new DateTimeOffset(2026, 12, 8, 19, 52, 39, TimeSpan.Zero), photo.Timestamp);
         Assert.Equal("filename", photo.TimestampSource);
         Assert.False(photo.TimestampOffsetGuessed);
+        Assert.Equal(PhotoScanner.NameReadAsClockTime(photo.Timestamp!.Value), photo.TimestampIfNameIsClockTime);
         Assert.True(photo.IsIphone);
     }
 }

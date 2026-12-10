@@ -109,11 +109,13 @@ public static class PhotoMatcher
 
         var keptClocks = SortedClockTimes(keptClockTimesWithoutZone);
         var keptVideoClocks = SortedClockTimes(keptVideoClockTimesWithoutZone);
+        var keptUtc = google.Concat(keptVideoTimestamps ?? []).Select(t => t.UtcDateTime).Order().ToArray();
 
         for (int i = 0; i < known.Count; i++)
         {
             bool kept = claimed[i] || CouldBeKeptClockTime(known[i], keptClocks, tol)
-                || (PhotoScanner.IsVideo(known[i].Path) && CouldBeKeptClockTime(known[i], keptVideoClocks, tol));
+                || (PhotoScanner.IsVideo(known[i].Path) && CouldBeKeptClockTime(known[i], keptVideoClocks, tol))
+                || WasKeptIfNameIsClockTime(known[i], keptUtc, tol);
             (kept ? matched : unmatched).Add(known[i]);
         }
 
@@ -183,6 +185,19 @@ public static class PhotoMatcher
                 return true;
         }
         return false;
+    }
+
+    // A OneDrive name that may be a clock time rather than UTC (an online-only file
+    // whose metadata wasn't read): kept when a kept photo is at that other reading too.
+    // It only ever keeps, like a guessed time zone.
+    private static bool WasKeptIfNameIsClockTime(PhotoFile photo, DateTime[] keptUtc, double tol)
+    {
+        if (photo.TimestampIfNameIsClockTime is not { } otherReading)
+            return false;
+        var utc = otherReading.UtcDateTime;
+        var tolerance = TimeSpan.FromSeconds(tol);
+        int i = LowerBound(keptUtc, utc - tolerance);
+        return i < keptUtc.Length && keptUtc[i] <= utc + tolerance;
     }
 
     // Two photos without a time zone are the same photo's copies when their clock times
