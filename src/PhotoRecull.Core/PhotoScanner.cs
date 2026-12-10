@@ -229,8 +229,10 @@ public static class PhotoScanner
             }
             // Online-only, the name is UTC or the clock time in some time zone, so it's
             // matched like a photo whose time zone is a guess: at any offset, UTC's included.
+            // Also when reading failed to download it (offline, say).
+            bool isNameTimeAGuess = leaveInCloud || (!IsVideo(path) && IsOnlineOnly(path));
             var ts = ParseFilenameTimestamp(match);
-            return (CameraGroup.Iphone, ts, "filename", false, leaveInCloud, null);
+            return (CameraGroup.Iphone, ts, "filename", false, isNameTimeAGuess, null);
         }
 
         return ClassifyByMetadata(path, fileName);
