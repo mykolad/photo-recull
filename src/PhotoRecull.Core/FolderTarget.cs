@@ -23,7 +23,8 @@ public sealed class FolderTarget(string name, string folderPath, PhotoFilter pho
                 ? $"Can't open {FolderPath}. Check that the NAS or server is on and that File Explorer can open this folder."
                 : $"Can't open {FolderPath}. Check the path, and that its drive is connected.");
         var photoFiles = ListPhotoFiles(FolderPath, firstDay, lastDay, cancellationToken);
-        return PhotoScanner.ReadPhotos(photoFiles, progress, cancellationToken);
+        var downloadDays = firstDay is { } first && lastDay is { } last ? (first, last) : ((DateOnly, DateOnly)?)null;
+        return PhotoScanner.ReadPhotos(photoFiles, progress, downloadDays, cancellationToken);
     }
 
     // Outside the folder, so its next scan doesn't find the staged photos again,

@@ -124,8 +124,11 @@ public static class PhotoMatcher
             foreach (var photo in guessed)
             {
                 bool isVideo = PhotoScanner.IsVideo(photo.Path);
+                // A OneDrive name read as UTC is a moment, which a kept clock time can be in some zone.
                 bool kept = CouldBeAtAnyOffset(photo, anyOffset, tol) || HasSameClockTime(photo, keptClocks, tol)
-                    || (isVideo && (CouldBeAtAnyOffset(photo, anyOffsetVideos, tol) || HasSameClockTime(photo, keptVideoClocks, tol)));
+                    || (photo.GuessedTimestampMayBeUtc && CouldBeKeptClockTime(photo, keptClocks, tol))
+                    || (isVideo && (CouldBeAtAnyOffset(photo, anyOffsetVideos, tol) || HasSameClockTime(photo, keptVideoClocks, tol)
+                        || (photo.GuessedTimestampMayBeUtc && CouldBeKeptClockTime(photo, keptVideoClocks, tol))));
                 (kept ? matched : unmatched).Add(photo);
             }
         }
