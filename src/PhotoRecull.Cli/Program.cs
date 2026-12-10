@@ -186,6 +186,8 @@ List<DateTime> keptClockTimesWithoutZone = [];
 // A library's Live Photo videos, by their own recording start: they only keep backup videos.
 List<DateTimeOffset>? keptVideoTimestamps = null;
 List<DateTime>? keptVideoClockTimesWithoutZone = null;
+// The library's online-only OneDrive name times as UTC moments: they only ever keep.
+List<DateTimeOffset> keptAtAnyOffsetToo = [];
 
 if (useSourceFolder)
 {
@@ -197,6 +199,7 @@ if (useSourceFolder)
         keptClockTimesWithoutZone = kept.ClockTimesWithoutZone;
         keptVideoTimestamps = kept.VideoTimestamps;
         keptVideoClockTimesWithoutZone = kept.VideoClockTimesWithoutZone;
+        keptAtAnyOffsetToo = kept.NameTimesThatMayBeUtc;
         int total = kept.Timestamps.Count + kept.ClockTimesWithoutZone.Count + kept.WithoutCaptureTime.Count;
         Console.WriteLine($"{total} photos and videos.");
         if (kept.ClockTimesWithoutZone.Count > 0)
@@ -389,6 +392,7 @@ catch (Exception ex)
 Console.WriteLine("Matching photos...");
 var result = DateRangeFilter.SetAsideGuessedPhotosNearTheEdges(
     PhotoMatcher.Match(googleTimestamps, targetPhotos, photos: target.Photos,
+        timestampsAtAnyOffset: googleTimestamps.Concat(keptAtAnyOffsetToo),
         keptClockTimesWithoutZone: keptClockTimesWithoutZone,
         keptVideoTimestamps: keptVideoTimestamps,
         keptVideoClockTimesWithoutZone: keptVideoClockTimesWithoutZone), fromDate, toDate);

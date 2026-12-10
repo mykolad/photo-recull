@@ -254,4 +254,50 @@ public class PhotoMatcherTests
         Assert.Empty(result.Matched);
         Assert.Equal(2, result.Unmatched.Count);
     }
+
+    // -----------------------------------------------------------------------
+    // An online-only OneDrive photo: its name is UTC or the clock time in some
+    // time zone, so it's matched like a guessed time zone (offset 0 is UTC's).
+    // -----------------------------------------------------------------------
+
+    private static PhotoFile OnlineOnlyOneDrivePhoto(DateTimeOffset nameTime, string name = "20260411_073333000_iOS.heic") =>
+        IphonePhoto(nameTime, name) with { TimestampOffsetGuessed = true };
+
+    [Fact]
+    public void Match_OnlineOnly_KeptAtItsNamesUtcTime()
+    {
+        var result = PhotoMatcher.Match(GoogleSet(Base), [OnlineOnlyOneDrivePhoto(Base)]);
+
+        Assert.Single(result.Matched);
+    }
+
+    // A screenshot taken in UTC-5 on a PC in another time zone.
+    [Fact]
+    public void Match_OnlineOnly_KeptAtItsNameReadAsClockTimeInAnyTimeZone()
+    {
+        var result = PhotoMatcher.Match(GoogleSet(Base.AddHours(5)), [OnlineOnlyOneDrivePhoto(Base)]);
+
+        Assert.Single(result.Matched);
+    }
+
+    [Fact]
+    public void Match_OnlineOnly_NoPickedPhotoCouldBeIt_FileIsUnmatched()
+    {
+        var result = PhotoMatcher.Match(GoogleSet(Base.AddMinutes(7)), [OnlineOnlyOneDrivePhoto(Base)]);
+
+        Assert.Single(result.Unmatched);
+    }
+
+    // Which moment it is can't be told, so it claims none: a photo a second later
+    // still has its own kept copy.
+    [Fact]
+    public void Match_OnlineOnly_DoesNotTakeAnotherPhotosKeptCopy()
+    {
+        var screenshot = OnlineOnlyOneDrivePhoto(Base, "20260411_073333000_iOS.png");
+        var photoASecondLater = IphonePhoto(Base.AddSeconds(1), "20260411_073334000_iOS.heic");
+
+        var result = PhotoMatcher.Match(GoogleSet(Base.AddHours(-2), Base), [screenshot, photoASecondLater]);
+
+        Assert.Equal(2, result.Matched.Count);
+    }
 }

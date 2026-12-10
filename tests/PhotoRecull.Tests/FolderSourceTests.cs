@@ -213,4 +213,35 @@ public class FolderSourceTests : IDisposable
         Assert.Equal([stillInLibrary], result.Matched);
         Assert.Equal([deletedFromLibrary], result.Unmatched);
     }
+
+    // An online-only OneDrive copy's name: 09:23:05, the moment in UTC or a clock time.
+    private static PhotoFile OnlineOnlyOneDriveCopy(DateTimeOffset nameTime) =>
+        OneDriveCopy(nameTime) with { TimestampOffsetGuessed = true, GuessedTimestampMayBeUtc = true };
+
+    // A screenshot saved without a time zone: the library has its clock time, 11:23:05,
+    // and OneDrive named the copy with the moment, 09:23:05 UTC.
+    [Fact]
+    public void AnOnlineOnlyOneDriveCopyNamedInUtc_IsKeptByALibraryClockTime()
+    {
+        var copy = OnlineOnlyOneDriveCopy(Taken);
+        var otherDay = OnlineOnlyOneDriveCopy(Taken.AddDays(1).AddMinutes(7));
+
+        var result = PhotoMatcher.Match([], [copy, otherDay], keptClockTimesWithoutZone: [new DateTime(2026, 10, 25, 11, 23, 5)]);
+
+        Assert.Equal([copy], result.Matched);
+        Assert.Equal([otherDay], result.Unmatched);
+    }
+
+    // The other way round: the library's copy is the online-only one.
+    [Fact]
+    public void ALibrarysOnlineOnlyOneDriveNameInUtc_KeepsABackupClockTime()
+    {
+        var backup = GuessedCopy(new DateTime(2026, 10, 25, 11, 23, 5), "IMG_0001.PNG");
+        var nameTimeAsUtc = Taken.ToUniversalTime();
+
+        var result = PhotoMatcher.Match([], [backup], photos: PhotoFilter.All, timestampsAtAnyOffset: [nameTimeAsUtc],
+            keptClockTimesWithoutZone: [nameTimeAsUtc.DateTime]);
+
+        Assert.Equal([backup], result.Matched);
+    }
 }

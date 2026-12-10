@@ -39,16 +39,48 @@ public class PhotoScannerTests
         Assert.True(photo.IsIphone);
     }
 
+    // On the PC, a OneDrive file's own metadata says whether its name is UTC.
     [Fact]
-    public void ScanFolder_IosCameraFile_TimestampParsedFromFilename()
+    public void ScanFolder_IosCameraFile_TimestampReadFromExif()
     {
         var photos = PhotoScanner.ScanFolder(TestDataDir);
         var photo = photos.Single(p => p.FileName.EndsWith("_iOS.heic", StringComparison.OrdinalIgnoreCase));
 
-        Assert.Equal("filename", photo.TimestampSource);
+        Assert.Equal("exif", photo.TimestampSource);
         Assert.False(photo.TimestampInWholeSeconds);
-        Assert.NotNull(photo.Timestamp);
     }
+
+    // Online-only, reading the metadata would download it: the name's time, whose time zone is unknown.
+    [Fact]
+    public void ClassifyFile_OnlineOnlyIosCameraFile_TimestampParsedFromFilename()
+    {
+        var (_, timestamp, source, inWholeSeconds, offsetGuessed, _) = PhotoScanner.ClassifyFile(IosCameraFile, Path.GetFileName(IosCameraFile), leaveInCloud: true);
+
+        Assert.Equal("filename", source);
+        Assert.False(inWholeSeconds);
+        Assert.Equal(ExpectedUtc, timestamp);
+        Assert.True(offsetGuessed);
+    }
+
+    // An online-only photo is downloaded and read when its name is within a day of the scan's days.
+    [Theory]
+    [InlineData("20261031_235959000_iOS.heic", true)]
+    [InlineData("20261101_120000000_iOS.heic", true)]
+    [InlineData("20261211_000000000_iOS.png", true)]
+    [InlineData("20261030_235959000_iOS.heic", false)]
+    [InlineData("20261212_000000000_iOS.heic", false)]
+    [InlineData("IMG_20261115_120000.jpg", false)]  // not a OneDrive name: read whatever its date
+    public void IsNamedWithin_TheScansDaysGiveOrTakeADay(string fileName, bool expected) =>
+        Assert.Equal(expected, PhotoScanner.IsNamedWithin(fileName, (new DateOnly(2026, 11, 1), new DateOnly(2026, 12, 10))));
+
+    [Theory]
+    [InlineData(0x400000, true)]  // RecallOnDataAccess: OneDrive's online-only file
+    [InlineData(0x40000, true)]   // RecallOnOpen
+    [InlineData(0x1000, true)]    // Offline
+    [InlineData(0x80020, false)]  // Pinned, Archive: always kept on the device
+    [InlineData(0x20, false)]
+    public void IsOnlineOnly_FromAttributes(int attributes, bool expected) =>
+        Assert.Equal(expected, PhotoScanner.IsOnlineOnly((FileAttributes)attributes));
 
     [Fact]
     public void ScanFolder_IosCameraFile_TimestampIsCorrectUtc()
