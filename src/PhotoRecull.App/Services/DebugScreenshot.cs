@@ -201,19 +201,33 @@ internal static partial class DebugScreenshot
         {
             Size = Marshal.SizeOf<BitmapInfoHeader>(), Width = fullWidth, Height = -fullHeight, Planes = 1, BitCount = 32,
         };
-        var bitmap = CreateDIBSection(memory, ref info, 0, out var bits, IntPtr.Zero, 0);
-        var previous = SelectObject(memory, bitmap);
+        var bitmap = IntPtr.Zero;
+        var previous = IntPtr.Zero;
+        // A failure throws rather than saving an empty PNG: the app then exits without
+        // one, so whoever asked for the screenshot sees it's missing.
         try
         {
-            PrintWindow(handle, memory, PwRenderFullContent);
+            if (memory == IntPtr.Zero)
+                throw new InvalidOperationException("Couldn't create a drawing context for the screenshot.");
+            bitmap = CreateDIBSection(memory, ref info, 0, out var bits, IntPtr.Zero, 0);
+            if (bitmap == IntPtr.Zero || bits == IntPtr.Zero)
+                throw new InvalidOperationException("Couldn't allocate the screenshot's bitmap.");
+            previous = SelectObject(memory, bitmap);
+            if (previous == IntPtr.Zero)
+                throw new InvalidOperationException("Couldn't select the screenshot's bitmap.");
+            if (!PrintWindow(handle, memory, PwRenderFullContent))
+                throw new InvalidOperationException("Windows couldn't draw the window for the screenshot.");
             for (var row = 0; row < height; row++)
                 Marshal.Copy(bits + ((top + row) * fullWidth + left) * 4, pixels, row * width * 4, width * 4);
         }
         finally
         {
-            SelectObject(memory, previous);
-            DeleteObject(bitmap);
-            DeleteDC(memory);
+            if (previous != IntPtr.Zero)
+                SelectObject(memory, previous);
+            if (bitmap != IntPtr.Zero)
+                DeleteObject(bitmap);
+            if (memory != IntPtr.Zero)
+                DeleteDC(memory);
             _ = ReleaseDC(IntPtr.Zero, screen);
         }
         for (var alpha = 3; alpha < pixels.Length; alpha += 4)
