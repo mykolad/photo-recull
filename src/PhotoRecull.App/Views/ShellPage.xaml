@@ -34,32 +34,38 @@
         <NavigationView.PaneFooter>
             <StackPanel x:Name="ConnectedPanel" Padding="16,8,16,12" Spacing="10">
                 <TextBlock Text="{l:Loc Key=Shell_Connected}" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                <ItemsRepeater x:Name="ConnectedServicesList">
+                <ItemsRepeater x:Name="ConnectedServicesList" ElementPrepared="OnConnectedServicePrepared">
                     <ItemsRepeater.Layout>
-                        <StackLayout Spacing="10" />
+                        <StackLayout Spacing="4" />
                     </ItemsRepeater.Layout>
                     <ItemsRepeater.ItemTemplate>
                         <DataTemplate x:DataType="views:ConnectedServiceRow">
-                            <Grid ColumnSpacing="12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="20" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <FontIcon Glyph="{x:Bind Glyph}" FontSize="18" VerticalAlignment="Top" Margin="0,2,0,0" />
-                                <StackPanel Grid.Column="1">
-                                    <TextBlock Text="{x:Bind Name}" FontSize="13" />
-                                    <TextBlock
-                                        Text="{x:Bind Detail}"
-                                        Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                                        TextWrapping="NoWrap"
-                                        TextTrimming="CharacterEllipsis"
-                                        ToolTipService.ToolTip="{x:Bind Detail}" />
-                                </StackPanel>
-                            </Grid>
+                            <HyperlinkButton
+                                Tag="{x:Bind}"
+                                Padding="0,3"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch"
+                                Click="OnConnectedServiceClick"
+                                ToolTipService.ToolTip="{x:Bind Detail}">
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="20" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind Glyph}" FontSize="18" VerticalAlignment="Top" Margin="0,2,0,0" />
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{x:Bind Name}" FontSize="13" />
+                                        <TextBlock
+                                            Text="{x:Bind Detail}"
+                                            Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                                            TextWrapping="NoWrap"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Grid>
+                            </HyperlinkButton>
                         </DataTemplate>
                     </ItemsRepeater.ItemTemplate>
                 </ItemsRepeater>
-                <HyperlinkButton x:Name="ManageTargetsButton" Content="{l:Loc Key=Shell_ManageTargets}" Padding="0" Click="OnManageTargetsClick" />
             </StackPanel>
         </NavigationView.PaneFooter>
 

@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.RegularExpressions;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PhotoRecull.App.Localization;
@@ -138,7 +139,9 @@ public sealed partial class TargetFolderViewModel : ObservableObject
 
     // A backup filed in year folders (Synology Photos', or OneDrive's when it
     // sorts uploads by year and month) is described by them: counting every file
-    // in them would read the whole library, over the network for a NAS.
+    // in them would read the whole library, over the network for a NAS. Photos
+    // directly in the folder are described by the dates in their names: OneDrive's
+    // Camera Roll keeps new uploads next to the year folders it once sorted into.
     private static string? DescribeFolderOrNullIfMissing(string folderPath, CancellationToken cancellationToken)
     {
         if (!Directory.Exists(folderPath))
@@ -147,6 +150,7 @@ public sealed partial class TargetFolderViewModel : ObservableObject
         // A folder picked one level up (MobileBackup rather than MobileBackup\iPhone)
         // holds its year folders in a subfolder; the scan reads those too.
         var years = YearsOfYearFolders(folderPath);
+        years.AddRange(YearsInPhotoNames(folderPath, cancellationToken));
         var foldersWithYears = new List<string>();
         if (years.Count == 0)
         {
@@ -194,4 +198,20 @@ public sealed partial class TargetFolderViewModel : ObservableObject
             .Where(name => name is { Length: 4 } && name.All(char.IsAsciiDigit))
             .Select(name => int.Parse(name!, CultureInfo.InvariantCulture))
             .ToList();
+
+    // 20261208_195239000_iOS.jpg, IMG_20190101_120000.jpg, WP_20150412_001.jpg:
+    // the date in a photo's name.
+    private static IEnumerable<int> YearsInPhotoNames(string folderPath, CancellationToken cancellationToken)
+    {
+        foreach (var file in Directory.EnumerateFiles(folderPath))
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (PhotoScanner.IsPhotoOrVideo(file) && DateInName().Match(Path.GetFileName(file)) is { Success: true } date
+                && DateOnly.TryParseExact(date.Value, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day))
+                yield return day.Year;
+        }
+    }
+
+    [GeneratedRegex(@"(?<!\d)(?:19|20)\d{6}(?!\d)")]
+    private static partial Regex DateInName();
 }

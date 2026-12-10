@@ -7,7 +7,7 @@
     xmlns:views="using:PhotoRecull.App.Views"
     xmlns:vm="using:PhotoRecull.App.ViewModels">
 
-    <ScrollViewer>
+    <ScrollViewer x:Name="SettingsScroller">
         <StackPanel Padding="{StaticResource PageScrollingContentPadding}" Spacing="16" MaxWidth="720" HorizontalAlignment="Left">
             <TextBlock Text="{l:Loc Key=Settings_Title}" Style="{StaticResource PageTitleTextBlockStyle}" />
 
@@ -100,7 +100,7 @@
                     TextWrapping="Wrap" />
             </StackPanel>
 
-            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Targets}">
+            <ItemsRepeater x:Name="TargetsList" ItemsSource="{x:Bind ViewModel.Targets}">
                 <ItemsRepeater.Layout>
                     <StackLayout Spacing="12" />
                 </ItemsRepeater.Layout>

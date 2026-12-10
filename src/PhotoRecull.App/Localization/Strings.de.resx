@@ -21,9 +21,6 @@
   <data name="Shell_Connected" xml:space="preserve">
     <value>Verbunden</value>
   </data>
-  <data name="Shell_ManageTargets" xml:space="preserve">
-    <value>Ziele verwalten</value>
-  </data>
   <data name="CloseDuringRun_Title" xml:space="preserve">
     <value>Fotos werden noch verschoben oder gelöscht</value>
   </data>
