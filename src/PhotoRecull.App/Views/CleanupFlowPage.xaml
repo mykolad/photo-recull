@@ -125,7 +125,7 @@
                                 Visibility="{x:Bind views:XamlFunctions.VisibleWhenNotEmpty(ViewModel.PickError), Mode=OneWay}"
                                 Message="{x:Bind ViewModel.PickError, Mode=OneWay}">
                                 <InfoBar.ActionButton>
-                                    <Button Content="{l:Loc Key=Flow_OpenPickerAgain}" Command="{x:Bind ViewModel.PickAgainCommand}" />
+                                    <Button Content="{x:Bind ViewModel.PickErrorActionText, Mode=OneWay}" Command="{x:Bind ViewModel.PickErrorActionCommand}" />
                                 </InfoBar.ActionButton>
                             </InfoBar>
                             <!-- Reading a Google Takeout export, in place of the browser's picker -->

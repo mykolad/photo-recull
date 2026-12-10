@@ -117,6 +117,42 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [ObservableProperty]
     public partial string? PickError { get; set; }
 
+    // The pick error's button opens the picker again, which signs in first when
+    // needed. A sign-in problem says so on the button, or, when signing in again
+    // can't fix it, the button reports it instead.
+    private GoogleSignInProblem? _pickErrorSignInProblem;
+    private GoogleSignInProblem? _signInProblemBeingShown;
+
+    public string PickErrorActionText => _pickErrorSignInProblem switch
+    {
+        GoogleSignInProblem.SignInAgain => AppText.Strings.Get("Flow_SignInAgain"),
+        GoogleSignInProblem.AppCantSignIn => AppText.Strings.Get("Settings_ReportProblem"),
+        _ => AppText.Strings.Get("Flow_OpenPickerAgain"),
+    };
+
+    private void ShowSignInProblem(GoogleSignInProblem problem)
+    {
+        _signInProblemBeingShown = problem;
+        PickError = GoogleSignInText.For(problem);
+        _signInProblemBeingShown = null;
+    }
+
+    // Any other error, or none, gives the button back its usual action.
+    partial void OnPickErrorChanged(string? value)
+    {
+        _pickErrorSignInProblem = _signInProblemBeingShown;
+        OnPropertyChanged(nameof(PickErrorActionText));
+    }
+
+    [RelayCommand(CanExecute = nameof(CanPickAgain))]
+    private async Task PickErrorActionAsync()
+    {
+        if (_pickErrorSignInProblem == GoogleSignInProblem.AppCantSignIn && ShellPage.Current?.XamlRoot is { } xamlRoot)
+            await ReportProblemDialog.ShowAsync(xamlRoot);
+        else
+            await PickAgainAsync();
+    }
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanDiscard))]
     public partial bool IsPicking { get; set; }
@@ -276,6 +312,12 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         catch (SignInTimeoutException ex)
         {
             PickError = ex.Message;
+        }
+        catch (GoogleSignInException ex)
+        {
+            ShowSignInProblem(ex.Problem);
+            // A sign-in Google turned down was cleared: the pane says so too.
+            ShellPage.Current?.RefreshConnectedServices();
         }
         catch (TimeoutException)
         {
@@ -834,7 +876,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     }
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(PickAgainCommand), nameof(BackToLibraryCommand), nameof(ViewHistoryCommand))]
+    [NotifyCanExecuteChangedFor(nameof(PickAgainCommand), nameof(PickErrorActionCommand), nameof(BackToLibraryCommand), nameof(ViewHistoryCommand))]
     public partial bool IsActing { get; set; }
 
     // Leaving mid-run would let the same cleanup be reopened and scanned or acted

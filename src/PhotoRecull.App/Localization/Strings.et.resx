@@ -297,6 +297,12 @@
   <data name="SignIn_Failed" xml:space="preserve">
     <value>Google'isse sisselogimine nurjus: {0}</value>
   </data>
+  <data name="SignIn_SignInAgain" xml:space="preserve">
+    <value>Google'isse sisselogimine ei õnnestunud. Jätkamiseks logige uuesti sisse.</value>
+  </data>
+  <data name="SignIn_AppCantSignIn" xml:space="preserve">
+    <value>PhotoRecull ei saa praegu Google'isse sisse logida. Põhjus pole teie kontos: palun teatage probleemist, et seda saaks parandada.</value>
+  </data>
   <data name="Toast_SetupComplete" xml:space="preserve">
     <value>Häälestus on valmis. Alustage esimest puhastust.</value>
   </data>
@@ -554,6 +560,9 @@
   </data>
   <data name="Flow_OpenPickerAgain" xml:space="preserve">
     <value>Ava fotovalija uuesti</value>
+  </data>
+  <data name="Flow_SignInAgain" xml:space="preserve">
+    <value>Logi uuesti sisse</value>
   </data>
   <data name="Flow_ReadingTakeout" xml:space="preserve">
     <value>Loen Google Takeouti eksporti</value>

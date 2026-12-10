@@ -173,6 +173,10 @@ public sealed partial class GooglePhotosSettingsViewModel : ObservableObject
         catch (OperationCanceledException)
         {
         }
+        catch (GoogleSignInException ex)
+        {
+            SignInError = GoogleSignInText.For(ex.Problem);
+        }
         catch (Exception ex)
         {
             SignInError = AppText.Strings.Format("SignIn_Failed", ex.Message);

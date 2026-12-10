@@ -58,6 +58,9 @@ public abstract class EncryptedGoogleTokenStore : IDataStore
         return Task.FromResult(NewtonsoftJsonSerializer.Instance.Deserialize<T>(json));
     }
 
+    // Whether an entry is saved that this Windows user can read.
+    public bool Contains<T>(string key) => GetAsync<T>(key).GetAwaiter().GetResult() is not null;
+
     public Task ClearAsync()
     {
         RemoveAll();

@@ -297,6 +297,12 @@
   <data name="SignIn_Failed" xml:space="preserve">
     <value>Не вдалося увійти в Google: {0}</value>
   </data>
+  <data name="SignIn_SignInAgain" xml:space="preserve">
+    <value>Не вдалося увійти в Google Фото. Увійдіть ще раз, щоб продовжити.</value>
+  </data>
+  <data name="SignIn_AppCantSignIn" xml:space="preserve">
+    <value>PhotoRecull зараз не може увійти в Google. Справа не у вашому обліковому записі: повідомте про проблему, щоб її виправили.</value>
+  </data>
   <data name="Toast_SetupComplete" xml:space="preserve">
     <value>Налаштування завершено. Почніть перше очищення.</value>
   </data>
@@ -584,6 +590,9 @@
   </data>
   <data name="Flow_OpenPickerAgain" xml:space="preserve">
     <value>Знову відкрити вікно вибору</value>
+  </data>
+  <data name="Flow_SignInAgain" xml:space="preserve">
+    <value>Увійти знову</value>
   </data>
   <data name="Flow_ReadingTakeout" xml:space="preserve">
     <value>Читання експорту Google Takeout</value>
