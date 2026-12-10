@@ -279,4 +279,45 @@ public class PhotoMatcherTests
 
         Assert.Single(result.Unmatched);
     }
+
+    // Which reading is the photo's can't be told, so it claims neither: a photo at
+    // one of its readings is still kept by its own copy.
+    [Fact]
+    public void Match_APhotoWithTwoReadings_DoesNotTakeAnotherPhotosKeptCopy()
+    {
+        var tenOClock = Base.AddHours(-2);
+        var screenshot = IphonePhoto(Base, "20260411_073333000_iOS.png") with { TimestampIfNameIsClockTime = tenOClock };
+        var photoASecondLater = IphonePhoto(Base.AddSeconds(1), "20260411_073334000_iOS.heic");
+
+        var result = PhotoMatcher.Match(GoogleSet(tenOClock, Base), [screenshot, photoASecondLater]);
+
+        Assert.Equal(2, result.Matched.Count);
+        Assert.Empty(result.Unmatched);
+    }
+
+    // A kept Live Photo's video keeps only a video.
+    [Fact]
+    public void Match_AKeptLivePhotoVideo_DoesNotKeepAStillAtItsOtherReading()
+    {
+        var otherReading = Base.AddHours(-2);
+        var still = IphonePhoto(Base) with { TimestampIfNameIsClockTime = otherReading };
+
+        var result = PhotoMatcher.Match([], [still], keptVideoTimestamps: [otherReading]);
+
+        Assert.Single(result.Unmatched);
+    }
+
+    // The range's other photos weren't picked, so not finding one there says nothing.
+    [Fact]
+    public void SetAside_APhotoWhoseOtherReadingIsOutsideTheRange()
+    {
+        var firstMinuteOfAugust = new DateTimeOffset(2026, 8, 1, 0, 0, 30, TimeSpan.Zero);
+        var photo = IphonePhoto(firstMinuteOfAugust) with { TimestampIfNameIsClockTime = firstMinuteOfAugust.AddHours(-2) };
+        var match = PhotoMatcher.Match([], [photo]);
+
+        var result = DateRangeFilter.SetAsideGuessedPhotosNearTheEdges(match, new DateOnly(2026, 8, 1), new DateOnly(2026, 8, 31));
+
+        Assert.Equal([photo], result.Skipped);
+        Assert.Empty(result.Unmatched);
+    }
 }

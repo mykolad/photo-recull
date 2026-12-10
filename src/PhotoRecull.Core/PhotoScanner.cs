@@ -160,6 +160,9 @@ public static class PhotoScanner
         foreach (var (stills, videos) in sameNamedPairs)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            // Reading an online-only file would download it: such a pair is read as two files.
+            if (IsOnlineOnly(stills[0]) || IsOnlineOnly(videos[0]))
+                continue;
             if (LivePhotoContentIdentifier(stills[0]) is { } identifier && identifier == LivePhotoContentIdentifier(videos[0]))
                 liveVideoByStill[stills[0]] = videos[0];
         }
@@ -221,6 +224,18 @@ public static class PhotoScanner
 
     // OneDrive's Files On-Demand: the file's contents are in the cloud, and reading them
     // downloads it (RecallOnDataAccess, RecallOnOpen, or Offline on older Windows).
+    private static bool IsOnlineOnly(string path)
+    {
+        try
+        {
+            return IsOnlineOnly(File.GetAttributes(path));
+        }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+        {
+            return false;
+        }
+    }
+
     internal static bool IsOnlineOnly(FileAttributes attributes) =>
         ((int)attributes & (RecallOnDataAccess | RecallOnOpen | (int)FileAttributes.Offline)) != 0;
 

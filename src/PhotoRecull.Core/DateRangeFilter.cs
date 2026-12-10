@@ -19,12 +19,14 @@ public static class DateRangeFilter
     // A photo whose time zone is a guess could have been taken up to a day either
     // side of where the guess puts it. Near the range's edges it could belong to
     // the next or previous range, whose photos weren't picked, so it isn't a
-    // candidate: it's set aside as skipped, and stays.
+    // candidate: it's set aside as skipped, and stays. So is a photo whose OneDrive name
+    // may be its clock time (TimestampIfNameIsClockTime), when that reading is outside.
     public static MatchResult SetAsideGuessedPhotosNearTheEdges(
         MatchResult match, DateOnly? firstDay, DateOnly? lastDay, TimeZoneInfo? captureDayTimeZone = null)
     {
         var zone = captureDayTimeZone ?? TimeZoneInfo.Utc;
-        var nearTheEdges = match.Unmatched.Where(p => p.TimestampOffsetGuessed && CouldBeOutside(p, firstDay, lastDay, zone)).ToList();
+        var nearTheEdges = match.Unmatched.Where(p => (p.TimestampOffsetGuessed && CouldBeOutside(p, firstDay, lastDay, zone))
+            || (p.TimestampIfNameIsClockTime is { } otherReading && !IsWithin(CaptureDay(otherReading, zone), firstDay, lastDay))).ToList();
         return nearTheEdges.Count == 0 ? match : match with
         {
             Unmatched = match.Unmatched.Except(nearTheEdges).ToList(),

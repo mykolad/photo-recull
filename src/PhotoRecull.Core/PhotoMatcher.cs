@@ -62,12 +62,17 @@ public static class PhotoMatcher
 
         var known = new List<PhotoFile>();
         var guessed = new List<PhotoFile>();
+        var atEitherReading = new List<PhotoFile>();
         foreach (var p in targetPhotos)
         {
             if (!p.Timestamp.HasValue || !photos.Includes(p))
                 skipped.Add(p);
+            else if (p.TimestampOffsetGuessed)
+                guessed.Add(p);
+            else if (p.TimestampIfNameIsClockTime is not null)
+                atEitherReading.Add(p);
             else
-                (p.TimestampOffsetGuessed ? guessed : known).Add(p);
+                known.Add(p);
         }
 
         // Sort candidates by time for binary search + stable tie-breaking.
@@ -109,20 +114,32 @@ public static class PhotoMatcher
 
         var keptClocks = SortedClockTimes(keptClockTimesWithoutZone);
         var keptVideoClocks = SortedClockTimes(keptVideoClockTimesWithoutZone);
-        var keptUtc = google.Concat(keptVideoTimestamps ?? []).Select(t => t.UtcDateTime).Order().ToArray();
 
         for (int i = 0; i < known.Count; i++)
         {
             bool kept = claimed[i] || CouldBeKeptClockTime(known[i], keptClocks, tol)
-                || (PhotoScanner.IsVideo(known[i].Path) && CouldBeKeptClockTime(known[i], keptVideoClocks, tol))
-                || WasKeptIfNameIsClockTime(known[i], keptUtc, tol);
+                || (PhotoScanner.IsVideo(known[i].Path) && CouldBeKeptClockTime(known[i], keptVideoClocks, tol));
             (kept ? matched : unmatched).Add(known[i]);
+        }
+
+        var anyOffset = (timestampsAtAnyOffset ?? google).Select(t => t.UtcDateTime).Order().ToArray();
+        var anyOffsetVideos = (keptVideoTimestamps ?? []).Select(t => t.UtcDateTime).Order().ToArray();
+
+        // A OneDrive name that may be UTC or the clock time (see TimestampIfNameIsClockTime):
+        // which moment it is can't be told, so like a guessed time zone it doesn't claim a
+        // kept photo; it stays when one could be it at either reading.
+        foreach (var photo in atEitherReading)
+        {
+            bool isVideo = PhotoScanner.IsVideo(photo.Path);
+            DateTime[] readings = [photo.Timestamp!.Value.UtcDateTime, photo.TimestampIfNameIsClockTime!.Value.UtcDateTime];
+            bool kept = readings.Any(utc => IsNear(anyOffset, utc, tol) || (isVideo && IsNear(anyOffsetVideos, utc, tol)))
+                || CouldBeKeptClockTime(photo, keptClocks, tol)
+                || (isVideo && CouldBeKeptClockTime(photo, keptVideoClocks, tol));
+            (kept ? matched : unmatched).Add(photo);
         }
 
         if (guessed.Count > 0)
         {
-            var anyOffset = (timestampsAtAnyOffset ?? google).Select(t => t.UtcDateTime).Order().ToArray();
-            var anyOffsetVideos = (keptVideoTimestamps ?? []).Select(t => t.UtcDateTime).Order().ToArray();
             foreach (var photo in guessed)
             {
                 bool isVideo = PhotoScanner.IsVideo(photo.Path);
@@ -187,17 +204,11 @@ public static class PhotoMatcher
         return false;
     }
 
-    // A OneDrive name that may be a clock time rather than UTC (an online-only file
-    // whose metadata wasn't read): kept when a kept photo is at that other reading too.
-    // It only ever keeps, like a guessed time zone.
-    private static bool WasKeptIfNameIsClockTime(PhotoFile photo, DateTime[] keptUtc, double tol)
+    private static bool IsNear(DateTime[] sortedUtc, DateTime utc, double tol)
     {
-        if (photo.TimestampIfNameIsClockTime is not { } otherReading)
-            return false;
-        var utc = otherReading.UtcDateTime;
         var tolerance = TimeSpan.FromSeconds(tol);
-        int i = LowerBound(keptUtc, utc - tolerance);
-        return i < keptUtc.Length && keptUtc[i] <= utc + tolerance;
+        int i = LowerBound(sortedUtc, utc - tolerance);
+        return i < sortedUtc.Length && sortedUtc[i] <= utc + tolerance;
     }
 
     // Two photos without a time zone are the same photo's copies when their clock times
