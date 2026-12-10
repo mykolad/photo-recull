@@ -30,15 +30,17 @@ public sealed partial class SettingsPage : Page
     protected override void OnNavigatedFrom(NavigationEventArgs e) => ViewModel.StopSaving();
 
     // Google Photos is the first card, so the page's top; a target's card at the top,
-    // with a little of the page above it.
+    // with a little of the page above it. TargetIndex counts saved targets only, while
+    // the cards include ones added but not saved yet.
     public void Show(SettingsItem item)
     {
-        if (item.TargetIndex is not int index || index >= ViewModel.Targets.Count)
+        var savedRows = ViewModel.Targets.Where(row => row.Saved is not null).ToList();
+        if (item.TargetIndex is not int savedIndex || savedIndex >= savedRows.Count)
         {
             SettingsScroller.ChangeView(null, 0, null);
             return;
         }
-        var card = TargetsList.GetOrCreateElement(index);
+        var card = TargetsList.GetOrCreateElement(ViewModel.Targets.IndexOf(savedRows[savedIndex]));
         card.UpdateLayout();
         card.StartBringIntoView(new BringIntoViewOptions { VerticalAlignmentRatio = 0, VerticalOffset = -24, AnimationDesired = true });
     }

@@ -150,7 +150,6 @@ public sealed partial class TargetFolderViewModel : ObservableObject
         // A folder picked one level up (MobileBackup rather than MobileBackup\iPhone)
         // holds its year folders in a subfolder; the scan reads those too.
         var years = YearsOfYearFolders(folderPath);
-        years.AddRange(YearsInPhotoNames(folderPath, cancellationToken));
         var foldersWithYears = new List<string>();
         if (years.Count == 0)
         {
@@ -166,6 +165,13 @@ public sealed partial class TargetFolderViewModel : ObservableObject
                 if (subfolderYears.Count > 0)
                     foldersWithYears.Add(subfolder.Name);
             }
+        }
+        // Photos next to the year folders aren't in them, so the hint doesn't name those.
+        var yearsInPhotoNames = YearsInPhotoNames(folderPath, cancellationToken).ToList();
+        if (yearsInPhotoNames.Count > 0)
+        {
+            years.AddRange(yearsInPhotoNames);
+            foldersWithYears.Clear();
         }
         if (years.Count > 0)
         {
