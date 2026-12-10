@@ -213,6 +213,7 @@ public sealed partial class CleanupFlowPage : Page
             VirtualKey.Right => review.ShowNextPreviewCommand,
             VirtualKey.K => review.ToggleKeepInPreviewCommand,
             VirtualKey.O => review.OpenOriginalInPreviewCommand,
+            VirtualKey.F => review.ShowInFolderInPreviewCommand,
             VirtualKey.Escape => review.ClosePreviewCommand,
             _ => null,
         };

@@ -694,6 +694,7 @@
                                                                             <ColumnDefinition Width="*" />
                                                                             <ColumnDefinition Width="Auto" />
                                                                             <ColumnDefinition Width="Auto" />
+                                                                            <ColumnDefinition Width="Auto" />
                                                                         </Grid.ColumnDefinitions>
                                                                         <TextBlock
                                                                             Text="{x:Bind Subtitle, Mode=OneWay}"
@@ -714,6 +715,17 @@
                                                                         </Button>
                                                                         <Button
                                                                             Grid.Column="2"
+                                                                            Width="26"
+                                                                            Height="26"
+                                                                            Padding="0"
+                                                                            Command="{x:Bind Cover.ShowInFolderCommand, Mode=OneWay}"
+                                                                            Visibility="{x:Bind views:XamlFunctions.CollapsedWhenTrue(IsBurst)}"
+                                                                            ToolTipService.ToolTip="{l:Loc Key=Review_ShowInFolder}"
+                                                                            AutomationProperties.Name="{l:Loc Key=Review_ShowInFolder}">
+                                                                            <FontIcon Glyph="&#xE838;" FontSize="12" />
+                                                                        </Button>
+                                                                        <Button
+                                                                            Grid.Column="3"
                                                                             Height="26"
                                                                             Padding="8,0"
                                                                             FontSize="12"
@@ -723,7 +735,7 @@
                                                                             Background="{x:Bind views:XamlFunctions.KeepButtonBackground(Cover.IsKept), Mode=OneWay}"
                                                                             Foreground="{x:Bind views:XamlFunctions.KeepButtonForeground(Cover.IsKept), Mode=OneWay}" />
                                                                         <Button
-                                                                            Grid.Column="2"
+                                                                            Grid.Column="3"
                                                                             Width="26"
                                                                             Height="26"
                                                                             Padding="0"
@@ -905,6 +917,10 @@
                                 HorizontalAlignment="Stretch"
                                 Content="{l:Loc Key=Preview_OpenOriginal}"
                                 Command="{x:Bind ViewModel.Review.OpenOriginalInPreviewCommand, Mode=OneWay}" />
+                            <Button
+                                HorizontalAlignment="Stretch"
+                                Content="{l:Loc Key=Preview_ShowInFolder}"
+                                Command="{x:Bind ViewModel.Review.ShowInFolderInPreviewCommand, Mode=OneWay}" />
                         </StackPanel>
                     </Grid>
                 </Grid>

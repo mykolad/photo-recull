@@ -699,6 +699,9 @@
   <data name="Review_OpenOriginal" xml:space="preserve">
     <value>Відкрити оригінал</value>
   </data>
+  <data name="Review_ShowInFolder" xml:space="preserve">
+    <value>Показати в папці</value>
+  </data>
   <data name="Review_ShowFrames" xml:space="preserve">
     <value>Показати кадри</value>
   </data>
@@ -746,6 +749,9 @@
   </data>
   <data name="Preview_OpenOriginal" xml:space="preserve">
     <value>Відкрити оригінал (O)</value>
+  </data>
+  <data name="Preview_ShowInFolder" xml:space="preserve">
+    <value>Показати в папці (F)</value>
   </data>
   <data name="Staged_Title" xml:space="preserve">
     <value>Відкладені фото</value>

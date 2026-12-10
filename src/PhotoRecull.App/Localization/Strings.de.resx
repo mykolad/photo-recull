@@ -669,6 +669,9 @@
   <data name="Review_OpenOriginal" xml:space="preserve">
     <value>Original öffnen</value>
   </data>
+  <data name="Review_ShowInFolder" xml:space="preserve">
+    <value>Im Ordner anzeigen</value>
+  </data>
   <data name="Review_ShowFrames" xml:space="preserve">
     <value>Bilder anzeigen</value>
   </data>
@@ -716,6 +719,9 @@
   </data>
   <data name="Preview_OpenOriginal" xml:space="preserve">
     <value>Original öffnen (O)</value>
+  </data>
+  <data name="Preview_ShowInFolder" xml:space="preserve">
+    <value>Im Ordner anzeigen (F)</value>
   </data>
   <data name="Staged_Title" xml:space="preserve">
     <value>Ausgelagerte Fotos</value>

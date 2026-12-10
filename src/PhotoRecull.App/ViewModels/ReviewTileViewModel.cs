@@ -117,7 +117,8 @@ public sealed partial class ReviewTileViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(TimeLine))]
     public partial bool ShowTimesInUtc { get; set; }
 
-    public string TimeLine => $"{ShortTimeText(ShowTimesInUtc)} · {TimeSourceLabel}";
+    // Where the time came from (TimeSourceLabel) is in the preview, for when a match looks wrong.
+    public string TimeLine => Photo.Timestamp is null ? TimeSourceLabel : ShortTimeText(ShowTimesInUtc);
 
     public string KeepButtonText => IsKept ? AppText.Strings.Get("Review_Undo") : AppText.Strings.Get("Review_Keep");
     public ReviewMark Mark => Kind != ReviewTileKind.Candidate ? ReviewMark.Stays
@@ -186,5 +187,8 @@ public sealed partial class ReviewTileViewModel : ObservableObject
 
     [RelayCommand]
     private void OpenOriginal() => BrowserLauncher.Open(Photo.Path);
+
+    [RelayCommand]
+    private void ShowInFolder() => FileExplorer.ShowInFolder(Photo.Path);
 }
 

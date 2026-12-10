@@ -888,6 +888,10 @@
     <value>Open original</value>
     <comment>Tooltip and screen-reader name of the button that opens the photo file in Windows' default viewer.</comment>
   </data>
+  <data name="Review_ShowInFolder" xml:space="preserve">
+    <value>Show in folder</value>
+    <comment>Tooltip and screen-reader name of the button that opens the photo's folder in File Explorer, with the photo selected.</comment>
+  </data>
   <data name="Review_ShowFrames" xml:space="preserve">
     <value>Show frames</value>
     <comment>Tooltip and screen-reader name of the button that expands a burst to show its frames.</comment>
@@ -951,6 +955,10 @@
   <data name="Preview_OpenOriginal" xml:space="preserve">
     <value>Open original (O)</value>
     <comment>Button in the preview: opens the photo file in Windows' default viewer, with its keyboard key.</comment>
+  </data>
+  <data name="Preview_ShowInFolder" xml:space="preserve">
+    <value>Show in folder (F)</value>
+    <comment>Button in the preview: opens the photo's folder in File Explorer with the photo selected, with its keyboard key.</comment>
   </data>
   <data name="Staged_Title" xml:space="preserve">
     <value>Staged photos</value>
