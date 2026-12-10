@@ -1,3 +1,4 @@
+using PhotoRecull.App.Localization;
 using Windows.Services.Store;
 
 namespace PhotoRecull.App.Services;
@@ -17,11 +18,9 @@ internal static partial class StoreLicense
 /// </summary>
 internal sealed class StoreLicenseSource : ILicenseSource
 {
-    private const string StoreUnreachable =
-        "The Microsoft Store couldn't be reached. Check your internet connection and try again.";
+    private static string StoreUnreachable => AppText.Strings.Get("Purchase_StoreUnreachable");
 
-    private const string PurchaseFailed =
-        "The Microsoft Store couldn't complete the purchase. Try again, or buy PhotoRecull on its Store page.";
+    private static string PurchaseFailed => AppText.Strings.Get("Purchase_Failed");
 
     private StoreContext? _context;
 
@@ -65,8 +64,10 @@ internal sealed class StoreLicenseSource : ILicenseSource
         try
         {
             var productResult = await Context.GetStoreProductForCurrentAppAsync();
+            // No product without a network error: the Store doesn't sell this copy, such as a
+            // package installed before PhotoRecull is published, so "check your connection" is wrong.
             if (productResult.Product is not { } product)
-                return (PurchaseOutcome.Failed, StoreUnreachable);
+                return (PurchaseOutcome.Failed, IsNetworkError(productResult.ExtendedError) ? StoreUnreachable : PurchaseFailed);
             var result = await product.RequestPurchaseAsync();
             return result.Status switch
             {
@@ -81,6 +82,10 @@ internal sealed class StoreLicenseSource : ILicenseSource
             return (PurchaseOutcome.Failed, PurchaseFailed);
         }
     }
+
+    // WinINet's errors (12001-12192, such as no connection or a timeout) as HRESULTs: 0x80072EE1-0x80072FA0.
+    internal static bool IsNetworkError(Exception? error) =>
+        error is not null && (uint)error.HResult is >= 0x80072EE1 and <= 0x80072FA0;
 
     // A desktop app's StoreContext needs the window its purchase dialog belongs to, so it's
     // made on first use, once the main window exists.

@@ -63,6 +63,12 @@
   <data name="Purchase_OpenSource" xml:space="preserve">
     <value>[ÞĥöţöŔéçûļļ îš öþéñ šöûŕçé: ƀûýîñĝ îţ šûþþöŕţš îţš đéṽéļöþɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Purchase_StoreUnreachable" xml:space="preserve">
+    <value>[Ţĥé Ṁîçŕöšöƒţ Šţöŕé çöûļđñ'ţ ƀé ŕéåçĥéđ. Çĥéçķ ýöûŕ îñţéŕñéţ çöññéçţîöñ åñđ ţŕý åĝåîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Purchase_Failed" xml:space="preserve">
+    <value>[Ţĥé Ṁîçŕöšöƒţ Šţöŕé çöûļđñ'ţ çöɱþļéţé ţĥé þûŕçĥåšé. Ţŕý åĝåîñ, öŕ ƀûý ÞĥöţöŔéçûļļ öñ îţš Šţöŕé þåĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
   <data name="Toast_Purchased" xml:space="preserve">
     <value>[Ţĥåñķ ýöû ƒöŕ ƀûýîñĝ ÞĥöţöŔéçûļļ. Éṽéŕý çļéåñûþ çåñ ñöŵ šţåĝé åñđ đéļéţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
