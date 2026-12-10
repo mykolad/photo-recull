@@ -116,7 +116,7 @@
         </Grid>
 
         <ScrollViewer Grid.Row="1">
-            <StackPanel Padding="40,0,40,32" Spacing="12">
+            <StackPanel Padding="{StaticResource PageScrollingContentPadding}" Spacing="12">
 
                 <Border Style="{StaticResource CardBorderStyle}" Padding="16,12,16,14">
                     <StackPanel Spacing="10">

@@ -8,7 +8,7 @@
     xmlns:vm="using:PhotoRecull.App.ViewModels">
 
     <ScrollViewer>
-        <StackPanel Padding="{StaticResource PageHorizontalPadding}" Spacing="16" MaxWidth="900" HorizontalAlignment="Left">
+        <StackPanel Padding="{StaticResource PageScrollingContentPadding}" Spacing="16" MaxWidth="900" HorizontalAlignment="Left">
             <TextBlock Text="{l:Loc Key=History_Title}" Style="{StaticResource PageTitleTextBlockStyle}" />
             <TextBlock
                 Text="{l:Loc Key=History_Explained}"

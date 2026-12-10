@@ -80,6 +80,14 @@
     <value>PhotoRecull is open source: buying it supports its development.</value>
     <comment>Small print at the bottom of the purchase dialog.</comment>
   </data>
+  <data name="Purchase_StoreUnreachable" xml:space="preserve">
+    <value>The Microsoft Store couldn't be reached. Check your internet connection and try again.</value>
+    <comment>Error after Buy when the PC can't connect to the Microsoft Store.</comment>
+  </data>
+  <data name="Purchase_Failed" xml:space="preserve">
+    <value>The Microsoft Store couldn't complete the purchase. Try again, or buy PhotoRecull on its Store page.</value>
+    <comment>Error after Buy when the Microsoft Store was reached but the purchase didn't go through. "Store page": PhotoRecull's page in the Microsoft Store app.</comment>
+  </data>
   <data name="Toast_Purchased" xml:space="preserve">
     <value>Thank you for buying PhotoRecull. Every cleanup can now stage and delete.</value>
     <comment>Notification after a successful purchase.</comment>

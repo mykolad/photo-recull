@@ -104,6 +104,8 @@
             </Style>
 
             <Thickness x:Key="PageHorizontalPadding">40,0,40,0</Thickness>
+            <!-- A page's scrolling content: the same sides, and room below the last card when scrolled to the end. -->
+            <Thickness x:Key="PageScrollingContentPadding">40,0,40,32</Thickness>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
