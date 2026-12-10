@@ -141,7 +141,7 @@ This tests exactly what you'll upload, with the built-in Google client.
    ```
 3. Trust the certificate. This needs an administrator prompt:
    ```powershell
-   Start-Process pwsh -Verb RunAs -ArgumentList '-NoProfile', '-Command', "Import-Certificate -FilePath '$env:TEMP\PhotoRecull-test.cer' -CertStoreLocation Cert:\LocalMachine\TrustedPeople"
+   Start-Process powershell -Verb RunAs -Wait -ArgumentList '-NoProfile', '-Command', "Import-Certificate -FilePath '$env:TEMP\PhotoRecull-test.cer' -CertStoreLocation Cert:\LocalMachine\TrustedPeople"
    ```
 4. Install it: `Add-AppxPackage $signed`. Windows installs only this PC's architecture from
    the bundle. It needs the Windows App SDK runtime, which the Store installs with the app;
@@ -151,7 +151,7 @@ This tests exactly what you'll upload, with the built-in Google client.
    installing from the Store too: both copies have the same name and version, so the Store
    could take the test copy for its own.
    ```powershell
-   Start-Process pwsh -Verb RunAs -ArgumentList '-NoProfile', '-Command', "Get-ChildItem Cert:\LocalMachine\TrustedPeople | Where-Object { `$_.Subject -eq 'CN=15C476D5-4965-4FA2-9B11-2A4E6839B433' -and `$_.Issuer -eq `$_.Subject } | Remove-Item"
+   Start-Process powershell -Verb RunAs -Wait -ArgumentList '-NoProfile', '-Command', "Get-ChildItem Cert:\LocalMachine\TrustedPeople | Where-Object { `$_.Subject -eq 'CN=15C476D5-4965-4FA2-9B11-2A4E6839B433' -and `$_.Issuer -eq `$_.Subject } | Remove-Item"
    Get-ChildItem Cert:\CurrentUser\My | Where-Object FriendlyName -eq 'PhotoRecull local test' | Remove-Item
    ```
 
