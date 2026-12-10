@@ -62,7 +62,7 @@ public class GooglePhotosPickerClient
     public async Task<HttpClient> AuthorizeAsync(
         Action? onReauthenticatingAfterExpiredToken = null, CancellationToken cancellationToken = default)
     {
-        await ForgetSignInsOfOtherClientsAsync(_tokenStore, _oauthClient);
+        await ForgetSignInSavedBeforeClientsAsync(_tokenStore);
         UserCredential credential;
         try
         {
@@ -73,12 +73,16 @@ public class GooglePhotosPickerClient
             catch (TokenResponseException ex) when (IsSavedSignInTurnedDown(ex))
             {
                 onReauthenticatingAfterExpiredToken?.Invoke();
-                await _tokenStore.ClearAsync();
+                await ForgetThisClientsSignInAsync();
                 credential = await AuthorizeAndRefreshAsync(cancellationToken);
             }
         }
         catch (TokenResponseException ex)
         {
+            // Google doesn't accept this client, so its saved sign-in can't be used
+            // either. Any other error, such as Google being unavailable, keeps it.
+            if (ProblemFor(ex) == GoogleSignInProblem.AppCantSignIn)
+                await ForgetThisClientsSignInAsync();
             throw new GoogleSignInException(ProblemFor(ex), ex.Message, ex);
         }
 
@@ -97,17 +101,20 @@ public class GooglePhotosPickerClient
         tokenStore.Contains<TokenResponse>(SignInKeyFor(oauthClient));
 
     // Google gives a refresh token to one OAuth client only, so each sign-in is saved
-    // under the client that made it, and another client never tries to use it.
+    // under the client that made it, and another client never tries to use it. Two
+    // copies of the app with different clients can share a library, such as the Store
+    // app and `dotnet run`: each keeps its own sign-in, and turning one down leaves
+    // the other.
     internal static string SignInKeyFor(ClientSecrets oauthClient) => $"user-{oauthClient.ClientId}";
 
-    // Another client's sign-in, or one saved before sign-ins were kept per client,
-    // can't be used by this one. With nothing of this client's to lose, clearing
-    // everything keeps a single sign-in saved.
-    internal static async Task ForgetSignInsOfOtherClientsAsync(IDataStore tokenStore, ClientSecrets oauthClient)
-    {
-        if (await tokenStore.GetAsync<TokenResponse>(SignInKeyFor(oauthClient)) is null)
-            await tokenStore.ClearAsync();
-    }
+    private Task ForgetThisClientsSignInAsync() => _tokenStore.DeleteAsync<TokenResponse>(SignInKeyFor(_oauthClient));
+
+    // Versions before sign-ins were kept per client saved it as "user". It belongs to
+    // no client, so no client can tell whether it's theirs.
+    private const string SignInKeyBeforeClients = "user";
+
+    internal static Task ForgetSignInSavedBeforeClientsAsync(IDataStore tokenStore) =>
+        tokenStore.DeleteAsync<TokenResponse>(SignInKeyBeforeClients);
 
     internal static bool IsSavedSignInTurnedDown(TokenResponseException ex) =>
         ex.Error?.Error is "invalid_grant" or "unauthorized_client";
@@ -238,8 +245,8 @@ public class GooglePhotosPickerClient
     {
         if (response.StatusCode == HttpStatusCode.Unauthorized)
         {
-            // Google turned the access token down, so the saved sign-in no longer counts.
-            await _tokenStore.ClearAsync();
+            // Google turned the access token down, so this client's saved sign-in no longer counts.
+            await ForgetThisClientsSignInAsync();
             throw new GoogleSignInException(GoogleSignInProblem.SignInAgain,
                 $"Google turned the sign-in down when trying to {action}: {json}");
         }

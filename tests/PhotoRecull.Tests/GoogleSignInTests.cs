@@ -51,24 +51,17 @@ public class GoogleSignInTests : IDisposable
     }
 
     [Fact]
-    public async Task SigningInWithThisClient_ForgetsAnotherClientsSignIn()
+    public async Task ASignInSavedBeforeSignInsWereKeptPerClient_IsForgotten_KeepingEachClientsOwn()
     {
-        await SignInWith(AnotherApp);
         await _tokenStore.StoreAsync("user", Token);
-
-        await GooglePhotosPickerClient.ForgetSignInsOfOtherClientsAsync(_tokenStore, ThisApp);
-
-        Assert.False(_database.HasGoogleToken());
-    }
-
-    [Fact]
-    public async Task SigningInWithThisClient_KeepsItsOwnSignIn()
-    {
         await SignInWith(ThisApp);
+        await SignInWith(AnotherApp);
 
-        await GooglePhotosPickerClient.ForgetSignInsOfOtherClientsAsync(_tokenStore, ThisApp);
+        await GooglePhotosPickerClient.ForgetSignInSavedBeforeClientsAsync(_tokenStore);
 
+        Assert.Null(await _tokenStore.GetAsync<TokenResponse>("user"));
         Assert.True(GooglePhotosPickerClient.HasSignIn(_tokenStore, ThisApp));
+        Assert.True(GooglePhotosPickerClient.HasSignIn(_tokenStore, AnotherApp));
     }
 
     [Theory]
@@ -88,16 +81,18 @@ public class GoogleSignInTests : IDisposable
         Assert.Equal(expected, GooglePhotosPickerClient.ProblemFor(TokenError(error)));
 
     [Fact]
-    public async Task AnAccessTokenGoogleTurnsDown_ClearsTheSignIn()
+    public async Task AnAccessTokenGoogleTurnsDown_ClearsThatClientsSignIn_AndNoOtherClients()
     {
         await SignInWith(ThisApp);
+        await SignInWith(AnotherApp);
         var picker = new GooglePhotosPickerClient(ThisApp, _tokenStore);
         using var http = new HttpClient(new AlwaysUnauthorized());
 
         var ex = await Assert.ThrowsAsync<GoogleSignInException>(() => picker.PickTimestampsAsync(http));
 
         Assert.Equal(GoogleSignInProblem.SignInAgain, ex.Problem);
-        Assert.False(_database.HasGoogleToken());
+        Assert.False(GooglePhotosPickerClient.HasSignIn(_tokenStore, ThisApp));
+        Assert.True(GooglePhotosPickerClient.HasSignIn(_tokenStore, AnotherApp));
     }
 
     private static TokenResponseException TokenError(string error) =>
