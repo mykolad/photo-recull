@@ -118,7 +118,8 @@ public static class PhotoScanner
             {
                 var info = new FileInfo(file);
                 sizeBytes = info.Length;
-                leaveInCloud = IsOnlineOnly(info.Attributes) && !IsNamedWithin(System.IO.Path.GetFileName(file), downloadDays);
+                // A video is never read for its time (see ClassifyFile), so where it is doesn't matter.
+                leaveInCloud = IsOnlineOnly(info.Attributes) && !IsVideo(file) && !IsNamedWithin(System.IO.Path.GetFileName(file), downloadDays);
             }
             catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
             {
