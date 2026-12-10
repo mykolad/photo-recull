@@ -3,7 +3,8 @@
   <!--
     CI's style check, after each project's build. `dotnet format style` catches what EnforceCodeStyleInBuild doesn't
     report, such as the order of usings, so a build that passes here passes CI's check too. It runs only when the
-    project's code or .editorconfig changed since its check last passed, so a build with nothing changed costs nothing.
+    project's code, .editorconfig, the project file or a file it imports changed since its check last passed, so a build
+    with nothing changed costs nothing.
 
     Skipped in Visual Studio's background builds, in CI (its own step checks the whole solution), for the Store
     package, and with -p:SkipStyleCheck=true.
@@ -15,6 +16,9 @@
   <ItemGroup>
     <StyleCheckInput Include="**\*.cs" Exclude="bin\**;obj\**" />
     <StyleCheckInput Include="$(MSBuildThisFileDirectory).editorconfig" />
+    <!-- A change to the project or a file it imports, such as its Compile items or DefineConstants, can bring in code
+         the last check didn't see. MSBuildAllProjects holds the most recently changed of those imports. -->
+    <StyleCheckInput Include="$(MSBuildProjectFullPath);$(MSBuildAllProjects)" />
   </ItemGroup>
 
   <Target Name="CheckCodeStyle" AfterTargets="Build" Condition="'$(SkipStyleCheck)' != 'true'"
