@@ -52,12 +52,23 @@ public sealed partial class CleanupFlowPage : Page
 #if DEBUG
         if (Services.DebugScreenshot.RequestedCleanupStep() is { } debugRequest)
         {
-            _ = Services.DebugScreenshot.DriveFlowToStepAsync(ViewModel, debugRequest.Step);
+            _ = DriveToDebugStepAsync(debugRequest.Step);
             return;
         }
 #endif
         ViewModel.Start();
     }
+
+#if DEBUG
+    private async Task DriveToDebugStepAsync(string step)
+    {
+        await Services.DebugScreenshot.DriveFlowToStepAsync(ViewModel, step);
+        // Pressing Stage, as a person would: a trial whose free cleanup is another one
+        // (PHOTORECULL_SIMULATE_TRIAL=1) gets the purchase prompt.
+        if (step == "purchase")
+            OnStageClick(this, new RoutedEventArgs());
+    }
+#endif
 
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
