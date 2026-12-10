@@ -191,11 +191,23 @@ smaller can be a follow-up issue.
 - [ ] A fresh install starts at Setup; adding a target (OneDrive, a NAS folder) works.
 - [ ] Google sign-in shows PhotoRecull's verified name and logo, with no "unverified app"
       warning. Settings › Sign out, then signing in again, works.
+- [ ] Each entry under *Connected* in the sidebar opens Settings at that item, from Library
+      and with Settings already open. A target's folder hint gives its photos' years (a
+      OneDrive Camera Roll with old year folders: up to this year, not only theirs).
 
 **A cleanup with the Photos Picker**
 - [ ] New cleanup › *Select them in Google Photos*: the picker opens in the chosen browser,
       the pick is read, and the suggested range matches it.
+- [ ] The range's From and To show dates in the regional format, and the calendar starts on
+      the region's first day of the week.
+- [ ] In Library, clicking anywhere on a cleanup's card opens it; **Discard** asks first.
 - [ ] Scan, then Review: bursts are stacked, Live Photos go with their video, **Keep** works.
+- [ ] Scrolled down in Review, opening and stacking a burst keeps the timeline in place.
+- [ ] A card's folder button, and F in the preview, open File Explorer with the photo
+      selected, for a OneDrive photo and a NAS photo.
+- [ ] A OneDrive screenshot kept in Google Photos isn't offered for removal.
+- [ ] With online-only OneDrive photos: only photos from the range (give or take a day) are
+      downloaded; others, and videos, stay online-only.
 - [ ] Continue and Run again reuse the saved pick; Pick again replaces it.
 
 **A cleanup with a Google Takeout export** (see #63 for checking the export itself)
@@ -214,7 +226,7 @@ smaller can be a follow-up issue.
 - [ ] For a month you know, the candidates match those of a pick of the same month.
 
 **Stage, delete, history**
-- [ ] Stage, Review staged (move back, delete), History.
+- [ ] Stage, Review staged (move back, delete), History. History's **Remove** asks first.
 - [ ] Delete from a local folder goes to the Recycle Bin; from a NAS, the warning shows and
       the result offers the NAS's recycle-bin folder.
 
@@ -223,12 +235,13 @@ smaller can be a follow-up issue.
   if it acts as bought, set `PHOTORECULL_SIMULATE_TRIAL` (above).
 - [ ] As a trial, the first cleanup stages and deletes with no prompt.
 - [ ] Stage, Delete, Retry failed and Review staged's Delete in a second cleanup ask to buy.
-      Buy fails with a message (the app isn't in the Store yet), and nothing is staged or
-      deleted. **Not now** leaves the cleanup as it was.
+      Buy fails with a message in the app's language (the app isn't in the Store yet), and
+      nothing is staged or deleted. **Not now** leaves the cleanup as it was.
 - [ ] Settings › PhotoRecull shows the trial, the free cleanup and a Buy button.
 
 **Everywhere**
-- [ ] Light and dark theme; window resized narrow and wide.
+- [ ] Light and dark theme; window resized narrow and wide. The ends of Settings and History
+      aren't cut off.
 - [ ] Windows on Arm, if you have one: the Arm64 package runs.
 
 **The site** (photorecull.com, from `master`)
