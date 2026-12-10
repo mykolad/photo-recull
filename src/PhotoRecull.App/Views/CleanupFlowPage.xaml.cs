@@ -26,11 +26,12 @@ public sealed partial class CleanupFlowPage : Page
 
     public CleanupFlowViewModel ViewModel { get; private set; } = null!;
 
-    // The date and the calendar's first day of the week as Windows' regional format has them
+    // The date, its calendar and the first day of the week as Windows' regional format has them
     // (CurrentCulture, with the user's own short date), like every other number in the app.
     private static void UseRegionalDateFormat(CalendarDatePicker picker)
     {
         var regionalFormat = CultureInfo.CurrentCulture;
+        picker.CalendarIdentifier = WindowsCalendar.IdentifierOf(regionalFormat.DateTimeFormat.Calendar);
         picker.DateFormat = WindowsDatePattern.ShortDate(regionalFormat);
         picker.FirstDayOfWeek = (Windows.Globalization.DayOfWeek)regionalFormat.DateTimeFormat.FirstDayOfWeek;
     }

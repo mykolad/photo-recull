@@ -34,11 +34,7 @@ public static class WindowsDatePattern
                     i++;
                     break;
                 case '\'' or '"':
-                    int end = pattern.IndexOf(c, i + 1);
-                    if (end < 0)
-                        end = pattern.Length;
-                    AppendLiteral(windows, pattern[(i + 1)..end]);
-                    i = end + 1;
+                    i = AppendQuoted(windows, pattern, i);
                     break;
                 case '\\' when i + 1 < pattern.Length:
                     AppendLiteral(windows, pattern[i + 1].ToString());
@@ -63,11 +59,29 @@ public static class WindowsDatePattern
         ('M', 2) => "{month.integer(2)}",
         ('M', 3) => "{month.abbreviated}",
         ('M', _) => "{month.full}",
-        ('y', 1) => "{year.abbreviated(1)}",
-        ('y', 2) => "{year.abbreviated(2)}",
+        // .NET's "y" is the year's last two digits without a leading zero. Windows can't
+        // leave the zero out, so 2006 is 06 rather than 6; its one-digit form would be 6 for 2026.
+        ('y', 1 or 2) => "{year.abbreviated(2)}",
         ('y', _) => "{year.full}",
         _ => "{era.abbreviated}",
     };
+
+    // Text up to the closing quote, in which a backslash escapes the next character, as
+    // in 'o\'clock'. Returns where the pattern goes on after the closing quote.
+    private static int AppendQuoted(StringBuilder windows, string pattern, int openingQuote)
+    {
+        char quote = pattern[openingQuote];
+        var text = new StringBuilder();
+        int i = openingQuote + 1;
+        for (; i < pattern.Length && pattern[i] != quote; i++)
+        {
+            if (pattern[i] == '\\' && i + 1 < pattern.Length)
+                i++;
+            text.Append(pattern[i]);
+        }
+        AppendLiteral(windows, text.ToString());
+        return i + 1;
+    }
 
     // Braces open a field in a Windows pattern, so literal ones are fields of their own.
     private static void AppendLiteral(StringBuilder windows, string text)
