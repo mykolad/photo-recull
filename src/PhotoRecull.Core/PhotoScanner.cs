@@ -35,6 +35,10 @@ public record PhotoFile(
     // keeping that offset. PhotoMatcher never lets a wrong guess remove a photo.
     public bool TimestampOffsetGuessed { get; init; }
 
+    // A guessed time from an online-only OneDrive name (see ClassifyFile): Timestamp is
+    // the name's time in UTC, which may be that moment or the clock time in some zone.
+    public bool GuessedTimestampMayBeUtc { get; init; }
+
 
     // Make and model from the photo's metadata ("Google Pixel 8"), when it has them.
     public string? Camera { get; init; }
@@ -131,6 +135,7 @@ public static class PhotoScanner
                 LivePhotoVideoPath = liveVideo,
                 TimestampInWholeSeconds = inWholeSeconds,
                 TimestampOffsetGuessed = offsetGuessed,
+                GuessedTimestampMayBeUtc = offsetGuessed && source == "filename",
 
                 Camera = camera,
             });

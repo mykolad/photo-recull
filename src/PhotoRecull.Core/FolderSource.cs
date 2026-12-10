@@ -11,13 +11,19 @@ namespace PhotoRecull.Core;
 /// recording starts of the Live Photos' videos, paired with their stills in the library.
 /// A backup can hold such a video under another name, as an item of its own; these only
 /// keep backup videos, so they never keep a burst frame in a still's place.
+///
+/// <see cref="NameTimesThatMayBeUtc"/>: online-only OneDrive photos' name times, which
+/// are in <see cref="ClockTimesWithoutZone"/> too, as moments in UTC: a backup photo
+/// without a time zone can be one of them in some zone. Like the clock times, they only
+/// ever keep (pass them in timestampsAtAnyOffset).
 /// </summary>
 public record KeptPhotos(
     List<DateTimeOffset> Timestamps,
     List<DateTime> ClockTimesWithoutZone,
     List<string> WithoutCaptureTime,
     List<DateTimeOffset> VideoTimestamps,
-    List<DateTime> VideoClockTimesWithoutZone);
+    List<DateTime> VideoClockTimesWithoutZone,
+    List<DateTimeOffset> NameTimesThatMayBeUtc);
 
 /// <summary>
 /// A folder that holds the library you keep, in place of Google Photos: the folder iCloud
@@ -45,28 +51,33 @@ public static class FolderSource
         var withoutTime = new List<string>();
         var videoTimestamps = new List<DateTimeOffset>();
         var videoClockTimes = new List<DateTime>();
-        void Add(PhotoFile photo, List<DateTimeOffset> zoned, List<DateTime> clocks)
+        var nameTimesThatMayBeUtc = new List<DateTimeOffset>();
+        void Add(PhotoFile photo, List<DateTimeOffset> zoned, List<DateTime> clocks, List<DateTimeOffset>? nameTimes)
         {
             if (photo.Timestamp is not { } timestamp)
                 withoutTime.Add(photo.Path);
             else if (photo.TimestampOffsetGuessed)
+            {
                 // A guessed timestamp keeps the guessed offset, so its DateTime is the clock time.
                 clocks.Add(DateTime.SpecifyKind(timestamp.DateTime, DateTimeKind.Unspecified));
+                if (photo.GuessedTimestampMayBeUtc)
+                    nameTimes?.Add(timestamp);
+            }
             else
                 zoned.Add(timestamp);
         }
 
         foreach (var photo in photos)
         {
-            Add(photo, timestamps, clockTimes);
+            Add(photo, timestamps, clockTimes, nameTimesThatMayBeUtc);
             // A Live Photo's video, paired with its still here, can be an item of its own
             // in a backup that renamed it: its recording start keeps that copy too, even
             // when the still has no capture time.
             if (photo.LivePhotoVideoPath is { } video
                 && PhotoScanner.ReadPhotos([video], cancellationToken: cancellationToken).FirstOrDefault() is { } videoPart)
-                Add(videoPart, videoTimestamps, videoClockTimes);
+                Add(videoPart, videoTimestamps, videoClockTimes, null);
         }
-        return new KeptPhotos(timestamps, clockTimes, withoutTime, videoTimestamps, videoClockTimes);
+        return new KeptPhotos(timestamps, clockTimes, withoutTime, videoTimestamps, videoClockTimes, nameTimesThatMayBeUtc);
     }
 
     /// <summary>
