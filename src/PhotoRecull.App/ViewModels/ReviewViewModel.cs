@@ -352,6 +352,9 @@ public sealed partial class ReviewViewModel : ObservableObject
     [RelayCommand]
     private void OpenOriginalInPreview() => PreviewTile?.OpenOriginalCommand.Execute(null);
 
+    [RelayCommand]
+    private void ShowInFolderInPreview() => PreviewTile?.ShowInFolderCommand.Execute(null);
+
     private void MovePreview(int step)
     {
         if (PreviewTile is null || _shownInOrder.Count == 0)

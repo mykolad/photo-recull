@@ -669,6 +669,9 @@
   <data name="Review_OpenOriginal" xml:space="preserve">
     <value>[Öþéñ öŕîĝîñåļ ~~~~~~~]</value>
   </data>
+  <data name="Review_ShowInFolder" xml:space="preserve">
+    <value>[Šĥöŵ îñ ƒöļđéŕ ~~~~~~~~]</value>
+  </data>
   <data name="Review_ShowFrames" xml:space="preserve">
     <value>[Šĥöŵ ƒŕåɱéš ~~~~~~]</value>
   </data>
@@ -716,6 +719,9 @@
   </data>
   <data name="Preview_OpenOriginal" xml:space="preserve">
     <value>[Öþéñ öŕîĝîñåļ (Ö) ~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_ShowInFolder" xml:space="preserve">
+    <value>[Šĥöŵ îñ ƒöļđéŕ (Ƒ) ~~~~~~~~~~]</value>
   </data>
   <data name="Staged_Title" xml:space="preserve">
     <value>[Šţåĝéđ þĥöţöš ~~~~~~~]</value>

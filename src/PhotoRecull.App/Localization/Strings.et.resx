@@ -669,6 +669,9 @@
   <data name="Review_OpenOriginal" xml:space="preserve">
     <value>Ava originaal</value>
   </data>
+  <data name="Review_ShowInFolder" xml:space="preserve">
+    <value>Näita kaustas</value>
+  </data>
   <data name="Review_ShowFrames" xml:space="preserve">
     <value>Kuva kaadrid</value>
   </data>
@@ -716,6 +719,9 @@
   </data>
   <data name="Preview_OpenOriginal" xml:space="preserve">
     <value>Ava originaal (O)</value>
+  </data>
+  <data name="Preview_ShowInFolder" xml:space="preserve">
+    <value>Näita kaustas (F)</value>
   </data>
   <data name="Staged_Title" xml:space="preserve">
     <value>Kõrvale pandud fotod</value>
