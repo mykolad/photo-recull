@@ -130,11 +130,21 @@ public class GooglePhotosPickerClient
     /// <see cref="RevokeAsync"/>, or null if no sign-in of
     /// <paramref name="oauthClient"/> was saved. Forgetting comes first: a pick
     /// started meanwhile signs in afresh, and its new token isn't the one cleared.
+    ///
+    /// Only this client's sign-in is forgotten, with the one saved before clients
+    /// were kept: another copy of the app sharing the library stays signed in. With
+    /// no client to tell which is this one's, every sign-in is forgotten.
     /// </summary>
     public static async Task<string?> ForgetSignInAsync(IDataStore tokenStore, ClientSecrets? oauthClient)
     {
-        var token = oauthClient is null ? null : await tokenStore.GetAsync<TokenResponse>(SignInKeyFor(oauthClient));
-        await tokenStore.ClearAsync();
+        if (oauthClient is null)
+        {
+            await tokenStore.ClearAsync();
+            return null;
+        }
+        var token = await tokenStore.GetAsync<TokenResponse>(SignInKeyFor(oauthClient));
+        await tokenStore.DeleteAsync<TokenResponse>(SignInKeyFor(oauthClient));
+        await ForgetSignInSavedBeforeClientsAsync(tokenStore);
         return token?.RefreshToken ?? token?.AccessToken;
     }
 

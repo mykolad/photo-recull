@@ -72,6 +72,16 @@ public class EncryptedGoogleTokenStoreTests : IDisposable
     }
 
     [Fact]
+    public async Task TheCommandLineApp_CanForgetASignInBeforeItsFolderExists()
+    {
+        var store = new FolderGoogleTokenStore(Path.Combine(_folder, "token_store_picker"));
+
+        await store.DeleteAsync<TokenResponse>("user");
+
+        Assert.Null(await store.GetAsync<TokenResponse>("user"));
+    }
+
+    [Fact]
     public async Task TheCommandLineApp_StaysSignedInWithATokenSavedBeforeEncryption()
     {
         var folder = Path.Combine(_folder, "token_store_picker");

@@ -39,13 +39,29 @@ public class GoogleSignOutTests : IDisposable
     }
 
     [Fact]
+    public async Task ForgetSignIn_KeepsAnotherClientsSignIn_AndForgetsOneSavedBeforeClients()
+    {
+        var anotherClient = new ClientSecrets { ClientId = "another-app.apps.googleusercontent.com", ClientSecret = "b" };
+        var token = new TokenResponse { AccessToken = "access", RefreshToken = "refresh" };
+        await _tokenStore.StoreAsync(GooglePhotosPickerClient.SignInKeyFor(OAuthClient), token);
+        await _tokenStore.StoreAsync(GooglePhotosPickerClient.SignInKeyFor(anotherClient), token);
+        await _tokenStore.StoreAsync("user", token);
+
+        await GooglePhotosPickerClient.ForgetSignInAsync(_tokenStore, OAuthClient);
+
+        Assert.False(GooglePhotosPickerClient.HasSignIn(_tokenStore, OAuthClient));
+        Assert.True(GooglePhotosPickerClient.HasSignIn(_tokenStore, anotherClient));
+        Assert.Null(await _tokenStore.GetAsync<TokenResponse>("user"));
+    }
+
+    [Fact]
     public async Task ForgetSignIn_WhenNoOneIsSignedIn_HasNothingToRevoke()
     {
         Assert.Null(await GooglePhotosPickerClient.ForgetSignInAsync(_tokenStore, OAuthClient));
     }
 
     [Fact]
-    public async Task ForgetSignIn_WithNoClientToUse_StillClearsTheToken()
+    public async Task ForgetSignIn_WithNoClientToTellWhichIsThisOnes_ForgetsEverySignIn()
     {
         await _tokenStore.StoreAsync("user", new TokenResponse { AccessToken = "access", RefreshToken = "refresh" });
 
