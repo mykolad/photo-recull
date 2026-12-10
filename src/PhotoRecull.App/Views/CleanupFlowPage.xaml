@@ -521,7 +521,7 @@
                 Text="{x:Bind ViewModel.Review.NothingShownText, Mode=OneWay}"
                 Style="{StaticResource SecondaryCaptionTextBlockStyle}"
                 Visibility="{x:Bind ViewModel.Review.HasNothingShown, Mode=OneWay}" />
-            <ScrollViewer Grid.Row="1">
+            <ScrollViewer x:Name="ReviewTimelineScroller" Grid.Row="1">
                 <ItemsRepeater Margin="40,0,40,24" ItemsSource="{x:Bind ViewModel.Review.Days, Mode=OneWay}">
                     <ItemsRepeater.Layout>
                         <StackLayout Spacing="20" />
@@ -560,6 +560,7 @@
                                                             Height="26"
                                                             Padding="8,0"
                                                             FontSize="12"
+                                                            Tag="{x:Bind ExpandedBurst}"
                                                             Command="{x:Bind ExpandedBurst.ToggleExpandedCommand}"
                                                             AutomationProperties.Name="{l:Loc Key=Review_StackAgain}">
                                                             <StackPanel Orientation="Horizontal" Spacing="6">
@@ -587,6 +588,7 @@
                                                                         Background="Transparent"
                                                                         HorizontalAlignment="Stretch"
                                                                         HorizontalContentAlignment="Stretch"
+                                                                        Tag="{x:Bind}"
                                                                         Command="{x:Bind ActivateCommand}"
                                                                         AutomationProperties.Name="{x:Bind AutomationName, Mode=OneWay}">
                                                                         <Grid Height="112">
