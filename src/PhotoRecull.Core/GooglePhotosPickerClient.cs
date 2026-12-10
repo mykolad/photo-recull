@@ -1,10 +1,12 @@
 using System.Globalization;
+using System.Net;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using Google.Apis.Auth.OAuth2;
 using Google.Apis.Auth.OAuth2.Requests;
 using Google.Apis.Auth.OAuth2.Responses;
 using Google.Apis.Util.Store;
+using PhotoRecull.Core.Storage;
 
 namespace PhotoRecull.Core;
 
@@ -28,7 +30,6 @@ public class GooglePhotosPickerClient
     private const string SessionsUrl   = "https://photospicker.googleapis.com/v1/sessions";
     private const string MediaItemsUrl = "https://photospicker.googleapis.com/v1/mediaItems";
     private const string RevokeUrl     = "https://oauth2.googleapis.com/revoke";
-    private const string TokenUser     = "user";
     private const int PageSize = 100;
 
     private readonly ClientSecrets _oauthClient;
@@ -52,24 +53,37 @@ public class GooglePhotosPickerClient
     /// Runs the OAuth2 flow (browser on first run, cached token afterwards)
     /// and returns an authorized HttpClient scoped to the Picker API.
     ///
-    /// If the cached refresh token has expired or been revoked — common for
-    /// OAuth apps in "Testing" status, whose refresh tokens expire after 7 days
-    /// (invalid_grant) — the stale token is cleared automatically and the
-    /// consent flow is re-run, so the caller never has to delete it by hand.
+    /// A saved sign-in Google turns down is cleared and the consent flow is
+    /// re-run, so the caller never has to delete it by hand: one that expired or
+    /// was revoked (invalid_grant), or one another OAuth client made
+    /// (unauthorized_client). Anything else Google turns down is a
+    /// <see cref="GoogleSignInException"/>.
     /// </summary>
     public async Task<HttpClient> AuthorizeAsync(
         Action? onReauthenticatingAfterExpiredToken = null, CancellationToken cancellationToken = default)
     {
+        await ForgetSignInSavedBeforeClientsAsync(_tokenStore);
         UserCredential credential;
         try
         {
-            credential = await AuthorizeAndRefreshAsync(cancellationToken);
+            try
+            {
+                credential = await AuthorizeAndRefreshAsync(cancellationToken);
+            }
+            catch (TokenResponseException ex) when (IsSavedSignInTurnedDown(ex))
+            {
+                onReauthenticatingAfterExpiredToken?.Invoke();
+                await ForgetThisClientsSignInAsync();
+                credential = await AuthorizeAndRefreshAsync(cancellationToken);
+            }
         }
-        catch (TokenResponseException ex) when (ex.Error?.Error == "invalid_grant")
+        catch (TokenResponseException ex)
         {
-            onReauthenticatingAfterExpiredToken?.Invoke();
-            await _tokenStore.ClearAsync();
-            credential = await AuthorizeAndRefreshAsync(cancellationToken);
+            // Google doesn't accept this client, so its saved sign-in can't be used
+            // either. Any other error, such as Google being unavailable, keeps it.
+            if (ProblemFor(ex) == GoogleSignInProblem.AppCantSignIn)
+                await ForgetThisClientsSignInAsync();
+            throw new GoogleSignInException(ProblemFor(ex), ex.Message, ex);
         }
 
         var client = new HttpClient();
@@ -79,16 +93,58 @@ public class GooglePhotosPickerClient
     }
 
     /// <summary>
+    /// Whether a sign-in made with this OAuth client is saved. Only what's saved
+    /// is read: Google isn't asked, so a sign-in it would now turn down still counts
+    /// until it's next used.
+    /// </summary>
+    public static bool HasSignIn(EncryptedGoogleTokenStore tokenStore, ClientSecrets oauthClient) =>
+        tokenStore.Contains<TokenResponse>(SignInKeyFor(oauthClient));
+
+    // Google gives a refresh token to one OAuth client only, so each sign-in is saved
+    // under the client that made it, and another client never tries to use it. Two
+    // copies of the app with different clients can share a library, such as the Store
+    // app and `dotnet run`: each keeps its own sign-in, and turning one down leaves
+    // the other.
+    internal static string SignInKeyFor(ClientSecrets oauthClient) => $"user-{oauthClient.ClientId}";
+
+    private Task ForgetThisClientsSignInAsync() => _tokenStore.DeleteAsync<TokenResponse>(SignInKeyFor(_oauthClient));
+
+    // Versions before sign-ins were kept per client saved it as "user". It belongs to
+    // no client, so no client can tell whether it's theirs.
+    private const string SignInKeyBeforeClients = "user";
+
+    internal static Task ForgetSignInSavedBeforeClientsAsync(IDataStore tokenStore) =>
+        tokenStore.DeleteAsync<TokenResponse>(SignInKeyBeforeClients);
+
+    internal static bool IsSavedSignInTurnedDown(TokenResponseException ex) =>
+        ex.Error?.Error is "invalid_grant" or "unauthorized_client";
+
+    // invalid_client: Google doesn't accept the app's own OAuth client, which
+    // signing in again can't fix.
+    internal static GoogleSignInProblem ProblemFor(TokenResponseException ex) =>
+        ex.Error?.Error == "invalid_client" ? GoogleSignInProblem.AppCantSignIn : GoogleSignInProblem.SignInAgain;
+
+    /// <summary>
     /// Signing out, first step: forgets the signed-in account, so the next
     /// sign-in can choose another. Returns the grant to pass to
-    /// <see cref="RevokeAsync"/>, or null if no one was signed in. Forgetting
-    /// comes first: a pick started meanwhile signs in afresh, and its new token
-    /// isn't the one cleared.
+    /// <see cref="RevokeAsync"/>, or null if no sign-in of
+    /// <paramref name="oauthClient"/> was saved. Forgetting comes first: a pick
+    /// started meanwhile signs in afresh, and its new token isn't the one cleared.
+    ///
+    /// Only this client's sign-in is forgotten, with the one saved before clients
+    /// were kept: another copy of the app sharing the library stays signed in. With
+    /// no client to tell which is this one's, every sign-in is forgotten.
     /// </summary>
-    public static async Task<string?> ForgetSignInAsync(IDataStore tokenStore)
+    public static async Task<string?> ForgetSignInAsync(IDataStore tokenStore, ClientSecrets? oauthClient)
     {
-        var token = await tokenStore.GetAsync<TokenResponse>(TokenUser);
-        await tokenStore.ClearAsync();
+        if (oauthClient is null)
+        {
+            await tokenStore.ClearAsync();
+            return null;
+        }
+        var token = await tokenStore.GetAsync<TokenResponse>(SignInKeyFor(oauthClient));
+        await tokenStore.DeleteAsync<TokenResponse>(SignInKeyFor(oauthClient));
+        await ForgetSignInSavedBeforeClientsAsync(tokenStore);
         return token?.RefreshToken ?? token?.AccessToken;
     }
 
@@ -116,13 +172,13 @@ public class GooglePhotosPickerClient
         var credential = await GoogleWebAuthorizationBroker.AuthorizeAsync(
             _oauthClient,
             [PickerScope],
-            TokenUser,
+            SignInKeyFor(_oauthClient),
             cancellationToken,
             _tokenStore,
             new BrowserCodeReceiver(_browser));
 
-        // Force the refresh here so an expired/revoked refresh token surfaces as
-        // invalid_grant at this point (where the caller clears and retries),
+        // Force the refresh here so a refresh token Google turns down surfaces
+        // at this point (where the caller clears and retries),
         // rather than later on the first API call.
         if (credential.Token.IsStale)
             await credential.RefreshTokenAsync(cancellationToken);
@@ -186,18 +242,29 @@ public class GooglePhotosPickerClient
         return await FetchPickedTimestampsAsync(client, session.Id, progress, cancellationToken);
     }
 
-    private static async Task<PickerSession> CreateSessionAsync(HttpClient client, CancellationToken cancellationToken)
+    private async Task<PickerSession> CreateSessionAsync(HttpClient client, CancellationToken cancellationToken)
     {
         var content = new StringContent("{}", System.Text.Encoding.UTF8, "application/json");
         var response = await client.PostAsync(SessionsUrl, content, cancellationToken);
         var json = await response.Content.ReadAsStringAsync(cancellationToken);
-        if (!response.IsSuccessStatusCode)
-            throw new HttpRequestException(
-                $"Failed to create picker session ({(int)response.StatusCode}): {json}");
+        await ThrowIfFailedAsync(response, json, "create picker session");
         return ParseSession(json);
     }
 
-    private static async Task PollUntilItemsSetAsync(
+    private async Task ThrowIfFailedAsync(HttpResponseMessage response, string json, string action)
+    {
+        if (response.StatusCode == HttpStatusCode.Unauthorized)
+        {
+            // Google turned the access token down, so this client's saved sign-in no longer counts.
+            await ForgetThisClientsSignInAsync();
+            throw new GoogleSignInException(GoogleSignInProblem.SignInAgain,
+                $"Google turned the sign-in down when trying to {action}: {json}");
+        }
+        if (!response.IsSuccessStatusCode)
+            throw new HttpRequestException($"Failed to {action} ({(int)response.StatusCode}): {json}");
+    }
+
+    private async Task PollUntilItemsSetAsync(
         HttpClient client, PickerSession session, IProgress<PickerProgress>? progress, CancellationToken cancellationToken)
     {
         var pollInterval = session.PollInterval ?? TimeSpan.FromSeconds(3);
@@ -211,9 +278,7 @@ public class GooglePhotosPickerClient
             var response = await client.GetAsync(
                 $"{SessionsUrl}/{Uri.EscapeDataString(session.Id)}", cancellationToken);
             var json = await response.Content.ReadAsStringAsync(cancellationToken);
-            if (!response.IsSuccessStatusCode)
-                throw new HttpRequestException(
-                    $"Failed to poll picker session ({(int)response.StatusCode}): {json}");
+            await ThrowIfFailedAsync(response, json, "poll picker session");
 
             if (ParseSession(json).MediaItemsSet)
                 return;
@@ -223,7 +288,7 @@ public class GooglePhotosPickerClient
         }
     }
 
-    private static async Task<List<DateTimeOffset>> FetchPickedTimestampsAsync(
+    private async Task<List<DateTimeOffset>> FetchPickedTimestampsAsync(
         HttpClient client, string sessionId, IProgress<PickerProgress>? progress, CancellationToken cancellationToken)
     {
         var timestamps = new List<DateTimeOffset>();
@@ -238,9 +303,7 @@ public class GooglePhotosPickerClient
 
             var response = await client.GetAsync(url, cancellationToken);
             var json = await response.Content.ReadAsStringAsync(cancellationToken);
-            if (!response.IsSuccessStatusCode)
-                throw new HttpRequestException(
-                    $"Failed to list picked media items ({(int)response.StatusCode}): {json}");
+            await ThrowIfFailedAsync(response, json, "list picked media items");
 
             using var doc = JsonDocument.Parse(json);
             var root = doc.RootElement;
@@ -305,6 +368,21 @@ public class GooglePhotosPickerClient
 
 // Google sign-in waited too long for the browser: not the picker's own timeout.
 public sealed class SignInTimeoutException(string message) : TimeoutException(message);
+
+public enum GoogleSignInProblem
+{
+    // The sign-in was turned down or didn't finish: signing in again fixes it.
+    SignInAgain,
+    // Google doesn't accept the app's own OAuth client: signing in again won't help.
+    AppCantSignIn,
+}
+
+// Google turned the sign-in down. The message is Google's, in English, for a report.
+public sealed class GoogleSignInException(GoogleSignInProblem problem, string message, Exception? innerException = null)
+    : Exception(message, innerException)
+{
+    public GoogleSignInProblem Problem { get; } = problem;
+}
 
 public abstract record PickerProgress
 {

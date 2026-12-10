@@ -11,7 +11,10 @@ internal sealed class GoogleAccount(AppStateDatabase database)
 
     public bool HasBuiltInOAuthClient { get; } = BuiltInGoogleOAuthClient.TryGet() is not null;
 
-    public bool IsSignedIn => database.HasGoogleToken();
+    // Read from what's saved, without asking Google: a sign-in it now turns down is
+    // cleared when it's next used.
+    public bool IsSignedIn =>
+        CurrentOAuthClient() is { } oauthClient && GooglePhotosPickerClient.HasSignIn(_tokenStore, oauthClient);
 
     public async Task<GooglePhotosPickerClient> CreatePickerClientAsync(string? browser, string? developerCredentialsPath)
     {
@@ -30,10 +33,30 @@ internal sealed class GoogleAccount(AppStateDatabase database)
     // asked to revoke it, which can take a while.
     public async Task SignOutAsync(Action onSignedOut)
     {
-        var grant = await GooglePhotosPickerClient.ForgetSignInAsync(_tokenStore);
+        var grant = await GooglePhotosPickerClient.ForgetSignInAsync(_tokenStore, CurrentOAuthClient());
         onSignedOut();
         if (grant is not null)
             await GooglePhotosPickerClient.RevokeAsync(grant);
+    }
+
+    // The OAuth client a pick would sign in with now, or null if there's none to use.
+    private ClientSecrets? CurrentOAuthClient() =>
+        BuiltInGoogleOAuthClient.TryGet() ?? DeveloperOAuthClientOrNull(database.LoadSettings().DeveloperCredentialsPath);
+
+    private static ClientSecrets? DeveloperOAuthClientOrNull(string? developerCredentialsPath)
+    {
+        if (string.IsNullOrEmpty(developerCredentialsPath) || !File.Exists(developerCredentialsPath))
+            return null;
+        try
+        {
+            using var stream = File.OpenRead(developerCredentialsPath);
+            return GoogleClientSecrets.FromStream(stream).Secrets;
+        }
+        catch (Exception)
+        {
+            // Any failure to read it as Google client secrets means it can't be used.
+            return null;
+        }
     }
 
     private static async Task<ClientSecrets> LoadDeveloperOAuthClientAsync(string? developerCredentialsPath)

@@ -392,6 +392,14 @@
     <value>Couldn't sign in to Google: {0}</value>
     <comment>Error when Google sign-in fails. {0}: the reason, from Windows or Google, usually already in the user's language.</comment>
   </data>
+  <data name="SignIn_SignInAgain" xml:space="preserve">
+    <value>Google Photos sign-in didn't work. Sign in again to continue.</value>
+    <comment>Error in Settings, Setup and the pick step when Google turns down PhotoRecull's sign-in: it expired, was revoked, or wasn't allowed. Signing in again fixes it.</comment>
+  </data>
+  <data name="SignIn_AppCantSignIn" xml:space="preserve">
+    <value>PhotoRecull can't sign in to Google right now. It isn't your account: please report the problem so it can be fixed.</value>
+    <comment>Error in Settings, Setup and the pick step when Google doesn't accept PhotoRecull itself, so signing in again won't help. Asks the user to use Report a problem.</comment>
+  </data>
   <data name="Toast_SetupComplete" xml:space="preserve">
     <value>Setup complete. Start your first cleanup.</value>
     <comment>Notification after finishing setup.</comment>
@@ -735,6 +743,10 @@
   <data name="Flow_OpenPickerAgain" xml:space="preserve">
     <value>Open picker again</value>
     <comment>Button in the pick error bar: opens Google's Photos Picker again.</comment>
+  </data>
+  <data name="Flow_SignInAgain" xml:space="preserve">
+    <value>Sign in again</value>
+    <comment>Button in the pick error bar after Google turned down the sign-in: signs in to Google again, then opens the Photos Picker.</comment>
   </data>
   <data name="Flow_ReadingTakeout" xml:space="preserve">
     <value>Reading the Google Takeout export</value>
