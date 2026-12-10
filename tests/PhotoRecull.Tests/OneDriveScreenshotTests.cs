@@ -57,7 +57,6 @@ public sealed class OneDriveScreenshotTests : IDisposable
         Assert.Equal(new DateTimeOffset(2026, 12, 8, 19, 52, 39, TimeSpan.Zero), photo.Timestamp);
         Assert.Equal("filename", photo.TimestampSource);
         Assert.False(photo.TimestampOffsetGuessed);
-        Assert.Equal(PhotoScanner.NameReadAsClockTime(photo.Timestamp!.Value), photo.TimestampIfNameIsClockTime);
         Assert.True(photo.IsIphone);
     }
 }

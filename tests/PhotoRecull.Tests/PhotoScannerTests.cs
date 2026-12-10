@@ -48,18 +48,18 @@ public class PhotoScannerTests
 
         Assert.Equal("exif", photo.TimestampSource);
         Assert.False(photo.TimestampInWholeSeconds);
-        Assert.Null(photo.TimestampIfNameIsClockTime);
     }
 
-    // Online-only, reading the metadata would download it: the name's time it is.
+    // Online-only, reading the metadata would download it: the name's time, whose time zone is unknown.
     [Fact]
     public void ClassifyFile_OnlineOnlyIosCameraFile_TimestampParsedFromFilename()
     {
-        var (_, timestamp, source, inWholeSeconds, _, _) = PhotoScanner.ClassifyFile(IosCameraFile, Path.GetFileName(IosCameraFile), isOnlineOnly: true);
+        var (_, timestamp, source, inWholeSeconds, offsetGuessed, _) = PhotoScanner.ClassifyFile(IosCameraFile, Path.GetFileName(IosCameraFile), isOnlineOnly: true);
 
         Assert.Equal("filename", source);
         Assert.False(inWholeSeconds);
         Assert.Equal(ExpectedUtc, timestamp);
+        Assert.True(offsetGuessed);
     }
 
     [Theory]
