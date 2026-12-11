@@ -86,7 +86,7 @@ public sealed partial class LibraryViewModel : ObservableObject
             return staged
                 .Select(c => (c.Id, Inventory: StagedPhotos.StillStaged(everyStageRun.Where(r => r.Run.CleanupId == c.Id), owners)))
                 .Where(c => c.Inventory.UnreachableFolders.Count == 0)
-                .ToDictionary(c => c.Id, c => (c.Inventory.Photos.Count, Bytes: c.Inventory.Photos.Sum(p => p.WithSizeRead().SizeBytes)));
+                .ToDictionary(c => c.Id, c => (c.Inventory.Photos.Count, Bytes: c.Inventory.Photos.Sum(p => p.SizeBytes)));
         });
         // Emptied by hand: Library settles it as Done next.
         staged.RemoveAll(c => stillThere.TryGetValue(c.Id, out var left) && left.Count == 0);
