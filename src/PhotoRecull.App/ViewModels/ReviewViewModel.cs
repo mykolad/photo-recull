@@ -352,7 +352,7 @@ public sealed partial class ReviewViewModel : ObservableObject
     }
 
     private static ReviewTileViewModel? KeptFrame(List<ReviewTileViewModel> newestFirst) =>
-        newestFirst.LastOrDefault(f => f.Kind == ReviewTileKind.Match);
+        newestFirst.LastOrDefault(f => f.StaysSomewhere);
 
     // ---------------------------------------------------------------- keep overrides
 
