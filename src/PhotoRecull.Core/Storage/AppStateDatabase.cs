@@ -400,8 +400,9 @@ public sealed class AppStateDatabase
         {
             insert.Transaction = transaction;
             insert.CommandText = """
-                INSERT INTO run_files (run_id, path, destination, video_path, video_destination, succeeded, failure_reason, bytes)
-                VALUES ($runId, $path, $destination, $videoPath, $videoDestination, $succeeded, $reason, $bytes)
+                INSERT INTO run_files (run_id, path, destination, video_path, video_destination, succeeded, failure_reason, bytes,
+                    photo, photo_copies)
+                VALUES ($runId, $path, $destination, $videoPath, $videoDestination, $succeeded, $reason, $bytes, $photo, $photoCopies)
                 """;
             insert.Parameters.AddWithValue("$runId", runId);
             insert.Parameters.AddWithValue("$path", file.Path);
@@ -411,6 +412,8 @@ public sealed class AppStateDatabase
             insert.Parameters.AddWithValue("$succeeded", file.Succeeded ? 1 : 0);
             insert.Parameters.AddWithValue("$reason", (object?)file.FailureReason ?? DBNull.Value);
             insert.Parameters.AddWithValue("$bytes", file.Bytes);
+            insert.Parameters.AddWithValue("$photo", (object?)file.Photo?.Number ?? DBNull.Value);
+            insert.Parameters.AddWithValue("$photoCopies", (object?)file.Photo?.Copies ?? DBNull.Value);
             insert.ExecuteNonQuery();
         }
         if (keptFor is { } cleanupId && file.Succeeded && file.Destination is { } keptPath)
@@ -500,11 +503,15 @@ public sealed class AppStateDatabase
                                   THEN (SELECT COALESCE(SUM(bytes), 0) FROM run_files WHERE run_id = runs.id) ELSE 0 END,
                 status = 'Interrupting'
             WHERE status = 'InProgress';
+            """;
+        command.ExecuteNonQuery();
+        SavePhotosCompletedOfInterruptedRuns(transaction);
 
+        command.CommandText = """
             UPDATE cleanups SET
                 staged_count  = staged_count  + (SELECT COALESCE(SUM(succeeded_count), 0) FROM runs
                                                  WHERE cleanup_id = cleanups.id AND status = 'Interrupting' AND action = 'Staged'),
-                removed_count = removed_count + (SELECT COALESCE(SUM(succeeded_count), 0) FROM runs
+                removed_count = removed_count + (SELECT COALESCE(SUM(COALESCE(photos_completed, succeeded_count)), 0) FROM runs
                                                  WHERE cleanup_id = cleanups.id AND status = 'Interrupting' AND action = 'Deleted'),
                 freed_bytes   = freed_bytes   + (SELECT COALESCE(SUM(freed_bytes), 0) FROM runs
                                                  WHERE cleanup_id = cleanups.id AND status = 'Interrupting'),
@@ -523,6 +530,45 @@ public sealed class AppStateDatabase
         int interrupted = Convert.ToInt32(command.ExecuteScalar(), CultureInfo.InvariantCulture);
         transaction.Commit();
         return interrupted;
+    }
+
+    // A crash leaves every run of the act it cut off in progress: each photo counts in the
+    // run that completed its last copy, so trying the rest again later counts it once.
+    private static void SavePhotosCompletedOfInterruptedRuns(SqliteTransaction transaction)
+    {
+        var acts = new Dictionary<(string CleanupId, string RanAt), List<(long RunId, ActPhoto? Photo, bool Succeeded)>>();
+        using (var select = transaction.Connection!.CreateCommand())
+        {
+            select.Transaction = transaction;
+            select.CommandText = """
+                SELECT r.cleanup_id, r.ran_at, f.run_id, f.photo, f.photo_copies, f.succeeded
+                FROM run_files f JOIN runs r ON r.id = f.run_id
+                WHERE r.status = 'Interrupting' ORDER BY f.rowid
+                """;
+            using var reader = select.ExecuteReader();
+            while (reader.Read())
+            {
+                var act = (reader.GetString(0), reader.GetString(1));
+                if (!acts.TryGetValue(act, out var files))
+                    acts[act] = files = [];
+                files.Add((reader.GetInt64(2),
+                    reader.IsDBNull(3) || reader.IsDBNull(4) ? null : new ActPhoto(reader.GetInt32(3), reader.GetInt32(4)),
+                    reader.GetBoolean(5)));
+            }
+        }
+        using var update = transaction.Connection.CreateCommand();
+        update.Transaction = transaction;
+        update.CommandText = "UPDATE runs SET photos_completed = $photos WHERE id = $id";
+        foreach (var files in acts.Values)
+        {
+            foreach (var (runId, photos) in PhotosCompleted.PerRun(files) ?? [])
+            {
+                update.Parameters.Clear();
+                update.Parameters.AddWithValue("$id", runId);
+                update.Parameters.AddWithValue("$photos", photos);
+                update.ExecuteNonQuery();
+            }
+        }
     }
 
     // Forgets a run in History: only the record goes, never any file.
@@ -771,6 +817,11 @@ public sealed class AppStateDatabase
         -- Photos rather than files: one deleted from two backups is one photo.
         ALTER TABLE runs ADD COLUMN photos_completed INTEGER;
         ALTER TABLE removed_deletes ADD COLUMN photos_completed INTEGER;
+        """,
+        """
+        -- Which photo of its act each file is, so a crash's runs count photos too.
+        ALTER TABLE run_files ADD COLUMN photo INTEGER;
+        ALTER TABLE run_files ADD COLUMN photo_copies INTEGER;
         """,
     ];
 

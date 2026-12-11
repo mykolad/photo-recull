@@ -410,6 +410,9 @@ public class AppStateDatabaseTests : IDisposable
                     succeeded_count INTEGER NOT NULL, failed_count INTEGER NOT NULL, freed_bytes INTEGER NOT NULL,
                     status TEXT NOT NULL DEFAULT 'Complete', photos_recorded INTEGER NOT NULL DEFAULT 0,
                     went_to_recycle_bin INTEGER);
+                CREATE TABLE run_files (run_id INTEGER NOT NULL REFERENCES runs(id) ON DELETE CASCADE,
+                    path TEXT NOT NULL, destination TEXT, video_path TEXT, video_destination TEXT,
+                    succeeded INTEGER NOT NULL, failure_reason TEXT, bytes INTEGER NOT NULL);
                 INSERT INTO settings VALUES ('Targets', '{OldTargets}');
                 INSERT INTO cleanups (id, from_day, to_day, state, picked_count, picked_at, last_activity_at, targets)
                     VALUES ('{cleanupId}', '2026-08-01', '2026-08-31', 'Done', 3,
