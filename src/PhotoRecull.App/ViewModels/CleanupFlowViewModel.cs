@@ -307,6 +307,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         var cancellation = _pickCancellation = new CancellationTokenSource();
         PickError = null;
         ReauthenticatingMessage = null;
+        // The range may have changed since the page was first shown (Change range).
+        OnPropertyChanged(nameof(WaitingHeadline));
+        OnPropertyChanged(nameof(PickTips));
         IsPicking = true;
 
         try
@@ -506,6 +509,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         OnPropertyChanged(nameof(SavedPickTitle));
         OnPropertyChanged(nameof(SavedPickDetail));
         OnPropertyChanged(nameof(WaitingHeadline));
+        OnPropertyChanged(nameof(PickTips));
+        OnPropertyChanged(nameof(CanChangeRange));
         NotifyTitleChanged();
         _ = ScanThenReviewAsync(_cleanup.From, _cleanup.To);
         return true;

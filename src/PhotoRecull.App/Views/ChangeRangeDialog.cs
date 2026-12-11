@@ -136,15 +136,17 @@ internal sealed class ChangeRangeDialog
             return;
         }
         var (earliest, latest) = (_flow.EarliestPickedDay!.Value, _flow.LatestPickedDay!.Value);
+        // A suggestion's own text says what its days outside the pick mean; exact dates get a note.
         if (exactDatesChosen)
         {
             var daysOutside = RangeChecks.DaysOutsideThePick(chosenRange.From, chosenRange.To, earliest, latest);
             if (daysOutside.Count > 0)
                 AddNote(InfoBarSeverity.Warning, AppText.Strings.Format("Flow_DaysOutsidePick",
                     string.Join(", ", daysOutside.Select(days => DateRangeLabel.Format(days.From, days.To)))));
-            if (RangeChecks.LeavesSomePickedPhotosOutside(chosenRange.From, chosenRange.To, earliest, latest))
-                AddNote(InfoBarSeverity.Informational, AppText.Strings.Get("Flow_PickedPhotosLeftOut"));
         }
+        // Suggestions stop at the neighbouring cleanups, so they can leave picked photos out too.
+        if (RangeChecks.LeavesSomePickedPhotosOutside(chosenRange.From, chosenRange.To, earliest, latest))
+            AddNote(InfoBarSeverity.Informational, AppText.Strings.Get("Flow_PickedPhotosLeftOut"));
         var overlapping = _flow.OverlappingCleanups(chosenRange.From, chosenRange.To);
         if (overlapping.Count > 0)
             AddNote(InfoBarSeverity.Warning, AppText.Strings.Plural("Flow_OverlapsCleanups", overlapping.Count,

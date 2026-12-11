@@ -18,6 +18,7 @@ public sealed partial class ReviewViewModel : ObservableObject
     private readonly List<ReviewTileViewModel> _candidates;
     private readonly List<ReviewTileViewModel> _timeline;
     private readonly List<ReviewTileViewModel> _skipped;
+    private readonly string _targetsLine;
     // Bursts by their newest frame, so they stay open when the filter or time zone changes.
     private readonly HashSet<string> _expandedBursts = [];
     private readonly Dictionary<ReviewTileViewModel, ReviewStackViewModel> _stackOfTile = [];
@@ -49,8 +50,8 @@ public sealed partial class ReviewViewModel : ObservableObject
         var settings = AppServices.Database.LoadSettings();
         ShowTimesInUtc = settings.ShowCaptureTimesInUtc;
         Filter = settings.ReviewFilter;
-        (GapMessage, IsGapWarning) = DescribeGap(targetsLine);
-        (NoMatchMessage, MostRemovedMessage) = DescribeSuspiciousResults(targetsLine);
+        _targetsLine = targetsLine;
+        RefreshChecks();
         ShowTab(ReviewTab.Timeline);
     }
 
@@ -58,10 +59,20 @@ public sealed partial class ReviewViewModel : ObservableObject
 
     // Days of the range before the first or after the last picked photo: whatever is
     // there has nothing to match, so the message says what that means for the files.
-    // When files from those days would go, it can't be closed.
-    public string? GapMessage { get; }
+    // When files from those days would go, it can't be closed. Photos kept by hand
+    // stay, so the checks are made again after each Keep or Undo.
+    [ObservableProperty]
+    public partial string? GapMessage { get; private set; }
 
-    public bool IsGapWarning { get; }
+    [ObservableProperty]
+    public partial bool IsGapWarning { get; private set; }
+
+    private void RefreshChecks()
+    {
+        (GapMessage, IsGapWarning) = DescribeGap(_targetsLine);
+        (NoMatchMessage, MostRemovedMessage) = DescribeSuspiciousResults(_targetsLine);
+        OnPropertyChanged(nameof(CanActOnCandidates));
+    }
 
     private (string? Message, bool IsWarning) DescribeGap(string targetsLine)
     {
@@ -74,7 +85,7 @@ public sealed partial class ReviewViewModel : ObservableObject
         static string Days(DayRange days) =>
             days.From == days.To ? DateRangeLabel.FormatDay(days.From) : DateRangeLabel.Format(days.From, days.To);
         var daysText = gaps.Count == 1 ? Days(gaps[0]) : AppText.Strings.Format("Review_GapDaysOr", Days(gaps[0]), Days(gaps[1]));
-        int removedFromGaps = _candidates.Count(t => t.Photo.Timestamp is { } taken
+        int removedFromGaps = _candidates.Count(t => !t.IsKept && t.Photo.Timestamp is { } taken
             && DateRangeFilter.CaptureDay(taken, TimeZoneInfo.Local) is var day
             && gaps.Any(g => day >= g.From && day <= g.To));
         return removedFromGaps == 0
@@ -85,19 +96,22 @@ public sealed partial class ReviewViewModel : ObservableObject
     // Nothing matched at all usually means the wrong account or dates were picked, so
     // moving and deleting wait until the person says they checked. A share that's
     // merely high gets a warning.
-    public string? NoMatchMessage { get; }
+    [ObservableProperty]
+    public partial string? NoMatchMessage { get; private set; }
 
-    public string? MostRemovedMessage { get; }
+    [ObservableProperty]
+    public partial string? MostRemovedMessage { get; private set; }
 
     private const double MostRemovedShare = 0.6;
 
     private (string? NoMatch, string? MostRemoved) DescribeSuspiciousResults(string targetsLine)
     {
-        if (_candidates.Count == 0)
+        int toRemove = _candidates.Count(t => !t.IsKept);
+        if (toRemove == 0)
             return (null, null);
         if (!_timeline.Any(t => t.Copies.Any(c => c.Kind == ReviewTileKind.Match)))
-            return (AppText.Strings.Plural("Review_NoneMatch", _candidates.Count, targetsLine), null);
-        double removedShare = (double)_candidates.Count / _timeline.Count;
+            return (AppText.Strings.Plural("Review_NoneMatch", toRemove, targetsLine), null);
+        double removedShare = (double)toRemove / _timeline.Count;
         return removedShare > MostRemovedShare
             ? (null, AppText.Strings.Format("Review_MostRemoved", removedShare, targetsLine))
             : (null, null);
@@ -336,7 +350,7 @@ public sealed partial class ReviewViewModel : ObservableObject
         OnPropertyChanged(nameof(ActionSummaryDetail));
         OnPropertyChanged(nameof(HasCandidatesToActOn));
         OnPropertyChanged(nameof(HasNothingToActOn));
-        OnPropertyChanged(nameof(CanActOnCandidates));
+        RefreshChecks();
     }
 
     // ---------------------------------------------------------------- export
