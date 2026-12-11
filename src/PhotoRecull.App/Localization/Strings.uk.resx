@@ -1326,9 +1326,6 @@
   <data name="Review_GapDaysOr" xml:space="preserve">
     <value>{0} або {1}</value>
   </data>
-  <data name="Review_GapNothingExtra" xml:space="preserve">
-    <value>У вашій вибірці немає фото за {0}. На {1} за ці дні їх теж немає, тож нічого зайвого не буде видалено.</value>
-  </data>
   <data name="Review_GapWillRemove_one" xml:space="preserve">
     <value>У вашій вибірці немає фото за {1}. {0:N0} фото на {2} за ці дні буде видалено. Якщо ви його залишили, виберіть знову й додайте його.</value>
   </data>
@@ -1811,5 +1808,8 @@
   </data>
   <data name="Done_Later" xml:space="preserve">
     <value>Пізніше</value>
+  </data>
+  <data name="Review_GapNothingExtra" xml:space="preserve">
+    <value>У вашій вибірці немає фото за {0}. Жодне фото за ці дні на {1} не буде прибрано.</value>
   </data>
 </root>

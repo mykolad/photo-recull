@@ -1176,9 +1176,6 @@
   <data name="Review_GapDaysOr" xml:space="preserve">
     <value>[{0} öŕ {1} ~~~~]</value>
   </data>
-  <data name="Review_GapNothingExtra" xml:space="preserve">
-    <value>[Ýöûŕ þîçķ ĥåš ñö þĥöţöš öñ {0}. Ţĥéŕé åŕé ñöñé öñ {1} ƒŕöɱ ţĥöšé đåýš éîţĥéŕ, šö ñöţĥîñĝ éẋţŕå îš ŕéɱöṽéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Review_GapWillRemove_one" xml:space="preserve">
     <value>[Ýöûŕ þîçķ ĥåš ñö þĥöţöš öñ {1}. {0:N0} þĥöţö öñ {2} ƒŕöɱ ţĥöšé đåýš ŵîļļ ƀé ŕéɱöṽéđ. Îƒ ýöû ķéþţ îţ, þîçķ åĝåîñ åñđ îñçļûđé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
@@ -1493,5 +1490,8 @@
   </data>
   <data name="Done_Later" xml:space="preserve">
     <value>[Ļåţéŕ ~~~~~]</value>
+  </data>
+  <data name="Review_GapNothingExtra" xml:space="preserve">
+    <value>[Ýöûŕ þîçķ ĥåš ñö þĥöţöš öñ {0}. Ñö þĥöţöš öñ {1} ƒŕöɱ ţĥöšé đåýš ŵîļļ ƀé ŕéɱöṽéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
 </root>

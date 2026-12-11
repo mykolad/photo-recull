@@ -559,7 +559,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     public partial bool IsScanComplete { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsScanRunning))]
+    [NotifyPropertyChangedFor(nameof(CanDiscard), nameof(IsScanRunning))]
     public partial string? ScanError { get; set; }
 
     [ObservableProperty]

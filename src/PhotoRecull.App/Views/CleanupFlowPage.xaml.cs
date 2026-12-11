@@ -20,7 +20,7 @@ public sealed partial class CleanupFlowPage : Page
         // The flow needs the width, so the pane collapses to icons while it's open.
         Loaded += (_, _) => ShellPage.Current?.CollapseNavigationPane();
         KeyDown += OnPreviewKeyDown;
-        FlowHeader.SizeChanged += OnHeaderSizeChanged;
+        FlowHeader.SizeChanged += (_, _) => PlaceStepper();
     }
 
     public CleanupFlowViewModel ViewModel { get; private set; } = null!;
@@ -79,6 +79,11 @@ public sealed partial class CleanupFlowPage : Page
             CountFreedUpTo(ViewModel.FreedBytes);
             DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, ViewModel.FadeDeletedPhotos);
         }
+        // The header can keep its size while what's in it grows: a new pick's date range
+        // as the title, Discard and Change range shown, another step's label.
+        if (e.PropertyName is nameof(CleanupFlowViewModel.Step) or nameof(CleanupFlowViewModel.Title)
+            or nameof(CleanupFlowViewModel.CanDiscard) or nameof(CleanupFlowViewModel.IsReviewStep))
+            DispatcherQueue.TryEnqueue(PlaceStepper);
         if (e.PropertyName == nameof(CleanupFlowViewModel.Review))
         {
             if (ViewModel.Review is { } review)
@@ -150,13 +155,16 @@ public sealed partial class CleanupFlowPage : Page
 
     // The stepper sits beside the title while both fit, else on a row of its own under it;
     // in a narrow window only the current step keeps its label.
-    private void OnHeaderSizeChanged(object sender, SizeChangedEventArgs e)
+    private void PlaceStepper()
     {
-        Stepper.ShowsOnlyCurrentLabel = e.NewSize.Width < 900;
+        double width = FlowHeader.ActualWidth;
+        if (width == 0)
+            return;
+        Stepper.ShowsOnlyCurrentLabel = width < 900;
         Stepper.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
         var title = (FrameworkElement)FlowHeader.Children[0];
         title.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
-        bool fitsBeside = title.DesiredSize.Width + Stepper.DesiredSize.Width + 16 + FlowHeader.Padding.Left + FlowHeader.Padding.Right <= e.NewSize.Width;
+        bool fitsBeside = title.DesiredSize.Width + Stepper.DesiredSize.Width + 16 + FlowHeader.Padding.Left + FlowHeader.Padding.Right <= width;
         Grid.SetRow(Stepper, fitsBeside ? 0 : 1);
         Grid.SetColumn(Stepper, fitsBeside ? 1 : 0);
         Stepper.HorizontalAlignment = fitsBeside ? HorizontalAlignment.Right : HorizontalAlignment.Left;
