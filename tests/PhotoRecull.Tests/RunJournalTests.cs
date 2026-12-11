@@ -192,6 +192,20 @@ public class RunJournalTests : IDisposable
         Assert.Equal(2, _database.LoadFreedByDeletes().Sum(d => d.PhotosRemoved));
     }
 
+    // a.heic is on both backups and only its OneDrive copy went: it's still to remove.
+    [Fact]
+    public void ACrashAfterOneOfTwoCopies_LeavesThatPhotoToRemove()
+    {
+        _database.SaveCleanup(_cleanup with { State = CleanupState.ReadyToAct, ToRemoveCount = 2 });
+        long oneDriveRun = _database.StartRun(RunOf(CleanupAction.Deleted));
+        _database.RecordRunFile(oneDriveRun, new(@"C:\Camera Roll\a.heic", null, null, null, true, null, 100) { Photo = new ActPhoto(0, 2) });
+        _database.RecordRunFile(oneDriveRun, new(@"C:\Camera Roll\b.heic", null, null, null, true, null, 100) { Photo = new ActPhoto(1, 1) });
+
+        _database.FinishInterruptedRuns();
+
+        Assert.Equal(1, Assert.Single(_database.LoadCleanups()).ToRemoveCount);
+    }
+
     [Fact]
     public void APhotoCounts_InTheRunThatCompletedItsLastCopy_AndNotWhileACopyIsLeft()
     {

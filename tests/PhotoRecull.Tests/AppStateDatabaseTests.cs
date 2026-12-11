@@ -54,6 +54,18 @@ public class AppStateDatabaseTests : IDisposable
     }
 
     [Fact]
+    public void ToRemoveBytes_SurviveReopening_AndCanBeUnknown()
+    {
+        var database = new AppStateDatabase(DatabasePath);
+        var cleanup = CleanupFor(new(2026, 10, 1), new(2026, 10, 31), CleanupState.ReadyToAct) with { ToRemoveCount = 17, ToRemoveBytes = 21_600_000 };
+        database.SaveCleanup(cleanup);
+        Assert.Equal(21_600_000, new AppStateDatabase(DatabasePath).LoadCleanups().Single().ToRemoveBytes);
+
+        database.SaveCleanup(cleanup with { ToRemoveBytes = null });
+        Assert.Null(new AppStateDatabase(DatabasePath).LoadCleanups().Single().ToRemoveBytes);
+    }
+
+    [Fact]
     public void DayCounts_AreReplacedByTheNextScan_AndGoWithTheCleanup()
     {
         var database = new AppStateDatabase(DatabasePath);
