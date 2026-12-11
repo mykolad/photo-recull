@@ -20,6 +20,10 @@ public sealed partial class DonePhotoViewModel(PhotoFile photo) : ObservableObje
     [ObservableProperty]
     public partial bool IsGone { get; set; }
 
+    // No fading in a contrast theme; set again when the theme changes.
+    [ObservableProperty]
+    public partial bool IsContrastTheme { get; set; } = SystemLook.IsHighContrast;
+
     // Read by the Image binding when the photo is first laid out, so only shown photos decode.
     public ImageSource? Thumbnail
     {

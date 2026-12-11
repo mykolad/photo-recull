@@ -408,7 +408,7 @@
                                     Height="48"
                                     CornerRadius="4"
                                     Background="{ThemeResource SubtleFillColorSecondaryBrush}"
-                                    Opacity="{x:Bind views:XamlFunctions.DonePhotoOpacity(HasFailed, IsGone), Mode=OneWay}">
+                                    Opacity="{x:Bind views:XamlFunctions.DonePhotoOpacity(HasFailed, IsGone, IsContrastTheme), Mode=OneWay}">
                                     <Border.OpacityTransition>
                                         <ScalarTransition Duration="0:0:1.3" />
                                     </Border.OpacityTransition>

@@ -20,6 +20,7 @@ internal static class Thumbnails
     // scanned again) never shows the previous file's picture.
     private static readonly Dictionary<(string Path, DateTime LastWriteUtc, long Length, int Size), byte[]> EncodedCache = [];
     // The version each path had when last shown, for the picture of a file gone since.
+    // Small (a path and a version each), so it outlives the pictures' cache.
     private static readonly Dictionary<string, (DateTime LastWriteUtc, long Length)> LastSeenVersion = new(StringComparer.OrdinalIgnoreCase);
     private const int MaxCachedThumbnails = 600;
 
@@ -81,11 +82,7 @@ internal static class Thumbnails
             lock (EncodedCache)
             {
                 if (EncodedCache.Count >= MaxCachedThumbnails)
-                {
                     EncodedCache.Clear();
-                    LastSeenVersion.Clear();
-                    LastSeenVersion[path] = (cacheKey.LastWriteTimeUtc, cacheKey.Length);
-                }
                 EncodedCache[cacheKey] = encoded;
             }
             return encoded;
