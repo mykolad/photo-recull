@@ -32,8 +32,8 @@ public sealed class HistoryViewModel
 
         // Kept: the photos picked in Google Photos; removed: the ones deleted for them.
         var finished = cleanups.Where(c => c.State == CleanupState.Done && c.PickedCount + c.RemovedCount > 0)
-            .OrderBy(c => c.From).TakeLast(MostKeptRows).ToList();
-        KeptRows = finished.Select(c => new KeptRowViewModel(DateRangeLabel.Format(c.From, c.To), c.PickedCount, c.RemovedCount)).ToList();
+            .OrderBy(c => c.From).ToList();
+        KeptRows = finished.TakeLast(MostKeptRows).Select(c => new KeptRowViewModel(DateRangeLabel.Format(c.From, c.To), c.PickedCount, c.RemovedCount)).ToList();
         int kept = finished.Sum(c => c.PickedCount), all = finished.Sum(c => c.PickedCount + c.RemovedCount);
         KeptOverall = all == 0 ? "" : AppText.Strings.Format("History_KeptShare", ((double)kept / all).ToString("P0", CultureInfo.CurrentCulture));
     }
@@ -101,7 +101,6 @@ public sealed class KeptRowViewModel(string label, int kept, int removed)
 public sealed partial class HistoryRunViewModel(CleanupRun run, string? cleanupRange, bool isFirst) : ObservableObject
 {
     private const int ThumbnailsShown = 3;
-    private const int ThumbnailPixels = 88;
 
     public CleanupRun Run { get; } = run;
 
@@ -185,11 +184,16 @@ public sealed partial class HistoryRunViewModel(CleanupRun run, string? cleanupR
 
     private async Task LoadThumbnailsAsync()
     {
+        // A moved photo is at its destination now.
         var paths = await Task.Run(() => AppServices.Database.LoadRunFiles(Run.Id)
-            .Where(f => f.Succeeded).Select(f => f.Path).Take(ThumbnailsShown).ToList());
-        foreach (var path in paths)
-            if (await Thumbnails.LoadAsync(path, ThumbnailPixels) is { } image)
+            .Where(f => f.Succeeded).Take(ThumbnailsShown).ToList());
+        foreach (var file in paths)
+        {
+            var image = file.Destination is { } moved ? await KeptThumbnails.LoadAsync(moved) : null;
+            image ??= await KeptThumbnails.LoadAsync(file.Path);
+            if (image is not null)
                 _thumbnails.Add(image);
+        }
     }
     [RelayCommand]
     private async Task OpenFolderAsync()

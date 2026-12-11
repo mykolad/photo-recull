@@ -46,9 +46,14 @@ public sealed partial class FreedBarChart : UserControl
             string spoken = $"{(bar.IsMonth ? MonthLabel(bar.From) : DateRangeLabel.Format(bar.From, bar.To))} · {FileSizeText.Format(bar.Bytes)}";
             var cell = new StackPanel { VerticalAlignment = VerticalAlignment.Bottom, Spacing = 2 };
             ToolTipService.SetToolTip(cell, spoken);
-            AutomationProperties.SetName(cell, spoken);
+            // A panel has no automation peer, so the label carries the whole description
+            // and the size above the bar, already in it, is skipped.
             if (_showsValues)
-                cell.Children.Add(Caption(FileSizeText.Format(bar.Bytes)));
+            {
+                var value = Caption(FileSizeText.Format(bar.Bytes));
+                AutomationProperties.SetAccessibilityView(value, Microsoft.UI.Xaml.Automation.Peers.AccessibilityView.Raw);
+                cell.Children.Add(value);
+            }
             cell.Children.Add(new Border
             {
                 MaxWidth = 18,
@@ -57,7 +62,9 @@ public sealed partial class FreedBarChart : UserControl
                 CornerRadius = new CornerRadius(2, 2, 0, 0),
                 Background = XamlFunctions.ThemeBrush(bar == _highlighted ? "FreedBarHighlightBrush" : "CleanupDoneBrush"),
             });
-            cell.Children.Add(Caption(label));
+            var caption = Caption(label);
+            AutomationProperties.SetName(caption, spoken);
+            cell.Children.Add(caption);
             Grid.SetColumn(cell, column);
             _columns.Children.Add(cell);
         }

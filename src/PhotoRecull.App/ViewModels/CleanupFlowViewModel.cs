@@ -743,9 +743,13 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         ActOnAsync(CleanupAction.Staged, stageFolders,
             Review!.CandidatesToActOn.Select(t => (t.Target, t.Photo)).ToList());
 
-    public Task DeleteAsync() =>
-        ActOnAsync(CleanupAction.Deleted, new Dictionary<TargetSettings, string>(),
-            Review!.CandidatesToActOn.Select(t => (t.Target, t.Photo)).ToList());
+    public async Task DeleteAsync()
+    {
+        var photos = Review!.CandidatesToActOn.Select(t => (t.Target, t.Photo)).ToList();
+        await KeptThumbnails.KeepAsync(photos.GroupBy(p => p.Target)
+            .SelectMany(g => g.Take(KeptThumbnails.KeptPerTarget)).Select(p => p.Photo.Path));
+        await ActOnAsync(CleanupAction.Deleted, new Dictionary<TargetSettings, string>(), photos);
+    }
 
     [RelayCommand]
     private Task RetryFailedAsync() =>
@@ -1098,11 +1102,17 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             ? LibraryOverview.Freed(AppServices.Database.LoadFreedByDeletes(), AppServices.Database.LoadCleanups(), DateTime.Now.Year)
             : null;
         YearSoFar = freed is { Bytes: > 0 } ? freed : null;
-        ThisCleanupsBar = YearSoFar?.Bars.FirstOrDefault(b => b.From <= _cleanup!.From && _cleanup.From <= b.To);
+        // Past a dozen cleanups the bars are the months the deletes ran in.
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        ThisCleanupsBar = YearSoFar?.Bars.FirstOrDefault(b => b.IsMonth
+            ? b.From <= today && today <= b.To
+            : b.From <= _cleanup!.From && _cleanup.From <= b.To);
         OnPropertyChanged(nameof(YearSoFarEyebrow));
         OnPropertyChanged(nameof(YearSoFarTotal));
         OnPropertyChanged(nameof(YearSoFarLine));
         ShowsYearSoFar = YearSoFar is not null;
+        // A retry after a partial delete changes the bars while the card stays shown.
+        OnPropertyChanged(nameof(ShowsYearSoFar));
     }
 
     // The trial's one cleanup, on a copy not bought: Done says it was free, and what
