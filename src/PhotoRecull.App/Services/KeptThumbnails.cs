@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.UI.Xaml.Media;
+using PhotoRecull.Core;
 
 namespace PhotoRecull.App.Services;
 
@@ -27,7 +28,8 @@ internal static class KeptThumbnails
             try
             {
                 Directory.CreateDirectory(Folder);
-                foreach (var path in paths)
+                // Reading an online-only photo would download all of it, just for History.
+                foreach (var path in paths.Where(p => !PhotoScanner.IsOnlineOnly(p)))
                     if (await Thumbnails.EncodeAsync(path, Pixels) is { } encoded)
                         await File.WriteAllBytesAsync(FileFor(path), encoded);
             }
@@ -42,7 +44,8 @@ internal static class KeptThumbnails
     // Read on a worker thread; the image is made on the caller's (UI) thread.
     public static async Task<ImageSource?> LoadAsync(string path)
     {
-        var encoded = await Task.Run(async () => await Thumbnails.EncodeAsync(path, Pixels) ?? ReadKept(path));
+        var encoded = await Task.Run(async () =>
+            (PhotoScanner.IsOnlineOnly(path) ? null : await Thumbnails.EncodeAsync(path, Pixels)) ?? ReadKept(path));
         return encoded is null ? null : await Thumbnails.ToImageAsync(encoded);
     }
 
