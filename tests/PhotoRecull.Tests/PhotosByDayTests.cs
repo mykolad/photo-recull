@@ -65,4 +65,20 @@ public class PhotosByDayTests
         Assert.Equal(2026, row.Year);
         Assert.DoesNotContain(row.Days, d => d.IsCovered);
     }
+
+    // Done through 15 Oct, then a cleanup only picked: its days aren't counted, so they're
+    // a gap, as the strip draws them. A library starting with a picked cleanup still
+    // measures from its start.
+    [Fact]
+    public void NotCleanedGaps_ACleanupOnlyPicked_LeavesItsDaysAGap()
+    {
+        var done = CleanupOf(new(2026, 10, 1), new(2026, 10, 15), CleanupState.Done);
+        var picked = CleanupOf(new(2026, 10, 16), new(2026, 11, 15), CleanupState.Picked);
+        Assert.Equal([new NotCleanedGap(new(2026, 10, 16), Today)], PhotosByDay.NotCleanedGaps([done, picked], Today));
+
+        var pickedFirst = CleanupOf(new(2026, 9, 1), new(2026, 9, 30), CleanupState.Picked);
+        Assert.Equal([new NotCleanedGap(new(2026, 9, 1), new(2026, 9, 30)), new NotCleanedGap(new(2026, 10, 16), Today)],
+            PhotosByDay.NotCleanedGaps([pickedFirst, done, picked], Today));
+        Assert.Empty(PhotosByDay.NotCleanedGaps([], Today));
+    }
 }

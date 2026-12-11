@@ -60,7 +60,8 @@ public sealed class DayStrip : UserControl
     {
         _layout.Children.Clear();
         var shown = _showsOlderYears ? _rows : _rows.Take(YearsBeforeShowOlder).ToList();
-        // One scale for every year, so a tall bar means as many photos in any row.
+        // The same share of its row's height for the same photos in any year: older years
+        // are shorter rows by design, a compact history under this year's detail.
         int mostPhotos = Math.Max(1, _rows.SelectMany(r => r.Days).Max(d => d.Count) ?? 1);
         foreach (var row in shown)
             _layout.Children.Add(YearRow(row, mostPhotos));

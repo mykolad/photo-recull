@@ -33,7 +33,7 @@ public sealed partial class LibraryViewModel : ObservableObject
         var targetNames = string.Join(", ", AppServices.Database.LoadSettings().Targets.Select(t => t.Name));
         PhotosByDayHint = AppText.Strings.Format("Library_PhotosByDayHint", targetNames);
 
-        var gaps = NotCleanedGaps = LibraryTimeline.FindNotCleanedGaps(cleanups, _today);
+        var gaps = NotCleanedGaps = PhotosByDay.NotCleanedGaps(cleanups, _today);
         NotCleanedNote = gaps.Count == 0
             ? (cleanups.Count == 0 ? AppText.Strings.Get("Library_Empty") : AppText.Strings.Get("Library_AllCleaned"))
             : AppText.Strings.Format("Library_NotCleanedYet", string.Join(", ", gaps.Select(g =>

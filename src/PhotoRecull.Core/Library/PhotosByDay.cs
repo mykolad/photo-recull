@@ -12,6 +12,12 @@ public sealed record StripYear(int Year, IReadOnlyList<StripDay> Days);
 
 public static class PhotosByDay
 {
+    // The days no scanned cleanup covers, as the strip leaves them flat: a cleanup only
+    // picked doesn't count yet. Measured from the first cleanup's start, scanned or not.
+    public static List<NotCleanedGap> NotCleanedGaps(IReadOnlyCollection<Cleanup> cleanups, DateOnly today) =>
+        cleanups.Count == 0 ? [] : LibraryTimeline.FindNotCleanedGaps(
+            cleanups.Where(c => c.State is not CleanupState.Picked), today, cleanups.Min(c => c.From));
+
     // One row per year, newest first, from the first cleanup's year (or this year) to this
     // year. A day is covered by a cleanup that was scanned (Ready to clean up or later);
     // where ranges overlap, the one picked later wins.
