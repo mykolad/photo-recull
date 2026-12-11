@@ -39,6 +39,21 @@ public class AppStateDatabaseTests : IDisposable
     }
 
     [Fact]
+    public void CoverPaths_AreReplacedByTheNextScan_AndGoWithTheCleanup()
+    {
+        var database = new AppStateDatabase(DatabasePath);
+        var cleanup = CleanupFor(new(2026, 10, 1), new(2026, 10, 31));
+        database.SaveCleanup(cleanup);
+
+        database.SaveCoverPaths(cleanup.Id, [@"C:\a.heic", @"C:\b.heic", @"C:\c.heic"]);
+        database.SaveCoverPaths(cleanup.Id, [@"C:\d.heic", @"C:\a.heic"]);
+
+        Assert.Equal([@"C:\d.heic", @"C:\a.heic"], new AppStateDatabase(DatabasePath).LoadCoverPaths()[cleanup.Id]);
+        Assert.True(database.DiscardCleanup(cleanup.Id));
+        Assert.Empty(database.LoadCoverPaths());
+    }
+
+    [Fact]
     public void Settings_SurviveReopeningTheDatabase()
     {
         var saved = new AppSettings

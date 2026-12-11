@@ -23,16 +23,30 @@ internal static class Thumbnails
 
     public static bool IsVideo(string path) => VideoExtensions.Contains(Path.GetExtension(path));
 
-    public static async Task<ImageSource?> LoadAsync(string path, int longestSidePixels)
+    public static async Task<ImageSource?> LoadAsync(string path, int longestSidePixels) =>
+        await EncodeAsync(path, longestSidePixels) is { } encoded ? await ToImageAsync(encoded) : null;
+
+    // The thumbnail as JPEG (or the shell's format for a video), or null.
+    public static async Task<byte[]?> EncodeAsync(string path, int longestSidePixels)
     {
         try
         {
-            var encoded = IsVideo(path)
+            return IsVideo(path)
                 ? await LoadVideoThumbnailAsync(path, longestSidePixels)
                 : await LoadPhotoThumbnailAsync(path, longestSidePixels);
-            if (encoded is null)
-                return null;
+        }
+        catch (Exception)
+        {
+            // A thumbnail is never worth failing over: unreadable files, codecs
+            // Windows lacks for a video, or shell errors just leave the tile blank.
+            return null;
+        }
+    }
 
+    public static async Task<ImageSource?> ToImageAsync(byte[] encoded)
+    {
+        try
+        {
             var bitmap = new BitmapImage();
             using var stream = new InMemoryRandomAccessStream();
             await stream.WriteAsync(encoded.AsBuffer());
@@ -42,8 +56,6 @@ internal static class Thumbnails
         }
         catch (Exception)
         {
-            // A thumbnail is never worth failing over: unreadable files, codecs
-            // Windows lacks for a video, or shell errors just leave the tile blank.
             return null;
         }
     }

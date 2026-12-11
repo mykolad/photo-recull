@@ -224,6 +224,50 @@ public sealed class AppStateDatabase
                 : "DELETE FROM kept_photos WHERE cleanup_id = $cleanupId AND path_key = $key",
             ("$cleanupId", cleanupId.ToString()), ("$key", filePath.ToUpperInvariant()), ("$path", filePath));
 
+    // ------------------------------------------------------------------ cover photos
+
+    // Replaces the cleanup's covers: each scan picks them again.
+    public void SaveCoverPaths(Guid cleanupId, IReadOnlyList<string> paths)
+    {
+        using var connection = Open();
+        using var transaction = connection.BeginTransaction();
+        using (var delete = connection.CreateCommand())
+        {
+            delete.Transaction = transaction;
+            delete.CommandText = "DELETE FROM cleanup_covers WHERE cleanup_id = $cleanupId";
+            delete.Parameters.AddWithValue("$cleanupId", cleanupId.ToString());
+            delete.ExecuteNonQuery();
+        }
+        for (int position = 0; position < paths.Count; position++)
+        {
+            using var insert = connection.CreateCommand();
+            insert.Transaction = transaction;
+            insert.CommandText = "INSERT INTO cleanup_covers (cleanup_id, position, file_path) VALUES ($cleanupId, $position, $path)";
+            insert.Parameters.AddWithValue("$cleanupId", cleanupId.ToString());
+            insert.Parameters.AddWithValue("$position", position);
+            insert.Parameters.AddWithValue("$path", paths[position]);
+            insert.ExecuteNonQuery();
+        }
+        transaction.Commit();
+    }
+
+    public Dictionary<Guid, List<string>> LoadCoverPaths()
+    {
+        using var connection = Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT cleanup_id, file_path FROM cleanup_covers ORDER BY cleanup_id, position";
+        using var reader = command.ExecuteReader();
+        var covers = new Dictionary<Guid, List<string>>();
+        while (reader.Read())
+        {
+            var id = Guid.Parse(reader.GetString(0));
+            if (!covers.TryGetValue(id, out var paths))
+                covers[id] = paths = [];
+            paths.Add(reader.GetString(1));
+        }
+        return covers;
+    }
+
     // Forgets a cleanup with its pick and the photos kept in it; files are never
     // touched. Checked again here, against what's saved, so a screen opened before
     // a stage or delete can't discard a cleanup that has run one since: its runs
@@ -676,6 +720,14 @@ public sealed class AppStateDatabase
         -- that ran first.
         ALTER TABLE cleanups ADD COLUMN first_run_at TEXT;
         UPDATE cleanups SET first_run_at = (SELECT MIN(ran_at) FROM runs WHERE runs.cleanup_id = cleanups.id);
+        """,
+        """
+        -- A few photos that stayed, for the cleanup's card in Library.
+        CREATE TABLE cleanup_covers (
+            cleanup_id TEXT NOT NULL REFERENCES cleanups(id) ON DELETE CASCADE,
+            position   INTEGER NOT NULL,
+            file_path  TEXT NOT NULL,
+            PRIMARY KEY (cleanup_id, position));
         """,
     ];
 

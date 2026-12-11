@@ -225,9 +225,6 @@
   <data name="Library_Empty" xml:space="preserve">
     <value>Puhastusi veel pole</value>
   </data>
-  <data name="Library_EmptyExplained" xml:space="preserve">
-    <value>Alustage puhastust: valige Google Photoses alles jäetud fotod ja PhotoRecull leiab teie teistest koopiatest need, mille kustutasite.</value>
-  </data>
   <data name="History_Title" xml:space="preserve">
     <value>Ajalugu</value>
   </data>
@@ -408,9 +405,6 @@
   <data name="Toast_CleanupsNowDone_other" xml:space="preserve">
     <value>{0} puhastust on nüüd olekus „Valmis”: kõrvale pandud fotosid ei jäänud.</value>
   </data>
-  <data name="Library_ContinueRange" xml:space="preserve">
-    <value>Jätka: {0}</value>
-  </data>
   <data name="Toast_Discarded" xml:space="preserve">
     <value>{0} hüljatud. Faile ei teisaldatud ega kustutatud.</value>
   </data>
@@ -423,35 +417,20 @@
   <data name="Library_Days_other" xml:space="preserve">
     <value>{0} päeva</value>
   </data>
-  <data name="Library_GapNotCleaned" xml:space="preserve">
-    <value>Veel puhastamata</value>
-  </data>
   <data name="Library_NotScanned" xml:space="preserve">
     <value>Veel skannimata</value>
   </data>
   <data name="Library_Continue" xml:space="preserve">
     <value>Jätka</value>
   </data>
-  <data name="Library_ToRemove" xml:space="preserve">
-    <value>Eemaldada: {0:N0}</value>
-  </data>
   <data name="Library_ContinueReview" xml:space="preserve">
     <value>Jätka ülevaatust</value>
-  </data>
-  <data name="Library_StagedWaiting" xml:space="preserve">
-    <value>Kõrvale pandud, ootab kustutamist: {0:N0}</value>
   </data>
   <data name="Library_ReviewStaged" xml:space="preserve">
     <value>Vaata üle ja kustuta</value>
   </data>
-  <data name="Library_RemovedAndFreed" xml:space="preserve">
-    <value>Eemaldatud: {0:N0} · Vabastatud: {1}</value>
-  </data>
   <data name="Library_RunAgain" xml:space="preserve">
     <value>Käivita uuesti</value>
-  </data>
-  <data name="Library_PhotosPicked" xml:space="preserve">
-    <value>Valitud fotosid: {0:N0}</value>
   </data>
   <data name="Library_DiscardRange" xml:space="preserve">
     <value>Hülga {0}</value>
@@ -1493,5 +1472,167 @@
   </data>
   <data name="Done_Later" xml:space="preserve">
     <value>Hiljem</value>
+  </data>
+  <data name="Library_StartCleanup" xml:space="preserve">
+    <value>Alusta puhastust</value>
+  </data>
+  <data name="Library_StartFirstCleanup" xml:space="preserve">
+    <value>Alusta esimest puhastust</value>
+  </data>
+  <data name="Library_NextCleanupEyebrow" xml:space="preserve">
+    <value>Järgmine puhastus</value>
+  </data>
+  <data name="Library_FirstCleanupEyebrow" xml:space="preserve">
+    <value>Teie esimene puhastus</value>
+  </data>
+  <data name="Library_FirstCleanupTitle" xml:space="preserve">
+    <value>Puhastage oma esimene fotode vahemik</value>
+  </data>
+  <data name="Library_FirstTipPick" xml:space="preserve">
+    <value>1 · Vali: valige fotod, mille jätsite Google Photosesse alles.</value>
+  </data>
+  <data name="Library_FirstTipReview" xml:space="preserve">
+    <value>2 · Vaata üle: vaadake, mida PhotoRecull OneDrive'ist eemaldaks ja miks.</value>
+  </data>
+  <data name="Library_FirstTipCleanUp" xml:space="preserve">
+    <value>3 · Puhasta: teisaldage need ülevaatuskausta, siis kustutage. Midagi ei kao ilma teie loata.</value>
+  </data>
+  <data name="Library_NothingMovesUntilYouSay" xml:space="preserve">
+    <value>Midagi ei teisaldata ega kustutata enne, kui te seda ütlete.</value>
+  </data>
+  <data name="Library_DaysNotCleanedUp_one" xml:space="preserve">
+    <value>päev on veel puhastamata</value>
+  </data>
+  <data name="Library_DaysNotCleanedUp_other" xml:space="preserve">
+    <value>päeva on veel puhastamata</value>
+  </data>
+  <data name="Library_UsuallyEvery_one" xml:space="preserve">
+    <value>Tavaliselt puhastate umbes iga {0} nädala järel</value>
+  </data>
+  <data name="Library_UsuallyEvery_other" xml:space="preserve">
+    <value>Tavaliselt puhastate umbes iga {0} nädala järel</value>
+  </data>
+  <data name="Library_LongerThanUsual_one" xml:space="preserve">
+    <value>Kauem kui tavaliselt: puhastate umbes iga {0} nädala järel</value>
+  </data>
+  <data name="Library_LongerThanUsual_other" xml:space="preserve">
+    <value>Kauem kui tavaliselt: puhastate umbes iga {0} nädala järel</value>
+  </data>
+  <data name="Library_LastEnded" xml:space="preserve">
+    <value>Teie viimane puhastus lõppes {0}</value>
+  </data>
+  <data name="Library_StartFromHint" xml:space="preserve">
+    <value>Alustage valijas kuupäevast {0}.</value>
+  </data>
+  <data name="Library_AllCaughtUp" xml:space="preserve">
+    <value>Kõik on tehtud</value>
+  </data>
+  <data name="Library_AllCaughtUpText" xml:space="preserve">
+    <value>Iga päev kuni tänaseni on puhastatud. Tulge tagasi, kui olete Google Photoses veel koristanud.</value>
+  </data>
+  <data name="Library_FreedInYear" xml:space="preserve">
+    <value>Vabastatud {0}</value>
+  </data>
+  <data name="Library_FreedPhotos_one" xml:space="preserve">
+    <value>{0:N0} foto eemaldatud</value>
+  </data>
+  <data name="Library_FreedPhotos_other" xml:space="preserve">
+    <value>{0:N0} fotot eemaldatud</value>
+  </data>
+  <data name="Library_FreedInCleanups_one" xml:space="preserve">
+    <value>{0:N0} puhastusega</value>
+  </data>
+  <data name="Library_FreedInCleanups_other" xml:space="preserve">
+    <value>{0:N0} puhastusega</value>
+  </data>
+  <data name="Library_NothingFreedYet" xml:space="preserve">
+    <value>Veel pole midagi vabastatud</value>
+  </data>
+  <data name="Library_NothingFreedInYear" xml:space="preserve">
+    <value>{0}. aastal pole veel midagi vabastatud</value>
+  </data>
+  <data name="Library_LastYearFreed" xml:space="preserve">
+    <value>Eelmisel aastal: {0}.</value>
+  </data>
+  <data name="Library_FreedShowsHere" xml:space="preserve">
+    <value>Siin näete ruumi, mille teie puhastused vabastavad.</value>
+  </data>
+  <data name="Library_Cleanups" xml:space="preserve">
+    <value>Puhastused</value>
+  </data>
+  <data name="Library_NoCleanupsCard" xml:space="preserve">
+    <value>Puhastusi veel pole. Iga käivitatud puhastus ilmub siia koos sellega, mida see vabastas.</value>
+  </data>
+  <data name="Library_UnitPicked" xml:space="preserve">
+    <value>valitud</value>
+  </data>
+  <data name="Library_UnitToRemove" xml:space="preserve">
+    <value>eemaldada</value>
+  </data>
+  <data name="Library_UnitWaiting" xml:space="preserve">
+    <value>ootel</value>
+  </data>
+  <data name="Library_UnitPhotosWaiting_one" xml:space="preserve">
+    <value>foto ootel</value>
+  </data>
+  <data name="Library_UnitPhotosWaiting_other" xml:space="preserve">
+    <value>fotot ootel</value>
+  </data>
+  <data name="Library_UnitFreed" xml:space="preserve">
+    <value>vabastatud</value>
+  </data>
+  <data name="Library_PickedCount_one" xml:space="preserve">
+    <value>{0:N0} foto valitud</value>
+  </data>
+  <data name="Library_PickedCount_other" xml:space="preserve">
+    <value>{0:N0} fotot valitud</value>
+  </data>
+  <data name="Library_InReviewFolder_one" xml:space="preserve">
+    <value>{0:N0} foto ülevaatuskaustas</value>
+  </data>
+  <data name="Library_InReviewFolder_other" xml:space="preserve">
+    <value>{0:N0} fotot ülevaatuskaustas</value>
+  </data>
+  <data name="Library_RemovedAndPicked_one" xml:space="preserve">
+    <value>{0:N0} eemaldatud · {1:N0} valitud</value>
+  </data>
+  <data name="Library_RemovedAndPicked_other" xml:space="preserve">
+    <value>{0:N0} eemaldatud · {1:N0} valitud</value>
+  </data>
+  <data name="Library_ReviewFolderReminder_one" xml:space="preserve">
+    <value>{0:N0} foto vahemikust {1} on endiselt ülevaatuskaustas.</value>
+  </data>
+  <data name="Library_ReviewFolderReminder_other" xml:space="preserve">
+    <value>{0:N0} fotot vahemikust {1} on endiselt ülevaatuskaustas.</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMany_one" xml:space="preserve">
+    <value>{0:N0} foto {1:N0} puhastusest on endiselt ülevaatuskaustas.</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMany_other" xml:space="preserve">
+    <value>{0:N0} fotot {1:N0} puhastusest on endiselt ülevaatuskaustas.</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMessage" xml:space="preserve">
+    <value>Kustutage need, et vabastada {0}, või teisaldage tagasi need, mida soovite alles jätta.</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMessageNoSize" xml:space="preserve">
+    <value>Kustutage need, et ruumi vabastada, või teisaldage tagasi need, mida soovite alles jätta.</value>
+  </data>
+  <data name="Library_OpenReviewFolder" xml:space="preserve">
+    <value>Ava ülevaatuskaust</value>
+  </data>
+  <data name="Settings_ThumbnailCache" xml:space="preserve">
+    <value>Kaanepiltide pisipildid</value>
+  </data>
+  <data name="Settings_ThumbnailCacheSize" xml:space="preserve">
+    <value>Teek hoiab iga puhastuse mõnest fotost väikseid koopiaid ka pärast nende kustutamist. Kasutusel {0}.</value>
+  </data>
+  <data name="Settings_ClearCache" xml:space="preserve">
+    <value>Tühjenda vahemälu</value>
+  </data>
+  <data name="Library_UsuallyWeekly" xml:space="preserve">
+    <value>Tavaliselt puhastate umbes iga nädal</value>
+  </data>
+  <data name="Library_LongerThanUsualWeekly" xml:space="preserve">
+    <value>Kauem kui tavaliselt: puhastate umbes iga nädal</value>
   </data>
 </root>

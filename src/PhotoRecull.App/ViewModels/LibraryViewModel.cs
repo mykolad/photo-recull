@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.App.Views;
+using PhotoRecull.Core;
 using PhotoRecull.Core.Library;
 using PhotoRecull.Core.Settings;
 
@@ -21,13 +22,14 @@ public sealed partial class LibraryViewModel : ObservableObject
     {
         var cleanups = _cleanups = AppServices.Database.LoadCleanups();
 
-        foreach (var entry in LibraryTimeline.CleanupsAndGapsNewestFirst(cleanups, _today))
-            Cards.Add(entry switch
-            {
-                NotCleanedGap gap => LibraryCardViewModel.ForGap(gap, _today, StartCleanupFor),
-                CleanupEntry cleanup => LibraryCardViewModel.ForCleanup(cleanup.Cleanup, OpenCleanup),
-                _ => throw new InvalidOperationException(),
-            });
+        // The uncovered days are the Next cleanup card's, not a card of their own.
+        var covers = AppServices.Database.LoadCoverPaths();
+        foreach (var entry in LibraryTimeline.CleanupsAndGapsNewestFirst(cleanups, _today).OfType<CleanupEntry>())
+            Cards.Add(new LibraryCardViewModel(entry.Cleanup, covers.GetValueOrDefault(entry.Cleanup.Id) ?? [], Open));
+
+        Next = LibraryOverview.NextCleanup(cleanups, _today);
+        Freed = LibraryOverview.Freed(AppServices.Database.LoadRunsNewestFirst(), cleanups, _today.Year);
+        FreedBars = FreedBarsOf(Freed);
 
         CoverageSegments = cleanups
             .Select(c => new CoverageSegment(c.Id, c.From, c.To, LibraryCardViewModel.StatusOf(c.State),
@@ -42,11 +44,6 @@ public sealed partial class LibraryViewModel : ObservableObject
 
         _earliestCoverageYear = cleanups.Count == 0 ? _today.Year : cleanups.Min(c => c.From.Year);
         CoverageYear = _today.Year;
-
-        ContinueCleanup = cleanups
-            .Where(c => c.State == CleanupState.ReadyToAct)
-            .OrderByDescending(c => c.LastActivityAt)
-            .FirstOrDefault();
     }
 
     public ObservableCollection<LibraryCardViewModel> Cards { get; } = [];
@@ -74,6 +71,137 @@ public sealed partial class LibraryViewModel : ObservableObject
         });
     }
 
+    // Photos still in a review folder, measured in the background: a stage folder can be on a NAS.
+    public async Task ShowReviewFolderReminderAsync()
+    {
+        var staged = _cleanups.Where(c => c.State == CleanupState.Staged).OrderBy(c => c.From).ToList();
+        if (staged.Count == 0)
+            return;
+        // A folder that can't be checked (a NAS that's off) leaves its card showing the count.
+        var sizes = await Task.Run(() => staged
+            .Select(c => (c.Id, Inventory: StagedPhotos.Load(AppServices.Database, c.Id)))
+            .Where(c => c.Inventory.UnreachableFolders.Count == 0)
+            .ToDictionary(c => c.Id, c => c.Inventory.Photos.Sum(p => p.WithSizeRead().SizeBytes)));
+        foreach (var card in Cards.Where(c => sizes.ContainsKey(c.Cleanup.Id)))
+            card.ShowReviewFolderSize(sizes[card.Cleanup.Id]);
+        int photos = staged.Sum(c => c.StagedCount);
+        ReviewFolderReminderTitle = staged.Count == 1
+            ? AppText.Strings.Plural("Library_ReviewFolderReminder", photos, DateRangeLabel.Format(staged[0].From, staged[0].To))
+            : AppText.Strings.Plural("Library_ReviewFolderReminderMany", photos, staged.Count);
+        ReviewFolderReminderMessage = sizes.Count == staged.Count
+            ? AppText.Strings.Format("Library_ReviewFolderReminderMessage", FileSizeText.Format(sizes.Values.Sum()))
+            : AppText.Strings.Get("Library_ReviewFolderReminderMessageNoSize");
+        _reminderCleanup = staged[0];
+        HasReviewFolderReminder = true;
+    }
+
+    private Cleanup? _reminderCleanup;
+
+    [ObservableProperty]
+    public partial bool HasReviewFolderReminder { get; set; }
+
+    [ObservableProperty]
+    public partial string ReviewFolderReminderTitle { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string ReviewFolderReminderMessage { get; set; } = "";
+
+    [RelayCommand]
+    private void OpenReviewFolder()
+    {
+        if (_reminderCleanup is { } cleanup)
+            Open(cleanup);
+    }
+
+    // ---------------------------------------------------------------- Next cleanup
+
+    private NextCleanupFacts Next { get; }
+
+    public bool IsFirstCleanup => Next.IsFirst;
+    public bool IsCaughtUp => Next.IsCaughtUp;
+    public bool HasUncoveredDays => !Next.IsFirst && !Next.IsCaughtUp;
+    public bool HasCadence => HasUncoveredDays && Next.UsualIntervalDays is not null;
+    public bool HasNoCadence => HasUncoveredDays && Next.UsualIntervalDays is null;
+
+    public string NextEyebrow => (Next.IsFirst ? AppText.Strings.Get("Library_FirstCleanupEyebrow") : AppText.Strings.Get("Library_NextCleanupEyebrow"))
+        .ToUpper(Core.Localization.DisplayLanguage.Culture);
+
+    public string UncoveredDaysNumber => Next.UncoveredDays.ToString("N0", Core.Localization.DisplayLanguage.Culture);
+
+    public string UncoveredDaysLabel => AppText.Strings.Plural("Library_DaysNotCleanedUp", Next.UncoveredDays);
+
+    public string UncoveredRange => Next.StartFrom is { } from ? DateRangeLabel.FormatUntilToday(from) : "";
+
+    public double CadencePercent => (Next.CadenceFill ?? 0) * 100;
+
+    public bool IsLongerThanUsual => Next.IsLongerThanUsual;
+
+    public string CadenceText => Next.UsualIntervalWeeks switch
+    {
+        null => "",
+        1 => Next.IsLongerThanUsual
+            ? AppText.Strings.Get("Library_LongerThanUsualWeekly")
+            : AppText.Strings.Get("Library_UsuallyWeekly"),
+        int weeks => Next.IsLongerThanUsual
+            ? AppText.Strings.Plural("Library_LongerThanUsual", weeks)
+            : AppText.Strings.Plural("Library_UsuallyEvery", weeks),
+    };
+
+    public string LastEndedText => Next.LastCoveredDay is { } day
+        ? AppText.Strings.Format("Library_LastEnded", DateRangeLabel.FormatDay(day))
+        : "";
+
+    public string StartHint => Next.StartFrom is { } from
+        ? AppText.Strings.Format("Library_StartFromHint", DateRangeLabel.FormatDay(from))
+        : AppText.Strings.Get("Library_NothingMovesUntilYouSay");
+
+    public string StartButtonText => Next.IsFirst ? AppText.Strings.Get("Library_StartFirstCleanup") : AppText.Strings.Get("Library_StartCleanup");
+
+    // ---------------------------------------------------------------- Freed
+
+    private FreedInYear Freed { get; }
+
+    public IReadOnlyList<FreedBarViewModel> FreedBars { get; }
+
+    // Every bar on one row, however few.
+    public int FreedBarColumns => Math.Max(1, FreedBars.Count);
+
+    public bool HasFreed => Freed.Bytes > 0;
+    public bool HasNothingFreed => !HasFreed;
+
+    public string FreedEyebrow => AppText.Strings.Format("Library_FreedInYear", Freed.Year).ToUpper(Core.Localization.DisplayLanguage.Culture);
+
+    public string FreedTotal => FileSizeText.Format(Freed.Bytes);
+
+    public string FreedLine => $"{AppText.Strings.Plural("Library_FreedPhotos", Freed.PhotosRemoved)} {AppText.Strings.Plural("Library_FreedInCleanups", Freed.Cleanups)}";
+
+    public string NothingFreedTitle => _cleanups.Any(c => c.FreedBytes > 0)
+        ? AppText.Strings.Format("Library_NothingFreedInYear", Freed.Year)
+        : AppText.Strings.Get("Library_NothingFreedYet");
+
+    public string NothingFreedText => Freed.LastYearBytes > 0
+        ? AppText.Strings.Format("Library_LastYearFreed", FileSizeText.Format(Freed.LastYearBytes))
+        : AppText.Strings.Get("Library_FreedShowsHere");
+
+    private const double TallestBar = 56;
+    private const double ShortestBar = 3;
+
+    private static List<FreedBarViewModel> FreedBarsOf(FreedInYear freed)
+    {
+        long most = freed.Bars.Count == 0 ? 0 : freed.Bars.Max(b => b.Bytes);
+        return freed.Bars.Select(bar => new FreedBarViewModel(
+            Math.Max(ShortestBar, TallestBar * bar.Bytes / most),
+            bar.IsMonth ? MonthLabel(bar.From) : ShortRange(bar.From, bar.To),
+            $"{(bar.IsMonth ? MonthLabel(bar.From) : DateRangeLabel.Format(bar.From, bar.To))} · {FileSizeText.Format(bar.Bytes)}"))
+            .ToList();
+    }
+
+    private static string MonthLabel(DateOnly day) => day.ToString("MMM", Core.Localization.DisplayLanguage.Culture);
+
+    // "Oct", or "Jan–Feb" across months.
+    private static string ShortRange(DateOnly from, DateOnly to) =>
+        from.Year == to.Year && from.Month == to.Month ? MonthLabel(from) : $"{MonthLabel(from)}–{MonthLabel(to)}";
+
     public IReadOnlyList<CoverageSegment> CoverageSegments { get; }
 
     public IReadOnlyList<NotCleanedGap> NotCleanedGaps { get; }
@@ -87,12 +215,6 @@ public sealed partial class LibraryViewModel : ObservableObject
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(ShowPreviousYearCommand), nameof(ShowNextYearCommand))]
     public partial int CoverageYear { get; set; }
-
-    private Cleanup? ContinueCleanup { get; }
-
-    public bool IsContinueVisible => ContinueCleanup is not null;
-
-    public string ContinueText => ContinueCleanup is { } c ? AppText.Strings.Format("Library_ContinueRange", DateRangeLabel.Format(c.From, c.To)) : "";
 
     [RelayCommand(CanExecute = nameof(CanShowPreviousYear))]
     private void ShowPreviousYear() => CoverageYear--;
@@ -108,13 +230,6 @@ public sealed partial class LibraryViewModel : ObservableObject
 
     [RelayCommand]
     private Task NewCleanupAsync() => ShellPage.Current?.StartNewCleanupAsync() ?? Task.CompletedTask;
-
-    [RelayCommand]
-    private void Continue()
-    {
-        if (ContinueCleanup is { } cleanup)
-            Open(cleanup);
-    }
 
     public void OpenCleanup(Guid cleanupId)
     {
@@ -132,14 +247,6 @@ public sealed partial class LibraryViewModel : ObservableObject
             ShellPage.Current?.ShowToast(AppText.Strings.Format("Toast_Discarded", label));
         else
             ShellPage.Current?.ShowToast(AppText.Strings.Format("Toast_CantDiscard", label), Microsoft.UI.Xaml.Controls.InfoBarSeverity.Warning);
-    }
-
-    private void StartCleanupFor(LibraryEntry gap) => _ = NewCleanupAsync();
-
-    private void OpenCleanup(LibraryEntry entry)
-    {
-        if (entry is CleanupEntry { Cleanup: var cleanup })
-            Open(cleanup);
     }
 
     // A cleanup repeats the cull on the targets chosen when it started, as long as

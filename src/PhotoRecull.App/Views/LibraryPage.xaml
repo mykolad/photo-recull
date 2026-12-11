@@ -19,7 +19,7 @@
 
         <DataTemplate x:Key="LibraryCardTemplate" x:DataType="vm:LibraryCardViewModel">
             <Grid
-                MinHeight="184"
+                MinHeight="236"
                 Tag="{x:Bind}"
                 Background="Transparent"
                 Tapped="OnCardTapped"
@@ -29,72 +29,107 @@
                 PointerExited="OnCardPointerExited"
                 PointerCanceled="OnCardPointerExited"
                 PointerCaptureLost="OnCardPointerExited">
-                <Rectangle
-                    RadiusX="8"
-                    RadiusY="8"
-                    Stroke="{ThemeResource ControlStrongStrokeColorDisabledBrush}"
-                    StrokeThickness="1"
-                    StrokeDashArray="4,3"
-                    Visibility="{x:Bind IsNotCleanedGap}" />
-                <Border
-                    Style="{StaticResource CardBorderStyle}"
-                    BorderBrush="{x:Bind views:XamlFunctions.CardBorderBrush(IsReadyToAct)}"
-                    Visibility="{x:Bind views:XamlFunctions.CollapsedWhenTrue(IsNotCleanedGap)}" />
+                <Border Style="{StaticResource CardBorderStyle}" BorderBrush="{x:Bind views:XamlFunctions.LibraryCardBorderBrush(Status)}" />
                 <Border x:Name="CardPointerHighlight" CornerRadius="8" IsHitTestVisible="False" />
-                <Grid Padding="16,14" RowSpacing="2">
+                <Grid Margin="1">
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="106" />
                         <RowDefinition Height="*" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <TextBlock Text="{x:Bind RangeLabel}" FontSize="16" FontWeight="SemiBold" LineHeight="22" />
-                    <TextBlock Grid.Row="1" Text="{x:Bind DaysLabel}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
-                    <Border
-                        Grid.Row="2"
-                        Margin="0,10,0,0"
-                        Height="22"
-                        Padding="8,0"
-                        CornerRadius="11"
-                        HorizontalAlignment="Left"
-                        Background="{x:Bind views:XamlFunctions.PillBackground(Status)}">
-                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                            <Ellipse Width="6" Height="6" Fill="{x:Bind views:XamlFunctions.PillForeground(Status)}" />
-                            <TextBlock Text="{x:Bind StatusText}" FontSize="12" Foreground="{x:Bind views:XamlFunctions.PillForeground(Status)}" />
-                        </StackPanel>
-                    </Border>
-                    <TextBlock
-                        Grid.Row="4"
-                        Margin="0,12,0,0"
-                        Text="{x:Bind PickedLine}"
-                        Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                        Visibility="{x:Bind views:XamlFunctions.VisibleWhenNotEmpty(PickedLine)}" />
-                    <TextBlock Grid.Row="5" Text="{x:Bind StateLine}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
-                    <Grid Grid.Row="6" Margin="-8,4,-8,0">
+                    <Grid CornerRadius="7,7,0,0" ColumnSpacing="2" RowSpacing="2">
                         <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
                             <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <HyperlinkButton Padding="8,4" Command="{x:Bind ActionCommand}">
-                            <StackPanel Orientation="Horizontal" Spacing="4">
-                                <TextBlock Text="{x:Bind ActionText}" FontSize="13" />
-                                <FontIcon Glyph="&#xE76C;" FontSize="10" />
-                            </StackPanel>
-                        </HyperlinkButton>
-                        <HyperlinkButton
-                            Grid.Column="1"
-                            Padding="8,4"
-                            Tag="{x:Bind}"
-                            Click="OnDiscardClick"
-                            Visibility="{x:Bind CanBeDiscarded}"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                            ToolTipService.ToolTip="{l:Loc Key=Library_DiscardTooltip}"
-                            AutomationProperties.Name="{x:Bind views:XamlFunctions.DiscardLabel(RangeLabel)}">
-                            <TextBlock Text="{l:Loc Key=Library_Discard}" FontSize="13" />
-                        </HyperlinkButton>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border Grid.RowSpan="2" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                            <Image Stretch="UniformToFill" Source="{x:Bind Cover0, Mode=OneWay}" />
+                        </Border>
+                        <Border Grid.Column="1" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                            <Image Stretch="UniformToFill" Source="{x:Bind Cover1, Mode=OneWay}" />
+                        </Border>
+                        <Border Grid.Column="1" Grid.Row="1" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                            <Image Stretch="UniformToFill" Source="{x:Bind Cover2, Mode=OneWay}" />
+                        </Border>
+                    </Grid>
+                    <Grid Grid.Row="1" Padding="14,10,14,8" RowSpacing="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Text="{x:Bind RangeLabel}"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTipService.ToolTip="{x:Bind RangeLabel}" />
+                            <Border
+                                Grid.Column="1"
+                                Height="20"
+                                Padding="8,0"
+                                CornerRadius="10"
+                                Background="{x:Bind views:XamlFunctions.PillBackground(Status)}">
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="11"
+                                    FontWeight="SemiBold"
+                                    Text="{x:Bind StatusText}"
+                                    Foreground="{x:Bind views:XamlFunctions.PillForeground(Status)}" />
+                            </Border>
+                        </Grid>
+                        <StackPanel Grid.Row="1" Margin="0,6,0,0" Orientation="Horizontal" Spacing="6">
+                            <TextBlock
+                                FontSize="20"
+                                LineHeight="26"
+                                FontWeight="SemiBold"
+                                Text="{x:Bind BigNumber, Mode=OneWay}"
+                                Foreground="{x:Bind views:XamlFunctions.FreedOrPrimaryBrush(IsDone)}" />
+                            <TextBlock
+                                VerticalAlignment="Bottom"
+                                Margin="0,0,0,3"
+                                Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                                Text="{x:Bind BigUnit, Mode=OneWay}" />
+                        </StackPanel>
+                        <TextBlock
+                            Grid.Row="2"
+                            Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                            Text="{x:Bind Line}"
+                            TextTrimming="CharacterEllipsis" />
+                        <Grid Grid.Row="4" Margin="-8,4,-8,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <HyperlinkButton Padding="8,4" Command="{x:Bind ActionCommand}">
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <TextBlock Text="{x:Bind ActionText}" FontSize="13" />
+                                    <FontIcon Glyph="&#xE76C;" FontSize="10" />
+                                </StackPanel>
+                            </HyperlinkButton>
+                            <HyperlinkButton
+                                Grid.Column="1"
+                                Padding="8,4"
+                                Tag="{x:Bind}"
+                                Click="OnDiscardClick"
+                                Visibility="{x:Bind CanBeDiscarded}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                ToolTipService.ToolTip="{l:Loc Key=Library_DiscardTooltip}"
+                                AutomationProperties.Name="{x:Bind views:XamlFunctions.DiscardLabel(RangeLabel)}">
+                                <TextBlock Text="{l:Loc Key=Library_Discard}" FontSize="13" />
+                            </HyperlinkButton>
+                        </Grid>
                     </Grid>
                 </Grid>
             </Grid>
@@ -114,21 +149,190 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <TextBlock Text="{l:Loc Key=Library_Title}" Style="{StaticResource PageTitleTextBlockStyle}" />
-            <Button
-                Grid.Column="1"
-                Content="{x:Bind ViewModel.ContinueText}"
-                Command="{x:Bind ViewModel.ContinueCommand}"
-                Visibility="{x:Bind ViewModel.IsContinueVisible}" />
             <Button Grid.Column="2" Style="{StaticResource AccentButtonStyle}" Command="{x:Bind ViewModel.NewCleanupCommand}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <FontIcon Glyph="&#xE710;" FontSize="14" />
-                    <TextBlock Text="{l:Loc Key=Library_NewCleanup}" />
+                    <TextBlock Text="{l:Loc Key=Library_StartCleanup}" />
                 </StackPanel>
             </Button>
         </Grid>
 
         <ScrollViewer Grid.Row="1">
             <StackPanel Padding="{StaticResource PageScrollingContentPadding}" Spacing="12">
+
+                <InfoBar
+                    IsOpen="{x:Bind ViewModel.HasReviewFolderReminder, Mode=OneWay}"
+                    IsClosable="False"
+                    Severity="Warning"
+                    Title="{x:Bind ViewModel.ReviewFolderReminderTitle, Mode=OneWay}"
+                    Message="{x:Bind ViewModel.ReviewFolderReminderMessage, Mode=OneWay}">
+                    <InfoBar.ActionButton>
+                        <Button Content="{l:Loc Key=Library_OpenReviewFolder}" Command="{x:Bind ViewModel.OpenReviewFolderCommand}" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
+
+                <Grid x:Name="TopRow" ColumnSpacing="12" RowSpacing="12" SizeChanged="OnTopRowSizeChanged">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.75*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Next cleanup -->
+                    <Grid x:Name="NextCleanupCard" CornerRadius="8">
+                        <Border Style="{StaticResource CardBorderStyle}" />
+                        <Ellipse
+                            Width="320"
+                            Height="320"
+                            Margin="0,-170,-150,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            IsHitTestVisible="False"
+                            Fill="{ThemeResource NextCleanupGlowBrush}" />
+                        <StackPanel Padding="22,20" Spacing="10">
+                            <TextBlock
+                                FontSize="12"
+                                FontWeight="SemiBold"
+                                CharacterSpacing="60"
+                                Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                Text="{x:Bind ViewModel.NextEyebrow}" />
+
+                            <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.HasUncoveredDays}">
+                                <TextBlock TextWrapping="Wrap">
+                                    <Run FontSize="44" FontWeight="SemiBold" Text="{x:Bind ViewModel.UncoveredDaysNumber}" />
+                                    <Run FontSize="16" FontWeight="SemiBold" Text="{x:Bind ViewModel.UncoveredDaysLabel}" />
+                                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="·" />
+                                    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{x:Bind ViewModel.UncoveredRange}" />
+                                </TextBlock>
+                                <StackPanel Spacing="6" Visibility="{x:Bind ViewModel.HasCadence}">
+                                    <ProgressBar
+                                        Height="6"
+                                        MinHeight="6"
+                                        CornerRadius="3"
+                                        Maximum="100"
+                                        Value="{x:Bind ViewModel.CadencePercent}"
+                                        Foreground="{x:Bind views:XamlFunctions.CadenceBrush(ViewModel.IsLongerThanUsual)}" />
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Style="{StaticResource SecondaryCaptionTextBlockStyle}" TextWrapping="Wrap" Text="{x:Bind ViewModel.CadenceText}" />
+                                        <TextBlock Grid.Column="1" Style="{StaticResource SecondaryCaptionTextBlockStyle}" Text="{x:Bind ViewModel.LastEndedText}" />
+                                    </Grid>
+                                </StackPanel>
+                                <TextBlock
+                                    Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.LastEndedText}"
+                                    Visibility="{x:Bind ViewModel.HasNoCadence}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="4" Visibility="{x:Bind ViewModel.IsCaughtUp}">
+                                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="{l:Loc Key=Library_AllCaughtUp}" />
+                                <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="{l:Loc Key=Library_AllCaughtUpText}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="10" Visibility="{x:Bind ViewModel.IsFirstCleanup}">
+                                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" Text="{l:Loc Key=Library_FirstCleanupTitle}" />
+                                <Grid ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Style="{StaticResource TipTileStyle}">
+                                        <TextBlock TextWrapping="Wrap" FontSize="12" Text="{l:Loc Key=Library_FirstTipPick}" />
+                                    </Border>
+                                    <Border Grid.Column="1" Style="{StaticResource TipTileStyle}">
+                                        <TextBlock TextWrapping="Wrap" FontSize="12" Text="{l:Loc Key=Library_FirstTipReview}" />
+                                    </Border>
+                                    <Border Grid.Column="2" Style="{StaticResource TipTileStyle}">
+                                        <TextBlock TextWrapping="Wrap" FontSize="12" Text="{l:Loc Key=Library_FirstTipCleanUp}" />
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Margin="0,4,0,0" Orientation="Horizontal" Spacing="12">
+                                <Button
+                                    Style="{x:Bind views:XamlFunctions.StartButtonStyle(ViewModel.IsCaughtUp)}"
+                                    Content="{x:Bind ViewModel.StartButtonText}"
+                                    Command="{x:Bind ViewModel.NewCleanupCommand}" />
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    TextWrapping="Wrap"
+                                    Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                                    Text="{x:Bind ViewModel.StartHint}"
+                                    Visibility="{x:Bind views:XamlFunctions.CollapsedWhenTrue(ViewModel.IsCaughtUp)}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Freed this year -->
+                    <Border x:Name="FreedCard" Grid.Column="1" Style="{StaticResource CardBorderStyle}">
+                        <StackPanel Padding="20" Spacing="6">
+                            <TextBlock
+                                FontSize="12"
+                                FontWeight="SemiBold"
+                                CharacterSpacing="60"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="{x:Bind ViewModel.FreedEyebrow}" />
+                            <StackPanel Visibility="{x:Bind ViewModel.HasFreed}">
+                                <TextBlock
+                                    FontSize="40"
+                                    LineHeight="48"
+                                    FontWeight="SemiBold"
+                                    Foreground="{ThemeResource PillStayForeground}"
+                                    Text="{x:Bind ViewModel.FreedTotal}" />
+                                <TextBlock Style="{StaticResource SecondaryCaptionTextBlockStyle}" TextWrapping="Wrap" Text="{x:Bind ViewModel.FreedLine}" />
+                            </StackPanel>
+                            <StackPanel Visibility="{x:Bind ViewModel.HasNothingFreed}" Spacing="2">
+                                <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" TextWrapping="Wrap" Text="{x:Bind ViewModel.NothingFreedTitle}" />
+                                <TextBlock Style="{StaticResource SecondaryCaptionTextBlockStyle}" TextWrapping="Wrap" Text="{x:Bind ViewModel.NothingFreedText}" />
+                            </StackPanel>
+                            <Grid Margin="0,10,0,0">
+                                <Rectangle
+                                    Height="1"
+                                    Margin="0,0,0,16"
+                                    VerticalAlignment="Bottom"
+                                    Stroke="{ThemeResource ControlStrongStrokeColorDisabledBrush}"
+                                    StrokeDashArray="3,3"
+                                    Visibility="{x:Bind ViewModel.HasNothingFreed}" />
+                                <ItemsRepeater MinHeight="72" ItemsSource="{x:Bind ViewModel.FreedBars}">
+                                    <ItemsRepeater.Layout>
+                                        <UniformGridLayout
+                                            MinItemWidth="30"
+                                            MinItemHeight="74"
+                                            MinColumnSpacing="4"
+                                            ItemsStretch="Fill"
+                                            MaximumRowsOrColumns="{x:Bind ViewModel.FreedBarColumns}" />
+                                    </ItemsRepeater.Layout>
+                                    <ItemsRepeater.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:FreedBarViewModel">
+                                            <StackPanel VerticalAlignment="Bottom" Spacing="2" ToolTipService.ToolTip="{x:Bind Tooltip}">
+                                                <Border
+                                                    Width="18"
+                                                    Height="{x:Bind Height}"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Bottom"
+                                                    CornerRadius="2,2,0,0"
+                                                    Background="{ThemeResource CleanupDoneBrush}" />
+                                                <TextBlock
+                                                    HorizontalAlignment="Center"
+                                                    FontSize="10"
+                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                    Text="{x:Bind Label}"
+                                                    TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ItemsRepeater.ItemTemplate>
+                                </ItemsRepeater>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
 
                 <Border Style="{StaticResource CardBorderStyle}" Padding="16,12,16,14">
                     <StackPanel Spacing="10">
@@ -208,26 +412,28 @@
                     </StackPanel>
                 </Border>
 
-                <Border
-                    Style="{StaticResource CardBorderStyle}"
-                    Padding="24,20"
-                    Visibility="{x:Bind ViewModel.HasNoCleanups}">
-                    <StackPanel Spacing="4">
-                        <TextBlock Text="{l:Loc Key=Library_Empty}" Style="{StaticResource SubtitleTextBlockStyle}" />
-                        <TextBlock
-                            Text="{l:Loc Key=Library_EmptyExplained}"
-                            TextWrapping="Wrap"
-                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                    </StackPanel>
-                </Border>
+                <TextBlock Margin="0,12,0,0" Style="{StaticResource SubtitleTextBlockStyle}" Text="{l:Loc Key=Library_Cleanups}" />
+                <Grid Visibility="{x:Bind ViewModel.HasNoCleanups}">
+                    <Rectangle
+                        RadiusX="8"
+                        RadiusY="8"
+                        Stroke="{ThemeResource ControlStrongStrokeColorDisabledBrush}"
+                        StrokeThickness="1"
+                        StrokeDashArray="4,3" />
+                    <TextBlock
+                        Padding="24,20"
+                        TextWrapping="Wrap"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="{l:Loc Key=Library_NoCleanupsCard}" />
+                </Grid>
 
                 <ItemsRepeater x:Name="Cards" ItemsSource="{x:Bind ViewModel.Cards}" ItemTemplate="{StaticResource LibraryCardTemplate}">
                     <ItemsRepeater.Layout>
                         <UniformGridLayout
-                            MinItemWidth="200"
-                            MinItemHeight="184"
-                            MinColumnSpacing="8"
-                            MinRowSpacing="8"
+                            MinItemWidth="220"
+                            MinItemHeight="236"
+                            MinColumnSpacing="12"
+                            MinRowSpacing="12"
                             MaximumRowsOrColumns="4"
                             ItemsStretch="Fill" />
                     </ItemsRepeater.Layout>

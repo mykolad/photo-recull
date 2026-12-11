@@ -225,9 +225,6 @@
   <data name="Library_Empty" xml:space="preserve">
     <value>Noch keine Bereinigungen</value>
   </data>
-  <data name="Library_EmptyExplained" xml:space="preserve">
-    <value>Starten Sie eine Bereinigung: Wählen Sie die behaltenen Fotos in Google Fotos aus, und PhotoRecull findet die gelöschten in Ihren anderen Kopien.</value>
-  </data>
   <data name="History_Title" xml:space="preserve">
     <value>Verlauf</value>
   </data>
@@ -408,9 +405,6 @@
   <data name="Toast_CleanupsNowDone_other" xml:space="preserve">
     <value>{0} Bereinigungen sind jetzt erledigt: Es sind keine ausgelagerten Fotos mehr übrig.</value>
   </data>
-  <data name="Library_ContinueRange" xml:space="preserve">
-    <value>{0} fortsetzen</value>
-  </data>
   <data name="Toast_Discarded" xml:space="preserve">
     <value>{0} verworfen. Es wurden keine Dateien verschoben oder gelöscht.</value>
   </data>
@@ -423,35 +417,20 @@
   <data name="Library_Days_other" xml:space="preserve">
     <value>{0} Tage</value>
   </data>
-  <data name="Library_GapNotCleaned" xml:space="preserve">
-    <value>Noch nicht bereinigt</value>
-  </data>
   <data name="Library_NotScanned" xml:space="preserve">
     <value>Noch nicht gescannt</value>
   </data>
   <data name="Library_Continue" xml:space="preserve">
     <value>Fortsetzen</value>
   </data>
-  <data name="Library_ToRemove" xml:space="preserve">
-    <value>Zu entfernen: {0:N0}</value>
-  </data>
   <data name="Library_ContinueReview" xml:space="preserve">
     <value>Überprüfung fortsetzen</value>
-  </data>
-  <data name="Library_StagedWaiting" xml:space="preserve">
-    <value>Ausgelagert, warten auf Löschen: {0:N0}</value>
   </data>
   <data name="Library_ReviewStaged" xml:space="preserve">
     <value>Prüfen und löschen</value>
   </data>
-  <data name="Library_RemovedAndFreed" xml:space="preserve">
-    <value>Entfernt: {0:N0} · Freigegeben: {1}</value>
-  </data>
   <data name="Library_RunAgain" xml:space="preserve">
     <value>Erneut ausführen</value>
-  </data>
-  <data name="Library_PhotosPicked" xml:space="preserve">
-    <value>Ausgewählte Fotos: {0:N0}</value>
   </data>
   <data name="Library_DiscardRange" xml:space="preserve">
     <value>{0} verwerfen</value>
@@ -1493,5 +1472,167 @@
   </data>
   <data name="Done_Later" xml:space="preserve">
     <value>Später</value>
+  </data>
+  <data name="Library_StartCleanup" xml:space="preserve">
+    <value>Bereinigung starten</value>
+  </data>
+  <data name="Library_StartFirstCleanup" xml:space="preserve">
+    <value>Erste Bereinigung starten</value>
+  </data>
+  <data name="Library_NextCleanupEyebrow" xml:space="preserve">
+    <value>Nächste Bereinigung</value>
+  </data>
+  <data name="Library_FirstCleanupEyebrow" xml:space="preserve">
+    <value>Ihre erste Bereinigung</value>
+  </data>
+  <data name="Library_FirstCleanupTitle" xml:space="preserve">
+    <value>Bereinigen Sie Ihren ersten Fotozeitraum</value>
+  </data>
+  <data name="Library_FirstTipPick" xml:space="preserve">
+    <value>1 · Auswählen: Wählen Sie die Fotos aus, die Sie in Google Fotos behalten haben.</value>
+  </data>
+  <data name="Library_FirstTipReview" xml:space="preserve">
+    <value>2 · Prüfen: Sehen Sie, was PhotoRecull aus OneDrive entfernen würde und warum.</value>
+  </data>
+  <data name="Library_FirstTipCleanUp" xml:space="preserve">
+    <value>3 · Bereinigen: In einen Prüfordner verschieben, dann löschen. Nichts verschwindet ohne Ihr Okay.</value>
+  </data>
+  <data name="Library_NothingMovesUntilYouSay" xml:space="preserve">
+    <value>Nichts wird verschoben oder gelöscht, bevor Sie es sagen.</value>
+  </data>
+  <data name="Library_DaysNotCleanedUp_one" xml:space="preserve">
+    <value>Tag noch nicht bereinigt</value>
+  </data>
+  <data name="Library_DaysNotCleanedUp_other" xml:space="preserve">
+    <value>Tage noch nicht bereinigt</value>
+  </data>
+  <data name="Library_UsuallyEvery_one" xml:space="preserve">
+    <value>Sie bereinigen meist etwa alle {0} Woche</value>
+  </data>
+  <data name="Library_UsuallyEvery_other" xml:space="preserve">
+    <value>Sie bereinigen meist etwa alle {0} Wochen</value>
+  </data>
+  <data name="Library_LongerThanUsual_one" xml:space="preserve">
+    <value>Länger als sonst: Sie bereinigen meist etwa alle {0} Woche</value>
+  </data>
+  <data name="Library_LongerThanUsual_other" xml:space="preserve">
+    <value>Länger als sonst: Sie bereinigen meist etwa alle {0} Wochen</value>
+  </data>
+  <data name="Library_LastEnded" xml:space="preserve">
+    <value>Ihre letzte Bereinigung endete am {0}</value>
+  </data>
+  <data name="Library_StartFromHint" xml:space="preserve">
+    <value>Beginnen Sie in der Auswahl ab dem {0}.</value>
+  </data>
+  <data name="Library_AllCaughtUp" xml:space="preserve">
+    <value>Sie sind auf dem neuesten Stand</value>
+  </data>
+  <data name="Library_AllCaughtUpText" xml:space="preserve">
+    <value>Jeder Tag bis heute ist bereinigt. Kommen Sie wieder, wenn Sie in Google Fotos weiter aufgeräumt haben.</value>
+  </data>
+  <data name="Library_FreedInYear" xml:space="preserve">
+    <value>Freigegeben {0}</value>
+  </data>
+  <data name="Library_FreedPhotos_one" xml:space="preserve">
+    <value>{0:N0} Foto entfernt</value>
+  </data>
+  <data name="Library_FreedPhotos_other" xml:space="preserve">
+    <value>{0:N0} Fotos entfernt</value>
+  </data>
+  <data name="Library_FreedInCleanups_one" xml:space="preserve">
+    <value>in {0:N0} Bereinigung</value>
+  </data>
+  <data name="Library_FreedInCleanups_other" xml:space="preserve">
+    <value>in {0:N0} Bereinigungen</value>
+  </data>
+  <data name="Library_NothingFreedYet" xml:space="preserve">
+    <value>Noch nichts freigegeben</value>
+  </data>
+  <data name="Library_NothingFreedInYear" xml:space="preserve">
+    <value>{0} noch nichts freigegeben</value>
+  </data>
+  <data name="Library_LastYearFreed" xml:space="preserve">
+    <value>Letztes Jahr: {0}.</value>
+  </data>
+  <data name="Library_FreedShowsHere" xml:space="preserve">
+    <value>Hier sehen Sie den Speicherplatz, den Ihre Bereinigungen freigeben.</value>
+  </data>
+  <data name="Library_Cleanups" xml:space="preserve">
+    <value>Bereinigungen</value>
+  </data>
+  <data name="Library_NoCleanupsCard" xml:space="preserve">
+    <value>Noch keine Bereinigungen. Jede, die Sie ausführen, erscheint hier mit dem, was sie freigegeben hat.</value>
+  </data>
+  <data name="Library_UnitPicked" xml:space="preserve">
+    <value>ausgewählt</value>
+  </data>
+  <data name="Library_UnitToRemove" xml:space="preserve">
+    <value>zu entfernen</value>
+  </data>
+  <data name="Library_UnitWaiting" xml:space="preserve">
+    <value>warten</value>
+  </data>
+  <data name="Library_UnitPhotosWaiting_one" xml:space="preserve">
+    <value>Foto wartet</value>
+  </data>
+  <data name="Library_UnitPhotosWaiting_other" xml:space="preserve">
+    <value>Fotos warten</value>
+  </data>
+  <data name="Library_UnitFreed" xml:space="preserve">
+    <value>freigegeben</value>
+  </data>
+  <data name="Library_PickedCount_one" xml:space="preserve">
+    <value>{0:N0} Foto ausgewählt</value>
+  </data>
+  <data name="Library_PickedCount_other" xml:space="preserve">
+    <value>{0:N0} Fotos ausgewählt</value>
+  </data>
+  <data name="Library_InReviewFolder_one" xml:space="preserve">
+    <value>{0:N0} Foto im Prüfordner</value>
+  </data>
+  <data name="Library_InReviewFolder_other" xml:space="preserve">
+    <value>{0:N0} Fotos im Prüfordner</value>
+  </data>
+  <data name="Library_RemovedAndPicked_one" xml:space="preserve">
+    <value>{0:N0} entfernt · {1:N0} ausgewählt</value>
+  </data>
+  <data name="Library_RemovedAndPicked_other" xml:space="preserve">
+    <value>{0:N0} entfernt · {1:N0} ausgewählt</value>
+  </data>
+  <data name="Library_ReviewFolderReminder_one" xml:space="preserve">
+    <value>{0:N0} Foto aus {1} ist noch im Prüfordner.</value>
+  </data>
+  <data name="Library_ReviewFolderReminder_other" xml:space="preserve">
+    <value>{0:N0} Fotos aus {1} sind noch im Prüfordner.</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMany_one" xml:space="preserve">
+    <value>{0:N0} Foto aus {1:N0} Bereinigungen ist noch im Prüfordner.</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMany_other" xml:space="preserve">
+    <value>{0:N0} Fotos aus {1:N0} Bereinigungen sind noch im Prüfordner.</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMessage" xml:space="preserve">
+    <value>Löschen Sie sie, um {0} freizugeben, oder verschieben Sie die zurück, die Sie behalten möchten.</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMessageNoSize" xml:space="preserve">
+    <value>Löschen Sie sie, um Speicherplatz freizugeben, oder verschieben Sie die zurück, die Sie behalten möchten.</value>
+  </data>
+  <data name="Library_OpenReviewFolder" xml:space="preserve">
+    <value>Prüfordner öffnen</value>
+  </data>
+  <data name="Settings_ThumbnailCache" xml:space="preserve">
+    <value>Titelbild-Miniaturen</value>
+  </data>
+  <data name="Settings_ThumbnailCacheSize" xml:space="preserve">
+    <value>Die Bibliothek behält kleine Kopien einiger Fotos je Bereinigung, auch nachdem sie gelöscht wurden. Belegt: {0}.</value>
+  </data>
+  <data name="Settings_ClearCache" xml:space="preserve">
+    <value>Cache leeren</value>
+  </data>
+  <data name="Library_UsuallyWeekly" xml:space="preserve">
+    <value>Sie bereinigen meist etwa jede Woche</value>
+  </data>
+  <data name="Library_LongerThanUsualWeekly" xml:space="preserve">
+    <value>Länger als sonst: Sie bereinigen meist etwa jede Woche</value>
   </data>
 </root>

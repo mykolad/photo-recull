@@ -20,7 +20,23 @@ public sealed partial class LibraryPage : Page
         };
         Coverage.SegmentClicked += (_, segment) => ViewModel.OpenCleanup(segment.CleanupId);
         ActualThemeChanged += (_, _) => RecreateCardsWithNewThemeBrushes();
-        Loaded += async (_, _) => await ShowStagedCleanupsSettledAsync();
+        Loaded += async (_, _) =>
+        {
+            await ViewModel.ShowReviewFolderReminderAsync();
+            await ShowStagedCleanupsSettledAsync();
+        };
+    }
+
+    private const double NarrowestSideBySide = 720;
+
+    // Next cleanup and Freed side by side, or Freed under it in a narrow window.
+    private void OnTopRowSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        bool isNarrow = e.NewSize.Width < NarrowestSideBySide;
+        Grid.SetColumn(FreedCard, isNarrow ? 0 : 1);
+        Grid.SetRow(FreedCard, isNarrow ? 1 : 0);
+        Grid.SetColumnSpan(NextCleanupCard, isNarrow ? 2 : 1);
+        Grid.SetColumnSpan(FreedCard, isNarrow ? 2 : 1);
     }
 
     // Library is shown at once, then rebuilt if a cleanup's state changed meanwhile (a

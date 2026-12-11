@@ -640,6 +640,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             LastActivityAt = DateTimeOffset.Now,
         };
         SaveCleanup();
+        AppServices.Database.SaveCoverPaths(_cleanup.Id, CoverPhotos.Pick(ScanResults.SelectMany(r => r.Match.Matched)));
         IsScanComplete = true;
     }
 

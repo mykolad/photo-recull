@@ -24,12 +24,27 @@ public static class XamlFunctions
 
     public static Brush ThemeBrush(string key) => (Brush)Application.Current.Resources[key];
 
-    public static Brush CardBorderBrush(bool isHighlighted) =>
-        ThemeBrush(isHighlighted ? "AccentFillColorDefaultBrush" : "CardStrokeColorDefaultBrush");
+    public static Brush LibraryCardBorderBrush(LibraryCardStatus status) => status switch
+    {
+        LibraryCardStatus.ReadyToAct => ThemeBrush("AccentFillColorDefaultBrush"),
+        LibraryCardStatus.Staged => ThemeBrush("StagedCardBorderBrush"),
+        _ => ThemeBrush("CardStrokeColorDefaultBrush"),
+    };
 
     public static Brush PillBackground(LibraryCardStatus status) => ThemeBrush($"Pill{status}Background");
 
     public static Brush PillForeground(LibraryCardStatus status) => ThemeBrush($"Pill{status}Foreground");
+
+    // The cadence meter: accent within the usual interval, caution past it.
+    public static Brush CadenceBrush(bool isLongerThanUsual) =>
+        ThemeBrush(isLongerThanUsual ? "CadenceCautionBrush" : "AccentFillColorDefaultBrush");
+
+    public static Brush FreedOrPrimaryBrush(bool isFreed) =>
+        ThemeBrush(isFreed ? "PillStayForeground" : "TextFillColorPrimaryBrush");
+
+    // Starting a cleanup isn't the thing to do next once every day is covered.
+    public static Style StartButtonStyle(bool isCaughtUp) =>
+        (Style)Application.Current.Resources[isCaughtUp ? "DefaultButtonStyle" : "AccentButtonStyle"];
 
     public static Brush DoneOrAccentBrush(bool isDone) =>
         ThemeBrush(isDone ? "SystemFillColorSuccessBrush" : "AccentFillColorDefaultBrush");

@@ -225,9 +225,6 @@
   <data name="Library_Empty" xml:space="preserve">
     <value>[Ñö çļéåñûþš ýéţ ~~~~~~~~~]</value>
   </data>
-  <data name="Library_EmptyExplained" xml:space="preserve">
-    <value>[Šţåŕţ å çļéåñûþ: þîçķ ţĥé þĥöţöš ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš, åñđ ÞĥöţöŔéçûļļ ƒîñđš ţĥé öñéš ýöû đéļéţéđ îñ ýöûŕ öţĥéŕ çöþîéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="History_Title" xml:space="preserve">
     <value>[Ĥîšţöŕý ~~~~~~~]</value>
   </data>
@@ -408,9 +405,6 @@
   <data name="Toast_CleanupsNowDone_other" xml:space="preserve">
     <value>[{0} çļéåñûþš åŕé ñöŵ Đöñé: ñö šţåĝéđ þĥöţöš åŕé ļéƒţ. ~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
-  <data name="Library_ContinueRange" xml:space="preserve">
-    <value>[Çöñţîñûé {0} ~~~~~~~~~]</value>
-  </data>
   <data name="Toast_Discarded" xml:space="preserve">
     <value>[Đîšçåŕđéđ {0}. Ñö ƒîļéš ŵéŕé ɱöṽéđ öŕ đéļéţéđ. ~~~~~~~~~~~~~~~~~]</value>
   </data>
@@ -423,35 +417,20 @@
   <data name="Library_Days_other" xml:space="preserve">
     <value>[{0} đåýš ~~~~~]</value>
   </data>
-  <data name="Library_GapNotCleaned" xml:space="preserve">
-    <value>[Ñöţ çļéåñéđ ûþ ýéţ ~~~~~~~~~~]</value>
-  </data>
   <data name="Library_NotScanned" xml:space="preserve">
     <value>[Ñöţ šçåññéđ ýéţ ~~~~~~~~~]</value>
   </data>
   <data name="Library_Continue" xml:space="preserve">
     <value>[Çöñţîñûé ~~~~~~~~]</value>
   </data>
-  <data name="Library_ToRemove" xml:space="preserve">
-    <value>[Ţö ŕéɱöṽé: {0:N0} ~~~~~~]</value>
-  </data>
   <data name="Library_ContinueReview" xml:space="preserve">
     <value>[Çöñţîñûé ŕéṽîéŵ ~~~~~~~~~]</value>
-  </data>
-  <data name="Library_StagedWaiting" xml:space="preserve">
-    <value>[Šţåĝéđ, ŵåîţîñĝ ţö đéļéţé: {0:N0} ~~~~~~~~~~]</value>
   </data>
   <data name="Library_ReviewStaged" xml:space="preserve">
     <value>[Ŕéṽîéŵ åñđ đéļéţé ~~~~~~~~~~]</value>
   </data>
-  <data name="Library_RemovedAndFreed" xml:space="preserve">
-    <value>[Ŕéɱöṽéđ: {0:N0} · Ƒŕééđ: {1} ~~~~~~~~~~~]</value>
-  </data>
   <data name="Library_RunAgain" xml:space="preserve">
     <value>[Ŕûñ åĝåîñ ~~~~~~~~~]</value>
-  </data>
-  <data name="Library_PhotosPicked" xml:space="preserve">
-    <value>[Þĥöţöš þîçķéđ: {0:N0} ~~~~~~~~~]</value>
   </data>
   <data name="Library_DiscardRange" xml:space="preserve">
     <value>[Đîšçåŕđ {0} ~~~~~~~~]</value>
@@ -1493,5 +1472,167 @@
   </data>
   <data name="Done_Later" xml:space="preserve">
     <value>[Ļåţéŕ ~~~~~]</value>
+  </data>
+  <data name="Library_StartCleanup" xml:space="preserve">
+    <value>[Šţåŕţ å çļéåñûþ ~~~~~~~~~]</value>
+  </data>
+  <data name="Library_StartFirstCleanup" xml:space="preserve">
+    <value>[Šţåŕţ ýöûŕ ƒîŕšţ çļéåñûþ ~~~~~~~~~]</value>
+  </data>
+  <data name="Library_NextCleanupEyebrow" xml:space="preserve">
+    <value>[Ñéẋţ çļéåñûþ ~~~~~~~]</value>
+  </data>
+  <data name="Library_FirstCleanupEyebrow" xml:space="preserve">
+    <value>[Ýöûŕ ƒîŕšţ çļéåñûþ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_FirstCleanupTitle" xml:space="preserve">
+    <value>[Çļéåñ ûþ ýöûŕ ƒîŕšţ šţŕéţçĥ öƒ þĥöţöš ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_FirstTipPick" xml:space="preserve">
+    <value>[1 · Þîçķ: Šéļéçţ ţĥé þĥöţöš ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_FirstTipReview" xml:space="preserve">
+    <value>[2 · Ŕéṽîéŵ: Šéé ŵĥåţ ÞĥöţöŔéçûļļ ŵöûļđ ŕéɱöṽé ƒŕöɱ ÖñéĐŕîṽé, åñđ ŵĥý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_FirstTipCleanUp" xml:space="preserve">
+    <value>[3 · Çļéåñ ûþ: Ṁöṽé ţĥéɱ ţö å ŕéṽîéŵ ƒöļđéŕ, ţĥéñ đéļéţé. Ñöţĥîñĝ ĝöéš ûñţîļ ýöû šåý šö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_NothingMovesUntilYouSay" xml:space="preserve">
+    <value>[Ñöţĥîñĝ îš ɱöṽéđ öŕ đéļéţéđ ûñţîļ ýöû šåý šö. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_DaysNotCleanedUp_one" xml:space="preserve">
+    <value>[đåý ñöţ çļéåñéđ ûþ ýéţ ~~~~~~~~]</value>
+  </data>
+  <data name="Library_DaysNotCleanedUp_other" xml:space="preserve">
+    <value>[đåýš ñöţ çļéåñéđ ûþ ýéţ ~~~~~~~~~]</value>
+  </data>
+  <data name="Library_UsuallyEvery_one" xml:space="preserve">
+    <value>[Ýöû ûšûåļļý çļéåñ ûþ åƀöûţ éṽéŕý {0} ŵééķ ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_UsuallyEvery_other" xml:space="preserve">
+    <value>[Ýöû ûšûåļļý çļéåñ ûþ åƀöûţ éṽéŕý {0} ŵééķš ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_LongerThanUsual_one" xml:space="preserve">
+    <value>[Ļöñĝéŕ ţĥåñ ûšûåļ: ýöû çļéåñ ûþ åƀöûţ éṽéŕý {0} ŵééķ ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_LongerThanUsual_other" xml:space="preserve">
+    <value>[Ļöñĝéŕ ţĥåñ ûšûåļ: ýöû çļéåñ ûþ åƀöûţ éṽéŕý {0} ŵééķš ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_LastEnded" xml:space="preserve">
+    <value>[Ýöûŕ ļåšţ çļéåñûþ éñđéđ öñ {0} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_StartFromHint" xml:space="preserve">
+    <value>[Îñ ţĥé þîçķéŕ, šţåŕţ ƒŕöɱ {0}. ~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_AllCaughtUp" xml:space="preserve">
+    <value>[Ýöû'ŕé åļļ çåûĝĥţ ûþ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_AllCaughtUpText" xml:space="preserve">
+    <value>[Éṽéŕý đåý ûþ ţö ţöđåý îš çļéåñéđ ûþ. Çöɱé ƀåçķ åƒţéŕ ýöû'ṽé çļéåñéđ ûþ ɱöŕé îñ Ĝööĝļé Þĥöţöš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_FreedInYear" xml:space="preserve">
+    <value>[Ƒŕééđ îñ {0} ~~~~~~~~~]</value>
+  </data>
+  <data name="Library_FreedPhotos_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö ŕéɱöṽéđ ~~~~~~~~]</value>
+  </data>
+  <data name="Library_FreedPhotos_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš ŕéɱöṽéđ ~~~~~~~~~]</value>
+  </data>
+  <data name="Library_FreedInCleanups_one" xml:space="preserve">
+    <value>[îñ {0:N0} çļéåñûþ ~~~~~~]</value>
+  </data>
+  <data name="Library_FreedInCleanups_other" xml:space="preserve">
+    <value>[îñ {0:N0} çļéåñûþš ~~~~~~~]</value>
+  </data>
+  <data name="Library_NothingFreedYet" xml:space="preserve">
+    <value>[Ñöţĥîñĝ ƒŕééđ ýéţ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_NothingFreedInYear" xml:space="preserve">
+    <value>[Ñöţĥîñĝ ƒŕééđ îñ {0} ýéţ ~~~~~~~~]</value>
+  </data>
+  <data name="Library_LastYearFreed" xml:space="preserve">
+    <value>[Ļåšţ ýéåŕ: {0}. ~~~~~~~]</value>
+  </data>
+  <data name="Library_FreedShowsHere" xml:space="preserve">
+    <value>[Ţĥé šþåçé ýöûŕ çļéåñûþš ƒŕéé šĥöŵš ûþ ĥéŕé. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_Cleanups" xml:space="preserve">
+    <value>[Çļéåñûþš ~~~~~~~~]</value>
+  </data>
+  <data name="Library_NoCleanupsCard" xml:space="preserve">
+    <value>[Ñö çļéåñûþš ýéţ. Éåçĥ öñé ýöû ŕûñ šĥöŵš ûþ ĥéŕé, ŵîţĥ ŵĥåţ îţ ƒŕééđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_UnitPicked" xml:space="preserve">
+    <value>[þîçķéđ ~~~~~~]</value>
+  </data>
+  <data name="Library_UnitToRemove" xml:space="preserve">
+    <value>[ţö ŕéɱöṽé ~~~~~~~~~]</value>
+  </data>
+  <data name="Library_UnitWaiting" xml:space="preserve">
+    <value>[ŵåîţîñĝ ~~~~~~~]</value>
+  </data>
+  <data name="Library_UnitPhotosWaiting_one" xml:space="preserve">
+    <value>[þĥöţö ŵåîţîñĝ ~~~~~~~]</value>
+  </data>
+  <data name="Library_UnitPhotosWaiting_other" xml:space="preserve">
+    <value>[þĥöţöš ŵåîţîñĝ ~~~~~~~~]</value>
+  </data>
+  <data name="Library_UnitFreed" xml:space="preserve">
+    <value>[ƒŕééđ ~~~~~]</value>
+  </data>
+  <data name="Library_PickedCount_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö þîçķéđ ~~~~~~~]</value>
+  </data>
+  <data name="Library_PickedCount_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš þîçķéđ ~~~~~~~~]</value>
+  </data>
+  <data name="Library_InReviewFolder_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö îñ ţĥé ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_InReviewFolder_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš îñ ţĥé ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_RemovedAndPicked_one" xml:space="preserve">
+    <value>[{0:N0} ŕéɱöṽéđ · {1:N0} þîçķéđ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_RemovedAndPicked_other" xml:space="preserve">
+    <value>[{0:N0} ŕéɱöṽéđ · {1:N0} þîçķéđ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_ReviewFolderReminder_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö ƒŕöɱ {1} îš šţîļļ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_ReviewFolderReminder_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš ƒŕöɱ {1} åŕé šţîļļ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMany_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö ƒŕöɱ {1:N0} çļéåñûþš îš šţîļļ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMany_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš ƒŕöɱ {1:N0} çļéåñûþš åŕé šţîļļ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMessage" xml:space="preserve">
+    <value>[Đéļéţé ţĥéɱ ţö ƒŕéé {0}, öŕ ɱöṽé ƀåçķ åñý ýöû ŵåñţ ţö ķééþ. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMessageNoSize" xml:space="preserve">
+    <value>[Đéļéţé ţĥéɱ ţö ƒŕéé šþåçé, öŕ ɱöṽé ƀåçķ åñý ýöû ŵåñţ ţö ķééþ. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_OpenReviewFolder" xml:space="preserve">
+    <value>[Öþéñ ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Settings_ThumbnailCache" xml:space="preserve">
+    <value>[Çöṽéŕ ţĥûɱƀñåîļš ~~~~~~~~~]</value>
+  </data>
+  <data name="Settings_ThumbnailCacheSize" xml:space="preserve">
+    <value>[Ļîƀŕåŕý ķééþš šɱåļļ çöþîéš öƒ å ƒéŵ þĥöţöš þéŕ çļéåñûþ, éṽéñ åƒţéŕ ţĥéý'ŕé đéļéţéđ. Ûšîñĝ {0}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Settings_ClearCache" xml:space="preserve">
+    <value>[Çļéåŕ çåçĥé ~~~~~~]</value>
+  </data>
+  <data name="Library_UsuallyWeekly" xml:space="preserve">
+    <value>[Ýöû ûšûåļļý çļéåñ ûþ åƀöûţ éṽéŕý ŵééķ ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_LongerThanUsualWeekly" xml:space="preserve">
+    <value>[Ļöñĝéŕ ţĥåñ ûšûåļ: ýöû çļéåñ ûþ åƀöûţ éṽéŕý ŵééķ ~~~~~~~~~~~~~~~~~~~]</value>
   </data>
 </root>

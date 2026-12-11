@@ -296,10 +296,6 @@
     <value>No cleanups yet</value>
     <comment>Heading shown in the Library before the first cleanup.</comment>
   </data>
-  <data name="Library_EmptyExplained" xml:space="preserve">
-    <value>Start a cleanup: pick the photos you kept in Google Photos, and PhotoRecull finds the ones you deleted in your other copies.</value>
-    <comment>Under 'No cleanups yet'.</comment>
-  </data>
   <data name="History_Title" xml:space="preserve">
     <value>History</value>
     <comment>Heading of the History page. Same as the navigation item.</comment>
@@ -540,10 +536,6 @@
     <value>{0} cleanups are now Done: no staged photos are left.</value>
     <comment>Same, for several cleanups. {0}: how many.</comment>
   </data>
-  <data name="Library_ContinueRange" xml:space="preserve">
-    <value>Continue {0}</value>
-    <comment>Button at the top of the Library: continues the latest unfinished cleanup. {0}: its dates.</comment>
-  </data>
   <data name="Toast_Discarded" xml:space="preserve">
     <value>Discarded {0}. No files were moved or deleted.</value>
     <comment>Notification after discarding a cleanup. {0}: its dates.</comment>
@@ -560,10 +552,6 @@
     <value>{0} days</value>
     <comment>On a Library card: how many days the cleanup covers.</comment>
   </data>
-  <data name="Library_GapNotCleaned" xml:space="preserve">
-    <value>Not cleaned up yet</value>
-    <comment>On a Library card for dates no cleanup covers.</comment>
-  </data>
   <data name="Library_NotScanned" xml:space="preserve">
     <value>Not scanned yet</value>
     <comment>On a Library card whose photos were picked but whose backups weren't scanned yet.</comment>
@@ -572,33 +560,17 @@
     <value>Continue</value>
     <comment>Button on a Library card: continues the cleanup.</comment>
   </data>
-  <data name="Library_ToRemove" xml:space="preserve">
-    <value>To remove: {0:N0}</value>
-    <comment>On a Library card: how many photos review marked to remove. A label and a count.</comment>
-  </data>
   <data name="Library_ContinueReview" xml:space="preserve">
     <value>Continue review</value>
     <comment>Button on a Library card: opens the cleanup's review.</comment>
-  </data>
-  <data name="Library_StagedWaiting" xml:space="preserve">
-    <value>Staged, waiting to delete: {0:N0}</value>
-    <comment>On a Library card: how many photos were moved to a review folder and wait to be deleted. A label and a count.</comment>
   </data>
   <data name="Library_ReviewStaged" xml:space="preserve">
     <value>Review and delete</value>
     <comment>Library card button of a cleanup whose photos are in the review folder.</comment>
   </data>
-  <data name="Library_RemovedAndFreed" xml:space="preserve">
-    <value>Removed: {0:N0} · Freed: {1}</value>
-    <comment>On a Library card of a finished cleanup. {0}: photos removed, {1}: space freed, e.g. 1.2 GB.</comment>
-  </data>
   <data name="Library_RunAgain" xml:space="preserve">
     <value>Run again</value>
     <comment>Button on a finished cleanup's Library card: scans its backups again.</comment>
-  </data>
-  <data name="Library_PhotosPicked" xml:space="preserve">
-    <value>Photos picked: {0:N0}</value>
-    <comment>On a Library card: how many photos were picked as kept in Google Photos. A label and a count.</comment>
   </data>
   <data name="Library_DiscardRange" xml:space="preserve">
     <value>Discard {0}</value>
@@ -1987,5 +1959,221 @@
   <data name="Done_Later" xml:space="preserve">
     <value>Later</value>
     <comment>Done screen button after moving photos to the review folder: back to Library.</comment>
+  </data>
+  <data name="Library_StartCleanup" xml:space="preserve">
+    <value>Start a cleanup</value>
+    <comment>Library's header button and the Next cleanup card's button.</comment>
+  </data>
+  <data name="Library_StartFirstCleanup" xml:space="preserve">
+    <value>Start your first cleanup</value>
+    <comment>The Next cleanup card's button before any cleanup.</comment>
+  </data>
+  <data name="Library_NextCleanupEyebrow" xml:space="preserve">
+    <value>Next cleanup</value>
+    <comment>Small heading of Library's Next cleanup card, shown in capitals.</comment>
+  </data>
+  <data name="Library_FirstCleanupEyebrow" xml:space="preserve">
+    <value>Your first cleanup</value>
+    <comment>Small heading of Library's Next cleanup card before any cleanup, shown in capitals.</comment>
+  </data>
+  <data name="Library_FirstCleanupTitle" xml:space="preserve">
+    <value>Clean up your first stretch of photos</value>
+    <comment>Title of the Next cleanup card before any cleanup.</comment>
+  </data>
+  <data name="Library_FirstTipPick" xml:space="preserve">
+    <value>1 · Pick: Select the photos you kept in Google Photos.</value>
+    <comment>First of three tips on the Next cleanup card before any cleanup.</comment>
+  </data>
+  <data name="Library_FirstTipReview" xml:space="preserve">
+    <value>2 · Review: See what PhotoRecull would remove from OneDrive, and why.</value>
+    <comment>Second of three tips on the Next cleanup card before any cleanup.</comment>
+  </data>
+  <data name="Library_FirstTipCleanUp" xml:space="preserve">
+    <value>3 · Clean up: Move them to a review folder, then delete. Nothing goes until you say so.</value>
+    <comment>Third of three tips on the Next cleanup card before any cleanup.</comment>
+  </data>
+  <data name="Library_NothingMovesUntilYouSay" xml:space="preserve">
+    <value>Nothing is moved or deleted until you say so.</value>
+    <comment>Hint next to the first cleanup's button.</comment>
+  </data>
+  <data name="Library_DaysNotCleanedUp_one" xml:space="preserve">
+    <value>day not cleaned up yet</value>
+    <comment>After the big number of days on the Next cleanup card, e.g. '40 days not cleaned up yet'. The number is shown separately, larger.</comment>
+  </data>
+  <data name="Library_DaysNotCleanedUp_other" xml:space="preserve">
+    <value>days not cleaned up yet</value>
+    <comment>After the big number of days on the Next cleanup card, e.g. '40 days not cleaned up yet'. The number is shown separately, larger.</comment>
+  </data>
+  <data name="Library_UsuallyEvery_one" xml:space="preserve">
+    <value>You usually clean up about every {0} week</value>
+    <comment>Under the cadence meter on the Next cleanup card. {0}: 2 weeks or more (a single week is Library_UsuallyWeekly).</comment>
+  </data>
+  <data name="Library_UsuallyEvery_other" xml:space="preserve">
+    <value>You usually clean up about every {0} weeks</value>
+    <comment>Under the cadence meter on the Next cleanup card. {0}: 2 weeks or more (a single week is Library_UsuallyWeekly).</comment>
+  </data>
+  <data name="Library_LongerThanUsual_one" xml:space="preserve">
+    <value>Longer than usual: you clean up about every {0} week</value>
+    <comment>Under the cadence meter once the uncovered days pass the usual interval. {0}: 2 weeks or more.</comment>
+  </data>
+  <data name="Library_LongerThanUsual_other" xml:space="preserve">
+    <value>Longer than usual: you clean up about every {0} weeks</value>
+    <comment>Under the cadence meter once the uncovered days pass the usual interval. {0}: 2 weeks or more.</comment>
+  </data>
+  <data name="Library_LastEnded" xml:space="preserve">
+    <value>Your last cleanup ended on {0}</value>
+    <comment>On the Next cleanup card. {0}: a day, e.g. '31 Oct'.</comment>
+  </data>
+  <data name="Library_StartFromHint" xml:space="preserve">
+    <value>In the picker, start from {0}.</value>
+    <comment>Hint next to the Start a cleanup button. {0}: the first day not cleaned up yet, e.g. '1 Nov'.</comment>
+  </data>
+  <data name="Library_AllCaughtUp" xml:space="preserve">
+    <value>You're all caught up</value>
+    <comment>Next cleanup card's title when every day up to today is cleaned up.</comment>
+  </data>
+  <data name="Library_AllCaughtUpText" xml:space="preserve">
+    <value>Every day up to today is cleaned up. Come back after you've cleaned up more in Google Photos.</value>
+    <comment>Under You're all caught up on the Next cleanup card.</comment>
+  </data>
+  <data name="Library_FreedInYear" xml:space="preserve">
+    <value>Freed in {0}</value>
+    <comment>Small heading of the Freed card, shown in capitals. {0}: the year.</comment>
+  </data>
+  <data name="Library_FreedPhotos_one" xml:space="preserve">
+    <value>{0:N0} photo removed</value>
+    <comment>On the Freed card, followed by Library_FreedInCleanups, e.g. '58 photos removed in 3 cleanups'.</comment>
+  </data>
+  <data name="Library_FreedPhotos_other" xml:space="preserve">
+    <value>{0:N0} photos removed</value>
+    <comment>On the Freed card, followed by Library_FreedInCleanups, e.g. '58 photos removed in 3 cleanups'.</comment>
+  </data>
+  <data name="Library_FreedInCleanups_one" xml:space="preserve">
+    <value>in {0:N0} cleanup</value>
+    <comment>After Library_FreedPhotos on the Freed card.</comment>
+  </data>
+  <data name="Library_FreedInCleanups_other" xml:space="preserve">
+    <value>in {0:N0} cleanups</value>
+    <comment>After Library_FreedPhotos on the Freed card.</comment>
+  </data>
+  <data name="Library_NothingFreedYet" xml:space="preserve">
+    <value>Nothing freed yet</value>
+    <comment>Freed card title before anything is freed.</comment>
+  </data>
+  <data name="Library_NothingFreedInYear" xml:space="preserve">
+    <value>Nothing freed in {0} yet</value>
+    <comment>{0}: the year.</comment>
+  </data>
+  <data name="Library_LastYearFreed" xml:space="preserve">
+    <value>Last year: {0}.</value>
+    <comment>Under 'Nothing freed in 2027 yet'. {0}: a size, e.g. '1.81 GB'.</comment>
+  </data>
+  <data name="Library_FreedShowsHere" xml:space="preserve">
+    <value>The space your cleanups free shows up here.</value>
+    <comment>Freed card text before anything is freed.</comment>
+  </data>
+  <data name="Library_Cleanups" xml:space="preserve">
+    <value>Cleanups</value>
+    <comment>Heading above the cleanup cards in Library.</comment>
+  </data>
+  <data name="Library_NoCleanupsCard" xml:space="preserve">
+    <value>No cleanups yet. Each one you run shows up here, with what it freed.</value>
+    <comment>Dashed card in place of the cleanup cards before any cleanup.</comment>
+  </data>
+  <data name="Library_UnitPicked" xml:space="preserve">
+    <value>picked</value>
+    <comment>Unit after the big number on a cleanup card not scanned yet, e.g. '23 picked'.</comment>
+  </data>
+  <data name="Library_UnitToRemove" xml:space="preserve">
+    <value>to remove</value>
+    <comment>Unit after the big number on a Ready to clean up card, e.g. '17 to remove'.</comment>
+  </data>
+  <data name="Library_UnitWaiting" xml:space="preserve">
+    <value>waiting</value>
+    <comment>Unit after the size on an In review folder card, e.g. '21.6 MB waiting'.</comment>
+  </data>
+  <data name="Library_UnitPhotosWaiting_one" xml:space="preserve">
+    <value>photo waiting</value>
+    <comment>Unit after the count on an In review folder card whose folder can't be measured, e.g. '17 photos waiting'.</comment>
+  </data>
+  <data name="Library_UnitPhotosWaiting_other" xml:space="preserve">
+    <value>photos waiting</value>
+    <comment>Unit after the count on an In review folder card whose folder can't be measured, e.g. '17 photos waiting'.</comment>
+  </data>
+  <data name="Library_UnitFreed" xml:space="preserve">
+    <value>freed</value>
+    <comment>Unit after the size on a Done card, e.g. '163 MB freed'.</comment>
+  </data>
+  <data name="Library_PickedCount_one" xml:space="preserve">
+    <value>{0:N0} photo picked</value>
+    <comment>Line on a Ready to clean up card.</comment>
+  </data>
+  <data name="Library_PickedCount_other" xml:space="preserve">
+    <value>{0:N0} photos picked</value>
+    <comment>Line on a Ready to clean up card.</comment>
+  </data>
+  <data name="Library_InReviewFolder_one" xml:space="preserve">
+    <value>{0:N0} photo in the review folder</value>
+    <comment>Line on an In review folder card.</comment>
+  </data>
+  <data name="Library_InReviewFolder_other" xml:space="preserve">
+    <value>{0:N0} photos in the review folder</value>
+    <comment>Line on an In review folder card.</comment>
+  </data>
+  <data name="Library_RemovedAndPicked_one" xml:space="preserve">
+    <value>{0:N0} removed · {1:N0} picked</value>
+    <comment>Line on a Done card. {0}: photos removed, {1}: photos picked in Google Photos.</comment>
+  </data>
+  <data name="Library_RemovedAndPicked_other" xml:space="preserve">
+    <value>{0:N0} removed · {1:N0} picked</value>
+    <comment>Line on a Done card. {0}: photos removed, {1}: photos picked in Google Photos.</comment>
+  </data>
+  <data name="Library_ReviewFolderReminder_one" xml:space="preserve">
+    <value>{0:N0} photo from {1} is still in the review folder.</value>
+    <comment>Title of Library's warning. {1}: the cleanup's range, e.g. '1–31 Oct 2026'.</comment>
+  </data>
+  <data name="Library_ReviewFolderReminder_other" xml:space="preserve">
+    <value>{0:N0} photos from {1} are still in the review folder.</value>
+    <comment>Title of Library's warning. {1}: the cleanup's range, e.g. '1–31 Oct 2026'.</comment>
+  </data>
+  <data name="Library_ReviewFolderReminderMany_one" xml:space="preserve">
+    <value>{0:N0} photo from {1:N0} cleanups is still in the review folder.</value>
+    <comment>Title of Library's warning when two or more cleanups wait. {1}: how many cleanups, always 2 or more.</comment>
+  </data>
+  <data name="Library_ReviewFolderReminderMany_other" xml:space="preserve">
+    <value>{0:N0} photos from {1:N0} cleanups are still in the review folder.</value>
+    <comment>Title of Library's warning when two or more cleanups wait. {1}: how many cleanups, always 2 or more.</comment>
+  </data>
+  <data name="Library_ReviewFolderReminderMessage" xml:space="preserve">
+    <value>Delete them to free {0}, or move back any you want to keep.</value>
+    <comment>{0}: a size, e.g. '21.6 MB'.</comment>
+  </data>
+  <data name="Library_ReviewFolderReminderMessageNoSize" xml:space="preserve">
+    <value>Delete them to free space, or move back any you want to keep.</value>
+    <comment>As Library_ReviewFolderReminderMessage, when a review folder can't be reached to measure.</comment>
+  </data>
+  <data name="Library_OpenReviewFolder" xml:space="preserve">
+    <value>Open review folder</value>
+    <comment>Button on Library's review-folder warning.</comment>
+  </data>
+  <data name="Settings_ThumbnailCache" xml:space="preserve">
+    <value>Cover thumbnails</value>
+    <comment>Settings card about the thumbnails Library's cleanup cards show.</comment>
+  </data>
+  <data name="Settings_ThumbnailCacheSize" xml:space="preserve">
+    <value>Library keeps small copies of a few photos per cleanup, even after they're deleted. Using {0}.</value>
+    <comment>{0}: a size, e.g. '1.2 MB'.</comment>
+  </data>
+  <data name="Settings_ClearCache" xml:space="preserve">
+    <value>Clear cache</value>
+    <comment>Button deleting the cover thumbnails.</comment>
+  </data>
+  <data name="Library_UsuallyWeekly" xml:space="preserve">
+    <value>You usually clean up about every week</value>
+    <comment>Under the cadence meter when cleanups are about a week apart.</comment>
+  </data>
+  <data name="Library_LongerThanUsualWeekly" xml:space="preserve">
+    <value>Longer than usual: you clean up about every week</value>
+    <comment>As Library_UsuallyWeekly, once the uncovered days pass the usual week.</comment>
   </data>
 </root>
