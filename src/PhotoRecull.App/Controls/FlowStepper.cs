@@ -15,12 +15,12 @@ public sealed class FlowStepper : UserControl
     private const double CircleSize = 22;
     private static readonly string[] StepLabels =
     [
-        AppText.Strings.Get("Step_Pick"), AppText.Strings.Get("Step_Range"), AppText.Strings.Get("Step_Scan"),
-        AppText.Strings.Get("Step_Review"), AppText.Strings.Get("Step_Confirm"), AppText.Strings.Get("Step_Result"),
+        AppText.Strings.Get("Step_Pick"), AppText.Strings.Get("Step_Review"), AppText.Strings.Get("Step_Done"),
     ];
 
     private readonly StackPanel _steps = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
     private int _currentStepIndex;
+    private bool _showsOnlyCurrentLabel;
 
     public FlowStepper()
     {
@@ -43,6 +43,19 @@ public sealed class FlowStepper : UserControl
         }
     }
 
+    // In a narrow window only the current step keeps its label, so no label is cut off.
+    public bool ShowsOnlyCurrentLabel
+    {
+        get => _showsOnlyCurrentLabel;
+        set
+        {
+            if (_showsOnlyCurrentLabel == value)
+                return;
+            _showsOnlyCurrentLabel = value;
+            Redraw();
+        }
+    }
+
     private void Redraw()
     {
         _steps.Children.Clear();
@@ -57,7 +70,7 @@ public sealed class FlowStepper : UserControl
             bool isCurrent = i == _currentStepIndex;
 
             if (i > 0)
-                _steps.Children.Add(new Rectangle { Width = 20, Height = 1, Fill = upcoming, VerticalAlignment = VerticalAlignment.Center });
+                _steps.Children.Add(new Rectangle { Width = 28, Height = 1, Fill = upcoming, VerticalAlignment = VerticalAlignment.Center });
 
             var circle = new Border
             {
@@ -81,6 +94,11 @@ public sealed class FlowStepper : UserControl
 
             var step = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
             step.Children.Add(circle);
+            if (_showsOnlyCurrentLabel && !isCurrent)
+            {
+                _steps.Children.Add(step);
+                continue;
+            }
             step.Children.Add(new TextBlock
             {
                 Text = StepLabels[i],

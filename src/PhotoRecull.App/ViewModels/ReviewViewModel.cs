@@ -23,7 +23,8 @@ public sealed partial class ReviewViewModel : ObservableObject
     private readonly Dictionary<ReviewTileViewModel, ReviewStackViewModel> _stackOfTile = [];
     private List<ReviewTileViewModel> _shownInOrder = [];
 
-    public ReviewViewModel(Cleanup cleanup, IReadOnlyList<TargetScanResult> scanResults, IReadOnlyList<TargetSettings> targets)
+    public ReviewViewModel(
+        Cleanup cleanup, IReadOnlyList<TargetScanResult> scanResults, IReadOnlyList<TargetSettings> targets, string targetsLine)
     {
         _cleanup = cleanup;
         _keptPaths = AppServices.Database.LoadKeptPhotoPaths(cleanup.Id);
@@ -48,8 +49,65 @@ public sealed partial class ReviewViewModel : ObservableObject
         var settings = AppServices.Database.LoadSettings();
         ShowTimesInUtc = settings.ShowCaptureTimesInUtc;
         Filter = settings.ReviewFilter;
+        (GapMessage, IsGapWarning) = DescribeGap(targetsLine);
+        (NoMatchMessage, MostRemovedMessage) = DescribeSuspiciousResults(targetsLine);
         ShowTab(ReviewTab.Timeline);
     }
+
+    // ---------------------------------------------------------------- checks before acting
+
+    // Days of the range before the first or after the last picked photo: whatever is
+    // there has nothing to match, so the message says what that means for the files.
+    // When files from those days would go, it can't be closed.
+    public string? GapMessage { get; }
+
+    public bool IsGapWarning { get; }
+
+    private (string? Message, bool IsWarning) DescribeGap(string targetsLine)
+    {
+        if (_cleanup is not { EarliestPickedDay: { } earliest, LatestPickedDay: { } latest })
+            return (null, false);
+        var gaps = RangeChecks.DaysOutsideThePick(_cleanup.From, _cleanup.To, earliest, latest);
+        if (gaps.Count == 0)
+            return (null, false);
+
+        static string Days(DayRange days) =>
+            days.From == days.To ? DateRangeLabel.FormatDay(days.From) : DateRangeLabel.Format(days.From, days.To);
+        var daysText = gaps.Count == 1 ? Days(gaps[0]) : AppText.Strings.Format("Review_GapDaysOr", Days(gaps[0]), Days(gaps[1]));
+        int removedFromGaps = _candidates.Count(t => t.Photo.Timestamp is { } taken
+            && DateRangeFilter.CaptureDay(taken, TimeZoneInfo.Local) is var day
+            && gaps.Any(g => day >= g.From && day <= g.To));
+        return removedFromGaps == 0
+            ? (AppText.Strings.Format("Review_GapNothingExtra", daysText, targetsLine), false)
+            : (AppText.Strings.Plural("Review_GapWillRemove", removedFromGaps, daysText, targetsLine), true);
+    }
+
+    // Nothing matched at all usually means the wrong account or dates were picked, so
+    // moving and deleting wait until the person says they checked. A share that's
+    // merely high gets a warning.
+    public string? NoMatchMessage { get; }
+
+    public string? MostRemovedMessage { get; }
+
+    private const double MostRemovedShare = 0.6;
+
+    private (string? NoMatch, string? MostRemoved) DescribeSuspiciousResults(string targetsLine)
+    {
+        if (_candidates.Count == 0)
+            return (null, null);
+        if (!_timeline.Any(t => t.Copies.Any(c => c.Kind == ReviewTileKind.Match)))
+            return (AppText.Strings.Plural("Review_NoneMatch", _candidates.Count, targetsLine), null);
+        double removedShare = (double)_candidates.Count / _timeline.Count;
+        return removedShare > MostRemovedShare
+            ? (null, AppText.Strings.Format("Review_MostRemoved", removedShare, targetsLine))
+            : (null, null);
+    }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanActOnCandidates))]
+    public partial bool IsRemovalConfirmed { get; set; }
+
+    public bool CanActOnCandidates => HasCandidatesToActOn && (NoMatchMessage is null || IsRemovalConfirmed);
 
     public IReadOnlyList<TargetSettings> Targets { get; }
 
@@ -278,6 +336,7 @@ public sealed partial class ReviewViewModel : ObservableObject
         OnPropertyChanged(nameof(ActionSummaryDetail));
         OnPropertyChanged(nameof(HasCandidatesToActOn));
         OnPropertyChanged(nameof(HasNothingToActOn));
+        OnPropertyChanged(nameof(CanActOnCandidates));
     }
 
     // ---------------------------------------------------------------- export

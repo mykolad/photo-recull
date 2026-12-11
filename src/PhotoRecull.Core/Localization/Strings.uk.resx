@@ -174,4 +174,7 @@
   <data name="Suggest_FromLastCleanup" xml:space="preserve">
     <value>Від останнього очищення</value>
   </data>
+  <data name="Suggest_UpToToday" xml:space="preserve">
+    <value>До сьогодні</value>
+  </data>
 </root>

@@ -19,7 +19,7 @@
     <value>Verlauf</value>
   </data>
   <data name="Shell_Connected" xml:space="preserve">
-    <value>Verbunden</value>
+    <value>Quellen</value>
   </data>
   <data name="CloseDuringRun_Title" xml:space="preserve">
     <value>Fotos werden noch verschoben oder gelöscht</value>
@@ -106,7 +106,7 @@
     <value>Schließen</value>
   </data>
   <data name="Setup_FirstTarget" xml:space="preserve">
-    <value>Erstes Ziel</value>
+    <value>Sicherungsordner</value>
   </data>
   <data name="Setup_FirstTargetExplained" xml:space="preserve">
     <value>Wo Ihre iPhone-Fotos noch gesichert werden: OneDrive, ein NAS wie Synology oder ein beliebiger Ordner. Weitere können Sie in den Einstellungen hinzufügen.</value>
@@ -130,7 +130,7 @@
     <value>Anmelden</value>
   </data>
   <data name="Settings_Targets" xml:space="preserve">
-    <value>Ziele</value>
+    <value>Sicherungsordner</value>
   </data>
   <data name="Settings_TargetsExplained" xml:space="preserve">
     <value>Ordner, in denen Ihre iPhone-Fotos gesichert werden, egal mit welcher App: OneDrives „Eigene Aufnahmen“, ein NAS oder jeder Ordner, den der Datei-Explorer öffnen kann. Eine neue Bereinigung kann jeden davon scannen.</value>
@@ -208,10 +208,10 @@
     <value>Erledigt</value>
   </data>
   <data name="Status_Staged" xml:space="preserve">
-    <value>Ausgelagert</value>
+    <value>Im Prüfordner</value>
   </data>
   <data name="Status_ReadyToAct" xml:space="preserve">
-    <value>Bereit</value>
+    <value>Bereit zum Bereinigen</value>
   </data>
   <data name="Status_Picked" xml:space="preserve">
     <value>Ausgewählt</value>
@@ -442,7 +442,7 @@
     <value>Ausgelagert, warten auf Löschen: {0:N0}</value>
   </data>
   <data name="Library_ReviewStaged" xml:space="preserve">
-    <value>Ausgelagerte prüfen</value>
+    <value>Prüfen und löschen</value>
   </data>
   <data name="Library_RemovedAndFreed" xml:space="preserve">
     <value>Entfernt: {0:N0} · Freigegeben: {1}</value>
@@ -517,7 +517,7 @@
     <value>Quelle · Nicht angemeldet</value>
   </data>
   <data name="Shell_TargetPath" xml:space="preserve">
-    <value>Ziel · {0}</value>
+    <value>Sicherungsordner · {0}</value>
   </data>
   <data name="NewCleanup_StartAfterLast" xml:space="preserve">
     <value>Ihre letzte Bereinigung endet am {0}. Beginnen Sie in der Fotoauswahl ab dem {1}.</value>
@@ -577,7 +577,7 @@
     <value>Browser erneut öffnen</value>
   </data>
   <data name="Flow_ChooseExport" xml:space="preserve">
-    <value>Export auswählen</value>
+    <value>Takeout-Export verwenden…</value>
   </data>
   <data name="Flow_SelectInGooglePhotos" xml:space="preserve">
     <value>Stattdessen in Google Fotos auswählen</value>
@@ -585,32 +585,14 @@
   <data name="Flow_RangeTitle" xml:space="preserve">
     <value>Zu bereinigender Zeitraum</value>
   </data>
-  <data name="Flow_RangeExplained" xml:space="preserve">
-    <value>Fotos auf Ihren Zielen in diesem Zeitraum, die nicht in Ihrer Auswahl sind, werden zu Kandidaten zum Entfernen. Der Vorschlag stammt aus Ihrer Auswahl. Passen Sie ihn bei Bedarf an.</value>
-  </data>
   <data name="Flow_From" xml:space="preserve">
     <value>Von</value>
   </data>
   <data name="Flow_To" xml:space="preserve">
     <value>Bis</value>
   </data>
-  <data name="Flow_Suggestions" xml:space="preserve">
-    <value>Vorschläge</value>
-  </data>
-  <data name="Flow_ScanTargets" xml:space="preserve">
-    <value>Ziele scannen</value>
-  </data>
   <data name="Flow_ScanExplained" xml:space="preserve">
-    <value>Aufnahmezeiten werden aus Dateinamen und EXIF gelesen und dann eins zu eins Ihrer Auswahl zugeordnet (±2 s).</value>
-  </data>
-  <data name="Scan_PhotoFilesFound" xml:space="preserve">
-    <value>Gefundene Fotodateien</value>
-  </data>
-  <data name="Scan_Skipped" xml:space="preserve">
-    <value>Übersprungen</value>
-  </data>
-  <data name="Flow_ReviewResults" xml:space="preserve">
-    <value>Ergebnisse prüfen</value>
+    <value>Aufnahmezeiten werden aus Dateinamen und EXIF gelesen und dann jeweils einem behaltenen Foto zugeordnet, auf 2 Sekunden genau.</value>
   </data>
   <data name="Result_FailedLabel" xml:space="preserve">
     <value>Fehlgeschlagen</value>
@@ -676,10 +658,10 @@
     <value>Als erledigt markieren</value>
   </data>
   <data name="Review_Delete" xml:space="preserve">
-    <value>Löschen…</value>
+    <value>Jetzt löschen…</value>
   </data>
   <data name="Review_StageCandidates" xml:space="preserve">
-    <value>Kandidaten auslagern…</value>
+    <value>In den Prüfordner verschieben…</value>
   </data>
   <data name="Preview_PreviousTooltip" xml:space="preserve">
     <value>Vorheriges (←)</value>
@@ -771,20 +753,11 @@
   <data name="Flow_SelectEveryKeptPhotoFrom" xml:space="preserve">
     <value>Wählen Sie jedes Foto aus {0} aus, das Sie in Google Fotos behalten haben, und klicken Sie dann im Browser auf „Fertig“.</value>
   </data>
-  <data name="Flow_PickerHelpRange" xml:space="preserve">
-    <value>Die Fotoauswahl hat keinen Datumsfilter. Scrollen Sie zu {0} und wählen Sie jedes behaltene Foto und Video aus.</value>
-  </data>
-  <data name="Flow_PickerHelp" xml:space="preserve">
-    <value>Die Fotoauswahl hat keinen Datumsfilter. PhotoRecull schlägt anhand Ihrer Auswahl einen Zeitraum vor.</value>
-  </data>
-  <data name="Flow_PickerHelpAfterLast" xml:space="preserve">
-    <value>Die Fotoauswahl hat keinen Datumsfilter. Ihre letzte Bereinigung endet am {0}, beginnen Sie also am Tag danach. PhotoRecull schlägt anhand Ihrer Auswahl einen Zeitraum vor.</value>
-  </data>
   <data name="Flow_ChooseYourTakeout" xml:space="preserve">
     <value>Wählen Sie Ihren Google Takeout-Export aus</value>
   </data>
   <data name="Flow_OrUseTakeout" xml:space="preserve">
-    <value>Oder einen Google Takeout-Export verwenden</value>
+    <value>Lieber nicht Hunderte Fotos auswählen?</value>
   </data>
   <data name="Flow_TakeoutHelp" xml:space="preserve">
     <value>Ein Google Takeout-Export von Google Fotos enthält jedes behaltene Foto, daher gibt es nichts auszuwählen. Erstellen Sie einen auf takeout.google.com (Google Fotos, .zip) und wählen Sie dann alle .zip-Dateien oder den Ordner, in den Sie sie entpackt haben.</value>
@@ -826,13 +799,10 @@
     <value>Die Auswahl konnte nicht gespeichert werden: {0}</value>
   </data>
   <data name="Flow_PhotosPicked_one" xml:space="preserve">
-    <value>{0:N0} Foto ausgewählt.</value>
+    <value>{0:N0} Foto ausgewählt</value>
   </data>
   <data name="Flow_PhotosPicked_other" xml:space="preserve">
-    <value>{0:N0} Fotos ausgewählt.</value>
-  </data>
-  <data name="Flow_PickedEarliestLatest" xml:space="preserve">
-    <value>Das früheste ist vom {0}, das späteste vom {1}. Gespeichert werden nur Aufnahmezeiten.</value>
+    <value>{0:N0} Fotos ausgewählt</value>
   </data>
   <data name="Flow_OnlyCaptureTimesSaved" xml:space="preserve">
     <value>Gespeichert werden nur Aufnahmezeiten.</value>
@@ -841,7 +811,7 @@
     <value>Wählen Sie ein Startdatum, das am oder vor dem Enddatum liegt.</value>
   </data>
   <data name="Flow_DaysOutsidePick" xml:space="preserve">
-    <value>Ihre Auswahl enthält keine Fotos für diese Tage: {0}. Alles auf Ihren Zielen von diesen Tagen wird zum Entfernen markiert. Wenn Sie Fotos von damals behalten haben, wählen Sie erneut aus und nehmen Sie sie auf.</value>
+    <value>Ihre Auswahl enthält keine Fotos für diese Tage: {0}. Alles in Ihren Sicherungsordnern von diesen Tagen wird zum Entfernen markiert. Wenn Sie Fotos von damals behalten haben, wählen Sie erneut aus und nehmen Sie sie auf.</value>
   </data>
   <data name="Flow_OverlapsCleanups_one" xml:space="preserve">
     <value>Überschneidet sich mit Ihrer Bereinigung {1}. Dort bereits behandelte Fotos werden erneut gescannt.</value>
@@ -851,15 +821,6 @@
   </data>
   <data name="Flow_PickedPhotosLeftOut" xml:space="preserve">
     <value>Einige ausgewählte Fotos liegen außerhalb dieses Zeitraums. Sie werden ignoriert, und Dateien von diesen Tagen bleiben unberührt.</value>
-  </data>
-  <data name="Scan_Complete" xml:space="preserve">
-    <value>Scan abgeschlossen</value>
-  </data>
-  <data name="Scan_Scanning_one" xml:space="preserve">
-    <value>{0:N0} Ziel wird gescannt…</value>
-  </data>
-  <data name="Scan_Scanning_other" xml:space="preserve">
-    <value>{0:N0} Ziele werden gescannt…</value>
   </data>
   <data name="Scan_Failed" xml:space="preserve">
     <value>Scannen fehlgeschlagen: {0}</value>
@@ -877,13 +838,13 @@
     <value>{0:N0} Dateien gelöscht.</value>
   </data>
   <data name="Result_SomeFailed_one" xml:space="preserve">
-    <value>Bei {0:N0} Datei ist es fehlgeschlagen. {1} bleibt in der Bibliothek „Bereit“, sodass Sie es jetzt oder später erneut versuchen können.</value>
+    <value>Bei {0:N0} Datei ist es fehlgeschlagen. {1} bleibt in der Bibliothek „Bereit zum Bereinigen“, sodass Sie es jetzt oder später erneut versuchen können.</value>
   </data>
   <data name="Result_SomeFailed_other" xml:space="preserve">
-    <value>Bei {0:N0} Dateien ist es fehlgeschlagen. {1} bleibt in der Bibliothek „Bereit“, sodass Sie es jetzt oder später erneut versuchen können.</value>
+    <value>Bei {0:N0} Dateien ist es fehlgeschlagen. {1} bleibt in der Bibliothek „Bereit zum Bereinigen“, sodass Sie es jetzt oder später erneut versuchen können.</value>
   </data>
   <data name="Result_NowStaged" xml:space="preserve">
-    <value>{0} ist in der Bibliothek jetzt als „Ausgelagert“ markiert.</value>
+    <value>{0} ist in der Bibliothek jetzt „Im Prüfordner“.</value>
   </data>
   <data name="Result_NowDone" xml:space="preserve">
     <value>{0} ist in der Bibliothek jetzt als „Erledigt“ markiert.</value>
@@ -912,26 +873,8 @@
   <data name="Result_MarkedDone" xml:space="preserve">
     <value>{0} ist in der Bibliothek jetzt als „Erledigt“ markiert. Es wurden keine Dateien verschoben oder gelöscht.</value>
   </data>
-  <data name="Scan_IphonePhotosInRange" xml:space="preserve">
-    <value>iPhone-Fotos im Zeitraum</value>
-  </data>
-  <data name="Scan_PhonePhotosInRange" xml:space="preserve">
-    <value>Smartphone-Fotos im Zeitraum</value>
-  </data>
-  <data name="Scan_PhotosInRange" xml:space="preserve">
-    <value>Fotos im Zeitraum</value>
-  </data>
-  <data name="Scan_Starting" xml:space="preserve">
-    <value>Wird gestartet…</value>
-  </data>
   <data name="Scan_Percent" xml:space="preserve">
     <value>{0:0} %</value>
-  </data>
-  <data name="Scan_Reading" xml:space="preserve">
-    <value>Lese …\{0}</value>
-  </data>
-  <data name="Scan_Matched" xml:space="preserve">
-    <value>Nach Aufnahmezeit zugeordnet, eins zu eins innerhalb von ±2 s</value>
   </data>
   <data name="Review_TimelineExplained" xml:space="preserve">
     <value>Neueste zuerst. Fotos ohne Gegenstück in Google Fotos sind abgeblendet und zum Entfernen markiert. Serien sind gestapelt: Klicken Sie auf eine, um ihre Bilder zu sehen.</value>
@@ -1188,20 +1131,8 @@
   <data name="Step_Pick" xml:space="preserve">
     <value>Auswahl</value>
   </data>
-  <data name="Step_Range" xml:space="preserve">
-    <value>Zeitraum</value>
-  </data>
-  <data name="Step_Scan" xml:space="preserve">
-    <value>Scan</value>
-  </data>
   <data name="Step_Review" xml:space="preserve">
     <value>Prüfen</value>
-  </data>
-  <data name="Step_Confirm" xml:space="preserve">
-    <value>Bestätigen</value>
-  </data>
-  <data name="Step_Result" xml:space="preserve">
-    <value>Ergebnis</value>
   </data>
   <data name="Step_Spoken" xml:space="preserve">
     <value>Schritt {0} von {1}: {2}</value>
@@ -1271,5 +1202,122 @@
   </data>
   <data name="Report_NoMailAppExplained" xml:space="preserve">
     <value>Kopieren Sie die Adresse und die Angaben in eine E-Mail, in einem beliebigen E-Mail-Programm oder auf einer Website.</value>
+  </data>
+  <data name="Step_Done" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="Flow_SelectFromOnward" xml:space="preserve">
+    <value>Wählen Sie jedes Foto ab dem {0} aus, das Sie behalten haben, und klicken Sie dann im Browser auf „Fertig“.</value>
+  </data>
+  <data name="Flow_TipStartAt" xml:space="preserve">
+    <value>Beginnen Sie am {0}</value>
+  </data>
+  <data name="Flow_TipStartAtRange" xml:space="preserve">
+    <value>Diese Bereinigung umfasst {0}. Die Auswahl hat keinen Datumsfilter, scrollen Sie also dorthin.</value>
+  </data>
+  <data name="Flow_TipStartAfterLast" xml:space="preserve">
+    <value>Ihre letzte Bereinigung endete am {0}. Die Auswahl hat keinen Datumsfilter, scrollen Sie also dorthin.</value>
+  </data>
+  <data name="Flow_TipStartAnywhere" xml:space="preserve">
+    <value>Beginnen Sie, wo Sie möchten</value>
+  </data>
+  <data name="Flow_TipStartAnywhereText" xml:space="preserve">
+    <value>Die Auswahl hat keinen Datumsfilter. Scrollen Sie zu den ältesten Fotos, die Sie bereinigen möchten.</value>
+  </data>
+  <data name="Flow_TipSelectKept" xml:space="preserve">
+    <value>Wählen Sie aus, was Sie behalten haben</value>
+  </data>
+  <data name="Flow_TipSelectKeptText" xml:space="preserve">
+    <value>Auch Videos. Alles, was Sie nicht auswählen, gilt als gelöscht.</value>
+  </data>
+  <data name="Flow_TipStopAt" xml:space="preserve">
+    <value>Hören Sie am {0} auf</value>
+  </data>
+  <data name="Flow_TipStopAtText" xml:space="preserve">
+    <value>Ausgewählte Fotos von anderen Tagen werden ignoriert.</value>
+  </data>
+  <data name="Flow_TipStopAnywhere" xml:space="preserve">
+    <value>Hören Sie auf, wo Sie möchten</value>
+  </data>
+  <data name="Flow_TipStopAnywhereText" xml:space="preserve">
+    <value>PhotoRecull ermittelt den Zeitraum aus Ihrer Auswahl.</value>
+  </data>
+  <data name="Flow_PickedDaysOnlyCaptureTimes" xml:space="preserve">
+    <value>{0} · nur die Aufnahmezeiten werden gespeichert</value>
+  </data>
+  <data name="Flow_CantReachFolder" xml:space="preserve">
+    <value>{0} ist nicht erreichbar. Prüfen Sie, ob das Laufwerk verbunden ist, und versuchen Sie es dann erneut.</value>
+  </data>
+  <data name="Flow_TryAgain" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="Flow_NoPhotosInRange" xml:space="preserve">
+    <value>Auf {0} gibt es keine Fotos aus dem Zeitraum {1}, es gibt also nichts zu bereinigen.</value>
+  </data>
+  <data name="Flow_ChangeRange" xml:space="preserve">
+    <value>Zeitraum ändern</value>
+  </data>
+  <data name="Scan_RowStarting" xml:space="preserve">
+    <value>{0} wird gescannt…</value>
+  </data>
+  <data name="Scan_RowScanning_one" xml:space="preserve">
+    <value>{1} wird gescannt… {2:N0} von {0:N0} Foto</value>
+  </data>
+  <data name="Scan_RowScanning_other" xml:space="preserve">
+    <value>{1} wird gescannt… {2:N0} von {0:N0} Fotos</value>
+  </data>
+  <data name="Scan_RowDone_one" xml:space="preserve">
+    <value>{1}: {0:N0} Foto im Zeitraum</value>
+  </data>
+  <data name="Scan_RowDone_other" xml:space="preserve">
+    <value>{1}: {0:N0} Fotos im Zeitraum</value>
+  </data>
+  <data name="Range_Apply" xml:space="preserve">
+    <value>Übernehmen</value>
+  </data>
+  <data name="Range_Explained" xml:space="preserve">
+    <value>Fotos auf {0} in diesem Zeitraum, die nicht in Ihrer Auswahl sind, werden entfernt. Ihre Auswahl umfasst {1}.</value>
+  </data>
+  <data name="Range_WholeMonthsExplained" xml:space="preserve">
+    <value>Vorschlag: die Monate, die Ihre Auswahl umfasst</value>
+  </data>
+  <data name="Range_PickedPhotosOnlyExplained" xml:space="preserve">
+    <value>Nur die Tage zwischen Ihrem ersten und letzten ausgewählten Foto</value>
+  </data>
+  <data name="Range_FromLastCleanupExplained" xml:space="preserve">
+    <value>Vom Tag nach Ihrer letzten Bereinigung bis zu Ihrem letzten ausgewählten Foto</value>
+  </data>
+  <data name="Range_UpToTodayExplained" xml:space="preserve">
+    <value>Ihre Auswahl enthält keine Fotos nach dem {0}. Fotos auf {1} aus dem Zeitraum {2} würden entfernt.</value>
+  </data>
+  <data name="Range_ExactDates" xml:space="preserve">
+    <value>Genaue Daten</value>
+  </data>
+  <data name="Range_ExactDatesExplained" xml:space="preserve">
+    <value>Wählen Sie den ersten und letzten Tag selbst</value>
+  </data>
+  <data name="Review_GapDaysOr" xml:space="preserve">
+    <value>{0} oder {1}</value>
+  </data>
+  <data name="Review_GapNothingExtra" xml:space="preserve">
+    <value>Ihre Auswahl enthält keine Fotos vom {0}. Auf {1} gibt es von diesen Tagen auch keine, es wird also nichts zusätzlich entfernt.</value>
+  </data>
+  <data name="Review_GapWillRemove_one" xml:space="preserve">
+    <value>Ihre Auswahl enthält keine Fotos vom {1}. {0:N0} Foto auf {2} von diesen Tagen wird entfernt. Wenn Sie es behalten haben, wählen Sie erneut aus und nehmen Sie es auf.</value>
+  </data>
+  <data name="Review_GapWillRemove_other" xml:space="preserve">
+    <value>Ihre Auswahl enthält keine Fotos vom {1}. {0:N0} Fotos auf {2} von diesen Tagen werden entfernt. Wenn Sie welche behalten haben, wählen Sie erneut aus und nehmen Sie sie auf.</value>
+  </data>
+  <data name="Review_NoneMatch_one" xml:space="preserve">
+    <value>Kein Foto auf {1} passt zu Ihrer Auswahl, das {0:N0} Foto dort würde also entfernt. Prüfen Sie, ob Sie im richtigen Konto und Zeitraum ausgewählt haben.</value>
+  </data>
+  <data name="Review_NoneMatch_other" xml:space="preserve">
+    <value>Keines der Fotos auf {1} passt zu Ihrer Auswahl, alle {0:N0} würden also entfernt. Prüfen Sie, ob Sie im richtigen Konto und Zeitraum ausgewählt haben.</value>
+  </data>
+  <data name="Review_CheckedRemoveAnyway" xml:space="preserve">
+    <value>Geprüft, trotzdem entfernen</value>
+  </data>
+  <data name="Review_MostRemoved" xml:space="preserve">
+    <value>Damit würden {0:P0} der Fotos auf {1} aus diesem Zeitraum entfernt, mehr als üblich. Prüfen Sie, ob Ihre Auswahl alles enthält, was Sie behalten haben.</value>
   </data>
 </root>
