@@ -21,8 +21,8 @@
     <comment>Navigation pane item: the page listing every stage, delete and move-back done.</comment>
   </data>
   <data name="Shell_Connected" xml:space="preserve">
-    <value>Connected</value>
-    <comment>Heading in the navigation pane, above the Google account and backup folders PhotoRecull uses.</comment>
+    <value>Sources</value>
+    <comment>Heading in the navigation pane, above Google Photos and the backup folders PhotoRecull uses.</comment>
   </data>
   <data name="CloseDuringRun_Title" xml:space="preserve">
     <value>Photos are still being moved or deleted</value>
@@ -137,8 +137,8 @@
     <comment>Button that closes a dialog without doing anything else.</comment>
   </data>
   <data name="Setup_FirstTarget" xml:space="preserve">
-    <value>First target</value>
-    <comment>Setup page: heading of the card for the first backup folder. A 'target' is a backup folder PhotoRecull cleans up.</comment>
+    <value>Backup folder</value>
+    <comment>Setup: heading of the first folder to remove photos from.</comment>
   </data>
   <data name="Setup_FirstTargetExplained" xml:space="preserve">
     <value>Where else your iPhone photos are backed up: OneDrive, a NAS such as Synology, or any folder. You can add more in Settings.</value>
@@ -169,8 +169,8 @@
     <comment>Button: signs in to a Google account.</comment>
   </data>
   <data name="Settings_Targets" xml:space="preserve">
-    <value>Targets</value>
-    <comment>Settings page: heading of the list of backup folders PhotoRecull cleans up ('targets').</comment>
+    <value>Backup folders</value>
+    <comment>Settings section heading: the folders PhotoRecull removes photos from.</comment>
   </data>
   <data name="Settings_TargetsExplained" xml:space="preserve">
     <value>Folders your iPhone photos are backed up to, whichever app puts them there: OneDrive's Camera Roll, a NAS, or any folder File Explorer can open. A new cleanup can scan every one.</value>
@@ -273,20 +273,20 @@
     <comment>Legend of the Coverage strip, and a cleanup's status: its photos were deleted. Short: it's next to a coloured dot.</comment>
   </data>
   <data name="Status_Staged" xml:space="preserve">
-    <value>Staged</value>
-    <comment>Legend and status: photos were moved to a review folder ('staged') and not deleted yet. Short.</comment>
+    <value>In review folder</value>
+    <comment>A cleanup's state: its photos were moved to the review folder and wait to be deleted.</comment>
   </data>
   <data name="Status_ReadyToAct" xml:space="preserve">
-    <value>Ready to act</value>
-    <comment>Legend and status: reviewed, with photos ready to stage or delete. Short.</comment>
+    <value>Ready to clean up</value>
+    <comment>A cleanup's state: scanned and reviewed, nothing moved or deleted yet.</comment>
   </data>
   <data name="Status_Picked" xml:space="preserve">
     <value>Picked</value>
     <comment>Legend and status: the kept photos were picked in Google Photos, but nothing was scanned yet. Short.</comment>
   </data>
   <data name="Status_NotCleaned" xml:space="preserve">
-    <value>Not cleaned</value>
-    <comment>Legend of the Coverage strip: days no cleanup covers. Short.</comment>
+    <value>Not cleaned up</value>
+    <comment>Days no cleanup covers yet.</comment>
   </data>
   <data name="Status_Today" xml:space="preserve">
     <value>Today</value>
@@ -585,8 +585,8 @@
     <comment>On a Library card: how many photos were moved to a review folder and wait to be deleted. A label and a count.</comment>
   </data>
   <data name="Library_ReviewStaged" xml:space="preserve">
-    <value>Review staged</value>
-    <comment>Button on a Library card: opens the staged photos, to delete them or move them back.</comment>
+    <value>Review and delete</value>
+    <comment>Library card button of a cleanup whose photos are in the review folder.</comment>
   </data>
   <data name="Library_RemovedAndFreed" xml:space="preserve">
     <value>Removed: {0:N0} · Freed: {1}</value>
@@ -685,8 +685,8 @@
     <comment>Navigation pane, under Google Photos, when not signed in.</comment>
   </data>
   <data name="Shell_TargetPath" xml:space="preserve">
-    <value>Target · {0}</value>
-    <comment>Navigation pane, under a backup folder's name. {0}: its path.</comment>
+    <value>Backup folder · {0}</value>
+    <comment>Navigation pane tooltip of a backup folder. {0} is its path.</comment>
   </data>
   <data name="NewCleanup_StartAfterLast" xml:space="preserve">
     <value>Your last cleanup ends on {0}. In the picker, start from {1}.</value>
@@ -765,8 +765,8 @@
     <comment>Link while waiting for the Photos Picker: opens the browser again, if it was closed.</comment>
   </data>
   <data name="Flow_ChooseExport" xml:space="preserve">
-    <value>Choose export</value>
-    <comment>Dropdown button: choose the Google Takeout export.</comment>
+    <value>Use a Takeout export…</value>
+    <comment>Pick page button that opens a menu: choose the export's .zip files or its folder.</comment>
   </data>
   <data name="Flow_SelectInGooglePhotos" xml:space="preserve">
     <value>Select in Google Photos instead</value>
@@ -776,10 +776,6 @@
     <value>Date range to clean up</value>
     <comment>Heading of the Range step.</comment>
   </data>
-  <data name="Flow_RangeExplained" xml:space="preserve">
-    <value>Photos on your targets in this range that aren't in your pick become candidates for removal. The suggestion comes from your pick. Adjust it if needed.</value>
-    <comment>Under that heading. 'Targets' are the backup folders; 'your pick' is the photos picked in Google Photos.</comment>
-  </data>
   <data name="Flow_From" xml:space="preserve">
     <value>From</value>
     <comment>Label of the start date picker.</comment>
@@ -788,29 +784,9 @@
     <value>To</value>
     <comment>Label of the end date picker.</comment>
   </data>
-  <data name="Flow_Suggestions" xml:space="preserve">
-    <value>Suggestions</value>
-    <comment>Label above suggested date ranges.</comment>
-  </data>
-  <data name="Flow_ScanTargets" xml:space="preserve">
-    <value>Scan targets</value>
-    <comment>Button: scans the backup folders (targets) in the chosen range.</comment>
-  </data>
   <data name="Flow_ScanExplained" xml:space="preserve">
-    <value>Reading capture times from file names and EXIF, then matching one-to-one to your pick (±2 s).</value>
-    <comment>Scan step, under the heading. 'EXIF' is photo metadata; '±2 s' is a tolerance of two seconds.</comment>
-  </data>
-  <data name="Scan_PhotoFilesFound" xml:space="preserve">
-    <value>Photo files found</value>
-    <comment>Label under a number, while scanning a backup folder: photo and video files found.</comment>
-  </data>
-  <data name="Scan_Skipped" xml:space="preserve">
-    <value>Skipped</value>
-    <comment>Label under a number, while scanning: files that couldn't be matched (no capture time, other cameras). Short.</comment>
-  </data>
-  <data name="Flow_ReviewResults" xml:space="preserve">
-    <value>Review results</value>
-    <comment>Button after the scan: opens the review.</comment>
+    <value>Reading capture times from file names and EXIF, then matching each to a photo you kept, within 2 seconds.</value>
+    <comment>Pick page, under the scan's progress.</comment>
   </data>
   <data name="Result_FailedLabel" xml:space="preserve">
     <value>Failed</value>
@@ -897,12 +873,12 @@
     <comment>Button when review has nothing to remove: finishes the cleanup without moving or deleting anything.</comment>
   </data>
   <data name="Review_Delete" xml:space="preserve">
-    <value>Delete…</value>
-    <comment>Button: opens the delete confirmation. The … means a dialog follows.</comment>
+    <value>Delete now…</value>
+    <comment>Review button: deletes the photos to remove without the review folder.</comment>
   </data>
   <data name="Review_StageCandidates" xml:space="preserve">
-    <value>Stage candidates…</value>
-    <comment>Button: opens the stage dialog, to move the photos to remove to a review folder. The … means a dialog follows.</comment>
+    <value>Move to review folder…</value>
+    <comment>Review button: moves the photos to remove into a review folder, where they wait to be deleted.</comment>
   </data>
   <data name="Preview_PreviousTooltip" xml:space="preserve">
     <value>Previous (←)</value>
@@ -1024,25 +1000,13 @@
     <value>Select every photo you kept in Google Photos from {0}, then click Done in the browser.</value>
     <comment>Same, when the cleanup's dates are known. {0}: the dates.</comment>
   </data>
-  <data name="Flow_PickerHelpRange" xml:space="preserve">
-    <value>The picker has no date filter. Scroll to {0} and select every photo and video you kept.</value>
-    <comment>Pick step help. {0}: the cleanup's dates.</comment>
-  </data>
-  <data name="Flow_PickerHelp" xml:space="preserve">
-    <value>The picker has no date filter. PhotoRecull suggests a date range from what you pick.</value>
-    <comment>Pick step help for a new cleanup.</comment>
-  </data>
-  <data name="Flow_PickerHelpAfterLast" xml:space="preserve">
-    <value>The picker has no date filter. Your last cleanup ends on {0}, so start from the day after. PhotoRecull suggests a date range from what you pick.</value>
-    <comment>Pick step help for a new cleanup after an earlier one. {0}: the earlier cleanup's last day.</comment>
-  </data>
   <data name="Flow_ChooseYourTakeout" xml:space="preserve">
     <value>Choose your Google Takeout export</value>
     <comment>Heading when a new cleanup starts from a Takeout export.</comment>
   </data>
   <data name="Flow_OrUseTakeout" xml:space="preserve">
-    <value>Or use a Google Takeout export</value>
-    <comment>Heading under the picker wait: an alternative to picking.</comment>
+    <value>Rather not select hundreds of photos?</value>
+    <comment>Pick page: heading of the card offering a Google Takeout export instead of the picker.</comment>
   </data>
   <data name="Flow_TakeoutHelp" xml:space="preserve">
     <value>A Google Takeout export of Google Photos holds every photo you kept, so there's nothing to select. Create one at takeout.google.com (Google Photos, .zip), then choose all its .zip files, or the folder you extracted them to.</value>
@@ -1097,16 +1061,12 @@
     <comment>Error. {0}: the reason.</comment>
   </data>
   <data name="Flow_PhotosPicked_one" xml:space="preserve">
-    <value>{0:N0} photo picked.</value>
-    <comment>Range step: heading of the pick's summary.</comment>
+    <value>{0:N0} photo picked</value>
+    <comment>Pick page, after Done in the picker: how many photos were picked.</comment>
   </data>
   <data name="Flow_PhotosPicked_other" xml:space="preserve">
-    <value>{0:N0} photos picked.</value>
-    <comment>Range step: heading of the pick's summary.</comment>
-  </data>
-  <data name="Flow_PickedEarliestLatest" xml:space="preserve">
-    <value>The earliest is from {0}, the latest from {1}. Only capture times are saved.</value>
-    <comment>Range step: under the pick's summary. {0}: the earliest photo's day, {1}: the latest's.</comment>
+    <value>{0:N0} photos picked</value>
+    <comment>Pick page, after Done in the picker: how many photos were picked.</comment>
   </data>
   <data name="Flow_OnlyCaptureTimesSaved" xml:space="preserve">
     <value>Only capture times are saved.</value>
@@ -1117,8 +1077,8 @@
     <comment>Range step error.</comment>
   </data>
   <data name="Flow_DaysOutsidePick" xml:space="preserve">
-    <value>Your pick has no photos for these days: {0}. Anything on your targets from them will be flagged for removal. If you kept photos from then, pick again and include them.</value>
-    <comment>Range step warning. {0}: date ranges, separated by commas. 'Targets' are the backup folders.</comment>
+    <value>Your pick has no photos for these days: {0}. Anything on your backup folders from them will be flagged for removal. If you kept photos from then, pick again and include them.</value>
+    <comment>Change range dialog, with exact dates: days in the range before or after the picked photos.</comment>
   </data>
   <data name="Flow_OverlapsCleanups_one" xml:space="preserve">
     <value>Overlaps your {1} cleanup. Photos already handled there are scanned again.</value>
@@ -1131,18 +1091,6 @@
   <data name="Flow_PickedPhotosLeftOut" xml:space="preserve">
     <value>Some picked photos are outside this range. They are ignored, and files from those days are not touched.</value>
     <comment>Range step note.</comment>
-  </data>
-  <data name="Scan_Complete" xml:space="preserve">
-    <value>Scan complete</value>
-    <comment>Scan step heading, once done.</comment>
-  </data>
-  <data name="Scan_Scanning_one" xml:space="preserve">
-    <value>Scanning {0:N0} target…</value>
-    <comment>Scan step heading while scanning. {0}: how many backup folders (targets).</comment>
-  </data>
-  <data name="Scan_Scanning_other" xml:space="preserve">
-    <value>Scanning {0:N0} targets…</value>
-    <comment>Scan step heading while scanning. {0}: how many backup folders (targets).</comment>
   </data>
   <data name="Scan_Failed" xml:space="preserve">
     <value>Couldn't scan: {0}</value>
@@ -1165,16 +1113,16 @@
     <comment>Result step heading after deleting. {0}: how many files.</comment>
   </data>
   <data name="Result_SomeFailed_one" xml:space="preserve">
-    <value>{0:N0} file failed. {1} stays Ready to act in Library, so you can retry it now or later.</value>
-    <comment>Result step, when some files failed. {0}: how many, {1}: the cleanup's dates. 'Ready to act' is a status's name (Status_ReadyToAct).</comment>
+    <value>{0:N0} file failed. {1} stays Ready to clean up in Library, so you can retry it now or later.</value>
+    <comment>Result after a move or delete with failures. {1} is the cleanup's date range.</comment>
   </data>
   <data name="Result_SomeFailed_other" xml:space="preserve">
-    <value>{0:N0} files failed. {1} stays Ready to act in Library, so you can retry them now or later.</value>
-    <comment>Result step, when some files failed. {0}: how many, {1}: the cleanup's dates. 'Ready to act' is a status's name (Status_ReadyToAct).</comment>
+    <value>{0:N0} files failed. {1} stays Ready to clean up in Library, so you can retry them now or later.</value>
+    <comment>Result after a move or delete with failures. {1} is the cleanup's date range.</comment>
   </data>
   <data name="Result_NowStaged" xml:space="preserve">
-    <value>{0} is now marked Staged in Library.</value>
-    <comment>Result step. {0}: the cleanup's dates. 'Staged' is the status's name (Status_Staged).</comment>
+    <value>{0} is now In review folder in Library.</value>
+    <comment>Result after moving photos to the review folder. {0} is the cleanup's date range.</comment>
   </data>
   <data name="Result_NowDone" xml:space="preserve">
     <value>{0} is now marked Done in Library.</value>
@@ -1212,33 +1160,9 @@
     <value>{0} is now marked Done in Library. No files were moved or deleted.</value>
     <comment>Result step after Mark as done. {0}: the cleanup's dates.</comment>
   </data>
-  <data name="Scan_IphonePhotosInRange" xml:space="preserve">
-    <value>iPhone photos in range</value>
-    <comment>Scan step: label under a number, for a folder set to iPhone photos only.</comment>
-  </data>
-  <data name="Scan_PhonePhotosInRange" xml:space="preserve">
-    <value>Phone photos in range</value>
-    <comment>Scan step: label under a number, for a folder set to iPhone and Android photos.</comment>
-  </data>
-  <data name="Scan_PhotosInRange" xml:space="preserve">
-    <value>Photos in range</value>
-    <comment>Scan step: label under a number, for a folder with every camera's photos.</comment>
-  </data>
-  <data name="Scan_Starting" xml:space="preserve">
-    <value>Starting…</value>
-    <comment>Scan step, before a folder's scan starts.</comment>
-  </data>
   <data name="Scan_Percent" xml:space="preserve">
     <value>{0:0}%</value>
     <comment>Scan step: progress. {0}: the percentage. Write it the way the language writes percentages, e.g. '{0:0} %'.</comment>
-  </data>
-  <data name="Scan_Reading" xml:space="preserve">
-    <value>Reading …\{0}</value>
-    <comment>Scan step: the file being read. {0}: its name; '…\' stands for its folder.</comment>
-  </data>
-  <data name="Scan_Matched" xml:space="preserve">
-    <value>Matched by capture time, one-to-one within ±2 s</value>
-    <comment>Scan step, once a folder is done. '±2 s' is a tolerance of two seconds.</comment>
   </data>
   <data name="Review_TimelineExplained" xml:space="preserve">
     <value>Newest first. Photos with no match in Google Photos are dimmed and marked to remove. Bursts are stacked: click one to see its frames.</value>
@@ -1580,25 +1504,9 @@
     <value>Pick</value>
     <comment>Step of a cleanup: choose the kept photos in Google Photos. Short: it's under a numbered circle.</comment>
   </data>
-  <data name="Step_Range" xml:space="preserve">
-    <value>Range</value>
-    <comment>Step: choose the dates to clean up. Short.</comment>
-  </data>
-  <data name="Step_Scan" xml:space="preserve">
-    <value>Scan</value>
-    <comment>Step: read the backup folders. Short.</comment>
-  </data>
   <data name="Step_Review" xml:space="preserve">
     <value>Review</value>
-    <comment>Step: look through what will stay and what will go. Short.</comment>
-  </data>
-  <data name="Step_Confirm" xml:space="preserve">
-    <value>Confirm</value>
-    <comment>Step: confirm staging or deleting. Short.</comment>
-  </data>
-  <data name="Step_Result" xml:space="preserve">
-    <value>Result</value>
-    <comment>Step: what was done. Short.</comment>
+    <comment>Flow stepper: the second step, where the scan's results are reviewed.</comment>
   </data>
   <data name="Step_Spoken" xml:space="preserve">
     <value>Step {0} of {1}: {2}</value>
@@ -1691,5 +1599,161 @@
   <data name="Report_NoMailAppExplained" xml:space="preserve">
     <value>Copy the address and the details into an email, in any mail app or website.</value>
     <comment>Dialog shown when Windows opened no mail app: what to do instead. The address and the details are shown below it.</comment>
+  </data>
+  <data name="Step_Done" xml:space="preserve">
+    <value>Done</value>
+    <comment>Flow stepper: the last step, after photos were moved to the review folder or deleted.</comment>
+  </data>
+  <data name="Flow_SelectFromOnward" xml:space="preserve">
+    <value>Select every photo you kept from {0} onward, then click Done in the browser.</value>
+    <comment>Pick page headline while the Google Photos Picker is open. {0} is the day after the last cleanup, such as "1 Nov".</comment>
+  </data>
+  <data name="Flow_TipStartAt" xml:space="preserve">
+    <value>Start at {0}</value>
+    <comment>Pick page, title of a tip tile: where to start selecting in the picker. {0} is a day such as "1 Nov".</comment>
+  </data>
+  <data name="Flow_TipStartAtRange" xml:space="preserve">
+    <value>This cleanup covers {0}. The picker has no date filter, so scroll down to it.</value>
+    <comment>Pick page tip for a cleanup that already has dates. {0} is its date range.</comment>
+  </data>
+  <data name="Flow_TipStartAfterLast" xml:space="preserve">
+    <value>Your last cleanup ended on {0}. The picker has no date filter, so scroll down to it.</value>
+    <comment>Pick page tip. {0} is the last day of the previous cleanup.</comment>
+  </data>
+  <data name="Flow_TipStartAnywhere" xml:space="preserve">
+    <value>Start anywhere</value>
+    <comment>Pick page, title of a tip tile for the first cleanup, when there's no earlier one to continue from.</comment>
+  </data>
+  <data name="Flow_TipStartAnywhereText" xml:space="preserve">
+    <value>The picker has no date filter. Scroll to the oldest photos you want to clean up.</value>
+    <comment>Pick page tip for the first cleanup.</comment>
+  </data>
+  <data name="Flow_TipSelectKept" xml:space="preserve">
+    <value>Select what you kept</value>
+    <comment>Pick page, title of a tip tile.</comment>
+  </data>
+  <data name="Flow_TipSelectKeptText" xml:space="preserve">
+    <value>Include videos. Anything you leave out counts as deleted.</value>
+    <comment>Pick page tip.</comment>
+  </data>
+  <data name="Flow_TipStopAt" xml:space="preserve">
+    <value>Stop at {0}</value>
+    <comment>Pick page, title of a tip tile for a cleanup that already has dates. {0} is its last day.</comment>
+  </data>
+  <data name="Flow_TipStopAtText" xml:space="preserve">
+    <value>Photos you select from other days are ignored.</value>
+    <comment>Pick page tip for a cleanup that already has dates.</comment>
+  </data>
+  <data name="Flow_TipStopAnywhere" xml:space="preserve">
+    <value>Stop wherever you like</value>
+    <comment>Pick page, title of a tip tile.</comment>
+  </data>
+  <data name="Flow_TipStopAnywhereText" xml:space="preserve">
+    <value>PhotoRecull works out the dates from what you select.</value>
+    <comment>Pick page tip.</comment>
+  </data>
+  <data name="Flow_PickedDaysOnlyCaptureTimes" xml:space="preserve">
+    <value>{0} · only their capture times are saved</value>
+    <comment>Pick page, under the number of picked photos. {0} is the range from the earliest to the latest picked photo.</comment>
+  </data>
+  <data name="Flow_CantReachFolder" xml:space="preserve">
+    <value>Can't reach {0}. Check that the drive is connected, then try again.</value>
+    <comment>Error when a backup folder isn't there, such as a network drive that's offline. {0} is its path.</comment>
+  </data>
+  <data name="Flow_TryAgain" xml:space="preserve">
+    <value>Try again</value>
+    <comment>Button: run the scan again after it failed.</comment>
+  </data>
+  <data name="Flow_NoPhotosInRange" xml:space="preserve">
+    <value>There are no photos on {0} from {1}, so there's nothing to clean up.</value>
+    <comment>Pick page, when the scan found nothing in the range. {0} is the backup folder names, {1} the date range.</comment>
+  </data>
+  <data name="Flow_ChangeRange" xml:space="preserve">
+    <value>Change range</value>
+    <comment>Link in the flow's header and button: opens the dialog to choose another date range.</comment>
+  </data>
+  <data name="Scan_RowStarting" xml:space="preserve">
+    <value>Scanning {0}…</value>
+    <comment>Pick page, a backup folder's scan before its files are counted. {0} is the folder's name, such as OneDrive.</comment>
+  </data>
+  <data name="Scan_RowScanning_one" xml:space="preserve">
+    <value>Scanning {1}… {2:N0} of {0:N0} photo</value>
+    <comment>Pick page, a backup folder's scan. {1} is its name, {2} the photos read so far, {0} all of them.</comment>
+  </data>
+  <data name="Scan_RowScanning_other" xml:space="preserve">
+    <value>Scanning {1}… {2:N0} of {0:N0} photos</value>
+    <comment>Pick page, a backup folder's scan. {1} is its name, {2} the photos read so far, {0} all of them.</comment>
+  </data>
+  <data name="Scan_RowDone_one" xml:space="preserve">
+    <value>{1}: {0:N0} photo in the range</value>
+    <comment>Pick page, a backup folder's scan when it's done. {1} is its name.</comment>
+  </data>
+  <data name="Scan_RowDone_other" xml:space="preserve">
+    <value>{1}: {0:N0} photos in the range</value>
+    <comment>Pick page, a backup folder's scan when it's done. {1} is its name.</comment>
+  </data>
+  <data name="Range_Apply" xml:space="preserve">
+    <value>Apply</value>
+    <comment>Change range dialog: button that scans again with the chosen dates.</comment>
+  </data>
+  <data name="Range_Explained" xml:space="preserve">
+    <value>Photos on {0} in this range that aren't in your pick are removed. Your pick covers {1}.</value>
+    <comment>Change range dialog. {0} is the backup folder names, {1} the range from the earliest to the latest picked photo.</comment>
+  </data>
+  <data name="Range_WholeMonthsExplained" xml:space="preserve">
+    <value>Suggested: the months your pick covers</value>
+    <comment>Change range dialog, under the Whole months choice.</comment>
+  </data>
+  <data name="Range_PickedPhotosOnlyExplained" xml:space="preserve">
+    <value>Only the days between your first and last picked photo</value>
+    <comment>Change range dialog, under the Picked photos only choice.</comment>
+  </data>
+  <data name="Range_FromLastCleanupExplained" xml:space="preserve">
+    <value>From the day after your last cleanup to your last picked photo</value>
+    <comment>Change range dialog, under the From last cleanup choice.</comment>
+  </data>
+  <data name="Range_UpToTodayExplained" xml:space="preserve">
+    <value>Your pick has no photos after {0}. Photos on {1} from {2} would be removed.</value>
+    <comment>Change range dialog, under the Up to today choice. {0} is the latest picked day, {1} the backup folder names, {2} the days after the pick.</comment>
+  </data>
+  <data name="Range_ExactDates" xml:space="preserve">
+    <value>Exact dates</value>
+    <comment>Change range dialog: the choice that shows two date pickers.</comment>
+  </data>
+  <data name="Range_ExactDatesExplained" xml:space="preserve">
+    <value>Choose the first and last day yourself</value>
+    <comment>Change range dialog, under the Exact dates choice.</comment>
+  </data>
+  <data name="Review_GapDaysOr" xml:space="preserve">
+    <value>{0} or {1}</value>
+    <comment>Joins the days before and the days after the pick, such as "1 Oct or 26–31 Oct".</comment>
+  </data>
+  <data name="Review_GapWillRemove_one" xml:space="preserve">
+    <value>Your pick has no photos on {1}. {0:N0} photo on {2} from those days will be removed. If you kept it, pick again and include it.</value>
+    <comment>Review warning that stays open. {1} is the days outside the pick, {0} the photos from those days to remove, {2} the backup folder names.</comment>
+  </data>
+  <data name="Review_GapWillRemove_other" xml:space="preserve">
+    <value>Your pick has no photos on {1}. {0:N0} photos on {2} from those days will be removed. If you kept any, pick again and include them.</value>
+    <comment>Review warning that stays open. {1} is the days outside the pick, {0} the photos from those days to remove, {2} the backup folder names.</comment>
+  </data>
+  <data name="Review_NoneMatch_one" xml:space="preserve">
+    <value>No photo on {1} matches your pick, so the {0:N0} photo there would be removed. Check that you picked from the right account and dates.</value>
+    <comment>Review error when nothing matched. {0} is the photos that would be removed, {1} the backup folder names.</comment>
+  </data>
+  <data name="Review_NoneMatch_other" xml:space="preserve">
+    <value>None of the photos on {1} match your pick, so all {0:N0} would be removed. Check that you picked from the right account and dates.</value>
+    <comment>Review error when nothing matched. {0} is the photos that would be removed, {1} the backup folder names.</comment>
+  </data>
+  <data name="Review_CheckedRemoveAnyway" xml:space="preserve">
+    <value>I checked, remove them anyway</value>
+    <comment>Review: check box under the error that nothing matched. Moving and deleting stay off until it's ticked.</comment>
+  </data>
+  <data name="Review_MostRemoved" xml:space="preserve">
+    <value>This would remove {0:P0} of the photos on {1} from these dates, more than usual. Make sure your pick includes everything you kept.</value>
+    <comment>Review warning. {0} is the share of photos to remove, as a percentage; {1} the backup folder names.</comment>
+  </data>
+  <data name="Review_GapNothingExtra" xml:space="preserve">
+    <value>Your pick has no photos on {0}. No photos on {1} from those days will be removed.</value>
+    <comment>Review, a note that can be closed. {0} is the days outside the pick, {1} the backup folder names.</comment>
   </data>
 </root>

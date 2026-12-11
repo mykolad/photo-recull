@@ -2,7 +2,15 @@ using PhotoRecull.Core.Localization;
 
 namespace PhotoRecull.Core.Library;
 
-public sealed record RangeSuggestion(string Label, DateOnly From, DateOnly To);
+public enum RangeSuggestionKind
+{
+    WholeMonths,
+    PickedPhotosOnly,
+    FromLastCleanup,
+    UpToToday,
+}
+
+public sealed record RangeSuggestion(RangeSuggestionKind Kind, string Label, DateOnly From, DateOnly To);
 
 public static class RangeSuggestions
 {
@@ -22,19 +30,25 @@ public static class RangeSuggestions
 
         var candidates = new List<RangeSuggestion>
         {
-            new(CoreText.Strings.Get("Suggest_WholeMonths"),
-                ClampStart(new DateOnly(earliestPickedDay.Year, earliestPickedDay.Month, 1)),
-                ClampEnd(LastDayOfMonth(latestPickedDay))),
-            new(CoreText.Strings.Get("Suggest_PickedPhotosOnly"), ClampStart(earliestPickedDay), ClampEnd(latestPickedDay)),
+            new(RangeSuggestionKind.WholeMonths, CoreText.Strings.Get("Suggest_WholeMonths"),
+                ClampStart(FirstDayOfMonth(earliestPickedDay)), ClampEnd(LastDayOfMonth(latestPickedDay))),
+            new(RangeSuggestionKind.PickedPhotosOnly, CoreText.Strings.Get("Suggest_PickedPhotosOnly"),
+                ClampStart(earliestPickedDay), ClampEnd(latestPickedDay)),
         };
         if (neighbors.EarliestAllowedStart is { } dayAfterPreviousCleanup)
-            candidates.Add(new(CoreText.Strings.Get("Suggest_FromLastCleanup"), dayAfterPreviousCleanup, ClampEnd(latestPickedDay)));
+            candidates.Add(new(RangeSuggestionKind.FromLastCleanup, CoreText.Strings.Get("Suggest_FromLastCleanup"),
+                dayAfterPreviousCleanup, ClampEnd(latestPickedDay)));
+        // Last, as the widest: every day after the pick up to today is in it, with nothing picked.
+        candidates.Add(new(RangeSuggestionKind.UpToToday, CoreText.Strings.Get("Suggest_UpToToday"),
+            ClampStart(FirstDayOfMonth(earliestPickedDay)), ClampEnd(today)));
 
         return candidates
             .Where(s => s.From <= s.To)
             .DistinctBy(s => (s.From, s.To))
             .ToList();
     }
+
+    private static DateOnly FirstDayOfMonth(DateOnly day) => new(day.Year, day.Month, 1);
 
     private static DateOnly LastDayOfMonth(DateOnly day) =>
         new(day.Year, day.Month, DateTime.DaysInMonth(day.Year, day.Month));

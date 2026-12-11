@@ -30,20 +30,8 @@ public static class XamlFunctions
 
     public static Brush PillForeground(LibraryCardStatus status) => ThemeBrush($"Pill{status}Foreground");
 
-    public static Brush ChipBackground(bool isSelected) =>
-        ThemeBrush(isSelected ? "PillPickedBackground" : "CardBackgroundFillColorDefaultBrush");
-
-    public static Brush ChipBorder(bool isSelected) =>
-        ThemeBrush(isSelected ? "AccentFillColorDefaultBrush" : "CardStrokeColorDefaultBrush");
-
-    public static Brush ChipForeground(bool isSelected) =>
-        ThemeBrush(isSelected ? "PillPickedForeground" : "TextFillColorPrimaryBrush");
-
     public static Brush DoneOrAccentBrush(bool isDone) =>
         ThemeBrush(isDone ? "SystemFillColorSuccessBrush" : "AccentFillColorDefaultBrush");
-
-    public static Brush DoneOrPrimaryBrush(bool isDone) =>
-        ThemeBrush(isDone ? "SystemFillColorSuccessBrush" : "TextFillColorPrimaryBrush");
 
     public static string TimelineTabText(int count) => AppText.Strings.Format("Review_TimelineTab", count);
 
@@ -81,6 +69,9 @@ public static class XamlFunctions
     public static bool Not(bool value) => !value;
 
     public static string DiscardLabel(string rangeLabel) => AppText.Strings.Format("Library_DiscardRange", rangeLabel);
+
+    public static Microsoft.UI.Xaml.Controls.InfoBarSeverity GapSeverity(bool filesWouldGo) =>
+        filesWouldGo ? Microsoft.UI.Xaml.Controls.InfoBarSeverity.Warning : Microsoft.UI.Xaml.Controls.InfoBarSeverity.Informational;
 
     public static Microsoft.UI.Xaml.Controls.InfoBarSeverity ResultSeverity(bool hasFailures) =>
         hasFailures ? Microsoft.UI.Xaml.Controls.InfoBarSeverity.Warning : Microsoft.UI.Xaml.Controls.InfoBarSeverity.Success;

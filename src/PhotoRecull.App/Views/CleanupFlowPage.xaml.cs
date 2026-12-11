@@ -1,5 +1,4 @@
 using System.ComponentModel;
-using System.Globalization;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
@@ -8,7 +7,6 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using PhotoRecull.App.Localization;
 using PhotoRecull.App.ViewModels;
-using PhotoRecull.Core.Localization;
 using FocusManager = Microsoft.UI.Xaml.Input.FocusManager;
 using VirtualKey = Windows.System.VirtualKey;
 
@@ -19,30 +17,18 @@ public sealed partial class CleanupFlowPage : Page
     public CleanupFlowPage()
     {
         InitializeComponent();
-        UseRegionalDateFormat(RangeFromPicker);
-        UseRegionalDateFormat(RangeToPicker);
         // The flow needs the width, so the pane collapses to icons while it's open.
         Loaded += (_, _) => ShellPage.Current?.CollapseNavigationPane();
         KeyDown += OnPreviewKeyDown;
+        FlowHeader.SizeChanged += (_, _) => PlaceStepper();
     }
 
     public CleanupFlowViewModel ViewModel { get; private set; } = null!;
-
-    // The date, its calendar and the first day of the week as Windows' regional format has them
-    // (CurrentCulture, with the user's own short date), like every other number in the app.
-    private static void UseRegionalDateFormat(CalendarDatePicker picker)
-    {
-        var regionalFormat = CultureInfo.CurrentCulture;
-        picker.CalendarIdentifier = WindowsCalendar.IdentifierOf(regionalFormat.DateTimeFormat.Calendar);
-        picker.DateFormat = WindowsDatePattern.ShortDate(regionalFormat);
-        picker.FirstDayOfWeek = (Windows.Globalization.DayOfWeek)regionalFormat.DateTimeFormat.FirstDayOfWeek;
-    }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         ViewModel = new CleanupFlowViewModel((CleanupFlowRequest)e.Parameter);
         ViewModel.PropertyChanged += OnViewModelPropertyChanged;
-        ViewModel.RangeChanged += (_, _) => ShowRangeComparison();
         ViewModel.TitleChanged += (_, _) => App.MainWindow.ShowRangeInTitle(ViewModel.Title);
         ViewModel.BackToLibraryRequested += (_, _) => ShellPage.Current?.ShowLibrary();
         Bindings.Update();
@@ -67,6 +53,8 @@ public sealed partial class CleanupFlowPage : Page
         // (PHOTORECULL_SIMULATE_TRIAL=1) gets the purchase prompt.
         if (step == "purchase")
             OnStageClick(this, new RoutedEventArgs());
+        if (step == "change-range")
+            OnChangeRangeClick(this, new RoutedEventArgs());
     }
 #endif
 
@@ -80,6 +68,11 @@ public sealed partial class CleanupFlowPage : Page
     {
         if (e.PropertyName == nameof(CleanupFlowViewModel.Step))
             Stepper.CurrentStepIndex = (int)ViewModel.Step;
+        // The header can keep its size while what's in it grows: a new pick's date range
+        // as the title, Discard and Change range shown, another step's label.
+        if (e.PropertyName is nameof(CleanupFlowViewModel.Step) or nameof(CleanupFlowViewModel.Title)
+            or nameof(CleanupFlowViewModel.CanDiscard) or nameof(CleanupFlowViewModel.IsReviewStep))
+            DispatcherQueue.TryEnqueue(PlaceStepper);
         if (e.PropertyName == nameof(CleanupFlowViewModel.Review))
         {
             ReviewTabs.SelectedItem = TimelineTab;
@@ -88,7 +81,26 @@ public sealed partial class CleanupFlowPage : Page
                 review.PropertyChanged += OnReviewPropertyChanged;
                 review.BurstToggled += OnBurstToggled;
             }
+            // A note closed in an earlier review comes back with new results.
+            GapInfoBar.IsOpen = ViewModel.Review?.GapMessage is not null;
         }
+    }
+
+    // The stepper sits beside the title while both fit, else on a row of its own under it;
+    // in a narrow window only the current step keeps its label.
+    private void PlaceStepper()
+    {
+        double width = FlowHeader.ActualWidth;
+        if (width == 0)
+            return;
+        Stepper.ShowsOnlyCurrentLabel = width < 900;
+        Stepper.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
+        var title = (FrameworkElement)FlowHeader.Children[0];
+        title.Measure(new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity));
+        bool fitsBeside = title.DesiredSize.Width + Stepper.DesiredSize.Width + 16 + FlowHeader.Padding.Left + FlowHeader.Padding.Right <= width;
+        Grid.SetRow(Stepper, fitsBeside ? 0 : 1);
+        Grid.SetColumn(Stepper, fitsBeside ? 1 : 0);
+        Stepper.HorizontalAlignment = fitsBeside ? HorizontalAlignment.Right : HorizontalAlignment.Left;
     }
 
     // Opening or stacking a burst rebuilds its day's rows, which takes away the button
@@ -124,6 +136,9 @@ public sealed partial class CleanupFlowPage : Page
     // to where it was (usually the photo that opened it) when it closes.
     private void OnReviewPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
+        // An Undo that makes files from the gap days go again brings back a closed note, now a warning.
+        if (e.PropertyName == nameof(ReviewViewModel.IsGapWarning) && sender is ReviewViewModel { IsGapWarning: true })
+            GapInfoBar.IsOpen = true;
         if (e.PropertyName != nameof(ReviewViewModel.IsPreviewOpen) || sender is not ReviewViewModel review)
             return;
         if (review.IsPreviewOpen)
@@ -137,12 +152,6 @@ public sealed partial class CleanupFlowPage : Page
             _focusedBeforePreview = null;
             DispatcherQueue.TryEnqueue(() => restore?.Focus(FocusState.Programmatic));
         }
-    }
-
-    private void ShowRangeComparison()
-    {
-        if (ViewModel is { EarliestPickedDay: { } earliest, LatestPickedDay: { } latest })
-            ComparisonBars.Show(earliest, latest, ViewModel.DraftRange());
     }
 
     // ---------------------------------------------------------------- Review
@@ -219,17 +228,22 @@ public sealed partial class CleanupFlowPage : Page
 
     private async Task StageAsync()
     {
-        ViewModel.BeginConfirm();
         var dialog = new StageDialog(XamlRoot, ViewModel);
         if (await dialog.ConfirmAsync())
             await ViewModel.StageAsync(dialog.StageFolders);
-        else
-            ViewModel.CancelConfirm();
     }
+
+    private async void OnChangeRangeClick(object sender, RoutedEventArgs e) =>
+        await ConfirmOnceAsync(async () =>
+        {
+            if (!ViewModel.CanChangeRange)
+                return;
+            if (await new ChangeRangeDialog(XamlRoot, ViewModel).ChooseAsync() is { } range)
+                await ViewModel.ChangeRangeAsync(range.From, range.To);
+        });
 
     private async Task DeleteAsync()
     {
-        ViewModel.BeginConfirm();
         var nasRecycleBins = await ViewModel.CheckNasRecycleBinsBeforeDeleteAsync();
         var choice = await new DeleteDialog(XamlRoot, ViewModel, ViewModel.Review?.KeptByUserCount ?? 0, nasRecycleBins).ChooseAsync();
         switch (choice)
@@ -239,9 +253,6 @@ public sealed partial class CleanupFlowPage : Page
                 break;
             case DeleteChoice.StageInstead:
                 await StageAsync();
-                break;
-            default:
-                ViewModel.CancelConfirm();
                 break;
         }
     }
