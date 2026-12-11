@@ -103,7 +103,7 @@ public sealed partial class ReviewTileViewModel : ObservableObject
     public int BurstFrame { get; set; }
     public int BurstFrames { get; set; }
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Reason))]
+    [NotifyPropertyChangedFor(nameof(Reason), nameof(AutomationName))]
     public partial TimeSpan? ClosestKeptOffset { get; set; }
 
     // The frame of a burst that's in Google Photos: why the others go.
