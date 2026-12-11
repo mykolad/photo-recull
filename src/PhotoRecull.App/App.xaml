@@ -130,7 +130,7 @@
                     <SolidColorBrush x:Key="DangerButtonBackground" Color="#E0574A" />
                     <SolidColorBrush x:Key="DangerButtonBackgroundPointerOver" Color="#E86A5E" />
                     <SolidColorBrush x:Key="DangerButtonBackgroundPressed" Color="#C94A3E" />
-                    <SolidColorBrush x:Key="DangerButtonForeground" Color="#1A1A1A" />
+                    <SolidColorBrush x:Key="DangerButtonForeground" Color="#000000" />
                     <SolidColorBrush x:Key="PreviewArrowBackgroundPointerOver" Color="#FFFFFFFF" />
                     <SolidColorBrush x:Key="PreviewArrowForegroundPointerOver" Color="#000000" />
                 </ResourceDictionary>

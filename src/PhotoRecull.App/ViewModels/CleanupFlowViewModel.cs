@@ -1005,6 +1005,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             ResultFailures.Add(new ResultFailureRow(failure.Photo.FileName, target.Name, failure.Reason));
 
         NotifyTitleChanged();
+        ReviewAndDeleteCommand.NotifyCanExecuteChanged();
         Step = CleanupFlowStep.Done;
     }
 
@@ -1017,7 +1018,11 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             photo.IsGone = !photo.HasFailed;
     }
 
-    [RelayCommand(CanExecute = nameof(CanLeave))]
+    // Only once every photo is in the review folder: emptying it there marks the cleanup
+    // Done, which would leave the photos that failed to move behind.
+    private bool CanReviewStaged() => !IsActing && _cleanup is { State: CleanupState.Staged };
+
+    [RelayCommand(CanExecute = nameof(CanReviewStaged))]
     private void ReviewAndDelete()
     {
         if (_cleanup is not null)
