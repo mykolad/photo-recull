@@ -20,6 +20,8 @@ public sealed partial class CleanupFlowPage : Page
         // The flow needs the width, so the pane collapses to icons while it's open.
         Loaded += (_, _) => ShellPage.Current?.CollapseNavigationPane();
         KeyDown += OnPreviewKeyDown;
+        // Brushes from x:Bind functions are looked up once, so a theme change looks them up again.
+        ActualThemeChanged += (_, _) => Bindings.Update();
         FlowHeader.SizeChanged += (_, _) => PlaceStepper();
     }
 

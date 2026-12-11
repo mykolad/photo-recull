@@ -161,7 +161,7 @@ public sealed partial class ReviewTileViewModel : ObservableObject
             ReviewMark.ToRemove when BurstKeptFrame is { } kept =>
                 AppText.Strings.Plural("Preview_WhyBurstFrame", BurstFrames, BurstSpanSeconds, kept.BurstFrame, BurstFrame),
             ReviewMark.ToRemove when ClosestKept is null => AppText.Strings.Plural("Preview_WhyNoMatch", PhotoMatcher.ToleranceSeconds)
-                + " " + AppText.Strings.Get("Preview_WhyNoneKeptThatDay"),
+                + " " + AppText.Strings.Get("Preview_WhyNoneStaysThatDay"),
             ReviewMark.ToRemove => AppText.Strings.Plural("Preview_WhyNoMatch", PhotoMatcher.ToleranceSeconds),
             _ => Copies.Select(c => c.TimeApart).FirstOrDefault(t => t is not null) switch
             {

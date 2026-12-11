@@ -71,6 +71,9 @@ internal static partial class DebugScreenshot
                     flow.Review?.ShowFilter(Core.Library.ReviewFilter.Staying);
                 if (step is "review-all" or "preview-stays")
                     flow.Review?.ShowFilter(Core.Library.ReviewFilter.All);
+                // The filter is saved, so one left on Staying would hide the photos that go.
+                if (step is "preview" or "preview-burst" or "preview-deciding" or "preview-kept")
+                    flow.Review?.ShowFilter(Core.Library.ReviewFilter.ToRemove);
                 var tiles = flow.Review?.Days.SelectMany(d => d.Segments).SelectMany(s => s.Tiles).ToList() ?? [];
                 // A photo that goes, a burst frame that goes, one that stays, and one kept by hand.
                 var previewed = step switch
@@ -78,11 +81,11 @@ internal static partial class DebugScreenshot
                     "preview" => tiles.FirstOrDefault(t => t.IsMarkedToRemove && t.BurstFrames == 0),
                     "preview-burst" or "preview-deciding" => tiles.FirstOrDefault(t => t.IsMarkedToRemove && t.BurstKeptFrame is not null),
                     "preview-stays" => tiles.FirstOrDefault(t => t.Kind == ViewModels.ReviewTileKind.Match && t.BurstFrames == 0),
-                    "preview-kept" => tiles.FirstOrDefault(t => t.CanBeKept),
+                    "preview-kept" => tiles.FirstOrDefault(t => t.CanBeKept && !t.IsKept),
                     _ => null,
                 };
-                if (step == "preview-kept")
-                    previewed?.ToggleKeepCommand.Execute(null);
+                if (step == "preview-kept" && previewed is { IsKept: false })
+                    previewed.ToggleKeepCommand.Execute(null);
                 previewed?.OpenPreviewCommand.Execute(null);
                 if (step == "preview-deciding")
                     flow.Review?.ShowDecidingPhotoCommand.Execute(null);
