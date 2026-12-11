@@ -638,7 +638,9 @@
                                                             <DataTemplate x:DataType="vm:ReviewTileViewModel">
                                                                 <StackPanel Spacing="2">
                                                                     <!-- Keep shows on hover and on focus (or always, once a touch was seen). -->
+                                                                    <!-- DataContext for the handlers: ItemsRepeater may leave it unset. -->
                                                                     <Grid
+                                                                        DataContext="{x:Bind}"
                                                                         Height="{x:Bind Layout.ImageHeight, Mode=OneWay}"
                                                                         CornerRadius="6"
                                                                         Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
