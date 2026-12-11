@@ -1,4 +1,6 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.UI.Xaml.Media;
@@ -7,6 +9,7 @@ using PhotoRecull.App.Services;
 using PhotoRecull.App.Views;
 using PhotoRecull.Core;
 using PhotoRecull.Core.Library;
+using PhotoRecull.Core.Localization;
 
 namespace PhotoRecull.App.ViewModels;
 
@@ -26,7 +29,7 @@ public sealed partial class StagedReviewViewModel : ObservableObject
         IsLoading = true;
         try
         {
-            var inventory = await Task.Run(() => StagedPhotos.Load(AppServices.Database, _cleanup.Id));
+            var inventory = await Task.Run(() => LoadWithCaptureTimes(_cleanup.Id));
             // Left meanwhile: the cleanup may have changed on a newer page since.
             if (_isClosed)
                 return;
@@ -48,6 +51,29 @@ public sealed partial class StagedReviewViewModel : ObservableObject
 
     public string Title => DateRangeLabel.Format(_cleanup.From, _cleanup.To);
 
+    public string Breadcrumb => AppText.Strings.Format("Staged_Breadcrumb", Title);
+
+    public ReviewTileLayout Layout { get; } = new();
+
+    public ObservableCollection<StagedDayViewModel> Days { get; } = [];
+
+    // Read with the inventory, in the background, as the scan reads them: the photos
+    // are grouped by the day they were taken, like Review's.
+    private readonly Dictionary<string, DateTimeOffset?> _takenAt = new(StringComparer.OrdinalIgnoreCase);
+
+    private StagedInventory LoadWithCaptureTimes(Guid cleanupId)
+    {
+        var inventory = StagedPhotos.Load(AppServices.Database, cleanupId);
+        List<string> unread;
+        lock (_takenAt)
+            unread = inventory.Photos.Select(p => p.StagedPath).Where(p => !_takenAt.ContainsKey(p)).ToList();
+        var read = PhotoScanner.ReadPhotos(unread);
+        lock (_takenAt)
+            foreach (var path in unread)
+                _takenAt[path] = read.FirstOrDefault(r => string.Equals(r.Path, path, StringComparison.OrdinalIgnoreCase))?.Timestamp;
+        return inventory;
+    }
+
     // Before Delete: locked as during a run while the Store license is read and any
     // purchase prompt is open. Moving photos back is never asked about.
     public async Task<bool> MayDeleteAsync(Func<Guid?, Task<bool>> allowAct)
@@ -67,10 +93,31 @@ public sealed partial class StagedReviewViewModel : ObservableObject
 
     public bool HasPhotos => Photos.Count > 0;
 
-    public string Summary => Photos.Count == 0
+    public string WaitingCount => Photos.Count == 0
         ? AppText.Strings.Get("Staged_NoneLeft")
-        : AppText.Strings.Format("Staged_Summary", Photos.Count, FileSizeText.Format(Photos.Sum(p => p.Photo.SizeBytes)),
-            string.Join(", ", Photos.Select(p => p.Photo.Target.Name).Distinct()));
+        : AppText.Strings.Plural("Staged_WaitingCount", Photos.Count, FileSizeText.Format(Photos.Sum(p => p.Photo.SizeBytes)));
+
+    public string WaitingWhere => Photos.Count == 0 ? "" : AppText.Strings.Get("Staged_WaitingWhere");
+
+    public string DeleteButtonText => AppText.Strings.Plural("Staged_DeleteButtonCount", Photos.Count);
+
+    // The newest move into the review folder, and where it went.
+    private CleanupRun? LatestStageRun => AppServices.Database.LoadRunsNewestFirst()
+        .FirstOrDefault(r => r.CleanupId == _cleanup.Id && r.Action == CleanupAction.Staged && r.Destination is not null);
+
+    public string MovedText => LatestStageRun is { } run
+        ? AppText.Strings.Format("Staged_MovedOn",
+            run.RanAt.ToLocalTime().ToString(AppText.Strings.Get("Pattern_HistoryWhen"), DisplayLanguage.Culture), run.Destination)
+        : "";
+
+    [RelayCommand]
+    private async Task OpenFolderAsync()
+    {
+        if (LatestStageRun?.Destination is { } folder && await Task.Run(() => Directory.Exists(folder)))
+            Process.Start(new ProcessStartInfo("explorer.exe", $"\"{folder}\"") { UseShellExecute = true });
+        else
+            ShellPage.Current?.ShowToast(AppText.Strings.Get("Toast_StageFolderGone"), Microsoft.UI.Xaml.Controls.InfoBarSeverity.Warning);
+    }
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(MoveAllBackCommand))]
@@ -91,6 +138,12 @@ public sealed partial class StagedReviewViewModel : ObservableObject
         FileActions.HasRecycleBin(photo.StagedPath)
         && (photo.StagedVideoPath is not { } video || FileActions.HasRecycleBin(video));
 
+    // For the Delete dialog: one row per backup the photos came from.
+    public IReadOnlyList<DeleteTarget> PhotosPerTarget() => Photos
+        .GroupBy(p => p.Photo.Target)
+        .Select(g => new DeleteTarget(g.Key, g.Count(), g.Sum(p => p.Photo.SizeBytes), g.Any(p => !CanGoToRecycleBin(p.Photo))))
+        .ToList();
+
     public event EventHandler? AllHandled;
 
     // Stage folders that couldn't be checked (a NAS that's off): their photos
@@ -101,12 +154,28 @@ public sealed partial class StagedReviewViewModel : ObservableObject
     private StagedInventory Show(StagedInventory inventory)
     {
         Photos.Clear();
+        Days.Clear();
+        Dictionary<string, DateTimeOffset?> takenAt;
+        lock (_takenAt)
+            takenAt = new(_takenAt, StringComparer.OrdinalIgnoreCase);
         foreach (var photo in inventory.Photos)
-            Photos.Add(new StagedTileViewModel(photo, MoveBack));
+            Photos.Add(new StagedTileViewModel(photo, takenAt.GetValueOrDefault(photo.StagedPath), Layout, MoveBack));
+        foreach (var day in Photos
+            .GroupBy(t => t.TakenAt is { } at ? DateRangeFilter.CaptureDay(at, TimeZoneInfo.Local) : (DateOnly?)null)
+            .OrderBy(g => g.Key is null).ThenBy(g => g.Key))
+        {
+            var label = day.Key is { } d
+                ? d.ToDateTime(TimeOnly.MinValue).ToString(AppText.Strings.Get("Pattern_ReviewDay"), DisplayLanguage.Culture)
+                : AppText.Strings.Get("Review_NoCaptureTime");
+            Days.Add(new StagedDayViewModel(label, day.OrderBy(t => t.TakenAt).ThenBy(t => t.FileName).ToList()));
+        }
         UnreachableMessage = inventory.UnreachableFolders.Count == 0 ? null
             : AppText.Strings.Format("Staged_CantReach", string.Join(", ", inventory.UnreachableFolders));
         OnPropertyChanged(nameof(HasPhotos));
-        OnPropertyChanged(nameof(Summary));
+        OnPropertyChanged(nameof(WaitingCount));
+        OnPropertyChanged(nameof(WaitingWhere));
+        OnPropertyChanged(nameof(DeleteButtonText));
+        OnPropertyChanged(nameof(MovedText));
         MoveAllBackCommand.NotifyCanExecuteChanged();
         return inventory;
     }
@@ -178,7 +247,7 @@ public sealed partial class StagedReviewViewModel : ObservableObject
                 })
                 .ToList());
 
-            var remaining = await Task.Run(() => StagedPhotos.Load(AppServices.Database, _cleanup.Id));
+            var remaining = await Task.Run(() => LoadWithCaptureTimes(_cleanup.Id));
             int succeeded = runs.Sum(r => r.SucceededCount), failed = runs.Sum(r => r.FailedCount);
             _cleanup = _cleanup with
             {
@@ -222,14 +291,35 @@ public sealed partial class StagedReviewViewModel : ObservableObject
     }
 }
 
-public sealed partial class StagedTileViewModel(StagedPhoto photo, Action<StagedTileViewModel> moveBack) : ObservableObject
+public sealed class StagedDayViewModel(string dayLabel, List<StagedTileViewModel> tiles)
+{
+    public string DayLabel { get; } = dayLabel;
+    public List<StagedTileViewModel> Tiles { get; } = tiles;
+    public string CountsText { get; } =
+        $"{AppText.Strings.Plural("Review_DayPhotos", tiles.Count)} · {FileSizeText.Format(tiles.Sum(t => t.Photo.SizeBytes))}";
+    public string AutomationName => $"{DayLabel}, {CountsText}";
+}
+
+public sealed partial class StagedTileViewModel(
+    StagedPhoto photo, DateTimeOffset? takenAt, ReviewTileLayout layout, Action<StagedTileViewModel> moveBack) : ObservableObject
 {
     private bool _thumbnailRequested;
     private ImageSource? _thumbnail;
 
     public StagedPhoto Photo { get; } = photo;
+    public DateTimeOffset? TakenAt { get; } = takenAt;
+    public ReviewTileLayout Layout { get; } = layout;
     public string FileName => Photo.FileName;
-    public string TargetGlyph => ShellPage.TargetGlyph(Photo.Target);
+    public bool IsVideo => Thumbnails.IsVideo(Photo.StagedPath);
+    public string TimeText => TakenAt is { } at ? at.ToLocalTime().ToString("HH:mm:ss", CultureInfo.CurrentCulture) : "–";
+    public string SizeText => FileSizeText.Format(Photo.SizeBytes);
+    public string AutomationName => $"{FileName}, {TimeText}, {SizeText}, {OriginalFolder}";
+
+    [ObservableProperty]
+    public partial bool IsPointerOver { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsFocusWithin { get; set; }
     // Below the target's folder, which the target's name stands for.
     public string OriginalFolder
     {
@@ -242,7 +332,6 @@ public sealed partial class StagedTileViewModel(StagedPhoto photo, Action<Staged
                 : AppText.Strings.Format("Staged_FromSubfolder", target, below);
         }
     }
-    public string Details => (Photo.StagedVideoPath is null ? "" : "Live Photo · ") + FileSizeText.Format(Photo.SizeBytes);
 
     // Decoded when the tile is first laid out, like the Review timeline's tiles.
     public ImageSource? Thumbnail

@@ -627,26 +627,17 @@
   <data name="Preview_ShowInFolder" xml:space="preserve">
     <value>Im Ordner anzeigen (F)</value>
   </data>
-  <data name="Staged_Title" xml:space="preserve">
-    <value>Ausgelagerte Fotos</value>
-  </data>
   <data name="Staged_Checking" xml:space="preserve">
     <value>Auslagerungsordner werden geprüft</value>
   </data>
   <data name="Staged_Explained" xml:space="preserve">
-    <value>Diese Fotos wurden für einen letzten Blick aus Ihren Zielen verschoben. Verschieben Sie zurück, was Sie behalten möchten, und löschen Sie dann den Rest.</value>
-  </data>
-  <data name="Staged_OpenPhoto" xml:space="preserve">
-    <value>Foto öffnen</value>
+    <value>Diese Fotos sind nicht mehr in „Eigene Aufnahmen“, aber noch nicht gelöscht. Verschieben Sie zurück, was Sie behalten möchten, und löschen Sie dann den Rest.</value>
   </data>
   <data name="Staged_MoveBack" xml:space="preserve">
     <value>Zurückverschieben</value>
   </data>
   <data name="Staged_MoveAllBack" xml:space="preserve">
     <value>Alle zurückverschieben</value>
-  </data>
-  <data name="Staged_DeleteAll" xml:space="preserve">
-    <value>Alle löschen…</value>
   </data>
   <data name="Flow_RangeSetAfterPick" xml:space="preserve">
     <value>Zeitraum wird nach der Auswahl festgelegt</value>
@@ -861,9 +852,6 @@
   <data name="Staged_NoneLeft" xml:space="preserve">
     <value>Es sind keine ausgelagerten Fotos mehr übrig.</value>
   </data>
-  <data name="Staged_Summary" xml:space="preserve">
-    <value>Wartend: {0:N0} · {1} · {2}</value>
-  </data>
   <data name="Staged_CantReach" xml:space="preserve">
     <value>{0} ist nicht erreichbar. Die dort ausgelagerten Fotos erscheinen hier, sobald es wieder verfügbar ist.</value>
   </data>
@@ -893,21 +881,6 @@
   </data>
   <data name="Staged_FromSubfolder" xml:space="preserve">
     <value>Aus {0} · {1}</value>
-  </data>
-  <data name="Staged_DeleteTitle_one" xml:space="preserve">
-    <value>{0:N0} ausgelagertes Foto löschen?</value>
-  </data>
-  <data name="Staged_DeleteTitle_other" xml:space="preserve">
-    <value>{0:N0} ausgelagerte Fotos löschen?</value>
-  </data>
-  <data name="Staged_DeleteButton" xml:space="preserve">
-    <value>Löschen</value>
-  </data>
-  <data name="Staged_DeletePermanentWarning" xml:space="preserve">
-    <value>Einige Auslagerungsordner liegen auf einem Netzlaufwerk, das den Windows-Papierkorb umgeht: Dort ist das Löschen endgültig, außer das NAS hat einen eigenen Papierkorb für den freigegebenen Ordner. Verschieben Sie zuerst jedes Foto zurück, das Sie behalten möchten.</value>
-  </data>
-  <data name="Staged_DeleteToRecycleBin" xml:space="preserve">
-    <value>Sie kommen in den Papierkorb. Verschieben Sie zuerst jedes Foto zurück, das Sie behalten möchten.</value>
   </data>
   <data name="Stage_Title_one" xml:space="preserve">
     <value>{0:N0} Foto auslagern?</value>
@@ -1643,5 +1616,29 @@
   </data>
   <data name="DayStrip_ShowOlder" xml:space="preserve">
     <value>Ältere Jahre anzeigen</value>
+  </data>
+  <data name="Staged_Breadcrumb" xml:space="preserve">
+    <value>Prüfordner · {0}</value>
+  </data>
+  <data name="Staged_OpenFolder" xml:space="preserve">
+    <value>Ordner öffnen</value>
+  </data>
+  <data name="Staged_WaitingCount_one" xml:space="preserve">
+    <value>{0:N0} Foto · {1}</value>
+  </data>
+  <data name="Staged_WaitingCount_other" xml:space="preserve">
+    <value>{0:N0} Fotos · {1}</value>
+  </data>
+  <data name="Staged_WaitingWhere" xml:space="preserve">
+    <value>warten im Prüfordner</value>
+  </data>
+  <data name="Staged_MovedOn" xml:space="preserve">
+    <value>Verschoben am {0} · {1}</value>
+  </data>
+  <data name="Staged_DeleteButtonCount_one" xml:space="preserve">
+    <value>{0:N0} Foto löschen…</value>
+  </data>
+  <data name="Staged_DeleteButtonCount_other" xml:space="preserve">
+    <value>{0:N0} Fotos löschen…</value>
   </data>
 </root>

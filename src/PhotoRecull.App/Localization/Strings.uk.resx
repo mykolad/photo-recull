@@ -657,26 +657,17 @@
   <data name="Preview_ShowInFolder" xml:space="preserve">
     <value>Показати в папці (F)</value>
   </data>
-  <data name="Staged_Title" xml:space="preserve">
-    <value>Відкладені фото</value>
-  </data>
   <data name="Staged_Checking" xml:space="preserve">
     <value>Перевірка папок відкладених</value>
   </data>
   <data name="Staged_Explained" xml:space="preserve">
-    <value>Ці фото переміщено з ваших цілей, щоб переглянути востаннє. Поверніть ті, які хочете залишити, а решту видаліть.</value>
-  </data>
-  <data name="Staged_OpenPhoto" xml:space="preserve">
-    <value>Відкрити фото</value>
+    <value>Ці фото вже не в «Альбомі камери», але ще не видалені. Поверніть те, що хочете залишити, а решту видаліть.</value>
   </data>
   <data name="Staged_MoveBack" xml:space="preserve">
     <value>Повернути</value>
   </data>
   <data name="Staged_MoveAllBack" xml:space="preserve">
     <value>Повернути всі</value>
-  </data>
-  <data name="Staged_DeleteAll" xml:space="preserve">
-    <value>Видалити всі…</value>
   </data>
   <data name="Flow_RangeSetAfterPick" xml:space="preserve">
     <value>період визначається після вибору</value>
@@ -945,9 +936,6 @@
   <data name="Staged_NoneLeft" xml:space="preserve">
     <value>Відкладених фото не лишилося.</value>
   </data>
-  <data name="Staged_Summary" xml:space="preserve">
-    <value>Чекають: {0:N0} · {1} · {2}</value>
-  </data>
   <data name="Staged_CantReach" xml:space="preserve">
     <value>Немає доступу до {0}. Відкладені там фото з’являться тут, щойно доступ відновиться.</value>
   </data>
@@ -995,27 +983,6 @@
   </data>
   <data name="Staged_FromSubfolder" xml:space="preserve">
     <value>З {0} · {1}</value>
-  </data>
-  <data name="Staged_DeleteTitle_one" xml:space="preserve">
-    <value>Видалити {0:N0} відкладене фото?</value>
-  </data>
-  <data name="Staged_DeleteTitle_few" xml:space="preserve">
-    <value>Видалити {0:N0} відкладені фото?</value>
-  </data>
-  <data name="Staged_DeleteTitle_many" xml:space="preserve">
-    <value>Видалити {0:N0} відкладених фото?</value>
-  </data>
-  <data name="Staged_DeleteTitle_other" xml:space="preserve">
-    <value>Видалити {0:N0} відкладені фото?</value>
-  </data>
-  <data name="Staged_DeleteButton" xml:space="preserve">
-    <value>Видалити</value>
-  </data>
-  <data name="Staged_DeletePermanentWarning" xml:space="preserve">
-    <value>Деякі папки відкладених на мережевому диску, який оминає Кошик Windows: видалення там остаточне, якщо NAS не має власного кошика для спільної папки. Спершу поверніть кожне фото, яке хочете залишити.</value>
-  </data>
-  <data name="Staged_DeleteToRecycleBin" xml:space="preserve">
-    <value>Вони потрапляють до Кошика. Спершу поверніть кожне фото, яке хочете залишити.</value>
   </data>
   <data name="Stage_Title_one" xml:space="preserve">
     <value>Відкласти {0:N0} фото?</value>
@@ -2033,5 +2000,41 @@
   </data>
   <data name="DayStrip_ShowOlder" xml:space="preserve">
     <value>Показати попередні роки</value>
+  </data>
+  <data name="Staged_Breadcrumb" xml:space="preserve">
+    <value>Папка для перегляду · {0}</value>
+  </data>
+  <data name="Staged_OpenFolder" xml:space="preserve">
+    <value>Відкрити папку</value>
+  </data>
+  <data name="Staged_WaitingCount_one" xml:space="preserve">
+    <value>{0:N0} фото · {1}</value>
+  </data>
+  <data name="Staged_WaitingCount_few" xml:space="preserve">
+    <value>{0:N0} фото · {1}</value>
+  </data>
+  <data name="Staged_WaitingCount_many" xml:space="preserve">
+    <value>{0:N0} фото · {1}</value>
+  </data>
+  <data name="Staged_WaitingCount_other" xml:space="preserve">
+    <value>{0:N0} фото · {1}</value>
+  </data>
+  <data name="Staged_WaitingWhere" xml:space="preserve">
+    <value>чекають у папці для перегляду</value>
+  </data>
+  <data name="Staged_MovedOn" xml:space="preserve">
+    <value>Переміщено {0} · {1}</value>
+  </data>
+  <data name="Staged_DeleteButtonCount_one" xml:space="preserve">
+    <value>Видалити {0:N0} фото…</value>
+  </data>
+  <data name="Staged_DeleteButtonCount_few" xml:space="preserve">
+    <value>Видалити {0:N0} фото…</value>
+  </data>
+  <data name="Staged_DeleteButtonCount_many" xml:space="preserve">
+    <value>Видалити {0:N0} фото…</value>
+  </data>
+  <data name="Staged_DeleteButtonCount_other" xml:space="preserve">
+    <value>Видалити {0:N0} фото…</value>
   </data>
 </root>

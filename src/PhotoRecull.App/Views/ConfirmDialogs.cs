@@ -158,22 +158,33 @@ internal sealed class DeleteDialog
     // A NAS's recycle bin folder (#recycle, @Recycle) only shows it was turned on
     // once, so deleting from a network folder is always presented as permanent
     // unless it's on. Then the delete is held to confirm, as it can't be undone.
-    public DeleteDialog(
+    // From Review: the photos to remove, with the review folder offered instead.
+    public static DeleteDialog ForReview(
         XamlRoot xamlRoot, CleanupFlowViewModel flow, int keptByUserCount,
         IReadOnlyDictionary<TargetSettings, string?> nasRecycleBins)
     {
         var perTarget = flow.CandidatesPerTarget();
         // Photos, as Review counts them: a photo on two backups is one photo, two files.
         int total = flow.Review?.PhotosToActOn.Count ?? perTarget.Sum(t => t.Count);
+        // One per photo, as the title counts them, not one per copy on each backup.
+        var thumbnails = flow.Review?.PhotosToActOn.Select(copies => copies[0].Path).ToList() ?? [];
+        return new DeleteDialog(xamlRoot, total, thumbnails, keptByUserCount, nasRecycleBins, offersReviewFolder: true,
+            perTarget.Select(t => new DeleteTarget(t.Target, t.Count, t.Bytes, !CleanupFlowViewModel.DeletesGoToRecycleBin(t.Target))).ToList());
+    }
+
+    public DeleteDialog(
+        XamlRoot xamlRoot, int total, IReadOnlyList<string> thumbnailPaths, int keptByUserCount,
+        IReadOnlyDictionary<TargetSettings, string?> nasRecycleBins, bool offersReviewFolder, IReadOnlyList<DeleteTarget> perTarget)
+    {
         var targetNames = string.Join(", ", perTarget.Select(t => t.Target.Name));
         _dialog = ConfirmDialogContent.Create(xamlRoot, AppText.Strings.Plural("Delete_TitleFrom", total, targetNames));
-        _dialog.SecondaryButtonText = AppText.Strings.Get("Delete_UseReviewFolder");
+        if (offersReviewFolder)
+            _dialog.SecondaryButtonText = AppText.Strings.Get("Delete_UseReviewFolder");
         _dialog.CloseButtonText = AppText.Strings.Get("Common_Cancel");
 
-        var permanentTargets = perTarget.Where(t => !CleanupFlowViewModel.DeletesGoToRecycleBin(t.Target)).ToList();
+        var permanentTargets = perTarget.Where(t => t.IsPermanent).ToList();
         var content = new StackPanel { Spacing = 14, Width = 560 };
-        // One per photo, as the title counts them, not one per copy on each backup.
-        content.Children.Add(ThumbnailRow(flow.Review?.PhotosToActOn.Select(copies => copies[0].Path).ToList() ?? []));
+        content.Children.Add(ThumbnailRow(thumbnailPaths));
         if (permanentTargets.Count > 0)
             content.Children.Add(new InfoBar
             {
@@ -184,9 +195,8 @@ internal sealed class DeleteDialog
                     ? AppText.Strings.Format("Delete_PermanentRecycleBinSeen", string.Join(", ", permanentTargets.Select(t => t.Target.Name)))
                     : AppText.Strings.Format("Delete_PermanentTurnOnRecycleBin", string.Join(", ", permanentTargets.Select(t => t.Target.Name))),
             });
-        foreach (var (target, count, bytes) in perTarget)
+        foreach (var (target, count, bytes, isPermanent) in perTarget)
         {
-            bool isPermanent = permanentTargets.Any(t => t.Target == target);
             var where = new TextBlock
             {
                 Text = isPermanent ? AppText.Strings.Get("Delete_PermanentShort") : AppText.Strings.Get("Delete_ToRecycleBinShort"),
@@ -225,22 +235,10 @@ internal sealed class DeleteDialog
         }
         else
         {
-            // The dialog's accent button, in red: the default action deletes. Set per
-            // theme, so a theme picked while the dialog is open (contrast too) applies.
+            // The dialog's accent button, in red: the default action deletes.
             _dialog.PrimaryButtonText = AppText.Strings.Plural("Delete_Button", total);
             _dialog.DefaultButton = ContentDialogButton.Primary;
-            foreach (var (theme, appTheme) in Application.Current.Resources.ThemeDictionaries)
-            {
-                var danger = (ResourceDictionary)appTheme;
-                var accentAsDanger = new ResourceDictionary();
-                foreach (var state in (string[])["", "PointerOver", "Pressed"])
-                {
-                    accentAsDanger["AccentButtonBackground" + state] = danger["DangerButtonBackground" + state];
-                    accentAsDanger["AccentButtonForeground" + state] = danger["DangerButtonForeground"];
-                    accentAsDanger["AccentButtonBorderBrush" + state] = danger["DangerButtonBackground" + state];
-                }
-                _dialog.Resources.ThemeDictionaries[theme] = accentAsDanger;
-            }
+            DangerAccent.ApplyTo(_dialog.Resources);
             _dialog.PrimaryButtonClick += (_, _) => _choice = DeleteChoice.Delete;
         }
         _dialog.Content = content;
@@ -290,6 +288,29 @@ internal sealed class DeleteDialog
             : DeleteChoice.Cancel;
     }
 }
+
+// An accent button in red, for a default action that deletes. Set per theme, so a
+// theme picked while it shows (contrast too) applies.
+internal static class DangerAccent
+{
+    public static void ApplyTo(ResourceDictionary resources)
+    {
+        foreach (var (theme, appTheme) in Application.Current.Resources.ThemeDictionaries)
+        {
+            var danger = (ResourceDictionary)appTheme;
+            var accentAsDanger = new ResourceDictionary();
+            foreach (var state in (string[])["", "PointerOver", "Pressed"])
+            {
+                accentAsDanger["AccentButtonBackground" + state] = danger["DangerButtonBackground" + state];
+                accentAsDanger["AccentButtonForeground" + state] = danger["DangerButtonForeground"];
+                accentAsDanger["AccentButtonBorderBrush" + state] = danger["DangerButtonBackground" + state];
+            }
+            resources.ThemeDictionaries[theme] = accentAsDanger;
+        }
+    }
+}
+
+public sealed record DeleteTarget(TargetSettings Target, int Count, long Bytes, bool IsPermanent);
 
 // Discarding forgets a cleanup that hasn't moved or deleted anything; the
 // dialog says plainly that files stay where they are.
