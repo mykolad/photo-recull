@@ -5,13 +5,16 @@ using PhotoRecull.Core;
 
 namespace PhotoRecull.App.ViewModels;
 
-// A photo on the Done screen: faded while it's still failing (busy, or left to retry).
-public sealed partial class DonePhotoViewModel(PhotoFile photo) : ObservableObject
+// A photo on the Done screen, with its copies on each backup: faded while any copy is
+// still failing (busy, or left to retry).
+public sealed partial class DonePhotoViewModel(IReadOnlyList<PhotoFile> copies) : ObservableObject
 {
     private const int ThumbnailPixels = 128;
     private bool _thumbnailRequested;
 
-    public string Path => photo.Path;
+    public IReadOnlyList<PhotoFile> Copies => copies;
+
+    private PhotoFile Photo => copies[0];
 
     [ObservableProperty]
     public partial bool HasFailed { get; set; }
@@ -41,7 +44,7 @@ public sealed partial class DonePhotoViewModel(PhotoFile photo) : ObservableObje
 
     private async Task LoadThumbnailAsync()
     {
-        _thumbnail = await Thumbnails.LoadAsync(photo.Path, ThumbnailPixels);
+        _thumbnail = await Thumbnails.LoadAsync(Photo.Path, ThumbnailPixels);
         OnPropertyChanged(nameof(Thumbnail));
     }
 }
