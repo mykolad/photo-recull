@@ -175,14 +175,15 @@ public sealed partial class StagedReviewViewModel : ObservableObject
             takenAt = new(_takenAt, StringComparer.OrdinalIgnoreCase);
         foreach (var photo in inventory.Photos)
             Photos.Add(new StagedTileViewModel(photo, takenAt.GetValueOrDefault(photo.StagedPath), Layout, MoveBack));
+        // Newest first, as in Review; photos with no capture time last.
         foreach (var day in Photos
             .GroupBy(t => t.TakenAt is { } at ? DateRangeFilter.CaptureDay(at, TimeZoneInfo.Local) : (DateOnly?)null)
-            .OrderBy(g => g.Key is null).ThenBy(g => g.Key))
+            .OrderBy(g => g.Key is null).ThenByDescending(g => g.Key))
         {
             var label = day.Key is { } d
                 ? d.ToDateTime(TimeOnly.MinValue).ToString(AppText.Strings.Get("Pattern_ReviewDay"), DisplayLanguage.Culture)
                 : AppText.Strings.Get("Review_NoCaptureTime");
-            Days.Add(new StagedDayViewModel(label, day.OrderBy(t => t.TakenAt).ThenBy(t => t.FileName).ToList()));
+            Days.Add(new StagedDayViewModel(label, day.OrderByDescending(t => t.TakenAt).ThenBy(t => t.FileName).ToList()));
         }
         UnreachableMessage = inventory.UnreachableFolders.Count == 0 ? null
             : AppText.Strings.Format("Staged_CantReach", string.Join(", ", inventory.UnreachableFolders));
