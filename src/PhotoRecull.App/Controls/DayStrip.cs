@@ -28,6 +28,11 @@ public sealed class DayStrip : UserControl
     private const double EmptyDayHeight = 2;
     private const double MonthAxisHeight = 18;
     private const int YearsBeforeShowOlder = 6;
+    // Every row has a slot for 29 Feb, empty but in leap years, so months line up
+    // across rows and with the one month axis.
+    private const int DaySlots = 366;
+
+    private static int SlotOf(DateOnly day) => new DateOnly(2000, day.Month, day.Day).DayOfYear - 1;
 
     private readonly StackPanel _layout = new() { Spacing = 6 };
     private IReadOnlyList<StripYear> _rows = [];
@@ -127,8 +132,8 @@ public sealed class DayStrip : UserControl
     {
         if (bars.ActualWidth <= 0)
             return null;
-        int index = (int)(x / bars.ActualWidth * row.Days.Count);
-        return index >= 0 && index < row.Days.Count ? row.Days[index] : null;
+        int slot = (int)(x / bars.ActualWidth * DaySlots);
+        return row.Days.FirstOrDefault(d => SlotOf(d.Day) == slot);
     }
 
     private void DrawBars(Canvas bars, StripYear row, int mostPhotos, double width)
@@ -136,7 +141,7 @@ public sealed class DayStrip : UserControl
         bars.Children.Clear();
         if (width <= 0)
             return;
-        double dayWidth = width / row.Days.Count;
+        double dayWidth = width / DaySlots;
         double barWidth = Math.Max(1, dayWidth * 0.75);
         double height = bars.Height;
         var future = XamlFunctions.ThemeBrush("DayStripFutureBrush");
@@ -162,14 +167,14 @@ public sealed class DayStrip : UserControl
                 if (day.Count == 0)
                     bar.Opacity = 0.3;
             }
-            Canvas.SetLeft(bar, i * dayWidth);
+            Canvas.SetLeft(bar, SlotOf(day.Day) * dayWidth);
             Canvas.SetTop(bar, height - bar.Height);
             bars.Children.Add(bar);
         }
         if (row.Year == _today.Year)
         {
             var todayLine = new Rectangle { Width = 2, Height = height, Fill = XamlFunctions.ThemeBrush("TodayLineBrush") };
-            Canvas.SetLeft(todayLine, (_today.DayOfYear - 0.5) * dayWidth - 1);
+            Canvas.SetLeft(todayLine, (SlotOf(_today) + 0.5) * dayWidth - 1);
             bars.Children.Add(todayLine);
         }
     }
@@ -181,12 +186,11 @@ public sealed class DayStrip : UserControl
         axis.SizeChanged += (_, e) =>
         {
             axis.Children.Clear();
-            int days = new DateOnly(year, 12, 31).DayOfYear;
             var tickBrush = XamlFunctions.ThemeBrush("DividerStrokeColorDefaultBrush");
             var labelBrush = XamlFunctions.ThemeBrush("TextFillColorSecondaryBrush");
             for (int month = 1; month <= 12; month++)
             {
-                double x = (new DateOnly(year, month, 1).DayOfYear - 1) * e.NewSize.Width / days;
+                double x = SlotOf(new DateOnly(year, month, 1)) * e.NewSize.Width / DaySlots;
                 var tick = new Rectangle { Width = 1, Height = 6, Fill = tickBrush };
                 Canvas.SetLeft(tick, x);
                 axis.Children.Add(tick);
