@@ -147,4 +147,16 @@
   <data name="Suggest_UpToToday" xml:space="preserve">
     <value>Tänaseni</value>
   </data>
+  <data name="Duration_UnderASecond" xml:space="preserve">
+    <value>alla 1 s</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} min {1} s</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} t {1} min</value>
+  </data>
 </root>
