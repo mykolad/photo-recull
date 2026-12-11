@@ -1494,4 +1494,7 @@
   <data name="Preview_WhyNoneStaysThatDay" xml:space="preserve">
     <value>[Ñö þĥöţö ţĥåţ šţåýš ŵåš ţåķéñ ţĥåţ đåý. ~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Preview_WhyKeptByYouAlsoOn" xml:space="preserve">
+    <value>[Îţ ɱåţçĥéš ýöûŕ þîçķ öñ {0}. Öñ {1} îţ ŵåšñ'ţ ɱåţçĥéđ, ƀûţ ýöû þŕéššéđ Ķééþ, šö îţ šţåýš ţĥéŕé ţöö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
 </root>

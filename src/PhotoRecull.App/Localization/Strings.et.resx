@@ -1494,4 +1494,7 @@
   <data name="Preview_WhyNoneStaysThatDay" xml:space="preserve">
     <value>Sellest päevast ei jää alles ühtegi fotot.</value>
   </data>
+  <data name="Preview_WhyKeptByYouAlsoOn" xml:space="preserve">
+    <value>{0} puhul vastab see sinu valikule. {1} puhul vastet polnud, aga sa vajutasid „Jäta alles“, nii et see jääb ka sinna.</value>
+  </data>
 </root>

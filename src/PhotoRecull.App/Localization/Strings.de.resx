@@ -1494,4 +1494,7 @@
   <data name="Preview_WhyNoneStaysThatDay" xml:space="preserve">
     <value>Von diesem Tag bleibt kein Foto.</value>
   </data>
+  <data name="Preview_WhyKeptByYouAlsoOn" xml:space="preserve">
+    <value>Auf {0} passt es zu deiner Auswahl. Auf {1} gab es keine Übereinstimmung, aber du hast „Behalten“ gedrückt, also bleibt es auch dort.</value>
+  </data>
 </root>
