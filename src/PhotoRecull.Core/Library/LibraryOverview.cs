@@ -79,7 +79,7 @@ public static class LibraryOverview
             year,
             thisYear.Sum(r => r.FreedBytes),
             thisYear.Sum(r => r.PhotosRemoved),
-            thisYear.Where(r => r.PhotosRemoved > 0).Select(r => r.CleanupId).Distinct().Count(),
+            thisYear.Where(r => r.PhotosRemoved > 0 || r.FreedBytes > 0).Select(r => r.CleanupId).Distinct().Count(),
             bars,
             deletes.Where(r => r.RanAt.Year == year - 1).Sum(r => r.FreedBytes));
     }

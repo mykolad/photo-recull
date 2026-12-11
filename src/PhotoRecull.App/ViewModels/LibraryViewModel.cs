@@ -50,16 +50,20 @@ public sealed partial class LibraryViewModel : ObservableObject
 
     // Staged photos deleted or moved by hand (e.g. in File Explorer from "Open folder")
     // leave a cleanup Staged until something checks its stage folders. Library checks
-    // each time it opens, away from the UI thread, since a NAS can be slow or off.
-    // IsOutdated says whether Library should be rebuilt: a state changed since it was
-    // read, here or by the check of a Library opened earlier. Message says which
-    // cleanups this check made Done, if any.
-    public async Task<(bool IsOutdated, string? Message)> SettleStagedCleanupsAsync()
+    // each time it opens, away from the UI thread, since a NAS can be slow or off, and
+    // the same check shows what's still in the review folders. IsOutdated says whether
+    // Library should be rebuilt: a state changed since it was read, here or by the check
+    // of a Library opened earlier. Message says which cleanups this check made Done.
+    public async Task<(bool IsOutdated, string? Message)> CheckReviewFoldersAsync()
     {
         if (!_cleanups.Any(c => c.State == CleanupState.Staged))
             return (false, null);
-        var (settled, now) = await Task.Run(() =>
-            (StagedPhotos.SettleStagedCleanups(AppServices.Database), AppServices.Database.LoadCleanups()));
+        var (settled, stillStaged, now) = await Task.Run(() =>
+        {
+            var settled = StagedPhotos.SettleStagedCleanups(AppServices.Database, out var stillStaged);
+            return (settled, stillStaged, AppServices.Database.LoadCleanups());
+        });
+        ShowReviewFolderReminder(stillStaged);
         var shown = _cleanups.ToDictionary(c => c.Id, c => c.State);
         bool isOutdated = now.Count != shown.Count
             || now.Any(c => !shown.TryGetValue(c.Id, out var state) || state != c.State);
@@ -71,25 +75,18 @@ public sealed partial class LibraryViewModel : ObservableObject
         });
     }
 
-    // Photos still in a review folder, measured in the background: a stage folder can be on a NAS.
-    public async Task ShowReviewFolderReminderAsync()
+    // A folder that can't be checked (a NAS that's off) keeps the saved count and no
+    // size; one that can counts what's still there, some maybe deleted by hand.
+    private void ShowReviewFolderReminder(Dictionary<Guid, StagedInventory> stillStaged)
     {
-        var staged = _cleanups.Where(c => c.State == CleanupState.Staged).OrderBy(c => c.From).ToList();
-        if (staged.Count == 0)
-            return;
-        // A folder that can't be checked (a NAS that's off) keeps the saved count and no
-        // size; one that can counts what's still there, some maybe deleted by hand.
-        var stillThere = await Task.Run(() =>
-        {
-            var everyStageRun = StagedPhotos.LoadEveryStageRun(AppServices.Database);
-            var owners = new StagePathOwners(everyStageRun);
-            return staged
-                .Select(c => (c.Id, Inventory: StagedPhotos.StillStaged(everyStageRun.Where(r => r.Run.CleanupId == c.Id), owners)))
-                .Where(c => c.Inventory.UnreachableFolders.Count == 0)
-                .ToDictionary(c => c.Id, c => (c.Inventory.Photos.Count, Bytes: c.Inventory.Photos.Sum(p => p.SizeBytes)));
-        });
-        // Emptied by hand: Library settles it as Done next.
-        staged.RemoveAll(c => stillThere.TryGetValue(c.Id, out var left) && left.Count == 0);
+        var stillThere = stillStaged
+            .Where(c => c.Value.UnreachableFolders.Count == 0)
+            .ToDictionary(c => c.Key, c => (c.Value.Photos.Count, Bytes: c.Value.Photos.Sum(p => p.SizeBytes)));
+        // Emptied by hand: settled as Done by the same check.
+        var staged = _cleanups
+            .Where(c => c.State == CleanupState.Staged && !(stillThere.TryGetValue(c.Id, out var left) && left.Count == 0))
+            .OrderBy(c => c.From)
+            .ToList();
         if (staged.Count == 0)
             return;
         foreach (var card in Cards)

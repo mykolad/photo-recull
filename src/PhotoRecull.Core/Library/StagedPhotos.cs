@@ -86,8 +86,13 @@ public static class StagedPhotos
     // does each time it opens, away from the UI thread. Returns the cleanups that are now
     // Done. Only their state is saved, and not for one that started a run meanwhile (see
     // AppStateDatabase.SettleStagedCleanup), so newer counts are never overwritten.
-    public static List<Cleanup> SettleStagedCleanups(AppStateDatabase database)
+    public static List<Cleanup> SettleStagedCleanups(AppStateDatabase database) => SettleStagedCleanups(database, out _);
+
+    // stillStaged: what each cleanup that was Staged still has in its stage folders, so
+    // Library's reminder doesn't check every file again.
+    public static List<Cleanup> SettleStagedCleanups(AppStateDatabase database, out Dictionary<Guid, StagedInventory> stillStaged)
     {
+        stillStaged = [];
         var staged = database.LoadCleanups().Where(c => c.State == CleanupState.Staged).ToList();
         if (staged.Count == 0)
             return [];
@@ -97,12 +102,12 @@ public static class StagedPhotos
         var settled = new List<Cleanup>();
         foreach (var cleanup in staged)
         {
+            var inventory = stillStaged[cleanup.Id] = StillStaged(everyStageRun.Where(r => r.Run.CleanupId == cleanup.Id), owners);
             // A run going when the runs were read may not have recorded its photos yet, so
             // its stage folder can look empty; it may also finish before the update below.
             if (runs.Any(r => r.CleanupId == cleanup.Id && r.Status == RunStatus.InProgress))
                 continue;
             long lastRunId = runs.Where(r => r.CleanupId == cleanup.Id).Select(r => r.Id).DefaultIfEmpty(0).Max();
-            var inventory = StillStaged(everyStageRun.Where(r => r.Run.CleanupId == cleanup.Id), owners);
             if (SettledIfNothingIsLeft(cleanup, inventory) is { } done
                 && database.SettleStagedCleanup(cleanup.Id, lastRunId, done.LastActivityAt))
                 settled.Add(done);

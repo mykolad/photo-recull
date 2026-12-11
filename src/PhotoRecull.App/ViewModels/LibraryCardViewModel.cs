@@ -95,9 +95,10 @@ public sealed partial class LibraryCardViewModel : ObservableObject
 
     private async Task LoadCoversAsync()
     {
+        int generation = ThumbnailCache.Generation;
         for (int i = 0; i < _coverPaths.Count && i < _covers.Length; i++)
         {
-            _covers[i] = await ThumbnailCache.LoadAsync(_coverPaths[i]);
+            _covers[i] = await ThumbnailCache.LoadAsync(_coverPaths[i], generation);
             OnPropertyChanged($"Cover{i}");
         }
     }

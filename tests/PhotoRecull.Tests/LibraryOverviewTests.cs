@@ -121,6 +121,17 @@ public class LibraryOverviewTests
     }
 
     [Fact]
+    public void Freed_CountsACleanupThatFreedSpace_EvenWithNoWholePhotoRemoved()
+    {
+        // A Live Photo's video went, its still failed.
+        var october = CleanupOf(new(2026, 10, 1), new(2026, 10, 31));
+
+        var freed = LibraryOverview.Freed([Delete(october, On(2026, 11, 2), 40, photos: 0)], [october], 2026, TimeZoneInfo.Utc);
+
+        Assert.Equal((40L, 0, 1), (freed.Bytes, freed.PhotosRemoved, freed.Cleanups));
+    }
+
+    [Fact]
     public void Freed_CountsADeleteInTheYearAndMonthItRanWhereTheUserIs()
     {
         var cleanups = Enumerable.Range(0, 13).Select(i => CleanupOf(new DateOnly(2025, 1, 1).AddDays(i), new DateOnly(2025, 1, 1).AddDays(i))).ToList();

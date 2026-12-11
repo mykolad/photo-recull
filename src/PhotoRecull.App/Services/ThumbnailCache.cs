@@ -21,9 +21,12 @@ internal static class ThumbnailCache
     private static readonly Lock WriteLock = new();
     private static int _generation;
 
-    public static async Task<ImageSource?> LoadAsync(string photoPath)
+    // Taken before a set of covers starts loading: a clear after it, while they load,
+    // keeps every one of them from being saved.
+    public static int Generation => Volatile.Read(ref _generation);
+
+    public static async Task<ImageSource?> LoadAsync(string photoPath, int generation)
     {
-        int generation = Volatile.Read(ref _generation);
         // All off the UI thread: a network drive that's gone can take a while to say so.
         var (encoded, saveAs) = await Task.Run(() => Find(photoPath));
         if (encoded is null && saveAs is not null)

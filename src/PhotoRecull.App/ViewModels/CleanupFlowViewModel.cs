@@ -640,7 +640,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             LastActivityAt = DateTimeOffset.Now,
         };
         SaveCleanup();
-        AppServices.Database.SaveCoverPaths(_cleanup.Id, CoverPhotos.Pick(ScanResults.SelectMany(r => r.Match.Matched)));
+        AppServices.Database.SaveCoverPaths(_cleanup.Id, CoverPhotos.Pick(OnePerPhoto(ScanResults.SelectMany(r => r.Match.Matched.Select(p => (Photo: p, r.Target))))));
         IsScanComplete = true;
     }
 
@@ -958,6 +958,10 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     // Counted up on the Done screen after deleting.
     [ObservableProperty]
     public partial long FreedBytes { get; set; }
+
+    // A photo matched on several backups is one photo, as in Review.
+    private static IEnumerable<PhotoFile> OnePerPhoto(IEnumerable<(PhotoFile Photo, ISyncTarget Target)> matched) =>
+        TargetCopies.Group(matched.ToList(), m => m.Photo, m => m.Target).Select(copies => copies[0].Photo);
 
     [ObservableProperty]
     public partial string FreedOnText { get; set; } = "";

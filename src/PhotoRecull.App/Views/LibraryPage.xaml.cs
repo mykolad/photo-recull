@@ -25,11 +25,7 @@ public sealed partial class LibraryPage : Page
             // Brushes from x:Bind functions are looked up once, so they're looked up again.
             Bindings.Update();
         };
-        Loaded += async (_, _) =>
-        {
-            await ViewModel.ShowReviewFolderReminderAsync();
-            await ShowStagedCleanupsSettledAsync();
-        };
+        Loaded += async (_, _) => await CheckReviewFoldersAsync();
     }
 
     private const double NarrowestSideBySide = 720;
@@ -46,9 +42,9 @@ public sealed partial class LibraryPage : Page
 
     // Library is shown at once, then rebuilt if a cleanup's state changed meanwhile (a
     // Staged one turned out to be Done), unless the user has moved on to another page.
-    private async Task ShowStagedCleanupsSettledAsync()
+    private async Task CheckReviewFoldersAsync()
     {
-        var (isOutdated, message) = await ViewModel.SettleStagedCleanupsAsync();
+        var (isOutdated, message) = await ViewModel.CheckReviewFoldersAsync();
         if (!ReferenceEquals(Frame?.Content, this))
             return;
         if (isOutdated)
