@@ -1299,9 +1299,6 @@
   <data name="Review_GapDaysOr" xml:space="preserve">
     <value>{0} või {1}</value>
   </data>
-  <data name="Review_GapNothingExtra" xml:space="preserve">
-    <value>Teie valikus pole fotosid päevadest {0}. Ka asukohas {1} pole neist päevadest fotosid, seega ei eemaldata midagi lisaks.</value>
-  </data>
   <data name="Review_GapWillRemove_one" xml:space="preserve">
     <value>Teie valikus pole fotosid päevadest {1}. Asukohast {2} eemaldatakse neist päevadest {0:N0} foto. Kui jätsite selle alles, valige uuesti ja lisage see.</value>
   </data>
@@ -1319,5 +1316,8 @@
   </data>
   <data name="Review_MostRemoved" xml:space="preserve">
     <value>See eemaldaks {0:P0} asukoha {1} fotodest nendest päevadest, tavalisest rohkem. Veenduge, et teie valik sisaldab kõike, mis alles jäi.</value>
+  </data>
+  <data name="Review_GapNothingExtra" xml:space="preserve">
+    <value>Teie valikus pole fotosid päevadest {0}. Nende päevade fotosid asukohast {1} ei eemaldata.</value>
   </data>
 </root>

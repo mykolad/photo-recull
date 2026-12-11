@@ -1728,10 +1728,6 @@
     <value>{0} or {1}</value>
     <comment>Joins the days before and the days after the pick, such as "1 Oct or 26–31 Oct".</comment>
   </data>
-  <data name="Review_GapNothingExtra" xml:space="preserve">
-    <value>Your pick has no photos on {0}. There are none on {1} from those days either, so nothing extra is removed.</value>
-    <comment>Review, a note that can be closed. {0} is the days outside the pick, {1} the backup folder names.</comment>
-  </data>
   <data name="Review_GapWillRemove_one" xml:space="preserve">
     <value>Your pick has no photos on {1}. {0:N0} photo on {2} from those days will be removed. If you kept it, pick again and include it.</value>
     <comment>Review warning that stays open. {1} is the days outside the pick, {0} the photos from those days to remove, {2} the backup folder names.</comment>
@@ -1755,5 +1751,9 @@
   <data name="Review_MostRemoved" xml:space="preserve">
     <value>This would remove {0:P0} of the photos on {1} from these dates, more than usual. Make sure your pick includes everything you kept.</value>
     <comment>Review warning. {0} is the share of photos to remove, as a percentage; {1} the backup folder names.</comment>
+  </data>
+  <data name="Review_GapNothingExtra" xml:space="preserve">
+    <value>Your pick has no photos on {0}. No photos on {1} from those days will be removed.</value>
+    <comment>Review, a note that can be closed. {0} is the days outside the pick, {1} the backup folder names.</comment>
   </data>
 </root>
