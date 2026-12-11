@@ -79,7 +79,8 @@ internal static partial class DebugScreenshot
                 var previewed = step switch
                 {
                     "preview" => tiles.FirstOrDefault(t => t.IsMarkedToRemove && t.BurstFrames == 0),
-                    "preview-burst" or "preview-deciding" => tiles.FirstOrDefault(t => t.IsMarkedToRemove && t.BurstKeptFrame is not null),
+                    "preview-burst" => tiles.FirstOrDefault(t => t.IsMarkedToRemove && t.BurstKeptFrame is not null),
+                    "preview-deciding" => tiles.FirstOrDefault(t => t.IsMarkedToRemove && t.BurstKeptFrame is not null && t.HasDecidingPhoto),
                     "preview-stays" => tiles.FirstOrDefault(t => t.Kind == ViewModels.ReviewTileKind.Match && t.BurstFrames == 0),
                     "preview-kept" => tiles.FirstOrDefault(t => t.CanBeKept && !t.IsKept),
                     _ => null,
