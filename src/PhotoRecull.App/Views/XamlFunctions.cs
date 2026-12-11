@@ -1,7 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 using PhotoRecull.App.Localization;
-using PhotoRecull.App.Services;
 using PhotoRecull.App.ViewModels;
 
 namespace PhotoRecull.App.Views;
@@ -49,7 +48,9 @@ public static class XamlFunctions
     public static Brush DoneOrAccentBrush(bool isDone) =>
         ThemeBrush(isDone ? "SystemFillColorSuccessBrush" : "AccentFillColorDefaultBrush");
 
-    public static Thickness BurstPadding(bool isBurst) => isBurst ? new Thickness(10, 8, 10, 10) : new Thickness(0);
+    // Every segment is inset as much as a burst's padding and border, so photos line up in
+    // the same columns whether or not they're in a burst.
+    public static Thickness BurstPadding(bool isBurst) => isBurst ? new Thickness(10, 8, 10, 10) : new Thickness(11, 0, 11, 0);
 
     public static Brush BurstBackground(bool isBurst) =>
         isBurst ? ThemeBrush("SubtleFillColorSecondaryBrush") : new SolidColorBrush(Microsoft.UI.Colors.Transparent);
@@ -68,12 +69,7 @@ public static class XamlFunctions
     public static Visibility KeepVisibility(bool canBeKept, bool isPointerOver, bool isFocusWithin, bool showsKeepAlways) =>
         canBeKept && (isPointerOver || isFocusWithin || showsKeepAlways) ? Visibility.Visible : Visibility.Collapsed;
 
-    // Photos that go are dimmed in the All view; on a dark page more of them shows, so
-    // they stay visible. A contrast theme doesn't dim at all: the Remove chip says it.
-    public static double RemovedPhotoOpacity(bool isDimmed) =>
-        !isDimmed || SystemLook.IsHighContrast ? 1
-        : App.MainWindow.Content is FrameworkElement { ActualTheme: ElementTheme.Dark } ? 0.5
-        : 0.42;
+    public static double PhotoOpacity(bool isDimmed, double dimmedOpacity) => isDimmed ? dimmedOpacity : 1;
 
     // The preview's status pill and its Why box share a tint: red for a photo that
     // goes, green for one that stays, grey for a skipped one. Named apart from Library's

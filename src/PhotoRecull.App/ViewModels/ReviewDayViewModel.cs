@@ -19,6 +19,10 @@ public sealed partial class ReviewTileLayout : ObservableObject
 
     [ObservableProperty]
     public partial bool ShowsKeepAlways { get; set; }
+
+    // Photos that go, in the All view: set from the theme, and again when it changes.
+    [ObservableProperty]
+    public partial double DimmedOpacity { get; set; } = 0.42;
 }
 
 // A run of single photos that flow together, or one burst on rows of its own,
