@@ -665,7 +665,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     public void ShowDoneForCapture(CleanupAction action, bool withBusyFile)
     {
         var photos = Review!.CandidatesToActOn.Select(c => (c.Target, c.Photo)).ToList();
-        StartDone(photos);
+        StartDone(Review.PhotosToActOn);
         var busy = withBusyFile ? photos[^1] : default;
         _lastFailures = withBusyFile ? [(busy.Target, new FileFailure(busy.Photo, "busy", IsBusy: true))] : [];
         ShowResult(action, photos.GroupBy(p => p.Target).Select(g =>
@@ -746,7 +746,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         try
         {
             if (!continuesLastRun)
-                StartDone(photos);
+                StartDone(Review!.PhotosToActOn);
             await ActAndShowResultAsync(action, stageFolders, photos);
             // Only when every failure is a busy file: any other failure leaves the
             // cleanup to retry by hand, and the busy ones with it.
@@ -961,13 +961,13 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [ObservableProperty]
     public partial string FreedOnText { get; set; } = "";
 
-    private void StartDone(List<(TargetSettings Target, PhotoFile Photo)> photos)
+    // One per photo, as Review tiles them: a photo on two backups is acted on twice.
+    private void StartDone(IReadOnlyList<IReadOnlyList<PhotoFile>> photos)
     {
         _resultSoFar = [];
         DonePhotos.Clear();
-        // One per photo, as Review counts them: a photo on two backups is acted on twice.
-        foreach (var copies in TargetCopies.Group(photos, p => p.Photo, p => p.Target))
-            DonePhotos.Add(new DonePhotoViewModel(copies.Select(c => c.Photo).ToList()));
+        foreach (var copies in photos)
+            DonePhotos.Add(new DonePhotoViewModel(copies));
     }
 
     private void ShowResult(CleanupAction action, List<(TargetSettings Target, FileActionResult Result)> perTarget)
