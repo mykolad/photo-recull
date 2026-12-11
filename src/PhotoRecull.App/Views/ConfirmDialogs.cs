@@ -192,10 +192,10 @@ internal sealed class DeleteDialog
                 IsClosable = false,
                 Severity = InfoBarSeverity.Error,
                 Message = permanentTargets.Any(t => nasRecycleBins.GetValueOrDefault(t.Target) is not null)
-                    ? AppText.Strings.Format("Delete_PermanentRecycleBinSeen", string.Join(", ", permanentTargets.Select(t => t.Target.Name)))
-                    : AppText.Strings.Format("Delete_PermanentTurnOnRecycleBin", string.Join(", ", permanentTargets.Select(t => t.Target.Name))),
+                    ? AppText.Strings.Format("Delete_PermanentRecycleBinSeen", string.Join(", ", permanentTargets.Select(t => t.WhereFilesAre)))
+                    : AppText.Strings.Format("Delete_PermanentTurnOnRecycleBin", string.Join(", ", permanentTargets.Select(t => t.WhereFilesAre))),
             });
-        foreach (var (target, count, bytes, isPermanent) in perTarget)
+        foreach (var (target, count, bytes, isPermanent, _) in perTarget)
         {
             var where = new TextBlock
             {
@@ -310,7 +310,12 @@ internal static class DangerAccent
     }
 }
 
-public sealed record DeleteTarget(TargetSettings Target, int Count, long Bytes, bool IsPermanent);
+// DeletesIn: where the files are when that isn't the backup itself (the review
+// folder, which may be on another share), for the warning to name it.
+public sealed record DeleteTarget(TargetSettings Target, int Count, long Bytes, bool IsPermanent, string? DeletesIn = null)
+{
+    public string WhereFilesAre => DeletesIn ?? Target.Name;
+}
 
 // Discarding forgets a cleanup that hasn't moved or deleted anything; the
 // dialog says plainly that files stay where they are.

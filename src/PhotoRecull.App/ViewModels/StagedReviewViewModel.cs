@@ -159,7 +159,9 @@ public sealed partial class StagedReviewViewModel : ObservableObject
     // For the Delete dialog: one row per backup the photos came from.
     public IReadOnlyList<DeleteTarget> PhotosPerTarget() => Photos
         .GroupBy(p => p.Photo.Target)
-        .Select(g => new DeleteTarget(g.Key, g.Count(), g.Sum(p => p.Photo.SizeBytes), g.Any(p => !CanGoToRecycleBin(p.Photo))))
+        .Select(g => new DeleteTarget(g.Key, g.Count(), g.Sum(p => p.Photo.SizeBytes), g.Any(p => !CanGoToRecycleBin(p.Photo)),
+            DeletesIn: string.Join(", ", g.Where(p => !CanGoToRecycleBin(p.Photo))
+                .Select(p => Path.GetDirectoryName(p.Photo.StagedPath)).Distinct(StringComparer.OrdinalIgnoreCase))))
         .ToList();
 
     public event EventHandler? AllHandled;
