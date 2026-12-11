@@ -970,8 +970,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     {
         _resultSoFar = [];
         DonePhotos.Clear();
-        foreach (var (_, photo) in photos)
-            DonePhotos.Add(new DonePhotoViewModel(photo));
+        // One per photo, as Review counts them: a photo on two backups is acted on twice.
+        foreach (var copies in TargetCopies.Group(photos, p => p.Photo, p => p.Target))
+            DonePhotos.Add(new DonePhotoViewModel(copies.Select(c => c.Photo).ToList()));
     }
 
     private void ShowResult(CleanupAction action, List<(TargetSettings Target, FileActionResult Result)> perTarget)
@@ -980,9 +981,14 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             _resultSoFar[target] = _resultSoFar.TryGetValue(target, out var before)
                 ? new FileActionResult(before.SucceededCount + result.SucceededCount, result.Failures, before.SucceededBytes + result.SucceededBytes)
                 : result;
-        int succeeded = _resultSoFar.Values.Sum(r => r.SucceededCount);
         long bytes = _resultSoFar.Values.Sum(r => r.SucceededBytes);
         int failed = _lastFailures.Count;
+        var failedPaths = _lastFailures.Select(f => f.Failure.Photo.Path).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        foreach (var photo in DonePhotos)
+            photo.HasFailed = photo.Copies.Any(c => failedPaths.Contains(c.Path));
+        // Photos, not files: Result_SomeFailed below counts the files, listed by backup.
+        int succeeded = DonePhotos.Count(p => !p.HasFailed);
+        int failedPhotos = DonePhotos.Count(p => p.HasFailed);
         var targetNames = string.Join(", ", _resultSoFar.Keys.Select(t => t.Name));
 
         ResultAction = action;
@@ -1005,12 +1011,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         ResultFailureMessage = failed > 0 ? AppText.Strings.Plural("Result_SomeFailed", failed, Title) : "";
         ResultHasFailures = failed > 0;
         BusyText = failed > 0
-            ? AppText.Strings.Plural("Done_Busy", failed, _lastFailures[0].Failure.Photo.FileName)
+            ? AppText.Strings.Plural("Done_Busy", failedPhotos, _lastFailures[0].Failure.Photo.FileName)
             : "";
 
-        var failedPaths = _lastFailures.Select(f => f.Failure.Photo.Path).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        foreach (var photo in DonePhotos)
-            photo.HasFailed = failedPaths.Contains(photo.Path);
         ResultFailures.Clear();
         foreach (var (target, failure) in _lastFailures)
             ResultFailures.Add(new ResultFailureRow(failure.Photo.FileName, target.Name, failure.Reason));
