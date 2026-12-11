@@ -280,10 +280,6 @@
     <value>History</value>
     <comment>Heading of the History page. Same as the navigation item.</comment>
   </data>
-  <data name="History_Explained" xml:space="preserve">
-    <value>Every stage and delete, newest first. Removing an entry only forgets it; no files are touched.</value>
-    <comment>Under the History heading. 'Stage' means moving photos to a review folder.</comment>
-  </data>
   <data name="History_Empty" xml:space="preserve">
     <value>No photos have been staged or deleted yet.</value>
     <comment>Shown in History before anything was staged or deleted.</comment>
@@ -297,12 +293,8 @@
     <comment>Badge on a History entry whose stage or delete stopped partway (app closed or crashed). Short.</comment>
   </data>
   <data name="History_OpenFolder" xml:space="preserve">
-    <value>Open folder</value>
-    <comment>Button on a History entry: opens the folder the photos were staged to, in File Explorer.</comment>
-  </data>
-  <data name="History_Remove" xml:space="preserve">
-    <value>Remove from History</value>
-    <comment>Screen-reader name of the button that removes an entry from History. Nothing on disk is touched.</comment>
+    <value>Open review folder</value>
+    <comment>History entry button for photos still in the review folder.</comment>
   </data>
   <data name="NewCleanup_Start" xml:space="preserve">
     <value>Start</value>
@@ -556,10 +548,6 @@
     <value>Discard {0}</value>
     <comment>Screen-reader name of a Library card's Discard link. {0}: the cleanup's dates.</comment>
   </data>
-  <data name="History_RemoveTooltip" xml:space="preserve">
-    <value>Remove from History. No files are touched.</value>
-    <comment>Tooltip of a History entry's remove button.</comment>
-  </data>
   <data name="History_CheckingStaged" xml:space="preserve">
     <value>Checking whether its photos are still staged…</value>
     <comment>Tooltip of a staged History entry's remove button, while checking.</comment>
@@ -573,20 +561,20 @@
     <comment>A .NET date and time pattern, not text: when a History entry ran, e.g. 'Mon 6 Jul 2026, 14:05'. Reorder and punctuate for the language; keep the letters.</comment>
   </data>
   <data name="History_StagedPhotos_one" xml:space="preserve">
-    <value>Staged {0:N0} photo</value>
-    <comment>Title of a History entry. {0}: how many photos were moved to a review folder.</comment>
+    <value>Moved {0:N0} photo to the review folder</value>
+    <comment>History entry title.</comment>
   </data>
   <data name="History_StagedPhotos_other" xml:space="preserve">
-    <value>Staged {0:N0} photos</value>
-    <comment>Title of a History entry. {0}: how many photos were moved to a review folder.</comment>
+    <value>Moved {0:N0} photos to the review folder</value>
+    <comment>History entry title.</comment>
   </data>
   <data name="History_MovedBackPhotos_one" xml:space="preserve">
-    <value>Moved back {0:N0} photo</value>
-    <comment>Title of a History entry. {0}: how many staged photos were moved back to the backup.</comment>
+    <value>Moved {0:N0} photo back</value>
+    <comment>History entry title, followed by " · kept".</comment>
   </data>
   <data name="History_MovedBackPhotos_other" xml:space="preserve">
-    <value>Moved back {0:N0} photos</value>
-    <comment>Title of a History entry. {0}: how many staged photos were moved back to the backup.</comment>
+    <value>Moved {0:N0} photos back</value>
+    <comment>History entry title, followed by " · kept".</comment>
   </data>
   <data name="History_DeletedPhotos_one" xml:space="preserve">
     <value>Deleted {0:N0} photo</value>
@@ -597,8 +585,8 @@
     <comment>Title of a History entry. {0}: how many photos were deleted.</comment>
   </data>
   <data name="History_Freed" xml:space="preserve">
-    <value>Freed: {0}</value>
-    <comment>After a delete's History title. {0}: space freed, e.g. 1.2 GB.</comment>
+    <value>{0} freed</value>
+    <comment>History entry title tail, after "Deleted 58 photos · ". {0}: a size.</comment>
   </data>
   <data name="History_CleanupRange" xml:space="preserve">
     <value>Cleanup {0}</value>
@@ -608,21 +596,13 @@
     <value>Failed: {0:N0}</value>
     <comment>In a History entry's details: how many photos couldn't be moved or deleted. A label and a count.</comment>
   </data>
-  <data name="History_MovedTo" xml:space="preserve">
-    <value>Moved to {0}</value>
-    <comment>Where staged photos went. {0}: the review folder's path.</comment>
-  </data>
-  <data name="History_MovedBackTo" xml:space="preserve">
-    <value>Back to {0}, and kept</value>
-    <comment>Where moved-back photos went. {0}: the backup folder's path.</comment>
-  </data>
   <data name="History_ToRecycleBin" xml:space="preserve">
-    <value>Moved to the Recycle Bin</value>
-    <comment>Where deleted photos went. Use Windows' name for the Recycle Bin.</comment>
+    <value>went to the Recycle Bin</value>
+    <comment>History entry details, e.g. "Cleanup 1–31 Oct 2026 · OneDrive · went to the Recycle Bin · Thu 10 Dec 2026, 21:29".</comment>
   </data>
   <data name="History_DeletedOnNas" xml:space="preserve">
-    <value>Deleted on the NAS (to its recycle bin, if that was on)</value>
-    <comment>Where photos deleted on a NAS went: its own recycle bin, if turned on there.</comment>
+    <value>deleted on the NAS, to its recycle bin if that's on</value>
+    <comment>History entry details, for a delete on a network folder.</comment>
   </data>
   <data name="Toast_StageFolderGone" xml:space="preserve">
     <value>The stage folder isn't there any more.</value>
@@ -645,12 +625,12 @@
     <comment>New cleanup dialog. {0}: the last cleanup's end date, {1}: the next day. 'The picker' is Google's Photos Picker.</comment>
   </data>
   <data name="History_RemoveTitle" xml:space="preserve">
-    <value>Remove from History?</value>
-    <comment>Title of the dialog confirming removal of a History entry.</comment>
+    <value>Forget this entry?</value>
+    <comment>Title of the dialog confirming Forget.</comment>
   </data>
   <data name="History_RemoveButton" xml:space="preserve">
-    <value>Remove</value>
-    <comment>Button of that dialog: removes the entry.</comment>
+    <value>Forget</value>
+    <comment>Button of the dialog confirming Forget.</comment>
   </data>
   <data name="History_RemoveText" xml:space="preserve">
     <value>{0}, {1}. PhotoRecull forgets this entry; no files are moved back or deleted.</value>
@@ -2215,5 +2195,65 @@
   <data name="Done_TrialNoPrice" xml:space="preserve">
     <value>Moving and deleting in {0} is free. For the cleanups after it, buy PhotoRecull once, with no subscription.</value>
     <comment>Done screen trial card when the Store's price can't be read. {0}: the cleanup's dates.</comment>
+  </data>
+  <data name="History_Kept" xml:space="preserve">
+    <value>kept</value>
+    <comment>History entry title tail, after "Moved 17 photos back · ".</comment>
+  </data>
+  <data name="History_RecycleBin" xml:space="preserve">
+    <value>Recycle Bin</value>
+    <comment>History entry button that opens the Windows Recycle Bin.</comment>
+  </data>
+  <data name="History_Forget" xml:space="preserve">
+    <value>Forget</value>
+    <comment>History entry text button: removes the entry from the list only.</comment>
+  </data>
+  <data name="History_ForgetTooltip" xml:space="preserve">
+    <value>Forget this entry. No files are touched.</value>
+    <comment>Tooltip of Forget.</comment>
+  </data>
+  <data name="History_ForgetNote" xml:space="preserve">
+    <value>Forgetting an entry only removes it from this list. No files are touched.</value>
+    <comment>Footnote under the History list.</comment>
+  </data>
+  <data name="History_SpaceFreed" xml:space="preserve">
+    <value>Space freed</value>
+    <comment>History chart card heading.</comment>
+  </data>
+  <data name="History_FreedPerCleanup" xml:space="preserve">
+    <value>Per cleanup run in {0}, on {1}</value>
+    <comment>Under "Space freed". {0}: the year, e.g. 2026. {1}: the backups' names, e.g. "OneDrive".</comment>
+  </data>
+  <data name="History_NothingFreed" xml:space="preserve">
+    <value>Nothing freed this year yet.</value>
+    <comment>In the "Space freed" card when no photos were deleted this year.</comment>
+  </data>
+  <data name="History_KeptAndRemoved" xml:space="preserve">
+    <value>Kept and removed</value>
+    <comment>History chart card heading.</comment>
+  </data>
+  <data name="History_KeptExplained" xml:space="preserve">
+    <value>Share of photos you kept in Google Photos, per cleanup</value>
+    <comment>Under "Kept and removed".</comment>
+  </data>
+  <data name="History_KeptShare" xml:space="preserve">
+    <value>{0} kept</value>
+    <comment>{0}: a percentage, e.g. "75%".</comment>
+  </data>
+  <data name="History_LegendKept" xml:space="preserve">
+    <value>Kept in Google Photos</value>
+    <comment>Legend of the Kept and removed chart.</comment>
+  </data>
+  <data name="History_LegendRemoved" xml:space="preserve">
+    <value>Removed</value>
+    <comment>Legend of the Kept and removed chart.</comment>
+  </data>
+  <data name="History_Everything" xml:space="preserve">
+    <value>Everything PhotoRecull did</value>
+    <comment>History heading above the list of runs.</comment>
+  </data>
+  <data name="Done_YearSoFar" xml:space="preserve">
+    <value>{0} so far</value>
+    <comment>Done screen card eyebrow, shown in capitals. {0}: the year, e.g. 2026.</comment>
   </data>
 </root>

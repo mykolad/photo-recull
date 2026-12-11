@@ -7,7 +7,24 @@ namespace PhotoRecull.App.Views;
 
 public sealed partial class HistoryPage : Page
 {
-    public HistoryPage() => InitializeComponent();
+    public HistoryPage()
+    {
+        InitializeComponent();
+        // The newest bar stands out.
+        var bars = ViewModel.Freed.Bars;
+        FreedChart.Show(bars, bars.Count > 0 ? bars[^1] : null, showsValues: true, tallest: 64);
+    }
+
+    private const double NarrowestSideBySide = 720;
+
+    private void OnChartRowSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        bool isNarrow = e.NewSize.Width < NarrowestSideBySide;
+        Grid.SetColumn(KeptCard, isNarrow ? 0 : 1);
+        Grid.SetRow(KeptCard, isNarrow ? 1 : 0);
+        Grid.SetColumnSpan(FreedCard, isNarrow ? 2 : 1);
+        Grid.SetColumnSpan(KeptCard, isNarrow ? 2 : 1);
+    }
 
     public HistoryViewModel ViewModel { get; } = new();
 

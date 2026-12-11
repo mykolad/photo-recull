@@ -69,6 +69,9 @@ public static class XamlFunctions
     public static Visibility KeepVisibility(bool canBeKept, bool isPointerOver, bool isFocusWithin, bool showsKeepAlways) =>
         canBeKept && (isPointerOver || isFocusWithin || showsKeepAlways) ? Visibility.Visible : Visibility.Collapsed;
 
+    // A 1 px line between rows of one card, none above the first.
+    public static Thickness DividerAbove(bool isFirst) => new(0, isFirst ? 0 : 1, 0, 0);
+
     public static Visibility HoverActionVisibility(bool isPointerOver, bool isFocusWithin, bool showsAlways) =>
         KeepVisibility(true, isPointerOver, isFocusWithin, showsAlways);
 

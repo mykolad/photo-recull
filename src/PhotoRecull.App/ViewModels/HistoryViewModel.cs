@@ -1,7 +1,10 @@
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Media;
 using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.App.Views;
@@ -13,14 +16,43 @@ namespace PhotoRecull.App.ViewModels;
 
 public sealed class HistoryViewModel
 {
+    private const int MostKeptRows = 8;
+
     public HistoryViewModel()
     {
-        var rangeOfCleanup = AppServices.Database.LoadCleanups()
-            .ToDictionary(c => c.Id, c => DateRangeLabel.Format(c.From, c.To));
+        var cleanups = AppServices.Database.LoadCleanups();
+        var rangeOfCleanup = cleanups.ToDictionary(c => c.Id, c => DateRangeLabel.Format(c.From, c.To));
         foreach (var run in AppServices.Database.LoadRunsNewestFirst())
-            Runs.Add(new HistoryRunViewModel(run, rangeOfCleanup.GetValueOrDefault(run.CleanupId)));
+            Runs.Add(new HistoryRunViewModel(run, rangeOfCleanup.GetValueOrDefault(run.CleanupId), isFirst: Runs.Count == 0));
         _ = CheckStageRunsAsync();
+
+        Freed = LibraryOverview.Freed(AppServices.Database.LoadFreedByDeletes(), cleanups, DateTime.Now.Year);
+        var freedOn = cleanups.Where(c => c.FreedBytes > 0).SelectMany(c => c.Targets ?? []).Select(t => t.Name).Distinct();
+        FreedSubtext = AppText.Strings.Format("History_FreedPerCleanup", Freed.Year, string.Join(", ", freedOn));
+
+        // Kept: the photos picked in Google Photos; removed: the ones deleted for them.
+        var finished = cleanups.Where(c => c.State == CleanupState.Done && c.PickedCount + c.RemovedCount > 0)
+            .OrderBy(c => c.From).TakeLast(MostKeptRows).ToList();
+        KeptRows = finished.Select(c => new KeptRowViewModel(DateRangeLabel.Format(c.From, c.To), c.PickedCount, c.RemovedCount)).ToList();
+        int kept = finished.Sum(c => c.PickedCount), all = finished.Sum(c => c.PickedCount + c.RemovedCount);
+        KeptOverall = all == 0 ? "" : AppText.Strings.Format("History_KeptShare", ((double)kept / all).ToString("P0", CultureInfo.CurrentCulture));
     }
+
+    public FreedInYear Freed { get; }
+
+    public bool HasFreed => Freed.Bars.Count > 0;
+
+    public bool HasNothingFreed => !HasFreed;
+
+    public string FreedTotal => FileSizeText.Format(Freed.Bytes);
+
+    public string FreedSubtext { get; }
+
+    public IReadOnlyList<KeptRowViewModel> KeptRows { get; }
+
+    public bool HasKeptRows => KeptRows.Count > 0;
+
+    public string KeptOverall { get; }
 
     // A stage run's record is how Review staged finds its photos, so it stays
     // while any of them are still in the stage folder (or can't be checked).
@@ -46,6 +78,8 @@ public sealed class HistoryViewModel
 
     public bool HasNoRuns => Runs.Count == 0;
 
+    public bool HasRuns => Runs.Count > 0;
+
     // Only the record goes; the files stay wherever the run put them.
     public void Remove(HistoryRunViewModel run)
     {
@@ -54,9 +88,24 @@ public sealed class HistoryViewModel
     }
 }
 
-public sealed partial class HistoryRunViewModel(CleanupRun run, string? cleanupRange) : ObservableObject
+public sealed class KeptRowViewModel(string label, int kept, int removed)
 {
+    public string Label { get; } = label;
+    public GridLength KeptWidth { get; } = new(kept, GridUnitType.Star);
+    public GridLength RemovedWidth { get; } = new(removed, GridUnitType.Star);
+    public string KeptText { get; } = AppText.Strings.Format("History_KeptShare",
+        ((double)kept / Math.Max(1, kept + removed)).ToString("P0", CultureInfo.CurrentCulture));
+    public string AutomationName => $"{Label}, {KeptText}";
+}
+
+public sealed partial class HistoryRunViewModel(CleanupRun run, string? cleanupRange, bool isFirst) : ObservableObject
+{
+    private const int ThumbnailsShown = 3;
+    private const int ThumbnailPixels = 88;
+
     public CleanupRun Run { get; } = run;
+
+    public bool IsFirst { get; } = isFirst;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(RemoveToolTip))]
@@ -66,38 +115,82 @@ public sealed partial class HistoryRunViewModel(CleanupRun run, string? cleanupR
     [NotifyPropertyChangedFor(nameof(RemoveToolTip))]
     public partial bool CanRemove { get; set; } = run.Action != CleanupAction.Staged;
 
-    public string RemoveToolTip => CanRemove ? AppText.Strings.Get("History_RemoveTooltip")
+    public string RemoveToolTip => CanRemove ? AppText.Strings.Get("History_ForgetTooltip")
         : IsCheckingStagedPhotos ? AppText.Strings.Get("History_CheckingStaged")
         : AppText.Strings.Get("History_StillStaged");
 
     // Day and month names in the app's language.
     public string WhenText => Run.RanAt.ToLocalTime().ToString(AppText.Strings.Get("Pattern_HistoryWhen"), DisplayLanguage.Culture);
 
+    // Photos, not files, where the run counted them: one deleted from two backups is one.
+    private int Photos => Run.PhotosCompleted ?? Run.SucceededCount;
+
     public string Title => Run.Action switch
     {
-        CleanupAction.Staged => AppText.Strings.Plural("History_StagedPhotos", Run.SucceededCount),
-        CleanupAction.MovedBack => AppText.Strings.Plural("History_MovedBackPhotos", Run.SucceededCount),
-        _ => AppText.Strings.Plural("History_DeletedPhotos", Run.SucceededCount),
-    } + (Run.Action == CleanupAction.Deleted && Run.FreedBytes > 0 ? " · " + AppText.Strings.Format("History_Freed", FileSizeText.Format(Run.FreedBytes)) : "");
+        CleanupAction.Staged => AppText.Strings.Plural("History_StagedPhotos", Photos),
+        CleanupAction.MovedBack => AppText.Strings.Plural("History_MovedBackPhotos", Photos),
+        _ => AppText.Strings.Plural("History_DeletedPhotos", Photos),
+    };
 
-    public string TargetGlyph => ShellPage.TargetGlyph(Run.Target);
+    public bool IsDeleted => Run.Action == CleanupAction.Deleted;
+
+    // After the title, in the same line: XAML puts the space between them.
+    public string TitleTail => IsDeleted && Run.FreedBytes > 0 ? "· " + AppText.Strings.Format("History_Freed", FileSizeText.Format(Run.FreedBytes))
+        : Run.Action == CleanupAction.MovedBack ? "· " + AppText.Strings.Get("History_Kept")
+        : "";
 
     public string Details => string.Join(" · ", new[]
     {
-        Run.Target.Name,
         cleanupRange is null ? null : AppText.Strings.Format("History_CleanupRange", cleanupRange),
+        Run.Target.Name,
+        IsDeleted ? WhereDeleted : null,
         Run.FailedCount > 0 ? AppText.Strings.Format("History_Failed", Run.FailedCount) : null,
+        WhenText,
     }.OfType<string>());
 
-    public string WhereText => Run.Action == CleanupAction.Staged ? AppText.Strings.Format("History_MovedTo", Run.Destination)
-        : Run.Action == CleanupAction.MovedBack ? AppText.Strings.Format("History_MovedBackTo", Run.Target.FolderPath)
-        : Run.WentToRecycleBin ?? CleanupFlowViewModel.DeletesGoToRecycleBin(Run.Target) ? AppText.Strings.Get("History_ToRecycleBin")
-        : AppText.Strings.Get("History_DeletedOnNas");
+    private bool WentToRecycleBin => Run.WentToRecycleBin ?? CleanupFlowViewModel.DeletesGoToRecycleBin(Run.Target);
+
+    private string WhereDeleted => WentToRecycleBin ? AppText.Strings.Get("History_ToRecycleBin") : AppText.Strings.Get("History_DeletedOnNas");
+
+    public string AutomationName => $"{Title} {TitleTail}, {Details}";
 
     public bool IsInterrupted => Run.Status == RunStatus.Interrupted;
 
     public bool CanOpenFolder => Run.Action == CleanupAction.Staged && Run.Destination is not null;
 
+    public bool CanOpenRecycleBin => IsDeleted && WentToRecycleBin;
+
+    [RelayCommand]
+    private static void OpenRecycleBin() =>
+        Process.Start(new ProcessStartInfo("explorer.exe", "shell:RecycleBinFolder") { UseShellExecute = true });
+
+    // A few of the run's photos, from the thumbnail cache once they're gone; loaded when
+    // the row is first laid out.
+    private bool _thumbnailsRequested;
+
+    public ObservableCollection<ImageSource> RunThumbnails
+    {
+        get
+        {
+            if (!_thumbnailsRequested)
+            {
+                _thumbnailsRequested = true;
+                _ = LoadThumbnailsAsync();
+            }
+            return _thumbnails;
+        }
+    }
+
+    private readonly ObservableCollection<ImageSource> _thumbnails = [];
+
+    private async Task LoadThumbnailsAsync()
+    {
+        var paths = await Task.Run(() => AppServices.Database.LoadRunFiles(Run.Id)
+            .Where(f => f.Succeeded).Select(f => f.Path).Take(ThumbnailsShown).ToList());
+        foreach (var path in paths)
+            if (await Thumbnails.LoadAsync(path, ThumbnailPixels) is { } image)
+                _thumbnails.Add(image);
+    }
     [RelayCommand]
     private async Task OpenFolderAsync()
     {

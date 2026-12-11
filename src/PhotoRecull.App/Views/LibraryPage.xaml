@@ -142,24 +142,6 @@
             </Grid>
         </DataTemplate>
 
-        <DataTemplate x:Key="FreedBarTemplate" x:DataType="vm:FreedBarViewModel">
-            <StackPanel VerticalAlignment="Bottom" Spacing="2" ToolTipService.ToolTip="{x:Bind Tooltip}">
-                <Border
-                    MaxWidth="18"
-                    Height="{x:Bind Height}"
-                    HorizontalAlignment="Stretch"
-                    VerticalAlignment="Bottom"
-                    CornerRadius="2,2,0,0"
-                    Background="{ThemeResource CleanupDoneBrush}" />
-                <TextBlock
-                    HorizontalAlignment="Center"
-                    AutomationProperties.Name="{x:Bind Tooltip}"
-                    FontSize="10"
-                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                    Text="{x:Bind Label}"
-                    TextTrimming="CharacterEllipsis" />
-            </StackPanel>
-        </DataTemplate>
     </Page.Resources>
 
     <Grid>
@@ -331,9 +313,7 @@
                                     Stroke="{ThemeResource ControlStrongStrokeColorDisabledBrush}"
                                     StrokeDashArray="3,3"
                                     Visibility="{x:Bind ViewModel.HasNothingFreed}" />
-                                <!-- One equal column per bar, filled by ShowFreedBars: all on one baseline, however
-                                     narrow the card, with long labels trimmed. -->
-                                <Grid x:Name="FreedChart" MinHeight="74" ColumnSpacing="4" />
+                                <controls:FreedBarChart x:Name="FreedChart" MinHeight="74" />
                             </Grid>
                         </StackPanel>
                     </Border>
