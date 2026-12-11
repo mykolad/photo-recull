@@ -23,11 +23,12 @@ public static class LibraryTimeline
     }
 
     // Days before the first cleanup aren't a gap: the user may not have been
-    // backing up then, and there's no earlier date to measure from.
-    public static List<NotCleanedGap> FindNotCleanedGaps(IEnumerable<Cleanup> cleanups, DateOnly today)
+    // backing up then, and there's no earlier date to measure from. measureFrom moves
+    // that start earlier, for gaps among only some of the cleanups.
+    public static List<NotCleanedGap> FindNotCleanedGaps(IEnumerable<Cleanup> cleanups, DateOnly today, DateOnly? measureFrom = null)
     {
         var gaps = new List<NotCleanedGap>();
-        DateOnly? coveredThrough = null;
+        DateOnly? coveredThrough = measureFrom?.AddDays(-1);
 
         foreach (var cleanup in cleanups.OrderBy(c => c.From))
         {
