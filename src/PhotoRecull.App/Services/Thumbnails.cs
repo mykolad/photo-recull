@@ -63,6 +63,10 @@ internal static class Thumbnails
     private static async Task<byte[]?> LoadPhotoThumbnailAsync(string path, int longestSidePixels)
     {
         var file = new FileInfo(path);
+        // Moved or deleted since it was shown (Done shows what was just acted on): the
+        // picture already decoded for it, at the size closest to the one asked for.
+        if (!file.Exists)
+            return CachedAtAnySize(path, longestSidePixels);
         var cacheKey = (path, file.LastWriteTimeUtc, file.Length, longestSidePixels);
         lock (EncodedCache)
             if (EncodedCache.TryGetValue(cacheKey, out var cached))
@@ -92,6 +96,16 @@ internal static class Thumbnails
         {
             DecodeSlots.Release();
         }
+    }
+
+    private static byte[]? CachedAtAnySize(string path, int longestSidePixels)
+    {
+        lock (EncodedCache)
+            return EncodedCache
+                .Where(entry => string.Equals(entry.Key.Path, path, StringComparison.OrdinalIgnoreCase))
+                .OrderBy(entry => Math.Abs(entry.Key.Size - longestSidePixels))
+                .Select(entry => entry.Value)
+                .FirstOrDefault();
     }
 
     private static async Task<byte[]?> LoadVideoThumbnailAsync(string path, int longestSidePixels)
