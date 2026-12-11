@@ -213,9 +213,6 @@
   <data name="History_Title" xml:space="preserve">
     <value>[Ĥîšţöŕý ~~~~~~~]</value>
   </data>
-  <data name="History_Explained" xml:space="preserve">
-    <value>[Éṽéŕý šţåĝé åñđ đéļéţé, ñéŵéšţ ƒîŕšţ. Ŕéɱöṽîñĝ åñ éñţŕý öñļý ƒöŕĝéţš îţ; ñö ƒîļéš åŕé ţöûçĥéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="History_Empty" xml:space="preserve">
     <value>[Ñö þĥöţöš ĥåṽé ƀééñ šţåĝéđ öŕ đéļéţéđ ýéţ. ~~~~~~~~~~~~~~~~]</value>
   </data>
@@ -226,10 +223,7 @@
     <value>[Îñţéŕŕûþţéđ ~~~~~~]</value>
   </data>
   <data name="History_OpenFolder" xml:space="preserve">
-    <value>[Öþéñ ƒöļđéŕ ~~~~~~]</value>
-  </data>
-  <data name="History_Remove" xml:space="preserve">
-    <value>[Ŕéɱöṽé ƒŕöɱ Ĥîšţöŕý ~~~~~~~~~~~]</value>
+    <value>[Öþéñ ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~]</value>
   </data>
   <data name="NewCleanup_Start" xml:space="preserve">
     <value>[Šţåŕţ ~~~~~]</value>
@@ -420,9 +414,6 @@
   <data name="Library_DiscardRange" xml:space="preserve">
     <value>[Đîšçåŕđ {0} ~~~~~~~~]</value>
   </data>
-  <data name="History_RemoveTooltip" xml:space="preserve">
-    <value>[Ŕéɱöṽé ƒŕöɱ Ĥîšţöŕý. Ñö ƒîļéš åŕé ţöûçĥéđ. ~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="History_CheckingStaged" xml:space="preserve">
     <value>[Çĥéçķîñĝ ŵĥéţĥéŕ îţš þĥöţöš åŕé šţîļļ šţåĝéđ… ~~~~~~~~~~~~~~~~~~]</value>
   </data>
@@ -433,16 +424,16 @@
     <value>ddd d MMM yyyy, HH:mm</value>
   </data>
   <data name="History_StagedPhotos_one" xml:space="preserve">
-    <value>[Šţåĝéđ {0:N0} þĥöţö ~~~~~~~]</value>
+    <value>[Ṁöṽéđ {0:N0} þĥöţö ţö ţĥé ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~~~~]</value>
   </data>
   <data name="History_StagedPhotos_other" xml:space="preserve">
-    <value>[Šţåĝéđ {0:N0} þĥöţöš ~~~~~~~~]</value>
+    <value>[Ṁöṽéđ {0:N0} þĥöţöš ţö ţĥé ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~~~~]</value>
   </data>
   <data name="History_MovedBackPhotos_one" xml:space="preserve">
-    <value>[Ṁöṽéđ ƀåçķ {0:N0} þĥöţö ~~~~~~~~~~]</value>
+    <value>[Ṁöṽéđ {0:N0} þĥöţö ƀåçķ ~~~~~~~~~~]</value>
   </data>
   <data name="History_MovedBackPhotos_other" xml:space="preserve">
-    <value>[Ṁöṽéđ ƀåçķ {0:N0} þĥöţöš ~~~~~~~~~~]</value>
+    <value>[Ṁöṽéđ {0:N0} þĥöţöš ƀåçķ ~~~~~~~~~~]</value>
   </data>
   <data name="History_DeletedPhotos_one" xml:space="preserve">
     <value>[Đéļéţéđ {0:N0} þĥöţö ~~~~~~~~]</value>
@@ -451,7 +442,7 @@
     <value>[Đéļéţéđ {0:N0} þĥöţöš ~~~~~~~~~]</value>
   </data>
   <data name="History_Freed" xml:space="preserve">
-    <value>[Ƒŕééđ: {0} ~~~~~~~]</value>
+    <value>[{0} ƒŕééđ ~~~~~~]</value>
   </data>
   <data name="History_CleanupRange" xml:space="preserve">
     <value>[Çļéåñûþ {0} ~~~~~~~~]</value>
@@ -459,17 +450,11 @@
   <data name="History_Failed" xml:space="preserve">
     <value>[Ƒåîļéđ: {0:N0} ~~~~~~~~]</value>
   </data>
-  <data name="History_MovedTo" xml:space="preserve">
-    <value>[Ṁöṽéđ ţö {0} ~~~~~~~~~]</value>
-  </data>
-  <data name="History_MovedBackTo" xml:space="preserve">
-    <value>[Ɓåçķ ţö {0}, åñđ ķéþţ ~~~~~~~~~~]</value>
-  </data>
   <data name="History_ToRecycleBin" xml:space="preserve">
-    <value>[Ṁöṽéđ ţö ţĥé Ŕéçýçļé Ɓîñ ~~~~~~~~~]</value>
+    <value>[ŵéñţ ţö ţĥé Ŕéçýçļé Ɓîñ ~~~~~~~~~]</value>
   </data>
   <data name="History_DeletedOnNas" xml:space="preserve">
-    <value>[Đéļéţéđ öñ ţĥé ÑÅŠ (ţö îţš ŕéçýçļé ƀîñ, îƒ ţĥåţ ŵåš öñ) ~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[đéļéţéđ öñ ţĥé ÑÅŠ, ţö îţš ŕéçýçļé ƀîñ îƒ ţĥåţ'š öñ ~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Toast_StageFolderGone" xml:space="preserve">
     <value>[Ţĥé šţåĝé ƒöļđéŕ îšñ'ţ ţĥéŕé åñý ɱöŕé. ~~~~~~~~~~~~~~~]</value>
@@ -487,10 +472,10 @@
     <value>[Ýöûŕ ļåšţ çļéåñûþ éñđš öñ {0}. Îñ ţĥé þîçķéŕ, šţåŕţ ƒŕöɱ {1}. ~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="History_RemoveTitle" xml:space="preserve">
-    <value>[Ŕéɱöṽé ƒŕöɱ Ĥîšţöŕý? ~~~~~~~~~~~~]</value>
+    <value>[Ƒöŕĝéţ ţĥîš éñţŕý? ~~~~~~~~~~]</value>
   </data>
   <data name="History_RemoveButton" xml:space="preserve">
-    <value>[Ŕéɱöṽé ~~~~~~]</value>
+    <value>[Ƒöŕĝéţ ~~~~~~]</value>
   </data>
   <data name="History_RemoveText" xml:space="preserve">
     <value>[{0}, {1}. ÞĥöţöŔéçûļļ ƒöŕĝéţš ţĥîš éñţŕý; ñö ƒîļéš åŕé ɱöṽéđ ƀåçķ öŕ đéļéţéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
@@ -1664,5 +1649,50 @@
   </data>
   <data name="Done_TrialNoPrice" xml:space="preserve">
     <value>[Ṁöṽîñĝ åñđ đéļéţîñĝ îñ {0} îš ƒŕéé. Ƒöŕ ţĥé çļéåñûþš åƒţéŕ îţ, ƀûý ÞĥöţöŔéçûļļ öñçé, ŵîţĥ ñö šûƀšçŕîþţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="History_Kept" xml:space="preserve">
+    <value>[ķéþţ ~~~~]</value>
+  </data>
+  <data name="History_RecycleBin" xml:space="preserve">
+    <value>[Ŕéçýçļé Ɓîñ ~~~~~~]</value>
+  </data>
+  <data name="History_Forget" xml:space="preserve">
+    <value>[Ƒöŕĝéţ ~~~~~~]</value>
+  </data>
+  <data name="History_ForgetTooltip" xml:space="preserve">
+    <value>[Ƒöŕĝéţ ţĥîš éñţŕý. Ñö ƒîļéš åŕé ţöûçĥéđ. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="History_ForgetNote" xml:space="preserve">
+    <value>[Ƒöŕĝéţţîñĝ åñ éñţŕý öñļý ŕéɱöṽéš îţ ƒŕöɱ ţĥîš ļîšţ. Ñö ƒîļéš åŕé ţöûçĥéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="History_SpaceFreed" xml:space="preserve">
+    <value>[Šþåçé ƒŕééđ ~~~~~~]</value>
+  </data>
+  <data name="History_FreedPerCleanup" xml:space="preserve">
+    <value>[Þéŕ çļéåñûþ ŕûñ îñ {0}, öñ {1} ~~~~~~~~~]</value>
+  </data>
+  <data name="History_NothingFreed" xml:space="preserve">
+    <value>[Ñöţĥîñĝ ƒŕééđ ţĥîš ýéåŕ ýéţ. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="History_KeptAndRemoved" xml:space="preserve">
+    <value>[Ķéþţ åñđ ŕéɱöṽéđ ~~~~~~~~~]</value>
+  </data>
+  <data name="History_KeptExplained" xml:space="preserve">
+    <value>[Šĥåŕé öƒ þĥöţöš ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš, þéŕ çļéåñûþ ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="History_KeptShare" xml:space="preserve">
+    <value>[{0} ķéþţ ~~~~~]</value>
+  </data>
+  <data name="History_LegendKept" xml:space="preserve">
+    <value>[Ķéþţ îñ Ĝööĝļé Þĥöţöš ~~~~~~~~]</value>
+  </data>
+  <data name="History_LegendRemoved" xml:space="preserve">
+    <value>[Ŕéɱöṽéđ ~~~~~~~]</value>
+  </data>
+  <data name="History_Everything" xml:space="preserve">
+    <value>[Éṽéŕýţĥîñĝ ÞĥöţöŔéçûļļ đîđ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Done_YearSoFar" xml:space="preserve">
+    <value>[{0} šö ƒåŕ ~~~~~~~]</value>
   </data>
 </root>

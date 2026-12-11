@@ -122,6 +122,3 @@ public sealed partial class LibraryCardViewModel : ObservableObject
         _ => LibraryCardStatus.Done,
     };
 }
-
-// One bar of the Freed card.
-public sealed record FreedBarViewModel(double Height, string Label, string Tooltip);

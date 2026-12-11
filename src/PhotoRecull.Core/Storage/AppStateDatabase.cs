@@ -476,15 +476,21 @@ public sealed class AppStateDatabase
         transaction.Commit();
     }
 
-    public List<RunFile> LoadRunFiles(long runId)
+    public List<RunFile> LoadRunFiles(long runId) => LoadRunFiles(runId, onlySucceeded: false, limit: -1);
+
+    // A few of the files the run did act on, e.g. for History's thumbnails.
+    public List<RunFile> LoadSucceededRunFiles(long runId, int limit) => LoadRunFiles(runId, onlySucceeded: true, limit);
+
+    private List<RunFile> LoadRunFiles(long runId, bool onlySucceeded, int limit)
     {
         using var connection = Open();
         using var command = connection.CreateCommand();
-        command.CommandText = """
+        command.CommandText = $"""
             SELECT path, destination, video_path, video_destination, succeeded, failure_reason, bytes
-            FROM run_files WHERE run_id = $runId ORDER BY rowid
+            FROM run_files WHERE run_id = $runId {(onlySucceeded ? "AND succeeded = 1" : "")} ORDER BY rowid LIMIT $limit
             """;
         command.Parameters.AddWithValue("$runId", runId);
+        command.Parameters.AddWithValue("$limit", limit);
         using var reader = command.ExecuteReader();
         var files = new List<RunFile>();
         while (reader.Read())

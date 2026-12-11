@@ -770,6 +770,10 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         {
             if (!continuesLastRun)
                 StartDone(Review!.PhotosToActOn);
+            // While the review is locked, so the photos can't change meanwhile.
+            if (action == CleanupAction.Deleted && !continuesLastRun)
+                await KeptThumbnails.KeepAsync(photos.GroupBy(p => p.Target)
+                    .SelectMany(g => g.Take(KeptThumbnails.KeptPerTarget)).Select(p => p.Photo.Path));
             await ActAndShowResultAsync(action, stageFolders, photos);
             // Only when every failure is a busy file: any other failure leaves the
             // cleanup to retry by hand, and the busy ones with it.
@@ -1072,7 +1076,43 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         NotifyTitleChanged();
         ReviewAndDeleteCommand.NotifyCanExecuteChanged();
         _ = ShowTrialCardIfFreeAsync();
+        ShowYearSoFar(action);
         Step = CleanupFlowStep.Done;
+    }
+
+    // After a delete: this year's space freed, as on Library, with this cleanup's bar
+    // standing out.
+    [ObservableProperty]
+    public partial bool ShowsYearSoFar { get; set; }
+
+    public FreedInYear? YearSoFar { get; private set; }
+
+    public FreedBar? ThisCleanupsBar { get; private set; }
+
+    public string YearSoFarEyebrow => YearSoFar is null ? "" : AppText.Strings.Format("Done_YearSoFar", YearSoFar.Year).ToUpper(Core.Localization.DisplayLanguage.Culture);
+
+    public string YearSoFarTotal => YearSoFar is null ? "" : AppText.Strings.Format("History_Freed", FileSizeText.Format(YearSoFar.Bytes));
+
+    public string YearSoFarLine => YearSoFar is null ? ""
+        : $"{AppText.Strings.Plural("Library_FreedPhotos", YearSoFar.PhotosRemoved)} {AppText.Strings.Plural("Library_FreedInCleanups", YearSoFar.Cleanups)}";
+
+    private void ShowYearSoFar(CleanupAction action)
+    {
+        var freed = action == CleanupAction.Deleted && _cleanup is not null
+            ? LibraryOverview.Freed(AppServices.Database.LoadFreedByDeletes(), AppServices.Database.LoadCleanups(), DateTime.Now.Year)
+            : null;
+        YearSoFar = freed is { Bytes: > 0 } ? freed : null;
+        // Past a dozen cleanups the bars are the months the deletes ran in.
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        ThisCleanupsBar = YearSoFar?.Bars.FirstOrDefault(b => b.IsMonth
+            ? b.From <= today && today <= b.To
+            : b.From <= _cleanup!.From && _cleanup.From <= b.To);
+        OnPropertyChanged(nameof(YearSoFarEyebrow));
+        OnPropertyChanged(nameof(YearSoFarTotal));
+        OnPropertyChanged(nameof(YearSoFarLine));
+        ShowsYearSoFar = YearSoFar is not null;
+        // A retry after a partial delete changes the bars while the card stays shown.
+        OnPropertyChanged(nameof(ShowsYearSoFar));
     }
 
     // The trial's one cleanup, on a copy not bought: Done says it was free, and what
