@@ -825,16 +825,46 @@
                         <ColumnDefinition Width="340" />
                     </Grid.ColumnDefinitions>
                     <Grid Background="{ThemeResource PreviewPhotoBackground}" CornerRadius="8,0,0,8">
+                        <!-- The arrows are light on the dark photo area in both themes. In theme
+                             dictionaries, so a switch to a contrast theme picks its colors. -->
                         <Grid.Resources>
-                            <StaticResource x:Key="ButtonBackground" ResourceKey="PreviewArrowBackground" />
-                            <StaticResource x:Key="ButtonBackgroundPointerOver" ResourceKey="PreviewArrowBackgroundPointerOver" />
-                            <StaticResource x:Key="ButtonBackgroundPressed" ResourceKey="PreviewArrowBackground" />
-                            <StaticResource x:Key="ButtonForeground" ResourceKey="PreviewArrowForeground" />
-                            <StaticResource x:Key="ButtonForegroundPointerOver" ResourceKey="PreviewArrowForegroundPointerOver" />
-                            <StaticResource x:Key="ButtonForegroundPressed" ResourceKey="PreviewArrowForeground" />
-                            <StaticResource x:Key="ButtonBorderBrush" ResourceKey="PreviewPillBorder" />
-                            <StaticResource x:Key="ButtonBorderBrushPointerOver" ResourceKey="PreviewPillBorder" />
-                            <StaticResource x:Key="ButtonBorderBrushPressed" ResourceKey="PreviewPillBorder" />
+                            <ResourceDictionary>
+                                <ResourceDictionary.ThemeDictionaries>
+                                <ResourceDictionary x:Key="Light">
+                                <SolidColorBrush x:Key="ButtonBackground" Color="#E0FFFFFF" />
+                                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FFFFFFFF" />
+                                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#E0FFFFFF" />
+                                <SolidColorBrush x:Key="ButtonForeground" Color="#1A1A1A" />
+                                <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#000000" />
+                                <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#1A1A1A" />
+                                <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent" />
+                                <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
+                                <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
+                                </ResourceDictionary>
+                                <ResourceDictionary x:Key="Dark">
+                                <SolidColorBrush x:Key="ButtonBackground" Color="#E0FFFFFF" />
+                                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FFFFFFFF" />
+                                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#E0FFFFFF" />
+                                <SolidColorBrush x:Key="ButtonForeground" Color="#1A1A1A" />
+                                <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#000000" />
+                                <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#1A1A1A" />
+                                <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent" />
+                                <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
+                                <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
+                                </ResourceDictionary>
+                                <ResourceDictionary x:Key="HighContrast">
+                                <SolidColorBrush x:Key="ButtonBackground" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+                                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                                <SolidColorBrush x:Key="ButtonForeground" Color="{ThemeResource SystemColorButtonTextColor}" />
+                                <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                                <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{ThemeResource SystemColorButtonTextColor}" />
+                                <SolidColorBrush x:Key="ButtonBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                                <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="{ThemeResource SystemColorWindowTextColor}" />
+                                <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="{ThemeResource SystemColorWindowTextColor}" />
+                                </ResourceDictionary>
+                                </ResourceDictionary.ThemeDictionaries>
+                            </ResourceDictionary>
                         </Grid.Resources>
                         <Image Margin="64,24,64,48" Source="{x:Bind ViewModel.Review.PreviewImage, Mode=OneWay}" Stretch="Uniform" />
                         <Button

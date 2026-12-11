@@ -1722,4 +1722,7 @@
   <data name="Preview_WhyNoneStaysThatDay" xml:space="preserve">
     <value>З того дня не залишається жодного фото.</value>
   </data>
+  <data name="Preview_WhyKeptByYouAlsoOn" xml:space="preserve">
+    <value>На {0} воно збігається з вашим вибором. На {1} збігу не було, але ви натиснули «Залишити», тож воно залишиться й там.</value>
+  </data>
 </root>
