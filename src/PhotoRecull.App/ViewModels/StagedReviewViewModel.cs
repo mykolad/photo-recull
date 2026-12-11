@@ -55,6 +55,9 @@ public sealed partial class StagedReviewViewModel : ObservableObject
 
     public ReviewTileLayout Layout { get; } = new();
 
+    // As Review shows them: times and days in UTC when that's chosen there.
+    private readonly bool _showTimesInUtc = AppServices.Database.LoadSettings().ShowCaptureTimesInUtc;
+
     public ObservableCollection<StagedDayViewModel> Days { get; } = [];
 
     // Read with the inventory, in the background, as the scan reads them: the photos
@@ -180,10 +183,10 @@ public sealed partial class StagedReviewViewModel : ObservableObject
         lock (_takenAt)
             takenAt = new(_takenAt, StringComparer.OrdinalIgnoreCase);
         foreach (var photo in inventory.Photos)
-            Photos.Add(new StagedTileViewModel(photo, takenAt.GetValueOrDefault(photo.StagedPath), Layout, MoveBack));
+            Photos.Add(new StagedTileViewModel(photo, takenAt.GetValueOrDefault(photo.StagedPath), _showTimesInUtc, Layout, MoveBack));
         // Newest first, as in Review; photos with no capture time last.
         foreach (var day in Photos
-            .GroupBy(t => t.TakenAt is { } at ? DateRangeFilter.CaptureDay(at, TimeZoneInfo.Local) : (DateOnly?)null)
+            .GroupBy(t => t.TakenAt is { } at ? DateRangeFilter.CaptureDay(at, _showTimesInUtc ? TimeZoneInfo.Utc : TimeZoneInfo.Local) : (DateOnly?)null)
             .OrderBy(g => g.Key is null).ThenByDescending(g => g.Key))
         {
             var label = day.Key is { } d
@@ -323,7 +326,7 @@ public sealed class StagedDayViewModel(string dayLabel, List<StagedTileViewModel
 }
 
 public sealed partial class StagedTileViewModel(
-    StagedPhoto photo, DateTimeOffset? takenAt, ReviewTileLayout layout, Action<StagedTileViewModel> moveBack) : ObservableObject
+    StagedPhoto photo, DateTimeOffset? takenAt, bool showTimeInUtc, ReviewTileLayout layout, Action<StagedTileViewModel> moveBack) : ObservableObject
 {
     private bool _thumbnailRequested;
     private ImageSource? _thumbnail;
@@ -333,7 +336,9 @@ public sealed partial class StagedTileViewModel(
     public ReviewTileLayout Layout { get; } = layout;
     public string FileName => Photo.FileName;
     public bool IsVideo => Thumbnails.IsVideo(Photo.StagedPath);
-    public string TimeText => TakenAt is { } at ? at.ToLocalTime().ToString("HH:mm:ss", CultureInfo.CurrentCulture) : "–";
+    public string TimeText => TakenAt is not { } at ? "–"
+        : showTimeInUtc ? at.UtcDateTime.ToString("HH:mm:ss", CultureInfo.CurrentCulture) + " UTC"
+        : at.ToLocalTime().ToString("HH:mm:ss", CultureInfo.CurrentCulture);
     public string SizeText => FileSizeText.Format(Photo.SizeBytes);
     public string AutomationName => $"{FileName}, {TimeText}, {SizeText}, {OriginalFolder}";
 
