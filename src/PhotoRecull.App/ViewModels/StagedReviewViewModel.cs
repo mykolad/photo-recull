@@ -115,7 +115,7 @@ public sealed partial class StagedReviewViewModel : ObservableObject
         ? AppText.Strings.Get("Staged_NoneLeft")
         : AppText.Strings.Plural("Staged_WaitingCount", Photos.Count, FileSizeText.Format(Photos.Sum(p => p.Photo.SizeBytes)));
 
-    public string WaitingWhere => Photos.Count == 0 ? "" : AppText.Strings.Get("Staged_WaitingWhere");
+    public string WaitingWhere => Photos.Count == 0 ? "" : AppText.Strings.Plural("Staged_WaitingWhere", Photos.Count);
 
     public string DeleteButtonText => AppText.Strings.Plural("Staged_DeleteButtonCount", Photos.Count);
 

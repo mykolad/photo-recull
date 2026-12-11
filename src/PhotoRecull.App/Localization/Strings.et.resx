@@ -1629,9 +1629,6 @@
   <data name="Staged_WaitingCount_other" xml:space="preserve">
     <value>{0:N0} fotot · {1}</value>
   </data>
-  <data name="Staged_WaitingWhere" xml:space="preserve">
-    <value>ootavad ülevaatuskaustas</value>
-  </data>
   <data name="Staged_MovedOn" xml:space="preserve">
     <value>Teisaldatud {0} · {1}</value>
   </data>
@@ -1640,5 +1637,11 @@
   </data>
   <data name="Staged_DeleteButtonCount_other" xml:space="preserve">
     <value>Kustuta {0:N0} fotot…</value>
+  </data>
+  <data name="Staged_WaitingWhere_one" xml:space="preserve">
+    <value>ootab ülevaatuskaustas</value>
+  </data>
+  <data name="Staged_WaitingWhere_other" xml:space="preserve">
+    <value>ootavad ülevaatuskaustas</value>
   </data>
 </root>

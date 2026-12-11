@@ -1629,9 +1629,6 @@
   <data name="Staged_WaitingCount_other" xml:space="preserve">
     <value>[{0:N0} þĥöţöš · {1} ~~~~~~~~~~]</value>
   </data>
-  <data name="Staged_WaitingWhere" xml:space="preserve">
-    <value>[ŵåîţîñĝ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~~]</value>
-  </data>
   <data name="Staged_MovedOn" xml:space="preserve">
     <value>[Ṁöṽéđ öñ {0} · {1} ~~~~~~~]</value>
   </data>
@@ -1640,5 +1637,11 @@
   </data>
   <data name="Staged_DeleteButtonCount_other" xml:space="preserve">
     <value>[Đéļéţé {0:N0} þĥöţöš… ~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_WaitingWhere_one" xml:space="preserve">
+    <value>[ŵåîţîñĝ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_WaitingWhere_other" xml:space="preserve">
+    <value>[ŵåîţîñĝ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~~]</value>
   </data>
 </root>

@@ -2168,10 +2168,6 @@
     <value>{0:N0} photos · {1}</value>
     <comment>Review folder command bar, in bold, followed by "waiting in the review folder". {1}: their size, e.g. "21.6 MB".</comment>
   </data>
-  <data name="Staged_WaitingWhere" xml:space="preserve">
-    <value>waiting in the review folder</value>
-    <comment>Review folder command bar, after "17 photos · 21.6 MB".</comment>
-  </data>
   <data name="Staged_MovedOn" xml:space="preserve">
     <value>Moved on {0} · {1}</value>
     <comment>Review folder command bar, second line. {0}: when, e.g. "Thu 10 Dec 2026, 21:29". {1}: the review folder's path.</comment>
@@ -2183,5 +2179,13 @@
   <data name="Staged_DeleteButtonCount_other" xml:space="preserve">
     <value>Delete {0:N0} photos…</value>
     <comment>Review folder: red button that opens the Delete dialog.</comment>
+  </data>
+  <data name="Staged_WaitingWhere_one" xml:space="preserve">
+    <value>waiting in the review folder</value>
+    <comment>Review folder command bar, after "17 photos · 21.6 MB" (the count picks the form; no number shown).</comment>
+  </data>
+  <data name="Staged_WaitingWhere_other" xml:space="preserve">
+    <value>waiting in the review folder</value>
+    <comment>Review folder command bar, after "17 photos · 21.6 MB" (the count picks the form; no number shown).</comment>
   </data>
 </root>

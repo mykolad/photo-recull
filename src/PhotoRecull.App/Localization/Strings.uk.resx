@@ -2019,9 +2019,6 @@
   <data name="Staged_WaitingCount_other" xml:space="preserve">
     <value>{0:N0} фото · {1}</value>
   </data>
-  <data name="Staged_WaitingWhere" xml:space="preserve">
-    <value>чекають у папці для перегляду</value>
-  </data>
   <data name="Staged_MovedOn" xml:space="preserve">
     <value>Переміщено {0} · {1}</value>
   </data>
@@ -2036,5 +2033,17 @@
   </data>
   <data name="Staged_DeleteButtonCount_other" xml:space="preserve">
     <value>Видалити {0:N0} фото…</value>
+  </data>
+  <data name="Staged_WaitingWhere_one" xml:space="preserve">
+    <value>чекає в папці для перегляду</value>
+  </data>
+  <data name="Staged_WaitingWhere_few" xml:space="preserve">
+    <value>чекають у папці для перегляду</value>
+  </data>
+  <data name="Staged_WaitingWhere_many" xml:space="preserve">
+    <value>чекають у папці для перегляду</value>
+  </data>
+  <data name="Staged_WaitingWhere_other" xml:space="preserve">
+    <value>чекають у папці для перегляду</value>
   </data>
 </root>
