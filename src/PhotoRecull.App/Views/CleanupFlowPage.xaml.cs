@@ -100,6 +100,9 @@ public sealed partial class CleanupFlowPage : Page
     // to where it was (usually the photo that opened it) when it closes.
     private void OnReviewPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
+        // An Undo that makes files from the gap days go again brings back a closed note, now a warning.
+        if (e.PropertyName == nameof(ReviewViewModel.IsGapWarning) && sender is ReviewViewModel { IsGapWarning: true })
+            GapInfoBar.IsOpen = true;
         if (e.PropertyName != nameof(ReviewViewModel.IsPreviewOpen) || sender is not ReviewViewModel review)
             return;
         if (review.IsPreviewOpen)
