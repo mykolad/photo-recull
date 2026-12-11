@@ -263,13 +263,16 @@ public sealed partial class CleanupFlowPage : Page
             : ActualTheme == ElementTheme.Dark ? 0.5
             : 0.42;
 
-    // A theme picked in Windows while Review is open, contrast themes included.
+    // A theme picked in Windows while Review or Done is open, contrast themes included.
     // Brushes from x:Bind functions are looked up once, so they're looked up again.
     private void OnLookChanged()
     {
         Bindings.Update();
         if (ViewModel?.Review is { } review)
             ShowRemovedPhotosForTheme(review);
+        bool isContrastTheme = Services.SystemLook.IsHighContrast;
+        foreach (var photo in ViewModel?.DonePhotos ?? [])
+            photo.IsContrastTheme = isContrastTheme;
     }
 
     // Keep shows while the pointer is over a photo or focus is in it. Touch and pen have no
