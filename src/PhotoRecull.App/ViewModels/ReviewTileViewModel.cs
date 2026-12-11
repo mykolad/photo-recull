@@ -77,7 +77,7 @@ public sealed partial class ReviewTileViewModel : ObservableObject
 
     // Each target is matched on its own, so a copy can stay on one target and go
     // from another (say, when one file's capture time is off).
-    private bool StaysSomewhere => Copies.Any(c => c.Kind == ReviewTileKind.Match);
+    public bool StaysSomewhere => Copies.Any(c => c.Kind == ReviewTileKind.Match);
 
     private static string NamesOf(IEnumerable<ReviewCopy> copies) =>
         string.Join(", ", copies.Select(c => c.Target.Name));
@@ -163,6 +163,8 @@ public sealed partial class ReviewTileViewModel : ObservableObject
         ? AppText.Strings.Format("Preview_Skipped", PhotoMatcher.WhySkipped(Copies[0].Photo, Copies[0].Target.PhotoFilter))
         : Mark switch
         {
+            ReviewMark.KeptByYou when StaysSomewhere => AppText.Strings.Format("Preview_WhyKeptByYouAlsoOn",
+                NamesOf(Copies.Where(c => c.Kind == ReviewTileKind.Match)), NamesOf(CandidateCopies)),
             ReviewMark.KeptByYou => AppText.Strings.Format("Preview_WhyKeptByYou", NamesOf(CandidateCopies)),
             ReviewMark.ToRemove when StaysSomewhere => MarkText,
             ReviewMark.ToRemove when BurstKeptFrame is { } kept =>

@@ -2176,4 +2176,8 @@
     <value>No photo that stays was taken that day.</value>
     <comment>Added after Preview_WhyNoMatch when nothing from that day stays in the backups scanned.</comment>
   </data>
+  <data name="Preview_WhyKeptByYouAlsoOn" xml:space="preserve">
+    <value>It matches your pick on {0}. On {1} it wasn't matched, but you pressed Keep, so it stays there too.</value>
+    <comment>Preview, why a photo stays when it matched on some backups and the user pressed Keep for the others. {0}: backups it matched on; {1}: backups it was kept on by hand, e.g. 'OneDrive'.</comment>
+  </data>
 </root>
