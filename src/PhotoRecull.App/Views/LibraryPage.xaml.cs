@@ -13,6 +13,7 @@ public sealed partial class LibraryPage : Page
     {
         InitializeComponent();
         ShowCoverageForSelectedYear();
+        ShowFreedBars();
         ViewModel.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(LibraryViewModel.CoverageYear))
@@ -38,6 +39,24 @@ public sealed partial class LibraryPage : Page
         Grid.SetRow(FreedCard, isNarrow ? 1 : 0);
         Grid.SetColumnSpan(NextCleanupCard, isNarrow ? 2 : 1);
         Grid.SetColumnSpan(FreedCard, isNarrow ? 2 : 1);
+    }
+
+    private void ShowFreedBars()
+    {
+        var template = (DataTemplate)Resources["FreedBarTemplate"];
+        foreach (var (bar, column) in ViewModel.FreedBars.Select((bar, column) => (bar, column)))
+        {
+            FreedChart.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            var cell = new ContentPresenter
+            {
+                Content = bar,
+                ContentTemplate = template,
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                VerticalAlignment = VerticalAlignment.Bottom,
+            };
+            Grid.SetColumn(cell, column);
+            FreedChart.Children.Add(cell);
+        }
     }
 
     // Library is shown at once, then rebuilt if a cleanup's state changed meanwhile (a

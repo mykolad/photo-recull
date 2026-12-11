@@ -147,4 +147,26 @@ public class RunJournalTests : IDisposable
         Assert.Empty(_database.LoadRunsNewestFirst());
         Assert.Equal([new FreedByDelete(_cleanup.Id, delete.RanAt, 3, 300)], _database.LoadFreedByDeletes());
     }
+
+    // Two backups' copies of the same 2 photos: 4 files, 2 photos, counted in the run that
+    // completed them, here or once removed from History.
+    [Fact]
+    public void ADeleteFromTwoBackups_CountsPhotosNotFiles_ForLibrary()
+    {
+        var first = RunOf(CleanupAction.Deleted);
+        var second = RunOf(CleanupAction.Deleted);
+        long firstId = _database.StartRun(first);
+        long secondId = _database.StartRun(second);
+        _database.CompleteRunsWithCleanup(_cleanup,
+        [
+            first with { Id = firstId, SucceededCount = 2, FreedBytes = 200, PhotosCompleted = 0 },
+            second with { Id = secondId, SucceededCount = 2, FreedBytes = 200, PhotosCompleted = 2 },
+        ]);
+        Assert.Equal(2, _database.LoadFreedByDeletes().Sum(d => d.PhotosRemoved));
+
+        _database.RemoveRun(secondId);
+
+        Assert.Equal(2, _database.LoadFreedByDeletes().Sum(d => d.PhotosRemoved));
+        Assert.Equal(400, _database.LoadFreedByDeletes().Sum(d => d.FreedBytes));
+    }
 }

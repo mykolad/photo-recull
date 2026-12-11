@@ -464,7 +464,8 @@ public sealed class AppStateDatabase
         using var update = connection.CreateCommand();
         update.Transaction = transaction;
         update.CommandText = """
-            UPDATE runs SET succeeded_count = $succeeded, failed_count = $failed, freed_bytes = $freed, status = 'Complete'
+            UPDATE runs SET succeeded_count = $succeeded, failed_count = $failed, freed_bytes = $freed,
+                photos_completed = $photos, status = 'Complete'
             WHERE id = $id
             """;
         foreach (var run in runs)
@@ -473,6 +474,7 @@ public sealed class AppStateDatabase
             update.Parameters.AddWithValue("$id", run.Id);
             update.Parameters.AddWithValue("$succeeded", run.SucceededCount);
             update.Parameters.AddWithValue("$failed", run.FailedCount);
+            update.Parameters.AddWithValue("$photos", (object?)run.PhotosCompleted ?? DBNull.Value);
             update.Parameters.AddWithValue("$freed", run.FreedBytes);
             update.ExecuteNonQuery();
         }
@@ -527,8 +529,8 @@ public sealed class AppStateDatabase
     // What a delete freed stays in Library's yearly total: only the History entry goes.
     public void RemoveRun(long runId) => Execute("""
         BEGIN;
-        INSERT INTO removed_deletes (cleanup_id, ran_at, succeeded_count, freed_bytes)
-            SELECT cleanup_id, ran_at, succeeded_count, freed_bytes FROM runs WHERE id = $id AND action = 'Deleted';
+        INSERT INTO removed_deletes (cleanup_id, ran_at, succeeded_count, freed_bytes, photos_completed)
+            SELECT cleanup_id, ran_at, succeeded_count, freed_bytes, photos_completed FROM runs WHERE id = $id AND action = 'Deleted';
         DELETE FROM runs WHERE id = $id;
         COMMIT;
         """, ("$id", runId));
@@ -539,9 +541,9 @@ public sealed class AppStateDatabase
         using var connection = Open();
         using var command = connection.CreateCommand();
         command.CommandText = """
-            SELECT cleanup_id, ran_at, succeeded_count, freed_bytes FROM runs WHERE action = 'Deleted'
+            SELECT cleanup_id, ran_at, COALESCE(photos_completed, succeeded_count), freed_bytes FROM runs WHERE action = 'Deleted'
             UNION ALL
-            SELECT cleanup_id, ran_at, succeeded_count, freed_bytes FROM removed_deletes
+            SELECT cleanup_id, ran_at, COALESCE(photos_completed, succeeded_count), freed_bytes FROM removed_deletes
             """;
         using var reader = command.ExecuteReader();
         var deletes = new List<FreedByDelete>();
@@ -764,6 +766,11 @@ public sealed class AppStateDatabase
             ran_at          TEXT NOT NULL,
             succeeded_count INTEGER NOT NULL,
             freed_bytes     INTEGER NOT NULL);
+        """,
+        """
+        -- Photos rather than files: one deleted from two backups is one photo.
+        ALTER TABLE runs ADD COLUMN photos_completed INTEGER;
+        ALTER TABLE removed_deletes ADD COLUMN photos_completed INTEGER;
         """,
     ];
 

@@ -1,3 +1,4 @@
+using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.UI.Xaml.Media;
@@ -5,7 +6,6 @@ using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.Core;
 using PhotoRecull.Core.Library;
-using PhotoRecull.Core.Localization;
 
 namespace PhotoRecull.App.ViewModels;
 
@@ -32,7 +32,8 @@ public sealed partial class LibraryCardViewModel : ObservableObject
         _coverPaths = coverPaths;
         RangeLabel = DateRangeLabel.Format(cleanup.From, cleanup.To);
         Status = StatusOf(cleanup.State);
-        var culture = DisplayLanguage.Culture;
+        // Numbers follow the regional format; words, the app's language.
+        var culture = CultureInfo.CurrentCulture;
         (BigNumber, BigUnit, Line, ActionText) = cleanup.State switch
         {
             CleanupState.Picked => (cleanup.PickedCount.ToString("N0", culture), AppText.Strings.Get("Library_UnitPicked"),

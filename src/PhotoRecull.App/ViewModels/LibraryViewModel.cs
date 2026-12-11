@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PhotoRecull.App.Localization;
@@ -134,7 +135,7 @@ public sealed partial class LibraryViewModel : ObservableObject
     public string NextEyebrow => (Next.IsFirst ? AppText.Strings.Get("Library_FirstCleanupEyebrow") : AppText.Strings.Get("Library_NextCleanupEyebrow"))
         .ToUpper(Core.Localization.DisplayLanguage.Culture);
 
-    public string UncoveredDaysNumber => Next.UncoveredDays.ToString("N0", Core.Localization.DisplayLanguage.Culture);
+    public string UncoveredDaysNumber => Next.UncoveredDays.ToString("N0", CultureInfo.CurrentCulture);
 
     public string UncoveredDaysLabel => AppText.Strings.Plural("Library_DaysNotCleanedUp", Next.UncoveredDays);
 
@@ -170,9 +171,6 @@ public sealed partial class LibraryViewModel : ObservableObject
     private FreedInYear Freed { get; }
 
     public IReadOnlyList<FreedBarViewModel> FreedBars { get; }
-
-    // Every bar on one row, however few.
-    public int FreedBarColumns => Math.Max(1, FreedBars.Count);
 
     public bool HasFreed => Freed.Bytes > 0;
     public bool HasNothingFreed => !HasFreed;

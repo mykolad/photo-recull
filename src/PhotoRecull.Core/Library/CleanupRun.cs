@@ -40,6 +40,11 @@ public record CleanupRun(
 
     // Whether a delete went to the Windows Recycle Bin; null when not recorded.
     public bool? WentToRecycleBin { get; init; }
+
+    // Photos, not files: those whose last copy (on any backup) this run completed, so a
+    // photo deleted from two backups counts once. Null when not counted (older runs,
+    // the review folder's), where SucceededCount stands in.
+    public int? PhotosCompleted { get; init; }
 }
 
 // One photo of a run: where it was, where it went (for a stage), and how it went.

@@ -802,8 +802,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             })
             .ToList());
 
-        var runs = perTarget.Select(r => r.Run).ToList();
+        var runs = CountPhotosCompleted(perTarget.Select(r => (r.Result, r.Run)).ToList(), photos);
         int succeeded = runs.Sum(r => r.SucceededCount);
+        int photosCompleted = runs.Sum(r => r.PhotosCompleted ?? 0);
 
         int failed = runs.Sum(r => r.FailedCount);
         // Photos staged earlier and still waiting keep it Staged after the rest are
@@ -824,7 +825,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                         : CleanupState.Done,
                 ToRemoveCount = failed > 0 ? failed : _cleanup.ToRemoveCount,
                 StagedCount = action == CleanupAction.Staged ? _cleanup.StagedCount + succeeded : _cleanup.StagedCount,
-                RemovedCount = action == CleanupAction.Deleted ? _cleanup.RemovedCount + succeeded : _cleanup.RemovedCount,
+                RemovedCount = action == CleanupAction.Deleted ? _cleanup.RemovedCount + photosCompleted : _cleanup.RemovedCount,
                 FreedBytes = _cleanup.FreedBytes + runs.Sum(r => r.FreedBytes),
                 KeptByUserCount = Review?.KeptByUserCount ?? _cleanup.KeptByUserCount,
                 LastActivityAt = ranAt,
@@ -837,6 +838,31 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         _lastStageFolders = stageFolders.ToDictionary();
         _lastFailures = perTarget.SelectMany(r => r.Result.Failures.Select(f => (r.Target, f))).ToList();
         ShowResult(action, perTarget.Select(r => (r.Target, r.Result)).ToList());
+    }
+
+    private readonly HashSet<DonePhotoViewModel> _photosCountedAsCompleted = [];
+
+    // Each photo counts once, in the run that completed its last copy: a photo on two
+    // backups is two files but one photo, as Review and Done count it.
+    private List<CleanupRun> CountPhotosCompleted(
+        List<(FileActionResult Result, CleanupRun Run)> perTarget, List<(TargetSettings Target, PhotoFile Photo)> photos)
+    {
+        var photoOfCopy = new Dictionary<string, DonePhotoViewModel>(StringComparer.OrdinalIgnoreCase);
+        foreach (var photo in DonePhotos)
+            foreach (var copy in photo.Copies)
+                photoOfCopy.TryAdd(copy.Path, photo);
+        var failedPaths = perTarget.SelectMany(r => r.Result.Failures).Select(f => f.Photo.Path).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var counted = new List<CleanupRun>();
+        // Last run first: a photo's last copy is in the last run that has one.
+        foreach (var (_, run) in Enumerable.Reverse(perTarget))
+        {
+            int completed = photos
+                .Where(p => p.Target == run.Target && !failedPaths.Contains(p.Photo.Path))
+                .Select(p => photoOfCopy.GetValueOrDefault(p.Photo.Path))
+                .Count(photo => photo is not null && !photo.Copies.Any(c => failedPaths.Contains(c.Path)) && _photosCountedAsCompleted.Add(photo));
+            counted.Insert(0, run with { PhotosCompleted = completed });
+        }
+        return counted;
     }
 
     private static FileActionResult DeleteFrom(
@@ -970,6 +996,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     private void StartDone(IReadOnlyList<IReadOnlyList<PhotoFile>> photos)
     {
         _resultSoFar = [];
+        _photosCountedAsCompleted.Clear();
         DonePhotos.Clear();
         foreach (var copies in photos)
             DonePhotos.Add(new DonePhotoViewModel(copies));
