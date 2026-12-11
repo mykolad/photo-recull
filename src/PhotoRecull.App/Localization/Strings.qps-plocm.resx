@@ -879,17 +879,8 @@
   <data name="Toast_ExportFailed" xml:space="preserve">
     <value>[Çöûļđñ'ţ éẋþöŕţ ţĥé ļîšţ: {0} ~~~~~~~~~~]</value>
   </data>
-  <data name="Preview_ToRemove" xml:space="preserve">
-    <value>[Ţö ŕéɱöṽé · ñö ɱåţçĥ îñ Ĝööĝļé Þĥöţöš ~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Preview_KeptByYou" xml:space="preserve">
-    <value>[Ķéþţ ƀý ýöû · ñöţ šţåĝéđ öŕ đéļéţéđ ~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Preview_Skipped" xml:space="preserve">
     <value>[{0} · ñéṽéŕ ɱöṽéđ öŕ đéļéţéđ ~~~~~~~~~~]</value>
-  </data>
-  <data name="Preview_Stays" xml:space="preserve">
-    <value>[Šţåýš · ɱåţçĥéđ å þîçķéđ þĥöţö ~~~~~~~~~~~~]</value>
   </data>
   <data name="Preview_Position" xml:space="preserve">
     <value>[{0} öƒ {1} ~~~~]</value>
@@ -1081,7 +1072,7 @@
     <value>[Ñö ṽåļîđ ŕåñĝé ~~~~~~~~]</value>
   </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
-    <value>[Ķéþţ · Ûñđö (Ķ) ~~~~~~~~~]</value>
+    <value>[Ûñđö ķééþ (Ķ) ~~~~~~~]</value>
   </data>
   <data name="Preview_KeepThisPhoto" xml:space="preserve">
     <value>[Ķééþ ţĥîš þĥöţö (Ķ) ~~~~~~~~~~~]</value>
@@ -1397,5 +1388,74 @@
   </data>
   <data name="Review_MoveToReviewFolder_other" xml:space="preserve">
     <value>[Ṁöṽé {0:N0} ţö ŕéṽîéŵ ƒöļđéŕ… ~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_PillToRemove" xml:space="preserve">
+    <value>[Ŵîļļ ƀé ŕéɱöṽéđ ~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_PillStays" xml:space="preserve">
+    <value>[Šţåýš ~~~~~]</value>
+  </data>
+  <data name="Preview_PillKeptByYou" xml:space="preserve">
+    <value>[Ķéþţ ƀý ýöû ~~~~~~]</value>
+  </data>
+  <data name="Preview_PillSkipped" xml:space="preserve">
+    <value>[Šķîþþéđ ~~~~~~~]</value>
+  </data>
+  <data name="Preview_Why" xml:space="preserve">
+    <value>[Ŵĥý ~~~]</value>
+  </data>
+  <data name="Preview_WhyNoMatch_one" xml:space="preserve">
+    <value>[Ñö þĥöţö ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš ŵåš ţåķéñ ŵîţĥîñ {0:N0} šéçöñđ öƒ ţĥîš öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_WhyNoMatch_other" xml:space="preserve">
+    <value>[Ñö þĥöţö ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš ŵåš ţåķéñ ŵîţĥîñ {0:N0} šéçöñđš öƒ ţĥîš öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_WhyNoneKeptThatDay" xml:space="preserve">
+    <value>[Ýöû ķéþţ ñöñé ƒŕöɱ ţĥåţ đåý. ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_WhyBurstFrame_one" xml:space="preserve">
+    <value>[Þåŕţ öƒ å ƀûŕšţ öƒ {0:N0} ƒŕåɱé îñ {1} š. Ýöû ķéþţ ƒŕåɱé {2} îñ Ĝööĝļé Þĥöţöš; ţĥîš îš ƒŕåɱé {3}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_WhyBurstFrame_other" xml:space="preserve">
+    <value>[Þåŕţ öƒ å ƀûŕšţ öƒ {0:N0} ƒŕåɱéš îñ {1} š. Ýöû ķéþţ ƒŕåɱé {2} îñ Ĝööĝļé Þĥöţöš; ţĥîš îš ƒŕåɱé {3}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_WhyMatches" xml:space="preserve">
+    <value>[Ṁåţçĥéš å þĥöţö ýöû þîçķéđ îñ Ĝööĝļé Þĥöţöš. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_WhyMatchesApart" xml:space="preserve">
+    <value>[Ṁåţçĥéš å þĥöţö ýöû þîçķéđ îñ Ĝööĝļé Þĥöţöš, {0} åþåŕţ. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_SecondsApart" xml:space="preserve">
+    <value>[{0} š ~~]</value>
+  </data>
+  <data name="Preview_WhyKeptByYou" xml:space="preserve">
+    <value>[Îţ îšñ'ţ îñ ýöûŕ þîçķ, ƀûţ ýöû þŕéššéđ Ķééþ, šö îţ šţåýš öñ {0}. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_ClosestYouKept" xml:space="preserve">
+    <value>[Çļöšéšţ þĥöţö ýöû ķéþţ ~~~~~~~~]</value>
+  </data>
+  <data name="Preview_TheFrameYouKept" xml:space="preserve">
+    <value>[Ţĥé ƒŕåɱé ýöû ķéþţ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_DecidingClosest" xml:space="preserve">
+    <value>[{0} · {1} ~~~]</value>
+  </data>
+  <data name="Preview_DecidingFrame" xml:space="preserve">
+    <value>[{0} · ƒŕåɱé {1} ~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_Earlier" xml:space="preserve">
+    <value>[{0} éåŕļîéŕ ~~~~~~~~]</value>
+  </data>
+  <data name="Preview_Later" xml:space="preserve">
+    <value>[{0} ļåţéŕ ~~~~~~]</value>
+  </data>
+  <data name="Preview_KeysHint" xml:space="preserve">
+    <value>[← → ţö ɱöṽé · Ķ ţö ķééþ · Éšç ţö çļöšé ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_KeysHintNoKeep" xml:space="preserve">
+    <value>[← → ţö ɱöṽé · Éšç ţö çļöšé ~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_WhyMatchesExactly" xml:space="preserve">
+    <value>[Ṁåţçĥéš å þĥöţö ýöû þîçķéđ îñ Ĝööĝļé Þĥöţöš, ţåķéñ åţ ţĥé šåɱé ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
 </root>

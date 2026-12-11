@@ -60,8 +60,20 @@ public static class XamlFunctions
         : App.MainWindow.Content is FrameworkElement { ActualTheme: ElementTheme.Dark } ? 0.5
         : 0.42;
 
-    public static Brush PreviewStatusBrush(bool isMarkedToRemove) =>
-        ThemeBrush(isMarkedToRemove ? "SystemFillColorCriticalBrush" : "TextFillColorSecondaryBrush");
+    // The preview's status pill and its Why box share a tint: red for a photo that
+    // goes, green for one that stays, grey for a skipped one.
+    public static Brush PillBackground(ReviewPill pill) => ThemeBrush(PillTint(pill) + "Background");
+
+    public static Brush PillForeground(ReviewPill pill) => ThemeBrush(PillTint(pill) + "Foreground");
+
+    public static Brush WhyBackground(ReviewPill pill) => ThemeBrush(PillTint(pill).Replace("Pill", "Why") + "Background");
+
+    private static string PillTint(ReviewPill pill) => pill switch
+    {
+        ReviewPill.ToRemove => "PillRemove",
+        ReviewPill.Skipped => "PillNeutral",
+        _ => "PillStay",
+    };
 
     public static Brush KeepButtonBackground(bool isKept) =>
         ThemeBrush(isKept ? "PillDoneBackground" : "ControlFillColorDefaultBrush");

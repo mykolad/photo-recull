@@ -879,17 +879,8 @@
   <data name="Toast_ExportFailed" xml:space="preserve">
     <value>Die Liste konnte nicht exportiert werden: {0}</value>
   </data>
-  <data name="Preview_ToRemove" xml:space="preserve">
-    <value>Zu entfernen · kein Gegenstück in Google Fotos</value>
-  </data>
-  <data name="Preview_KeptByYou" xml:space="preserve">
-    <value>Von Ihnen behalten · wird nicht ausgelagert oder gelöscht</value>
-  </data>
   <data name="Preview_Skipped" xml:space="preserve">
     <value>{0} · wird nie verschoben oder gelöscht</value>
-  </data>
-  <data name="Preview_Stays" xml:space="preserve">
-    <value>Bleibt · passt zu einem ausgewählten Foto</value>
   </data>
   <data name="Preview_Position" xml:space="preserve">
     <value>{0} von {1}</value>
@@ -1081,7 +1072,7 @@
     <value>Kein gültiger Zeitraum</value>
   </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
-    <value>Behalten · Rückgängig (K)</value>
+    <value>Behalten rückgängig (K)</value>
   </data>
   <data name="Preview_KeepThisPhoto" xml:space="preserve">
     <value>Dieses Foto behalten (K)</value>
@@ -1397,5 +1388,74 @@
   </data>
   <data name="Review_MoveToReviewFolder_other" xml:space="preserve">
     <value>{0:N0} in den Prüfordner verschieben…</value>
+  </data>
+  <data name="Preview_PillToRemove" xml:space="preserve">
+    <value>Wird entfernt</value>
+  </data>
+  <data name="Preview_PillStays" xml:space="preserve">
+    <value>Bleibt</value>
+  </data>
+  <data name="Preview_PillKeptByYou" xml:space="preserve">
+    <value>Von Ihnen behalten</value>
+  </data>
+  <data name="Preview_PillSkipped" xml:space="preserve">
+    <value>Übersprungen</value>
+  </data>
+  <data name="Preview_Why" xml:space="preserve">
+    <value>Warum</value>
+  </data>
+  <data name="Preview_WhyNoMatch_one" xml:space="preserve">
+    <value>Keines der Fotos, die Sie in Google Fotos behalten haben, wurde bis zu {0:N0} Sekunde vor oder nach diesem aufgenommen.</value>
+  </data>
+  <data name="Preview_WhyNoMatch_other" xml:space="preserve">
+    <value>Keines der Fotos, die Sie in Google Fotos behalten haben, wurde bis zu {0:N0} Sekunden vor oder nach diesem aufgenommen.</value>
+  </data>
+  <data name="Preview_WhyNoneKeptThatDay" xml:space="preserve">
+    <value>Von diesem Tag haben Sie keines behalten.</value>
+  </data>
+  <data name="Preview_WhyBurstFrame_one" xml:space="preserve">
+    <value>Teil einer Serie aus {0:N0} Bild in {1} s. Sie haben Bild {2} in Google Fotos behalten, dies ist Bild {3}.</value>
+  </data>
+  <data name="Preview_WhyBurstFrame_other" xml:space="preserve">
+    <value>Teil einer Serie aus {0:N0} Bildern in {1} s. Sie haben Bild {2} in Google Fotos behalten, dies ist Bild {3}.</value>
+  </data>
+  <data name="Preview_WhyMatches" xml:space="preserve">
+    <value>Passt zu einem Foto, das Sie in Google Fotos ausgewählt haben.</value>
+  </data>
+  <data name="Preview_WhyMatchesApart" xml:space="preserve">
+    <value>Passt zu einem Foto, das Sie in Google Fotos ausgewählt haben ({0} Abstand).</value>
+  </data>
+  <data name="Preview_SecondsApart" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="Preview_WhyKeptByYou" xml:space="preserve">
+    <value>Es ist nicht in Ihrer Auswahl, aber Sie haben „Behalten“ gedrückt, also bleibt es auf {0}.</value>
+  </data>
+  <data name="Preview_ClosestYouKept" xml:space="preserve">
+    <value>Nächstes Foto, das Sie behalten haben</value>
+  </data>
+  <data name="Preview_TheFrameYouKept" xml:space="preserve">
+    <value>Das Bild, das Sie behalten haben</value>
+  </data>
+  <data name="Preview_DecidingClosest" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Preview_DecidingFrame" xml:space="preserve">
+    <value>{0} · Bild {1}</value>
+  </data>
+  <data name="Preview_Earlier" xml:space="preserve">
+    <value>{0} früher</value>
+  </data>
+  <data name="Preview_Later" xml:space="preserve">
+    <value>{0} später</value>
+  </data>
+  <data name="Preview_KeysHint" xml:space="preserve">
+    <value>← → wechseln · K behalten · Esc schließen</value>
+  </data>
+  <data name="Preview_KeysHintNoKeep" xml:space="preserve">
+    <value>← → wechseln · Esc schließen</value>
+  </data>
+  <data name="Preview_WhyMatchesExactly" xml:space="preserve">
+    <value>Passt zu einem Foto, das Sie in Google Fotos ausgewählt haben, im selben Moment aufgenommen.</value>
   </data>
 </root>

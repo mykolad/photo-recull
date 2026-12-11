@@ -6,7 +6,14 @@ public record MatchResult(
     List<PhotoFile> Matched,
     List<PhotoFile> Unmatched,
     List<PhotoFile> Skipped    // no capture time, or not an iPhone's when only those count (see WhySkipped)
-);
+)
+{
+    // How far a matched file's time is from the picked photo that claimed it, by
+    // file (by reference: overlapping folders can report equal records). Files kept
+    // another way, such as by a clock time without a zone, have none.
+    public IReadOnlyDictionary<PhotoFile, TimeSpan> TimeApart { get; init; } =
+        new Dictionary<PhotoFile, TimeSpan>(ReferenceEqualityComparer.Instance);
+}
 
 /// <summary>
 /// Matches a target's photos against the timestamps of photos currently in
@@ -25,6 +32,9 @@ public record MatchResult(
 /// </summary>
 public static class PhotoMatcher
 {
+    // How far apart a target file and a picked photo can be taken and still match.
+    public const int ToleranceSeconds = 2;
+
     // Time zones are whole hours or, in a few places, 15-minute steps, from
     // UTC-12 to UTC+14.
     private static readonly TimeSpan OffsetStep = TimeSpan.FromMinutes(15);
@@ -49,7 +59,7 @@ public static class PhotoMatcher
     public static MatchResult Match(
         IEnumerable<DateTimeOffset> googleTimestamps,
         List<PhotoFile> targetPhotos,
-        int toleranceSeconds = 2,
+        int toleranceSeconds = ToleranceSeconds,
         PhotoFilter photos = PhotoFilter.IphoneOnly,
         IEnumerable<DateTimeOffset>? timestampsAtAnyOffset = null,
         IEnumerable<DateTime>? keptClockTimesWithoutZone = null,
@@ -75,6 +85,7 @@ public static class PhotoMatcher
         known.Sort((a, b) => a.Timestamp!.Value.CompareTo(b.Timestamp!.Value));
         var candTimes = known.Select(c => c.Timestamp!.Value).ToArray();
         var claimed = new bool[known.Count];
+        var timeApart = new Dictionary<PhotoFile, TimeSpan>(ReferenceEqualityComparer.Instance);
 
         double tol = toleranceSeconds;
 
@@ -93,6 +104,7 @@ public static class PhotoMatcher
                 {
                     videoClaimed[idx] = true;
                     claimed[videoIndices[idx]] = true;
+                    timeApart[known[videoIndices[idx]]] = (videoTimes[idx] - v).Duration();
                 }
             }
         }
@@ -104,7 +116,10 @@ public static class PhotoMatcher
         {
             int idx = NearestAvailable(candTimes, claimed, g, tol);
             if (idx >= 0)
+            {
                 claimed[idx] = true;
+                timeApart[known[idx]] = (candTimes[idx] - g).Duration();
+            }
         }
 
         var keptClocks = SortedClockTimes(keptClockTimesWithoutZone);
@@ -133,7 +148,7 @@ public static class PhotoMatcher
             }
         }
 
-        return new MatchResult(matched, unmatched, skipped);
+        return new MatchResult(matched, unmatched, skipped) { TimeApart = timeApart };
     }
 
     private static DateTime[] SortedClockTimes(IEnumerable<DateTime>? clockTimes) =>

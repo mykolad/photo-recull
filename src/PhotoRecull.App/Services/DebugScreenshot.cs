@@ -46,7 +46,7 @@ internal static partial class DebugScreenshot
 
     // PHOTORECULL_DEBUG_OPEN_CLEANUP=<step>:<cleanup id> opens that cleanup's flow
     // and drives it to the step (waiting | scan | review | review-staying | review-all | review-touch |
-    // preview | change-range | purchase | stage | staged | staged-moveback) using its saved pick, without signing in to Google, so each
+    // preview | preview-burst | preview-deciding | preview-stays | preview-kept | change-range | purchase | stage | staged | staged-moveback) using its saved pick, without signing in to Google, so each
     // step can be captured.
     public static (string Step, Guid CleanupId)? RequestedCleanupStep()
     {
@@ -65,15 +65,27 @@ internal static partial class DebugScreenshot
             case "scan":
                 flow.ShowScanStartingForCapture();
                 break;
-            case "review" or "review-staying" or "review-all" or "review-touch" or "preview" or "purchase" or "stage" or "change-range":
+            case "review" or "review-staying" or "review-all" or "review-touch" or "preview" or "preview-burst" or "preview-deciding" or "preview-stays" or "preview-kept" or "purchase" or "stage" or "change-range":
                 await flow.ContinueFromSavedPickCommand.ExecuteAsync(null);
                 if (step == "review-staying")
                     flow.Review?.ShowFilter(Core.Library.ReviewFilter.Staying);
-                if (step == "review-all")
+                if (step is "review-all" or "preview-stays")
                     flow.Review?.ShowFilter(Core.Library.ReviewFilter.All);
                 var tiles = flow.Review?.Days.SelectMany(d => d.Segments).SelectMany(s => s.Tiles).ToList() ?? [];
-                if (step == "preview" && tiles.FirstOrDefault() is { } tile)
-                    tile.OpenPreviewCommand.Execute(null);
+                // A photo that goes, a burst frame that goes, one that stays, and one kept by hand.
+                var previewed = step switch
+                {
+                    "preview" => tiles.FirstOrDefault(t => t.IsMarkedToRemove && t.BurstFrames == 0),
+                    "preview-burst" or "preview-deciding" => tiles.FirstOrDefault(t => t.IsMarkedToRemove && t.BurstKeptFrame is not null),
+                    "preview-stays" => tiles.FirstOrDefault(t => t.Kind == ViewModels.ReviewTileKind.Match && t.BurstFrames == 0),
+                    "preview-kept" => tiles.FirstOrDefault(t => t.CanBeKept),
+                    _ => null,
+                };
+                if (step == "preview-kept")
+                    previewed?.ToggleKeepCommand.Execute(null);
+                previewed?.OpenPreviewCommand.Execute(null);
+                if (step == "preview-deciding")
+                    flow.Review?.ShowDecidingPhotoCommand.Execute(null);
                 // As on a touch screen, with the first photo kept by hand.
                 if (step == "review-touch" && flow.Review is { } review)
                 {

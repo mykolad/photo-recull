@@ -957,17 +957,8 @@
   <data name="Toast_ExportFailed" xml:space="preserve">
     <value>Не вдалося експортувати список: {0}</value>
   </data>
-  <data name="Preview_ToRemove" xml:space="preserve">
-    <value>До видалення · немає відповідника в Google Фото</value>
-  </data>
-  <data name="Preview_KeptByYou" xml:space="preserve">
-    <value>Залишено вами · не відкладається й не видаляється</value>
-  </data>
   <data name="Preview_Skipped" xml:space="preserve">
     <value>{0} · ніколи не переміщується й не видаляється</value>
-  </data>
-  <data name="Preview_Stays" xml:space="preserve">
-    <value>Залишається · збігається з вибраним фото</value>
   </data>
   <data name="Preview_Position" xml:space="preserve">
     <value>{0} з {1}</value>
@@ -1219,7 +1210,7 @@
     <value>Некоректний період</value>
   </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
-    <value>Залишено · Скасувати (K)</value>
+    <value>Скасувати «Залишити» (K)</value>
   </data>
   <data name="Preview_KeepThisPhoto" xml:space="preserve">
     <value>Залишити це фото (K)</value>
@@ -1649,5 +1640,86 @@
   </data>
   <data name="Review_MoveToReviewFolder_other" xml:space="preserve">
     <value>Перемістити {0:N0} в папку для перегляду…</value>
+  </data>
+  <data name="Preview_PillToRemove" xml:space="preserve">
+    <value>Буде видалено</value>
+  </data>
+  <data name="Preview_PillStays" xml:space="preserve">
+    <value>Залишається</value>
+  </data>
+  <data name="Preview_PillKeptByYou" xml:space="preserve">
+    <value>Залишено вами</value>
+  </data>
+  <data name="Preview_PillSkipped" xml:space="preserve">
+    <value>Пропущено</value>
+  </data>
+  <data name="Preview_Why" xml:space="preserve">
+    <value>Чому</value>
+  </data>
+  <data name="Preview_WhyNoMatch_one" xml:space="preserve">
+    <value>Жодне фото, яке ви залишили в Google Фото, не знято в межах {0:N0} секунди від цього.</value>
+  </data>
+  <data name="Preview_WhyNoMatch_few" xml:space="preserve">
+    <value>Жодне фото, яке ви залишили в Google Фото, не знято в межах {0:N0} секунд від цього.</value>
+  </data>
+  <data name="Preview_WhyNoMatch_many" xml:space="preserve">
+    <value>Жодне фото, яке ви залишили в Google Фото, не знято в межах {0:N0} секунд від цього.</value>
+  </data>
+  <data name="Preview_WhyNoMatch_other" xml:space="preserve">
+    <value>Жодне фото, яке ви залишили в Google Фото, не знято в межах {0:N0} секунди від цього.</value>
+  </data>
+  <data name="Preview_WhyNoneKeptThatDay" xml:space="preserve">
+    <value>З цього дня ви не залишили жодного.</value>
+  </data>
+  <data name="Preview_WhyBurstFrame_one" xml:space="preserve">
+    <value>Частина серії з {0:N0} кадру за {1} с. Ви залишили кадр {2} в Google Фото; це кадр {3}.</value>
+  </data>
+  <data name="Preview_WhyBurstFrame_few" xml:space="preserve">
+    <value>Частина серії з {0:N0} кадрів за {1} с. Ви залишили кадр {2} в Google Фото; це кадр {3}.</value>
+  </data>
+  <data name="Preview_WhyBurstFrame_many" xml:space="preserve">
+    <value>Частина серії з {0:N0} кадрів за {1} с. Ви залишили кадр {2} в Google Фото; це кадр {3}.</value>
+  </data>
+  <data name="Preview_WhyBurstFrame_other" xml:space="preserve">
+    <value>Частина серії з {0:N0} кадру за {1} с. Ви залишили кадр {2} в Google Фото; це кадр {3}.</value>
+  </data>
+  <data name="Preview_WhyMatches" xml:space="preserve">
+    <value>Збігається з фото, яке ви вибрали в Google Фото.</value>
+  </data>
+  <data name="Preview_WhyMatchesApart" xml:space="preserve">
+    <value>Збігається з фото, яке ви вибрали в Google Фото, різниця {0}.</value>
+  </data>
+  <data name="Preview_SecondsApart" xml:space="preserve">
+    <value>{0} с</value>
+  </data>
+  <data name="Preview_WhyKeptByYou" xml:space="preserve">
+    <value>Його немає у вашій вибірці, але ви натиснули «Залишити», тож воно залишається на {0}.</value>
+  </data>
+  <data name="Preview_ClosestYouKept" xml:space="preserve">
+    <value>Найближче фото, яке ви залишили</value>
+  </data>
+  <data name="Preview_TheFrameYouKept" xml:space="preserve">
+    <value>Кадр, який ви залишили</value>
+  </data>
+  <data name="Preview_DecidingClosest" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Preview_DecidingFrame" xml:space="preserve">
+    <value>{0} · кадр {1}</value>
+  </data>
+  <data name="Preview_Earlier" xml:space="preserve">
+    <value>на {0} раніше</value>
+  </data>
+  <data name="Preview_Later" xml:space="preserve">
+    <value>на {0} пізніше</value>
+  </data>
+  <data name="Preview_KeysHint" xml:space="preserve">
+    <value>← → перехід · K залишити · Esc закрити</value>
+  </data>
+  <data name="Preview_KeysHintNoKeep" xml:space="preserve">
+    <value>← → перехід · Esc закрити</value>
+  </data>
+  <data name="Preview_WhyMatchesExactly" xml:space="preserve">
+    <value>Збігається з фото, яке ви вибрали в Google Фото, знятим у ту саму мить.</value>
   </data>
 </root>

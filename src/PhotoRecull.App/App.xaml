@@ -48,6 +48,23 @@
                     <SolidColorBrush x:Key="PhotoActionBackground" Color="#F5FFFFFF" />
                     <SolidColorBrush x:Key="PhotoActionForeground" Color="#1B1B1B" />
                     <SolidColorBrush x:Key="PhotoActionBorder" Color="#1A000000" />
+                    <SolidColorBrush x:Key="PillRemoveBackground" Color="#FDE7E9" />
+                    <SolidColorBrush x:Key="PillRemoveForeground" Color="#A4262C" />
+                    <SolidColorBrush x:Key="WhyRemoveBackground" Color="#FDF3F4" />
+                    <SolidColorBrush x:Key="PillStayBackground" Color="#DFF6DD" />
+                    <SolidColorBrush x:Key="PillStayForeground" Color="#0E6B0E" />
+                    <SolidColorBrush x:Key="WhyStayBackground" Color="#F1FAF1" />
+                    <SolidColorBrush x:Key="PillNeutralBackground" Color="#0F000000" />
+                    <SolidColorBrush x:Key="PillNeutralForeground" Color="#5C5C5C" />
+                    <SolidColorBrush x:Key="WhyNeutralBackground" Color="#08000000" />
+                    <SolidColorBrush x:Key="PreviewScrim" Color="#59000000" />
+                    <SolidColorBrush x:Key="PreviewPhotoBackground" Color="#141414" />
+                    <SolidColorBrush x:Key="PreviewArrowBackground" Color="#E0FFFFFF" />
+                    <SolidColorBrush x:Key="PreviewArrowForeground" Color="#1A1A1A" />
+                    <SolidColorBrush x:Key="PreviewHintForeground" Color="#B3FFFFFF" />
+                    <SolidColorBrush x:Key="PreviewPillBorder" Color="Transparent" />
+                    <SolidColorBrush x:Key="PreviewArrowBackgroundPointerOver" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="PreviewArrowForegroundPointerOver" Color="#000000" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="CleanupDoneBrush" Color="#6CCB5F" />
@@ -87,6 +104,23 @@
                     <SolidColorBrush x:Key="PhotoActionBackground" Color="{ThemeResource SolidBackgroundFillColorTertiary}" />
                     <SolidColorBrush x:Key="PhotoActionForeground" Color="#FFFFFF" />
                     <SolidColorBrush x:Key="PhotoActionBorder" Color="#1FFFFFFF" />
+                    <SolidColorBrush x:Key="PillRemoveBackground" Color="#4A2326" />
+                    <SolidColorBrush x:Key="PillRemoveForeground" Color="#FF99A4" />
+                    <SolidColorBrush x:Key="WhyRemoveBackground" Color="#2E2223" />
+                    <SolidColorBrush x:Key="PillStayBackground" Color="#233A23" />
+                    <SolidColorBrush x:Key="PillStayForeground" Color="#6CCB5F" />
+                    <SolidColorBrush x:Key="WhyStayBackground" Color="#1F2A1F" />
+                    <SolidColorBrush x:Key="PillNeutralBackground" Color="#14FFFFFF" />
+                    <SolidColorBrush x:Key="PillNeutralForeground" Color="#C5C5C5" />
+                    <SolidColorBrush x:Key="WhyNeutralBackground" Color="#0AFFFFFF" />
+                    <SolidColorBrush x:Key="PreviewScrim" Color="#73000000" />
+                    <SolidColorBrush x:Key="PreviewPhotoBackground" Color="#141414" />
+                    <SolidColorBrush x:Key="PreviewArrowBackground" Color="#E0FFFFFF" />
+                    <SolidColorBrush x:Key="PreviewArrowForeground" Color="#1A1A1A" />
+                    <SolidColorBrush x:Key="PreviewHintForeground" Color="#B3FFFFFF" />
+                    <SolidColorBrush x:Key="PreviewPillBorder" Color="Transparent" />
+                    <SolidColorBrush x:Key="PreviewArrowBackgroundPointerOver" Color="#FFFFFFFF" />
+                    <SolidColorBrush x:Key="PreviewArrowForegroundPointerOver" Color="#000000" />
                 </ResourceDictionary>
                 <!-- Contrast themes: states are told apart by their labels, so use the system's contrast colors. -->
                 <ResourceDictionary x:Key="HighContrast">
@@ -128,6 +162,23 @@
                     <SolidColorBrush x:Key="PhotoActionBackground" Color="{ThemeResource SystemColorButtonFaceColor}" />
                     <SolidColorBrush x:Key="PhotoActionForeground" Color="{ThemeResource SystemColorButtonTextColor}" />
                     <SolidColorBrush x:Key="PhotoActionBorder" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="PillRemoveBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="PillRemoveForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="WhyRemoveBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="PillStayBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="PillStayForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="WhyStayBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="PillNeutralBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="PillNeutralForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="WhyNeutralBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="PreviewScrim" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="PreviewPhotoBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="PreviewArrowBackground" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="PreviewArrowForeground" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="PreviewHintForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="PreviewPillBorder" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="PreviewArrowBackgroundPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="PreviewArrowForegroundPointerOver" Color="{ThemeResource SystemColorHighlightTextColor}" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
 
