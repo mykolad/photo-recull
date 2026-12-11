@@ -222,14 +222,21 @@ internal sealed class DeleteDialog
         }
         else
         {
-            // The dialog's accent button, in red: the default action deletes.
+            // The dialog's accent button, in red: the default action deletes. Set per
+            // theme, so a theme picked while the dialog is open (contrast too) applies.
             _dialog.PrimaryButtonText = AppText.Strings.Plural("Delete_Button", total);
             _dialog.DefaultButton = ContentDialogButton.Primary;
-            foreach (var state in (string[])["", "PointerOver", "Pressed"])
+            foreach (var (theme, appTheme) in Application.Current.Resources.ThemeDictionaries)
             {
-                _dialog.Resources["AccentButtonBackground" + state] = XamlFunctions.ThemeBrush("DangerButtonBackground" + state);
-                _dialog.Resources["AccentButtonForeground" + state] = XamlFunctions.ThemeBrush("DangerButtonForeground");
-                _dialog.Resources["AccentButtonBorderBrush" + state] = XamlFunctions.ThemeBrush("DangerButtonBackground" + state);
+                var danger = (ResourceDictionary)appTheme;
+                var accentAsDanger = new ResourceDictionary();
+                foreach (var state in (string[])["", "PointerOver", "Pressed"])
+                {
+                    accentAsDanger["AccentButtonBackground" + state] = danger["DangerButtonBackground" + state];
+                    accentAsDanger["AccentButtonForeground" + state] = danger["DangerButtonForeground"];
+                    accentAsDanger["AccentButtonBorderBrush" + state] = danger["DangerButtonBackground" + state];
+                }
+                _dialog.Resources.ThemeDictionaries[theme] = accentAsDanger;
             }
             _dialog.PrimaryButtonClick += (_, _) => _choice = DeleteChoice.Delete;
         }

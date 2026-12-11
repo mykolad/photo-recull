@@ -10,8 +10,8 @@ namespace PhotoRecull.App.Services;
 
 // iPhone photos are HEIC, which Windows can only decode with optional codecs
 // installed, so photos are decoded here with Magick.NET; videos use the shell's
-// thumbnails. Decoding is CPU-bound, so only a few run at once, and results are
-// cached for the session so scrolling back doesn't decode again.
+// thumbnails. Decoding is CPU-bound, so only a few run at once, and results (videos'
+// too) are cached for the session so scrolling back doesn't decode again.
 internal static class Thumbnails
 {
     private static readonly HashSet<string> VideoExtensions = new(StringComparer.OrdinalIgnoreCase) { ".mp4", ".mov" };
@@ -34,9 +34,7 @@ internal static class Thumbnails
     {
         try
         {
-            return IsVideo(path)
-                ? await LoadVideoThumbnailAsync(path, longestSidePixels)
-                : await LoadPhotoThumbnailAsync(path, longestSidePixels);
+            return await LoadEncodedAsync(path, longestSidePixels);
         }
         catch (Exception)
         {
@@ -63,7 +61,7 @@ internal static class Thumbnails
         }
     }
 
-    private static async Task<byte[]?> LoadPhotoThumbnailAsync(string path, int longestSidePixels)
+    private static async Task<byte[]?> LoadEncodedAsync(string path, int longestSidePixels)
     {
         var file = new FileInfo(path);
         // Moved or deleted since it was shown (Done shows what was just acted on): the
@@ -79,10 +77,26 @@ internal static class Thumbnails
                 return cached;
         }
 
+        var encoded = IsVideo(path)
+            ? await LoadVideoThumbnailAsync(path, longestSidePixels)
+            : await DecodePhotoThumbnailAsync(path, longestSidePixels);
+        if (encoded is null)
+            return null;
+        lock (EncodedCache)
+        {
+            if (EncodedCache.Count >= MaxCachedThumbnails)
+                EncodedCache.Clear();
+            EncodedCache[cacheKey] = encoded;
+        }
+        return encoded;
+    }
+
+    private static async Task<byte[]> DecodePhotoThumbnailAsync(string path, int longestSidePixels)
+    {
         await DecodeSlots.WaitAsync();
         try
         {
-            var encoded = await Task.Run(() =>
+            return await Task.Run(() =>
             {
                 using var image = new MagickImage(path);
                 image.AutoOrient();
@@ -91,13 +105,6 @@ internal static class Thumbnails
                 image.Quality = 82;
                 return image.ToByteArray();
             });
-            lock (EncodedCache)
-            {
-                if (EncodedCache.Count >= MaxCachedThumbnails)
-                    EncodedCache.Clear();
-                EncodedCache[cacheKey] = encoded;
-            }
-            return encoded;
         }
         finally
         {
