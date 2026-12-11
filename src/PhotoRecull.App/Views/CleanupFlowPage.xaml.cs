@@ -160,7 +160,7 @@ public sealed partial class CleanupFlowPage : Page
     private void ShowFreed(long bytes, long finalBytes)
     {
         _freedShown = bytes;
-        FreedCountText.Text = Core.FileSizeText.FormatCountingUp(bytes, finalBytes, Core.Localization.DisplayLanguage.Culture);
+        FreedCountText.Text = Core.FileSizeText.FormatCountingUp(bytes, finalBytes);
     }
 
     // The stepper sits beside the title while both fit, else on a row of its own under it;
