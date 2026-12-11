@@ -67,11 +67,26 @@ public sealed partial class StagedReviewViewModel : ObservableObject
         List<string> unread;
         lock (_takenAt)
             unread = inventory.Photos.Select(p => p.StagedPath).Where(p => !_takenAt.ContainsKey(p)).ToList();
-        var read = PhotoScanner.ReadPhotos(unread);
+        var read = ReadCaptureTimes(unread);
         lock (_takenAt)
             foreach (var path in unread)
-                _takenAt[path] = read.FirstOrDefault(r => string.Equals(r.Path, path, StringComparison.OrdinalIgnoreCase))?.Timestamp;
+                _takenAt[path] = read.GetValueOrDefault(path);
         return inventory;
+    }
+
+    // Only what's on this PC: showing the folder mustn't download online-only files,
+    // and a time it can't read (a NAS gone meanwhile) is left unknown.
+    private static Dictionary<string, DateTimeOffset?> ReadCaptureTimes(List<string> paths)
+    {
+        try
+        {
+            return PhotoScanner.ReadPhotos(paths.Where(p => !PhotoScanner.IsOnlineOnly(p)).ToList())
+                .ToDictionary(p => p.Path, p => p.Timestamp, StringComparer.OrdinalIgnoreCase);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return new(StringComparer.OrdinalIgnoreCase);
+        }
     }
 
     // Before Delete: locked as during a run while the Store license is read and any
