@@ -76,12 +76,13 @@ public static class XamlFunctions
         : 0.42;
 
     // The preview's status pill and its Why box share a tint: red for a photo that
-    // goes, green for one that stays, grey for a skipped one.
-    public static Brush PillBackground(ReviewPill pill) => ThemeBrush(PillTint(pill) + "Background");
+    // goes, green for one that stays, grey for a skipped one. Named apart from Library's
+    // pill helpers: x:Bind picks an overload by the number of arguments, not their type.
+    public static Brush PreviewPillBackground(ReviewPill pill) => ThemeBrush(PillTint(pill) + "Background");
 
-    public static Brush PillForeground(ReviewPill pill) => ThemeBrush(PillTint(pill) + "Foreground");
+    public static Brush PreviewPillForeground(ReviewPill pill) => ThemeBrush(PillTint(pill) + "Foreground");
 
-    public static Brush WhyBackground(ReviewPill pill) => ThemeBrush(PillTint(pill).Replace("Pill", "Why") + "Background");
+    public static Brush PreviewWhyBackground(ReviewPill pill) => ThemeBrush(PillTint(pill).Replace("Pill", "Why") + "Background");
 
     private static string PillTint(ReviewPill pill) => pill switch
     {
