@@ -12,14 +12,9 @@ public sealed partial class LibraryPage : Page
     public LibraryPage()
     {
         InitializeComponent();
-        ShowCoverageForSelectedYear();
         ShowFreedBars();
-        ViewModel.PropertyChanged += (_, e) =>
-        {
-            if (e.PropertyName == nameof(LibraryViewModel.CoverageYear))
-                ShowCoverageForSelectedYear();
-        };
-        Coverage.SegmentClicked += (_, segment) => ViewModel.OpenCleanup(segment.CleanupId);
+        DayStrip.Show(ViewModel.StripRows, ViewModel.Today, ViewModel.NotCleanedNote);
+        DayStrip.CleanupClicked += (_, cleanupId) => ViewModel.OpenCleanup(cleanupId);
         ActualThemeChanged += (_, _) =>
         {
             RecreateCardsWithNewThemeBrushes();
@@ -67,23 +62,12 @@ public sealed partial class LibraryPage : Page
         if (!ReferenceEquals(Frame?.Content, this))
             return;
         if (isOutdated)
-            ShellPage.Current?.RefreshLibrary(ViewModel.CoverageYear);
+            ShellPage.Current?.RefreshLibrary();
         if (message is not null)
             ShellPage.Current?.ShowToast(message);
     }
 
     public LibraryViewModel ViewModel { get; } = new();
-
-    // A refreshed Library (see ShellPage.RefreshLibrary) shows the year it showed before.
-    protected override void OnNavigatedTo(Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
-    {
-        base.OnNavigatedTo(e);
-        if (e.Parameter is int coverageYear)
-            ViewModel.ShowCoverageYear(coverageYear);
-    }
-
-    private void ShowCoverageForSelectedYear() =>
-        Coverage.Show(ViewModel.CoverageYear, ViewModel.CoverageSegments, ViewModel.NotCleanedGaps, ViewModel.Today);
 
     // A click anywhere on a card does what its action link does, except on the card's own
     // buttons (Discard). The link stays the keyboard's and screen readers' way in.

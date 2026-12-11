@@ -11,13 +11,10 @@ using PhotoRecull.Core.Settings;
 
 namespace PhotoRecull.App.ViewModels;
 
-public sealed record CoverageSegment(Guid CleanupId, DateOnly From, DateOnly To, LibraryCardStatus Status, string Tooltip);
-
 public sealed partial class LibraryViewModel : ObservableObject
 {
     private readonly DateOnly _today = DateOnly.FromDateTime(DateTime.Today);
     private readonly List<Cleanup> _cleanups;
-    private int _earliestCoverageYear;
 
     public LibraryViewModel()
     {
@@ -32,10 +29,9 @@ public sealed partial class LibraryViewModel : ObservableObject
         Freed = LibraryOverview.Freed(AppServices.Database.LoadFreedByDeletes(), cleanups, _today.Year);
         FreedBars = FreedBarsOf(Freed);
 
-        CoverageSegments = cleanups
-            .Select(c => new CoverageSegment(c.Id, c.From, c.To, LibraryCardViewModel.StatusOf(c.State),
-                $"{DateRangeLabel.Format(c.From, c.To)} · {LibraryCardViewModel.StatusLabel(LibraryCardViewModel.StatusOf(c.State))}"))
-            .ToList();
+        StripRows = PhotosByDay.Rows(cleanups, AppServices.Database.LoadDayCounts(), _today);
+        var targetNames = string.Join(", ", AppServices.Database.LoadSettings().Targets.Select(t => t.Name));
+        PhotosByDayHint = AppText.Strings.Format("Library_PhotosByDayHint", targetNames);
 
         var gaps = NotCleanedGaps = LibraryTimeline.FindNotCleanedGaps(cleanups, _today);
         NotCleanedNote = gaps.Count == 0
@@ -43,8 +39,6 @@ public sealed partial class LibraryViewModel : ObservableObject
             : AppText.Strings.Format("Library_NotCleanedYet", string.Join(", ", gaps.Select(g =>
                 g.To == _today ? DateRangeLabel.FormatUntilToday(g.From) : DateRangeLabel.Format(g.From, g.To))));
 
-        _earliestCoverageYear = cleanups.Count == 0 ? _today.Year : cleanups.Min(c => c.From.Year);
-        CoverageYear = _today.Year;
     }
 
     public ObservableCollection<LibraryCardViewModel> Cards { get; } = [];
@@ -208,7 +202,9 @@ public sealed partial class LibraryViewModel : ObservableObject
     private static string ShortRange(DateOnly from, DateOnly to) =>
         from.Year == to.Year && from.Month == to.Month ? MonthLabel(from) : $"{MonthLabel(from)}–{MonthLabel(to)}";
 
-    public IReadOnlyList<CoverageSegment> CoverageSegments { get; }
+    public IReadOnlyList<StripYear> StripRows { get; }
+
+    public string PhotosByDayHint { get; }
 
     public IReadOnlyList<NotCleanedGap> NotCleanedGaps { get; }
 
@@ -216,23 +212,7 @@ public sealed partial class LibraryViewModel : ObservableObject
 
     public string NotCleanedNote { get; }
 
-    public bool HasNoCleanups => CoverageSegments.Count == 0;
-
-    [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(ShowPreviousYearCommand), nameof(ShowNextYearCommand))]
-    public partial int CoverageYear { get; set; }
-
-    [RelayCommand(CanExecute = nameof(CanShowPreviousYear))]
-    private void ShowPreviousYear() => CoverageYear--;
-
-    private bool CanShowPreviousYear() => CoverageYear > _earliestCoverageYear;
-
-    [RelayCommand(CanExecute = nameof(CanShowNextYear))]
-    private void ShowNextYear() => CoverageYear++;
-
-    private bool CanShowNextYear() => CoverageYear < _today.Year;
-
-    public void ShowCoverageYear(int year) => CoverageYear = Math.Clamp(year, _earliestCoverageYear, _today.Year);
+    public bool HasNoCleanups => _cleanups.Count == 0;
 
     [RelayCommand]
     private Task NewCleanupAsync() => ShellPage.Current?.StartNewCleanupAsync() ?? Task.CompletedTask;
@@ -243,7 +223,7 @@ public sealed partial class LibraryViewModel : ObservableObject
             Open(cleanup);
     }
 
-    // Library is rebuilt afterwards: the cards, Coverage and the gaps all change.
+    // Library is rebuilt afterwards: the cards, Photos by day and the gaps all change.
     public void Discard(Cleanup cleanup)
     {
         var label = DateRangeLabel.Format(cleanup.From, cleanup.To);

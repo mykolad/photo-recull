@@ -256,18 +256,6 @@
     <value>New cleanup</value>
     <comment>Button: starts a new cleanup. Also the New cleanup dialog's title.</comment>
   </data>
-  <data name="Library_Coverage" xml:space="preserve">
-    <value>Coverage</value>
-    <comment>Heading of the Library's year strip, which shows which days have been cleaned up.</comment>
-  </data>
-  <data name="Library_PreviousYear" xml:space="preserve">
-    <value>Previous year</value>
-    <comment>Tooltip of the button that shows the previous year in the Coverage strip.</comment>
-  </data>
-  <data name="Library_NextYear" xml:space="preserve">
-    <value>Next year</value>
-    <comment>Tooltip of the button that shows the next year in the Coverage strip.</comment>
-  </data>
   <data name="Status_Done" xml:space="preserve">
     <value>Done</value>
     <comment>Legend of the Coverage strip, and a cleanup's status: its photos were deleted. Short: it's next to a coloured dot.</comment>
@@ -675,14 +663,6 @@
   <data name="History_RemoveText" xml:space="preserve">
     <value>{0}, {1}. PhotoRecull forgets this entry; no files are moved back or deleted.</value>
     <comment>Text of that dialog. {0}: the entry's title, e.g. 'Staged 12 photos', {1}: when it ran.</comment>
-  </data>
-  <data name="Coverage_SpokenEmpty" xml:space="preserve">
-    <value>Coverage {0}: no cleanups</value>
-    <comment>What screen readers say for the Coverage strip with no cleanups. {0}: the year.</comment>
-  </data>
-  <data name="Coverage_Spoken" xml:space="preserve">
-    <value>Coverage {0}: {1}</value>
-    <comment>What screen readers say for the Coverage strip. {0}: the year, {1}: each cleanup's dates and status, separated by semicolons.</comment>
   </data>
   <data name="Common_Connected" xml:space="preserve">
     <value>Connected</value>
@@ -2179,5 +2159,33 @@
   <data name="Preview_WhyKeptByYouAlsoOn" xml:space="preserve">
     <value>It matches your pick on {0}. On {1} it wasn't matched, but you pressed Keep, so it stays there too.</value>
     <comment>Preview, why a photo stays when it matched on some backups and the user pressed Keep for the others. {0}: backups it matched on; {1}: backups it was kept on by hand, e.g. 'OneDrive'.</comment>
+  </data>
+  <data name="Library_PhotosByDay" xml:space="preserve">
+    <value>Photos by day</value>
+    <comment>Library: heading of the card with a bar per day, one row per year.</comment>
+  </data>
+  <data name="Library_PhotosByDayHint" xml:space="preserve">
+    <value>Each bar is a day, as tall as the photos a cleanup found on {0} that day. Days not cleaned up yet stay flat.</value>
+    <comment>Library, under "Photos by day". {0}: the backups' names, e.g. "OneDrive".</comment>
+  </data>
+  <data name="DayStrip_Spoken" xml:space="preserve">
+    <value>{0}: photos per day, coloured by cleanup state. {1}</value>
+    <comment>Screen reader name of Photos by day. {0}: the years, e.g. "2024–2026". {1}: the days not cleaned up, e.g. "Not cleaned up yet: 1 Nov 2026 – today".</comment>
+  </data>
+  <data name="DayStrip_NotCounted" xml:space="preserve">
+    <value>{0} · not cleaned up yet, so not counted</value>
+    <comment>Tooltip of a day no cleanup has scanned. {0}: the day, e.g. "Sun 4 Oct".</comment>
+  </data>
+  <data name="DayStrip_Photos_one" xml:space="preserve">
+    <value>{0:N0} photo</value>
+    <comment>Part of a day's tooltip on Photos by day: "Sun 4 Oct · 7 photos · Done".</comment>
+  </data>
+  <data name="DayStrip_Photos_other" xml:space="preserve">
+    <value>{0:N0} photos</value>
+    <comment>Part of a day's tooltip on Photos by day: "Sun 4 Oct · 7 photos · Done".</comment>
+  </data>
+  <data name="DayStrip_ShowOlder" xml:space="preserve">
+    <value>Show older years</value>
+    <comment>Link under Photos by day when there are more than six years.</comment>
   </data>
 </root>

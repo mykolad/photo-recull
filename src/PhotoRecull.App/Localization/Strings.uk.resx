@@ -195,15 +195,6 @@
   <data name="Library_NewCleanup" xml:space="preserve">
     <value>Нове очищення</value>
   </data>
-  <data name="Library_Coverage" xml:space="preserve">
-    <value>Охоплення</value>
-  </data>
-  <data name="Library_PreviousYear" xml:space="preserve">
-    <value>Попередній рік</value>
-  </data>
-  <data name="Library_NextYear" xml:space="preserve">
-    <value>Наступний рік</value>
-  </data>
   <data name="Status_Done" xml:space="preserve">
     <value>Готово</value>
   </data>
@@ -539,12 +530,6 @@
   </data>
   <data name="History_RemoveText" xml:space="preserve">
     <value>{0}, {1}. PhotoRecull забуде цей запис; жодні файли не повертаються й не видаляються.</value>
-  </data>
-  <data name="Coverage_SpokenEmpty" xml:space="preserve">
-    <value>Охоплення {0}: очищень немає</value>
-  </data>
-  <data name="Coverage_Spoken" xml:space="preserve">
-    <value>Охоплення {0}: {1}</value>
   </data>
   <data name="Common_Connected" xml:space="preserve">
     <value>Під’єднано</value>
@@ -2021,5 +2006,32 @@
   </data>
   <data name="Preview_WhyKeptByYouAlsoOn" xml:space="preserve">
     <value>На {0} воно збігається з вашим вибором. На {1} збігу не було, але ви натиснули «Залишити», тож воно залишиться й там.</value>
+  </data>
+  <data name="Library_PhotosByDay" xml:space="preserve">
+    <value>Фото за днями</value>
+  </data>
+  <data name="Library_PhotosByDayHint" xml:space="preserve">
+    <value>Кожен стовпчик — це день, заввишки з кількість фото, які очищення знайшло того дня на {0}. Дні, які ще не очищено, лишаються пласкими.</value>
+  </data>
+  <data name="DayStrip_Spoken" xml:space="preserve">
+    <value>{0}: фото за днями, кольором позначено стан очищення. {1}</value>
+  </data>
+  <data name="DayStrip_NotCounted" xml:space="preserve">
+    <value>{0} · ще не очищено, тож не пораховано</value>
+  </data>
+  <data name="DayStrip_Photos_one" xml:space="preserve">
+    <value>{0:N0} фото</value>
+  </data>
+  <data name="DayStrip_Photos_few" xml:space="preserve">
+    <value>{0:N0} фото</value>
+  </data>
+  <data name="DayStrip_Photos_many" xml:space="preserve">
+    <value>{0:N0} фото</value>
+  </data>
+  <data name="DayStrip_Photos_other" xml:space="preserve">
+    <value>{0:N0} фото</value>
+  </data>
+  <data name="DayStrip_ShowOlder" xml:space="preserve">
+    <value>Показати попередні роки</value>
   </data>
 </root>
