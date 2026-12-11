@@ -36,7 +36,7 @@ internal static class ConfirmDialogContent
         name.Children.Add(new TextBlock { Text = target.Name });
         name.Children.Add(new TextBlock
         {
-            Text = AppText.Strings.Format("Confirm_FilesAndSize", count, FileSizeText.Format(bytes)),
+            Text = AppText.Strings.Plural("Confirm_FilesAndSize", count, FileSizeText.Format(bytes)),
             Style = (Style)Application.Current.Resources["SecondaryCaptionTextBlockStyle"],
         });
         Grid.SetColumn(name, 1);
@@ -150,35 +150,37 @@ internal enum DeleteChoice
 
 internal sealed class DeleteDialog
 {
+    private const int ThumbnailsShown = 8;
     private readonly ContentDialog _dialog;
     private DeleteChoice _choice = DeleteChoice.Cancel;
 
     // A NAS's recycle bin folder (#recycle, @Recycle) only shows it was turned on
     // once, so deleting from a network folder is always presented as permanent
-    // unless it's on.
+    // unless it's on. Then the delete is held to confirm, as it can't be undone.
     public DeleteDialog(
         XamlRoot xamlRoot, CleanupFlowViewModel flow, int keptByUserCount,
         IReadOnlyDictionary<TargetSettings, string?> nasRecycleBins)
     {
         var perTarget = flow.CandidatesPerTarget();
         int total = perTarget.Sum(t => t.Count);
-        _dialog = ConfirmDialogContent.Create(xamlRoot, AppText.Strings.Plural("Delete_Title", total));
-        _dialog.SecondaryButtonText = AppText.Strings.Get("Delete_StageInstead");
+        var targetNames = string.Join(", ", perTarget.Select(t => t.Target.Name));
+        _dialog = ConfirmDialogContent.Create(xamlRoot, AppText.Strings.Plural("Delete_TitleFrom", total, targetNames));
+        _dialog.SecondaryButtonText = AppText.Strings.Get("Delete_UseReviewFolder");
         _dialog.CloseButtonText = AppText.Strings.Get("Common_Cancel");
 
         var permanentTargets = perTarget.Where(t => !CleanupFlowViewModel.DeletesGoToRecycleBin(t.Target)).ToList();
-        var content = new StackPanel { Spacing = 12, Width = 560 };
-        content.Children.Add(new InfoBar
-        {
-            IsOpen = true,
-            IsClosable = false,
-            Severity = permanentTargets.Count > 0 ? InfoBarSeverity.Error : InfoBarSeverity.Warning,
-            Message = permanentTargets.Count > 0
-                ? (permanentTargets.Any(t => nasRecycleBins.GetValueOrDefault(t.Target) is not null)
+        var content = new StackPanel { Spacing = 14, Width = 560 };
+        content.Children.Add(ThumbnailRow(flow.Review?.CandidatesToActOn.Select(c => c.Photo.Path).Distinct().ToList() ?? []));
+        if (permanentTargets.Count > 0)
+            content.Children.Add(new InfoBar
+            {
+                IsOpen = true,
+                IsClosable = false,
+                Severity = InfoBarSeverity.Error,
+                Message = permanentTargets.Any(t => nasRecycleBins.GetValueOrDefault(t.Target) is not null)
                     ? AppText.Strings.Format("Delete_PermanentRecycleBinSeen", string.Join(", ", permanentTargets.Select(t => t.Target.Name)))
-                    : AppText.Strings.Format("Delete_PermanentTurnOnRecycleBin", string.Join(", ", permanentTargets.Select(t => t.Target.Name))))
-                : AppText.Strings.Get("Delete_ToRecycleBin"),
-        });
+                    : AppText.Strings.Format("Delete_PermanentTurnOnRecycleBin", string.Join(", ", permanentTargets.Select(t => t.Target.Name))),
+            });
         foreach (var (target, count, bytes) in perTarget)
         {
             bool isPermanent = permanentTargets.Any(t => t.Target == target);
@@ -186,33 +188,89 @@ internal sealed class DeleteDialog
             {
                 Text = isPermanent ? AppText.Strings.Get("Delete_PermanentShort") : AppText.Strings.Get("Delete_ToRecycleBinShort"),
                 FontWeight = isPermanent ? FontWeights.SemiBold : FontWeights.Normal,
-                Foreground = XamlFunctions.ThemeBrush(isPermanent ? "SystemFillColorCriticalBrush" : "TextFillColorPrimaryBrush"),
+                Foreground = XamlFunctions.ThemeBrush(isPermanent ? "SystemFillColorCriticalBrush" : "TextFillColorSecondaryBrush"),
             };
             content.Children.Add(ConfirmDialogContent.TargetRow(target, count, bytes, where));
         }
+        var note = new List<string>();
+        if (keptByUserCount > 0)
+            note.Add(AppText.Strings.Plural("Delete_KeptStay", keptByUserCount));
+        note.Add(AppText.Strings.Get("Delete_GooglePhotosUnchanged"));
+        if (permanentTargets.Count == 0)
+            note.Add(AppText.Strings.Get("Delete_CanRestore"));
         content.Children.Add(new TextBlock
         {
-            Text = keptByUserCount > 0
-                ? AppText.Strings.Plural("Delete_KeptUntouched", keptByUserCount)
-                : AppText.Strings.Get("Delete_GooglePhotosUnchanged"),
+            Text = string.Join(" ", note),
             Style = (Style)Application.Current.Resources["SecondaryCaptionTextBlockStyle"],
             TextWrapping = TextWrapping.Wrap,
         });
 
-        var hold = new HoldToConfirmButton { Label = AppText.Strings.Plural("Delete_HoldButton", total) };
-        hold.Confirmed += (_, _) =>
+        if (permanentTargets.Count > 0)
         {
-            _choice = DeleteChoice.Delete;
-            _dialog.Hide();
-        };
-        content.Children.Add(hold);
-        content.Children.Add(new TextBlock
+            var hold = new HoldToConfirmButton { Label = AppText.Strings.Plural("Delete_HoldButton", total) };
+            hold.Confirmed += (_, _) =>
+            {
+                _choice = DeleteChoice.Delete;
+                _dialog.Hide();
+            };
+            content.Children.Add(hold);
+            content.Children.Add(new TextBlock
+            {
+                Text = AppText.Strings.Get("Delete_HoldHelp"),
+                Style = (Style)Application.Current.Resources["SecondaryCaptionTextBlockStyle"],
+            });
+        }
+        else
         {
-            Text = AppText.Strings.Get("Delete_HoldHelp"),
-            Style = (Style)Application.Current.Resources["SecondaryCaptionTextBlockStyle"],
-        });
+            // The dialog's accent button, in red: the default action deletes.
+            _dialog.PrimaryButtonText = AppText.Strings.Plural("Delete_Button", total);
+            _dialog.DefaultButton = ContentDialogButton.Primary;
+            foreach (var state in (string[])["", "PointerOver", "Pressed"])
+            {
+                _dialog.Resources["AccentButtonBackground" + state] = XamlFunctions.ThemeBrush("DangerButtonBackground" + state);
+                _dialog.Resources["AccentButtonForeground" + state] = XamlFunctions.ThemeBrush("DangerButtonForeground");
+                _dialog.Resources["AccentButtonBorderBrush" + state] = XamlFunctions.ThemeBrush("DangerButtonBackground" + state);
+            }
+            _dialog.PrimaryButtonClick += (_, _) => _choice = DeleteChoice.Delete;
+        }
         _dialog.Content = content;
     }
+
+    // Up to eight of the photos, then "+9" for the rest.
+    private static StackPanel ThumbnailRow(IReadOnlyList<string> paths)
+    {
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
+        foreach (var path in paths.Take(ThumbnailsShown))
+        {
+            var image = new Image { Stretch = Microsoft.UI.Xaml.Media.Stretch.UniformToFill };
+            row.Children.Add(Thumbnail(image));
+            _ = LoadAsync(image, path);
+        }
+        if (paths.Count > ThumbnailsShown)
+        {
+            var more = Thumbnail(new TextBlock
+            {
+                Text = AppText.Strings.Format("Delete_More", paths.Count - ThumbnailsShown),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+                Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"],
+            });
+            row.Children.Add(more);
+        }
+        return row;
+    }
+
+    private static Border Thumbnail(UIElement child) => new()
+    {
+        Width = 52,
+        Height = 39,
+        CornerRadius = new CornerRadius(4),
+        Background = XamlFunctions.ThemeBrush("SubtleFillColorSecondaryBrush"),
+        Child = child,
+    };
+
+    private static async Task LoadAsync(Image image, string path) =>
+        image.Source = await Thumbnails.LoadAsync(path, 104);
 
     public async Task<DeleteChoice> ChooseAsync()
     {

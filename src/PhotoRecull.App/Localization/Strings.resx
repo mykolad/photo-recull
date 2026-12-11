@@ -788,14 +788,6 @@
     <value>Reading capture times from file names and EXIF, then matching each to a photo you kept, within 2 seconds.</value>
     <comment>Pick page, under the scan's progress.</comment>
   </data>
-  <data name="Result_FailedLabel" xml:space="preserve">
-    <value>Failed</value>
-    <comment>Result step: label under the number of files that couldn't be moved or deleted. Short.</comment>
-  </data>
-  <data name="Result_Failures" xml:space="preserve">
-    <value>Failures</value>
-    <comment>Result step: heading of the list of files that failed, with why.</comment>
-  </data>
   <data name="Result_RetryFailed" xml:space="preserve">
     <value>Retry failed</value>
     <comment>Button: tries the failed files again.</comment>
@@ -1076,37 +1068,9 @@
     <value>{0:N0} files failed. {1} stays Ready to clean up in Library, so you can retry them now or later.</value>
     <comment>Result after a move or delete with failures. {1} is the cleanup's date range.</comment>
   </data>
-  <data name="Result_NowStaged" xml:space="preserve">
-    <value>{0} is now In review folder in Library.</value>
-    <comment>Result after moving photos to the review folder. {0} is the cleanup's date range.</comment>
-  </data>
   <data name="Result_NowDone" xml:space="preserve">
     <value>{0} is now marked Done in Library.</value>
     <comment>Result step. {0}: the cleanup's dates. 'Done' is the status's name (Status_Done).</comment>
-  </data>
-  <data name="Result_RecycleBin" xml:space="preserve">
-    <value>Recycle Bin</value>
-    <comment>Button on the result step: opens Windows' Recycle Bin. Use Windows' name.</comment>
-  </data>
-  <data name="Result_InNasRecycleBin" xml:space="preserve">
-    <value>Deleted. If the NAS's recycle bin is on, they're in {0} on it</value>
-    <comment>Result step, for a NAS folder. {0}: the recycle bin folder's name, e.g. #recycle.</comment>
-  </data>
-  <data name="Result_OpenNasRecycleBin" xml:space="preserve">
-    <value>Open recycle bin</value>
-    <comment>Button on the result step: opens the NAS's recycle bin folder.</comment>
-  </data>
-  <data name="Result_DeletedPermanently" xml:space="preserve">
-    <value>Deleted permanently, unless the NAS keeps its own recycle bin</value>
-    <comment>Result step, for a network folder with no known recycle bin.</comment>
-  </data>
-  <data name="Result_MovedLabel" xml:space="preserve">
-    <value>Moved</value>
-    <comment>Result step: label under the number of files moved to the review folder. Short.</comment>
-  </data>
-  <data name="Result_DeletedLabel" xml:space="preserve">
-    <value>Deleted</value>
-    <comment>Result step: label under the number of files deleted. Short.</comment>
   </data>
   <data name="Result_NothingToRemove" xml:space="preserve">
     <value>Nothing to remove.</value>
@@ -1292,10 +1256,6 @@
     <value>They go to the Recycle Bin. Move back any photo you want to keep first.</value>
     <comment>Warning in that dialog for local review folders.</comment>
   </data>
-  <data name="Confirm_FilesAndSize" xml:space="preserve">
-    <value>Files: {0:N0} · {1}</value>
-    <comment>In the Stage and Delete dialogs, under a backup's name: how many files and their size. A label and a count.</comment>
-  </data>
   <data name="Stage_Title_one" xml:space="preserve">
     <value>Stage {0:N0} photo?</value>
     <comment>Title of the Stage dialog. 'Stage' means move to a review folder, from where photos can be moved back. {0}: how many.</comment>
@@ -1336,10 +1296,6 @@
     <value>Delete {0:N0} photos?</value>
     <comment>Title of the Delete dialog. {0}: how many.</comment>
   </data>
-  <data name="Delete_StageInstead" xml:space="preserve">
-    <value>Stage instead</value>
-    <comment>Delete dialog's button: stage the photos rather than delete them.</comment>
-  </data>
   <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
     <value>Deleting on {0} skips the Windows Recycle Bin, so it's permanent unless the NAS keeps its own recycle bin for the shared folder. Its recycle bin folder shows it was turned on once; check it still is (on Synology: Control Panel › Shared Folder › Edit). Make sure every photo you kept was picked.</value>
     <comment>Delete dialog warning for a NAS where a recycle bin folder exists. {0}: backup names, separated by commas. Use Synology's names for its menus in this language.</comment>
@@ -1347,10 +1303,6 @@
   <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
     <value>Deleting on {0} skips the Windows Recycle Bin, so it's permanent unless the NAS keeps its own recycle bin for the shared folder. To be able to undo it, turn it on first (on Synology: Control Panel › Shared Folder › Edit; on QNAP: the shared folder's Network Recycle Bin). Make sure every photo you kept was picked.</value>
     <comment>Delete dialog warning for a NAS with no recycle bin folder seen. {0}: backup names. Use Synology's and QNAP's names for their menus in this language.</comment>
-  </data>
-  <data name="Delete_ToRecycleBin" xml:space="preserve">
-    <value>Deleted photos go to the Recycle Bin. Make sure every photo you kept was picked.</value>
-    <comment>Delete dialog warning for local folders.</comment>
   </data>
   <data name="Delete_PermanentShort" xml:space="preserve">
     <value>Permanent unless the NAS's recycle bin is on</value>
@@ -1939,5 +1891,101 @@
   <data name="Preview_WhyMatchesExactly" xml:space="preserve">
     <value>Matches a photo you picked in Google Photos, taken at the same moment.</value>
     <comment>Preview, why a photo stays: it was taken at the same time as a photo picked in Google Photos, to the tenth of a second.</comment>
+  </data>
+  <data name="Confirm_FilesAndSize_one" xml:space="preserve">
+    <value>{0:N0} file · {1}</value>
+    <comment>Under a backup's name in the Move and Delete dialogs. {0}: how many files, {1}: their size, e.g. '21.6 MB'.</comment>
+  </data>
+  <data name="Confirm_FilesAndSize_other" xml:space="preserve">
+    <value>{0:N0} files · {1}</value>
+    <comment>Under a backup's name in the Move and Delete dialogs. {0}: how many files, {1}: their size, e.g. '21.6 MB'.</comment>
+  </data>
+  <data name="Delete_TitleFrom_one" xml:space="preserve">
+    <value>Delete {0:N0} photo from {1}?</value>
+    <comment>Title of the Delete dialog. {1}: the backup names, e.g. 'OneDrive'.</comment>
+  </data>
+  <data name="Delete_TitleFrom_other" xml:space="preserve">
+    <value>Delete {0:N0} photos from {1}?</value>
+    <comment>Title of the Delete dialog. {1}: the backup names, e.g. 'OneDrive'.</comment>
+  </data>
+  <data name="Delete_Button_one" xml:space="preserve">
+    <value>Delete {0:N0} photo</value>
+    <comment>The Delete dialog's red button.</comment>
+  </data>
+  <data name="Delete_Button_other" xml:space="preserve">
+    <value>Delete {0:N0} photos</value>
+    <comment>The Delete dialog's red button.</comment>
+  </data>
+  <data name="Delete_UseReviewFolder" xml:space="preserve">
+    <value>Use review folder</value>
+    <comment>Delete dialog button: move the photos to the review folder instead of deleting them.</comment>
+  </data>
+  <data name="Delete_More" xml:space="preserve">
+    <value>+{0:N0}</value>
+    <comment>The Delete dialog's last thumbnail: how many more photos there are, e.g. '+9'.</comment>
+  </data>
+  <data name="Delete_KeptStay_one" xml:space="preserve">
+    <value>{0:N0} photo you kept stays.</value>
+    <comment>Delete dialog note: photos the user pressed Keep on aren't deleted.</comment>
+  </data>
+  <data name="Delete_KeptStay_other" xml:space="preserve">
+    <value>{0:N0} photos you kept stay.</value>
+    <comment>Delete dialog note: photos the user pressed Keep on aren't deleted.</comment>
+  </data>
+  <data name="Delete_CanRestore" xml:space="preserve">
+    <value>You can restore files from the Recycle Bin.</value>
+    <comment>Delete dialog note, when every file goes to the Windows Recycle Bin.</comment>
+  </data>
+  <data name="Done_MovedTitle_one" xml:space="preserve">
+    <value>{0:N0} photo moved to the review folder</value>
+    <comment>Done screen headline after moving photos to the review folder.</comment>
+  </data>
+  <data name="Done_MovedTitle_other" xml:space="preserve">
+    <value>{0:N0} photos moved to the review folder</value>
+    <comment>Done screen headline after moving photos to the review folder.</comment>
+  </data>
+  <data name="Done_MovedMessage_one" xml:space="preserve">
+    <value>It's out of {1} but not deleted yet. Have a last look, then delete it to free {2}.</value>
+    <comment>Done screen, after moving photos to the review folder. {0}: how many, {1}: the backup names, e.g. 'OneDrive', {2}: their size.</comment>
+  </data>
+  <data name="Done_MovedMessage_other" xml:space="preserve">
+    <value>They're out of {1} but not deleted yet. Have a last look, then delete them to free {2}.</value>
+    <comment>Done screen, after moving photos to the review folder. {0}: how many, {1}: the backup names, e.g. 'OneDrive', {2}: their size.</comment>
+  </data>
+  <data name="Done_FreedOn" xml:space="preserve">
+    <value>freed on {0}</value>
+    <comment>Under the large freed size on the Done screen, e.g. '21.6 MB' / 'freed on OneDrive'. {0}: the backup names.</comment>
+  </data>
+  <data name="Done_Removed_one" xml:space="preserve">
+    <value>{0:N0} photo removed.</value>
+    <comment>Done screen after deleting, when some files couldn't be deleted.</comment>
+  </data>
+  <data name="Done_Removed_other" xml:space="preserve">
+    <value>{0:N0} photos removed.</value>
+    <comment>Done screen after deleting, when some files couldn't be deleted.</comment>
+  </data>
+  <data name="Done_RemovedMessage_one" xml:space="preserve">
+    <value>{0:N0} photo removed. {1} now matches what you kept in Google Photos for {2}.</value>
+    <comment>Done screen after deleting. {1}: the backup names, e.g. 'OneDrive', {2}: the date range, e.g. '1 Oct – 31 Oct 2026'.</comment>
+  </data>
+  <data name="Done_RemovedMessage_other" xml:space="preserve">
+    <value>{0:N0} photos removed. {1} now matches what you kept in Google Photos for {2}.</value>
+    <comment>Done screen after deleting. {1}: the backup names, e.g. 'OneDrive', {2}: the date range, e.g. '1 Oct – 31 Oct 2026'.</comment>
+  </data>
+  <data name="Done_Busy_one" xml:space="preserve">
+    <value>{0:N0} photo was busy ({1} was in use, often by OneDrive sync). Trying again…</value>
+    <comment>Done screen while files that another app had open are tried again. {1}: a file name.</comment>
+  </data>
+  <data name="Done_Busy_other" xml:space="preserve">
+    <value>{0:N0} photos were busy ({1} and others were in use, often by OneDrive sync). Trying again…</value>
+    <comment>Done screen while files that another app had open are tried again. {1}: a file name.</comment>
+  </data>
+  <data name="Done_ReviewAndDelete" xml:space="preserve">
+    <value>Review and delete…</value>
+    <comment>Done screen button after moving photos to the review folder: opens the review folder.</comment>
+  </data>
+  <data name="Done_Later" xml:space="preserve">
+    <value>Later</value>
+    <comment>Done screen button after moving photos to the review folder: back to Library.</comment>
   </data>
 </root>

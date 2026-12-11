@@ -594,12 +594,6 @@
   <data name="Flow_ScanExplained" xml:space="preserve">
     <value>[Ŕéåđîñĝ çåþţûŕé ţîɱéš ƒŕöɱ ƒîļé ñåɱéš åñđ ÉẊÎƑ, ţĥéñ ɱåţçĥîñĝ éåçĥ ţö å þĥöţö ýöû ķéþţ, ŵîţĥîñ 2 šéçöñđš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
-  <data name="Result_FailedLabel" xml:space="preserve">
-    <value>[Ƒåîļéđ ~~~~~~]</value>
-  </data>
-  <data name="Result_Failures" xml:space="preserve">
-    <value>[Ƒåîļûŕéš ~~~~~~~~]</value>
-  </data>
   <data name="Result_RetryFailed" xml:space="preserve">
     <value>[Ŕéţŕý ƒåîļéđ ~~~~~~~]</value>
   </data>
@@ -810,29 +804,8 @@
   <data name="Result_SomeFailed_other" xml:space="preserve">
     <value>[{0:N0} ƒîļéš ƒåîļéđ. {1} šţåýš Ŕéåđý ţö çļéåñ ûþ îñ Ļîƀŕåŕý, šö ýöû çåñ ŕéţŕý ţĥéɱ ñöŵ öŕ ļåţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
-  <data name="Result_NowStaged" xml:space="preserve">
-    <value>[{0} îš ñöŵ Îñ ŕéṽîéŵ ƒöļđéŕ îñ Ļîƀŕåŕý. ~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Result_NowDone" xml:space="preserve">
     <value>[{0} îš ñöŵ ɱåŕķéđ Đöñé îñ Ļîƀŕåŕý. ~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Result_RecycleBin" xml:space="preserve">
-    <value>[Ŕéçýçļé Ɓîñ ~~~~~~]</value>
-  </data>
-  <data name="Result_InNasRecycleBin" xml:space="preserve">
-    <value>[Đéļéţéđ. Îƒ ţĥé ÑÅŠ'š ŕéçýçļé ƀîñ îš öñ, ţĥéý'ŕé îñ {0} öñ îţ ~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Result_OpenNasRecycleBin" xml:space="preserve">
-    <value>[Öþéñ ŕéçýçļé ƀîñ ~~~~~~~~~]</value>
-  </data>
-  <data name="Result_DeletedPermanently" xml:space="preserve">
-    <value>[Đéļéţéđ þéŕɱåñéñţļý, ûñļéšš ţĥé ÑÅŠ ķééþš îţš öŵñ ŕéçýçļé ƀîñ ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Result_MovedLabel" xml:space="preserve">
-    <value>[Ṁöṽéđ ~~~~~]</value>
-  </data>
-  <data name="Result_DeletedLabel" xml:space="preserve">
-    <value>[Đéļéţéđ ~~~~~~~]</value>
   </data>
   <data name="Result_NothingToRemove" xml:space="preserve">
     <value>[Ñöţĥîñĝ ţö ŕéɱöṽé. ~~~~~~~~~~]</value>
@@ -972,9 +945,6 @@
   <data name="Staged_DeleteToRecycleBin" xml:space="preserve">
     <value>[Ţĥéý ĝö ţö ţĥé Ŕéçýçļé Ɓîñ. Ṁöṽé ƀåçķ åñý þĥöţö ýöû ŵåñţ ţö ķééþ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
-  <data name="Confirm_FilesAndSize" xml:space="preserve">
-    <value>[Ƒîļéš: {0:N0} · {1} ~~~~~~~~~~]</value>
-  </data>
   <data name="Stage_Title_one" xml:space="preserve">
     <value>[Šţåĝé {0:N0} þĥöţö? ~~~~~~~]</value>
   </data>
@@ -1005,17 +975,11 @@
   <data name="Delete_Title_other" xml:space="preserve">
     <value>[Đéļéţé {0:N0} þĥöţöš? ~~~~~~~~~]</value>
   </data>
-  <data name="Delete_StageInstead" xml:space="preserve">
-    <value>[Šţåĝé îñšţéåđ ~~~~~~~]</value>
-  </data>
   <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
     <value>[Đéļéţîñĝ öñ {0} šķîþš ţĥé Ŵîñđöŵš Ŕéçýçļé Ɓîñ, šö îţ'š þéŕɱåñéñţ ûñļéšš ţĥé ÑÅŠ ķééþš îţš öŵñ ŕéçýçļé ƀîñ ƒöŕ ţĥé šĥåŕéđ ƒöļđéŕ. Îţš ŕéçýçļé ƀîñ ƒöļđéŕ šĥöŵš îţ ŵåš ţûŕñéđ öñ öñçé; çĥéçķ îţ šţîļļ îš (öñ Šýñöļöĝý: Çöñţŕöļ Þåñéļ › Šĥåŕéđ Ƒöļđéŕ › Éđîţ). Ṁåķé šûŕé éṽéŕý þĥöţö ýöû ķéþţ ŵåš þîçķéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
     <value>[Đéļéţîñĝ öñ {0} šķîþš ţĥé Ŵîñđöŵš Ŕéçýçļé Ɓîñ, šö îţ'š þéŕɱåñéñţ ûñļéšš ţĥé ÑÅŠ ķééþš îţš öŵñ ŕéçýçļé ƀîñ ƒöŕ ţĥé šĥåŕéđ ƒöļđéŕ. Ţö ƀé åƀļé ţö ûñđö îţ, ţûŕñ îţ öñ ƒîŕšţ (öñ Šýñöļöĝý: Çöñţŕöļ Þåñéļ › Šĥåŕéđ Ƒöļđéŕ › Éđîţ; öñ ǪÑÅÞ: ţĥé šĥåŕéđ ƒöļđéŕ'š Ñéţŵöŕķ Ŕéçýçļé Ɓîñ). Ṁåķé šûŕé éṽéŕý þĥöţö ýöû ķéþţ ŵåš þîçķéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Delete_ToRecycleBin" xml:space="preserve">
-    <value>[Đéļéţéđ þĥöţöš ĝö ţö ţĥé Ŕéçýçļé Ɓîñ. Ṁåķé šûŕé éṽéŕý þĥöţö ýöû ķéþţ ŵåš þîçķéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Delete_PermanentShort" xml:space="preserve">
     <value>[Þéŕɱåñéñţ ûñļéšš ţĥé ÑÅŠ'š ŕéçýçļé ƀîñ îš öñ ~~~~~~~~~~~~~~~~~]</value>
@@ -1457,5 +1421,77 @@
   </data>
   <data name="Preview_WhyMatchesExactly" xml:space="preserve">
     <value>[Ṁåţçĥéš å þĥöţö ýöû þîçķéđ îñ Ĝööĝļé Þĥöţöš, ţåķéñ åţ ţĥé šåɱé ɱöɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Confirm_FilesAndSize_one" xml:space="preserve">
+    <value>[{0:N0} ƒîļé · {1} ~~~~~~~~]</value>
+  </data>
+  <data name="Confirm_FilesAndSize_other" xml:space="preserve">
+    <value>[{0:N0} ƒîļéš · {1} ~~~~~~~~~]</value>
+  </data>
+  <data name="Delete_TitleFrom_one" xml:space="preserve">
+    <value>[Đéļéţé {0:N0} þĥöţö ƒŕöɱ {1}? ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Delete_TitleFrom_other" xml:space="preserve">
+    <value>[Đéļéţé {0:N0} þĥöţöš ƒŕöɱ {1}? ~~~~~~~~]</value>
+  </data>
+  <data name="Delete_Button_one" xml:space="preserve">
+    <value>[Đéļéţé {0:N0} þĥöţö ~~~~~~~]</value>
+  </data>
+  <data name="Delete_Button_other" xml:space="preserve">
+    <value>[Đéļéţé {0:N0} þĥöţöš ~~~~~~~~]</value>
+  </data>
+  <data name="Delete_UseReviewFolder" xml:space="preserve">
+    <value>[Ûšé ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Delete_More" xml:space="preserve">
+    <value>[+{0:N0} ~~]</value>
+  </data>
+  <data name="Delete_KeptStay_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö ýöû ķéþţ šţåýš. ~~~~~~~~]</value>
+  </data>
+  <data name="Delete_KeptStay_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš ýöû ķéþţ šţåý. ~~~~~~~~]</value>
+  </data>
+  <data name="Delete_CanRestore" xml:space="preserve">
+    <value>[Ýöû çåñ ŕéšţöŕé ƒîļéš ƒŕöɱ ţĥé Ŕéçýçļé Ɓîñ. ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Done_MovedTitle_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö ɱöṽéđ ţö ţĥé ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Done_MovedTitle_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš ɱöṽéđ ţö ţĥé ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Done_MovedMessage_one" xml:space="preserve">
+    <value>[Îţ'š öûţ öƒ {1} ƀûţ ñöţ đéļéţéđ ýéţ. Ĥåṽé å ļåšţ ļööķ, ţĥéñ đéļéţé îţ ţö ƒŕéé {2}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Done_MovedMessage_other" xml:space="preserve">
+    <value>[Ţĥéý'ŕé öûţ öƒ {1} ƀûţ ñöţ đéļéţéđ ýéţ. Ĥåṽé å ļåšţ ļööķ, ţĥéñ đéļéţé ţĥéɱ ţö ƒŕéé {2}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Done_FreedOn" xml:space="preserve">
+    <value>[ƒŕééđ öñ {0} ~~~~~~~~~]</value>
+  </data>
+  <data name="Done_Removed_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö ŕéɱöṽéđ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Done_Removed_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš ŕéɱöṽéđ. ~~~~~~~~~]</value>
+  </data>
+  <data name="Done_RemovedMessage_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö ŕéɱöṽéđ. {1} ñöŵ ɱåţçĥéš ŵĥåţ ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš ƒöŕ {2}. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Done_RemovedMessage_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš ŕéɱöṽéđ. {1} ñöŵ ɱåţçĥéš ŵĥåţ ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš ƒöŕ {2}. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Done_Busy_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö ŵåš ƀûšý ({1} ŵåš îñ ûšé, öƒţéñ ƀý ÖñéĐŕîṽé šýñç). Ţŕýîñĝ åĝåîñ… ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Done_Busy_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš ŵéŕé ƀûšý ({1} åñđ öţĥéŕš ŵéŕé îñ ûšé, öƒţéñ ƀý ÖñéĐŕîṽé šýñç). Ţŕýîñĝ åĝåîñ… ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Done_ReviewAndDelete" xml:space="preserve">
+    <value>[Ŕéṽîéŵ åñđ đéļéţé… ~~~~~~~~~~]</value>
+  </data>
+  <data name="Done_Later" xml:space="preserve">
+    <value>[Ļåţéŕ ~~~~~]</value>
   </data>
 </root>

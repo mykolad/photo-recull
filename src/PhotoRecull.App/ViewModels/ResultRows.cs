@@ -1,27 +1,44 @@
-using System.Diagnostics;
-using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.ComponentModel;
+using Microsoft.UI.Xaml.Media;
+using PhotoRecull.App.Services;
+using PhotoRecull.Core;
 
 namespace PhotoRecull.App.ViewModels;
 
-public sealed partial class ResultTargetRow(
-    string glyph, string name, string location, string succeededLabel, int succeededCount, int failedCount,
-    string? folderToOpen, string? openButtonText)
+// A photo on the Done screen: faded while it's still failing (busy, or left to retry).
+public sealed partial class DonePhotoViewModel(PhotoFile photo) : ObservableObject
 {
-    public string Glyph { get; } = glyph;
-    public string Name { get; } = name;
-    public string Location { get; } = location;
-    public string SucceededLabel { get; } = succeededLabel;
-    public int SucceededCount { get; } = succeededCount;
-    public int FailedCount { get; } = failedCount;
-    public string? OpenButtonText { get; } = openButtonText;
-    public bool HasOpenButton => OpenButtonText is not null;
+    private const int ThumbnailPixels = 128;
+    private bool _thumbnailRequested;
 
-    [RelayCommand]
-    private void Open()
+    public string Path => photo.Path;
+
+    [ObservableProperty]
+    public partial bool HasFailed { get; set; }
+
+    // Deleted: it fades out while the freed size counts up.
+    [ObservableProperty]
+    public partial bool IsGone { get; set; }
+
+    // Read by the Image binding when the photo is first laid out, so only shown photos decode.
+    public ImageSource? Thumbnail
     {
-        // "shell:RecycleBinFolder" opens the Recycle Bin in File Explorer.
-        var target = folderToOpen ?? "shell:RecycleBinFolder";
-        Process.Start(new ProcessStartInfo("explorer.exe", $"\"{target}\"") { UseShellExecute = true });
+        get
+        {
+            if (!_thumbnailRequested)
+            {
+                _thumbnailRequested = true;
+                _ = LoadThumbnailAsync();
+            }
+            return _thumbnail;
+        }
+    }
+    private ImageSource? _thumbnail;
+
+    private async Task LoadThumbnailAsync()
+    {
+        _thumbnail = await Thumbnails.LoadAsync(photo.Path, ThumbnailPixels);
+        OnPropertyChanged(nameof(Thumbnail));
     }
 }
 

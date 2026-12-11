@@ -95,6 +95,13 @@ public static class XamlFunctions
     public static Microsoft.UI.Xaml.Controls.InfoBarSeverity ResultSeverity(bool hasFailures) =>
         hasFailures ? Microsoft.UI.Xaml.Controls.InfoBarSeverity.Warning : Microsoft.UI.Xaml.Controls.InfoBarSeverity.Success;
 
-    public static Brush FailureCountBrush(int failedCount) =>
-        ThemeBrush(failedCount > 0 ? "SystemFillColorCriticalBrush" : "TextFillColorPrimaryBrush");
+    // Done: a folder in blue after moving to the review folder, a check in green otherwise.
+    public static Brush DoneBadgeBackground(bool isStaged) => ThemeBrush(isStaged ? "DoneStagedBadgeBackground" : "PillStayBackground");
+
+    public static Brush DoneBadgeForeground(bool isStaged) => ThemeBrush(isStaged ? "DoneStagedBadgeForeground" : "PillStayForeground");
+
+    public static string DoneBadgeGlyph(bool isStaged) => isStaged ? "\uE8B7" : "\uE73E";
+
+    // A photo still failing (busy, or left to retry) is faded among those that went.
+    public static double DonePhotoOpacity(bool hasFailed, bool isGone) => hasFailed ? 0.35 : isGone ? 0.3 : 1;
 }

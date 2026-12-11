@@ -63,6 +63,12 @@
                     <SolidColorBrush x:Key="PreviewArrowForeground" Color="#1A1A1A" />
                     <SolidColorBrush x:Key="PreviewHintForeground" Color="#B3FFFFFF" />
                     <SolidColorBrush x:Key="PreviewPillBorder" Color="Transparent" />
+                    <SolidColorBrush x:Key="DoneStagedBadgeBackground" Color="#E5F0FB" />
+                    <SolidColorBrush x:Key="DoneStagedBadgeForeground" Color="#005FB8" />
+                    <SolidColorBrush x:Key="DangerButtonBackground" Color="#C42B1C" />
+                    <SolidColorBrush x:Key="DangerButtonBackgroundPointerOver" Color="#A82418" />
+                    <SolidColorBrush x:Key="DangerButtonBackgroundPressed" Color="#8F1F14" />
+                    <SolidColorBrush x:Key="DangerButtonForeground" Color="#FFFFFF" />
                     <SolidColorBrush x:Key="PreviewArrowBackgroundPointerOver" Color="#FFFFFFFF" />
                     <SolidColorBrush x:Key="PreviewArrowForegroundPointerOver" Color="#000000" />
                 </ResourceDictionary>
@@ -119,6 +125,12 @@
                     <SolidColorBrush x:Key="PreviewArrowForeground" Color="#1A1A1A" />
                     <SolidColorBrush x:Key="PreviewHintForeground" Color="#B3FFFFFF" />
                     <SolidColorBrush x:Key="PreviewPillBorder" Color="Transparent" />
+                    <SolidColorBrush x:Key="DoneStagedBadgeBackground" Color="#1F3348" />
+                    <SolidColorBrush x:Key="DoneStagedBadgeForeground" Color="#99CCFF" />
+                    <SolidColorBrush x:Key="DangerButtonBackground" Color="#E0574A" />
+                    <SolidColorBrush x:Key="DangerButtonBackgroundPointerOver" Color="#E86A5E" />
+                    <SolidColorBrush x:Key="DangerButtonBackgroundPressed" Color="#C94A3E" />
+                    <SolidColorBrush x:Key="DangerButtonForeground" Color="#1A1A1A" />
                     <SolidColorBrush x:Key="PreviewArrowBackgroundPointerOver" Color="#FFFFFFFF" />
                     <SolidColorBrush x:Key="PreviewArrowForegroundPointerOver" Color="#000000" />
                 </ResourceDictionary>
@@ -177,6 +189,12 @@
                     <SolidColorBrush x:Key="PreviewArrowForeground" Color="{ThemeResource SystemColorButtonTextColor}" />
                     <SolidColorBrush x:Key="PreviewHintForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
                     <SolidColorBrush x:Key="PreviewPillBorder" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="DoneStagedBadgeBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="DoneStagedBadgeForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="DangerButtonBackground" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="DangerButtonBackgroundPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="DangerButtonBackgroundPressed" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="DangerButtonForeground" Color="{ThemeResource SystemColorHighlightTextColor}" />
                     <SolidColorBrush x:Key="PreviewArrowBackgroundPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
                     <SolidColorBrush x:Key="PreviewArrowForegroundPointerOver" Color="{ThemeResource SystemColorHighlightTextColor}" />
                 </ResourceDictionary>

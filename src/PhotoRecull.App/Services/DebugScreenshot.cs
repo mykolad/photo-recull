@@ -46,7 +46,7 @@ internal static partial class DebugScreenshot
 
     // PHOTORECULL_DEBUG_OPEN_CLEANUP=<step>:<cleanup id> opens that cleanup's flow
     // and drives it to the step (waiting | scan | review | review-staying | review-all | review-touch |
-    // preview | preview-burst | preview-deciding | preview-stays | preview-kept | change-range | purchase | stage | staged | staged-moveback) using its saved pick, without signing in to Google, so each
+    // preview | preview-burst | preview-deciding | preview-stays | preview-kept | done-staged | done-busy | done-deleted | delete-dialog | change-range | purchase | stage | staged | staged-moveback) using its saved pick, without signing in to Google, so each
     // step can be captured.
     public static (string Step, Guid CleanupId)? RequestedCleanupStep()
     {
@@ -65,7 +65,7 @@ internal static partial class DebugScreenshot
             case "scan":
                 flow.ShowScanStartingForCapture();
                 break;
-            case "review" or "review-staying" or "review-all" or "review-touch" or "preview" or "preview-burst" or "preview-deciding" or "preview-stays" or "preview-kept" or "purchase" or "stage" or "change-range":
+            case "review" or "review-staying" or "review-all" or "review-touch" or "preview" or "preview-burst" or "preview-deciding" or "preview-stays" or "preview-kept" or "done-staged" or "done-busy" or "done-deleted" or "delete-dialog" or "purchase" or "stage" or "change-range":
                 await flow.ContinueFromSavedPickCommand.ExecuteAsync(null);
                 if (step == "review-staying")
                     flow.Review?.ShowFilter(Core.Library.ReviewFilter.Staying);
@@ -92,6 +92,10 @@ internal static partial class DebugScreenshot
                     review.Layout.ShowsKeepAlways = true;
                     tiles.FirstOrDefault(t => t.CanBeKept)?.ToggleKeepCommand.Execute(null);
                 }
+                if (step is "done-staged" or "done-busy")
+                    flow.ShowDoneForCapture(Core.Library.CleanupAction.Staged, withBusyFile: step == "done-busy");
+                if (step == "done-deleted")
+                    flow.ShowDoneForCapture(Core.Library.CleanupAction.Deleted, withBusyFile: false);
                 if (step == "stage")
                     await flow.StageAsync(flow.CandidatesPerTarget().ToDictionary(t => t.Target, t => flow.DefaultStageFolderFor(t.Target)!));
                 break;

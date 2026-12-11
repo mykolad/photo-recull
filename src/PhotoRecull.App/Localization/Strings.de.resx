@@ -594,12 +594,6 @@
   <data name="Flow_ScanExplained" xml:space="preserve">
     <value>Aufnahmezeiten werden aus Dateinamen und EXIF gelesen und dann jeweils einem behaltenen Foto zugeordnet, auf 2 Sekunden genau.</value>
   </data>
-  <data name="Result_FailedLabel" xml:space="preserve">
-    <value>Fehlgeschlagen</value>
-  </data>
-  <data name="Result_Failures" xml:space="preserve">
-    <value>Fehler</value>
-  </data>
   <data name="Result_RetryFailed" xml:space="preserve">
     <value>Erneut versuchen</value>
   </data>
@@ -810,29 +804,8 @@
   <data name="Result_SomeFailed_other" xml:space="preserve">
     <value>Bei {0:N0} Dateien ist es fehlgeschlagen. {1} bleibt in der Bibliothek „Bereit zum Bereinigen“, sodass Sie es jetzt oder später erneut versuchen können.</value>
   </data>
-  <data name="Result_NowStaged" xml:space="preserve">
-    <value>{0} ist in der Bibliothek jetzt „Im Prüfordner“.</value>
-  </data>
   <data name="Result_NowDone" xml:space="preserve">
     <value>{0} ist in der Bibliothek jetzt als „Erledigt“ markiert.</value>
-  </data>
-  <data name="Result_RecycleBin" xml:space="preserve">
-    <value>Papierkorb</value>
-  </data>
-  <data name="Result_InNasRecycleBin" xml:space="preserve">
-    <value>Gelöscht. Wenn der Papierkorb des NAS aktiviert ist, liegen sie dort in {0}</value>
-  </data>
-  <data name="Result_OpenNasRecycleBin" xml:space="preserve">
-    <value>Papierkorb öffnen</value>
-  </data>
-  <data name="Result_DeletedPermanently" xml:space="preserve">
-    <value>Endgültig gelöscht, außer das NAS hat einen eigenen Papierkorb</value>
-  </data>
-  <data name="Result_MovedLabel" xml:space="preserve">
-    <value>Verschoben</value>
-  </data>
-  <data name="Result_DeletedLabel" xml:space="preserve">
-    <value>Gelöscht</value>
   </data>
   <data name="Result_NothingToRemove" xml:space="preserve">
     <value>Nichts zu entfernen.</value>
@@ -972,9 +945,6 @@
   <data name="Staged_DeleteToRecycleBin" xml:space="preserve">
     <value>Sie kommen in den Papierkorb. Verschieben Sie zuerst jedes Foto zurück, das Sie behalten möchten.</value>
   </data>
-  <data name="Confirm_FilesAndSize" xml:space="preserve">
-    <value>Dateien: {0:N0} · {1}</value>
-  </data>
   <data name="Stage_Title_one" xml:space="preserve">
     <value>{0:N0} Foto auslagern?</value>
   </data>
@@ -1005,17 +975,11 @@
   <data name="Delete_Title_other" xml:space="preserve">
     <value>{0:N0} Fotos löschen?</value>
   </data>
-  <data name="Delete_StageInstead" xml:space="preserve">
-    <value>Stattdessen auslagern</value>
-  </data>
   <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
     <value>Das Löschen auf {0} umgeht den Windows-Papierkorb und ist daher endgültig, außer das NAS hat einen eigenen Papierkorb für den freigegebenen Ordner. Sein Papierkorb-Ordner zeigt, dass er einmal aktiviert war; prüfen Sie, ob er es noch ist (bei Synology: Systemsteuerung › Freigegebener Ordner › Bearbeiten). Achten Sie darauf, dass jedes behaltene Foto ausgewählt wurde.</value>
   </data>
   <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
     <value>Das Löschen auf {0} umgeht den Windows-Papierkorb und ist daher endgültig, außer das NAS hat einen eigenen Papierkorb für den freigegebenen Ordner. Um es rückgängig machen zu können, aktivieren Sie ihn zuerst (bei Synology: Systemsteuerung › Freigegebener Ordner › Bearbeiten; bei QNAP: der Netzwerk-Papierkorb des freigegebenen Ordners). Achten Sie darauf, dass jedes behaltene Foto ausgewählt wurde.</value>
-  </data>
-  <data name="Delete_ToRecycleBin" xml:space="preserve">
-    <value>Gelöschte Fotos kommen in den Papierkorb. Achten Sie darauf, dass jedes behaltene Foto ausgewählt wurde.</value>
   </data>
   <data name="Delete_PermanentShort" xml:space="preserve">
     <value>Endgültig, außer der Papierkorb des NAS ist aktiviert</value>
@@ -1457,5 +1421,77 @@
   </data>
   <data name="Preview_WhyMatchesExactly" xml:space="preserve">
     <value>Passt zu einem Foto, das Sie in Google Fotos ausgewählt haben, im selben Moment aufgenommen.</value>
+  </data>
+  <data name="Confirm_FilesAndSize_one" xml:space="preserve">
+    <value>{0:N0} Datei · {1}</value>
+  </data>
+  <data name="Confirm_FilesAndSize_other" xml:space="preserve">
+    <value>{0:N0} Dateien · {1}</value>
+  </data>
+  <data name="Delete_TitleFrom_one" xml:space="preserve">
+    <value>{0:N0} Foto von {1} löschen?</value>
+  </data>
+  <data name="Delete_TitleFrom_other" xml:space="preserve">
+    <value>{0:N0} Fotos von {1} löschen?</value>
+  </data>
+  <data name="Delete_Button_one" xml:space="preserve">
+    <value>{0:N0} Foto löschen</value>
+  </data>
+  <data name="Delete_Button_other" xml:space="preserve">
+    <value>{0:N0} Fotos löschen</value>
+  </data>
+  <data name="Delete_UseReviewFolder" xml:space="preserve">
+    <value>Prüfordner verwenden</value>
+  </data>
+  <data name="Delete_More" xml:space="preserve">
+    <value>+{0:N0}</value>
+  </data>
+  <data name="Delete_KeptStay_one" xml:space="preserve">
+    <value>{0:N0} Foto, das Sie behalten haben, bleibt.</value>
+  </data>
+  <data name="Delete_KeptStay_other" xml:space="preserve">
+    <value>{0:N0} Fotos, die Sie behalten haben, bleiben.</value>
+  </data>
+  <data name="Delete_CanRestore" xml:space="preserve">
+    <value>Sie können Dateien aus dem Papierkorb wiederherstellen.</value>
+  </data>
+  <data name="Done_MovedTitle_one" xml:space="preserve">
+    <value>{0:N0} Foto in den Prüfordner verschoben</value>
+  </data>
+  <data name="Done_MovedTitle_other" xml:space="preserve">
+    <value>{0:N0} Fotos in den Prüfordner verschoben</value>
+  </data>
+  <data name="Done_MovedMessage_one" xml:space="preserve">
+    <value>Es ist nicht mehr in {1}, aber noch nicht gelöscht. Sehen Sie es sich ein letztes Mal an und löschen Sie es dann, um {2} freizugeben.</value>
+  </data>
+  <data name="Done_MovedMessage_other" xml:space="preserve">
+    <value>Sie sind nicht mehr in {1}, aber noch nicht gelöscht. Sehen Sie sie sich ein letztes Mal an und löschen Sie sie dann, um {2} freizugeben.</value>
+  </data>
+  <data name="Done_FreedOn" xml:space="preserve">
+    <value>auf {0} freigegeben</value>
+  </data>
+  <data name="Done_Removed_one" xml:space="preserve">
+    <value>{0:N0} Foto entfernt.</value>
+  </data>
+  <data name="Done_Removed_other" xml:space="preserve">
+    <value>{0:N0} Fotos entfernt.</value>
+  </data>
+  <data name="Done_RemovedMessage_one" xml:space="preserve">
+    <value>{0:N0} Foto entfernt. {1} entspricht jetzt dem, was Sie für {2} in Google Fotos behalten haben.</value>
+  </data>
+  <data name="Done_RemovedMessage_other" xml:space="preserve">
+    <value>{0:N0} Fotos entfernt. {1} entspricht jetzt dem, was Sie für {2} in Google Fotos behalten haben.</value>
+  </data>
+  <data name="Done_Busy_one" xml:space="preserve">
+    <value>{0:N0} Foto war belegt ({1} wurde verwendet, oft von der OneDrive-Synchronisierung). Neuer Versuch …</value>
+  </data>
+  <data name="Done_Busy_other" xml:space="preserve">
+    <value>{0:N0} Fotos waren belegt ({1} und weitere wurden verwendet, oft von der OneDrive-Synchronisierung). Neuer Versuch …</value>
+  </data>
+  <data name="Done_ReviewAndDelete" xml:space="preserve">
+    <value>Prüfen und löschen …</value>
+  </data>
+  <data name="Done_Later" xml:space="preserve">
+    <value>Später</value>
   </data>
 </root>
