@@ -107,12 +107,19 @@ public sealed partial class ReviewTileViewModel : ObservableObject
     public int BurstFrame { get; set; }
     public int BurstFrames { get; set; }
     public int BurstSpanSeconds { get; set; }
-    public TimeSpan? ClosestKeptOffset { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Reason), nameof(DecidingPhotoDetail))]
+    public partial TimeSpan? ClosestKeptOffset { get; set; }
 
     // The photo that decided this one: the burst's frame in Google Photos, or else the
     // closest photo kept that day. The preview offers it, to compare.
     public ReviewTileViewModel? BurstKeptFrame { get; set; }
-    public ReviewTileViewModel? ClosestKept { get; set; }
+
+    // Found again after each Keep or Undo (see ReviewViewModel.FindClosestKept).
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(WhyText), nameof(DecidingPhoto), nameof(HasDecidingPhoto), nameof(DecidingPhotoTitle), nameof(DecidingPhotoDetail))]
+    public partial ReviewTileViewModel? ClosestKept { get; set; }
 
     // The frame of a burst that's in Google Photos: why the others go.
     public bool IsBurstFrameInYourPick => BurstFrames > 0 && Kind == ReviewTileKind.Match;

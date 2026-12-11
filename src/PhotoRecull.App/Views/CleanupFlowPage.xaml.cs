@@ -20,10 +20,18 @@ public sealed partial class CleanupFlowPage : Page
         // The flow needs the width, so the pane collapses to icons while it's open.
         Loaded += (_, _) => ShellPage.Current?.CollapseNavigationPane();
         KeyDown += OnPreviewKeyDown;
-        // Brushes from x:Bind functions are looked up once, so a theme change looks them up again.
-        ActualThemeChanged += (_, _) => Bindings.Update();
         FlowHeader.SizeChanged += (_, _) => PlaceStepper();
+        ActualThemeChanged += (_, _) => OnLookChanged();
+        // A contrast theme changes the system colors; HighContrastChanged needs a CoreWindow.
+        _systemColors.ColorValuesChanged += OnSystemColorsChanged;
+        Unloaded += (_, _) => _systemColors.ColorValuesChanged -= OnSystemColorsChanged;
     }
+
+    private readonly Windows.UI.ViewManagement.UISettings _systemColors = new();
+
+    // Raised off the UI thread.
+    private void OnSystemColorsChanged(Windows.UI.ViewManagement.UISettings sender, object args) =>
+        DispatcherQueue.TryEnqueue(OnLookChanged);
 
     public CleanupFlowViewModel ViewModel { get; private set; } = null!;
 
@@ -164,11 +172,12 @@ public sealed partial class CleanupFlowPage : Page
             UpdateTileLayout(review);
     }
 
-    private const double TileMinWidth = 150, TileSpacing = 10, TimelineSideMargins = 80;
+    // Each segment is inset by a burst's padding and border (XamlFunctions.BurstPadding).
+    private const double TileMinWidth = 150, TileSpacing = 10, TimelineSideMargins = 80, SegmentInsets = 22;
 
     private void UpdateTileLayout(ReviewViewModel review)
     {
-        double width = ReviewTimelineScroller.ActualWidth - TimelineSideMargins;
+        double width = ReviewTimelineScroller.ActualWidth - TimelineSideMargins - SegmentInsets;
         if (width <= 0)
             return;
         int columns = Math.Clamp((int)((width + TileSpacing) / (TileMinWidth + TileSpacing)), 1, 6);
@@ -176,6 +185,23 @@ public sealed partial class CleanupFlowPage : Page
         review.Layout.ColumnWidth = columnWidth;
         review.Layout.Columns = columns;
         review.Layout.ImageHeight = Math.Round(columnWidth * 3 / 4);
+        ShowRemovedPhotosForTheme(review);
+    }
+
+    // Photos that go are dimmed in the All view; on a dark page more of them shows, so
+    // they stay visible. A contrast theme doesn't dim at all: the Remove chip says it.
+    private void ShowRemovedPhotosForTheme(ReviewViewModel review) =>
+        review.Layout.DimmedOpacity = Services.SystemLook.IsHighContrast ? 1
+            : ActualTheme == ElementTheme.Dark ? 0.5
+            : 0.42;
+
+    // A theme picked in Windows while Review is open, contrast themes included.
+    // Brushes from x:Bind functions are looked up once, so they're looked up again.
+    private void OnLookChanged()
+    {
+        Bindings.Update();
+        if (ViewModel?.Review is { } review)
+            ShowRemovedPhotosForTheme(review);
     }
 
     // Keep shows while the pointer is over a photo or focus is in it. Touch and pen have no
