@@ -854,7 +854,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                     : action == CleanupAction.Staged || earlierPhotosStillStaged
                         ? CleanupState.Staged
                         : CleanupState.Done,
-                ToRemoveCount = failed > 0 ? failed : _cleanup.ToRemoveCount,
+                // Photos, as Review counts them: one with a copy left on any backup is still to remove.
+                ToRemoveCount = failed > 0 ? Math.Max(0, photoOfCopy.Values.Select(p => p.Number).Distinct().Count() - photosCompleted) : _cleanup.ToRemoveCount,
                 StagedCount = action == CleanupAction.Staged ? _cleanup.StagedCount + succeeded : _cleanup.StagedCount,
                 RemovedCount = action == CleanupAction.Deleted ? _cleanup.RemovedCount + photosCompleted : _cleanup.RemovedCount,
                 FreedBytes = _cleanup.FreedBytes + runs.Sum(r => r.FreedBytes),

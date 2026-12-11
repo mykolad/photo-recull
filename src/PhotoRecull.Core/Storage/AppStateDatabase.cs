@@ -560,8 +560,9 @@ public sealed class AppStateDatabase
                 freed_bytes   = freed_bytes   + (SELECT COALESCE(SUM(freed_bytes), 0) FROM runs
                                                  WHERE cleanup_id = cleanups.id AND status = 'Interrupting'),
                 to_remove_bytes = NULL,
+                -- Photos, as the count is saved: one with a copy left on another backup still counts.
                 to_remove_count = CASE WHEN to_remove_count IS NULL THEN NULL ELSE MAX(0, to_remove_count
-                                  - (SELECT COALESCE(SUM(succeeded_count), 0) FROM runs
+                                  - (SELECT COALESCE(SUM(COALESCE(photos_completed, succeeded_count)), 0) FROM runs
                                      WHERE cleanup_id = cleanups.id AND status = 'Interrupting'
                                        AND action IN ('Staged', 'Deleted'))) END,
                 -- Photos moved back were kept as each one went back.

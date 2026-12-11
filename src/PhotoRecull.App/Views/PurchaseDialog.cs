@@ -82,11 +82,16 @@ internal static class PurchaseDialog
         }
     }
 
-    private static StackPanel TitleWithAppIcon(string title)
+    // A grid, not a horizontal panel, so a long title wraps at larger text sizes.
+    private static Grid TitleWithAppIcon(string title)
     {
-        var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 12 };
-        row.Children.Add(new Image { Source = new BitmapImage(new Uri("ms-appx:///Assets/AppIcon.48.png")), Width = 28, Height = 28 });
-        row.Children.Add(new TextBlock { Text = title, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap });
+        var row = new Grid { ColumnSpacing = 12 };
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        row.Children.Add(new Image { Source = new BitmapImage(new Uri("ms-appx:///Assets/AppIcon.48.png")), Width = 28, Height = 28, VerticalAlignment = VerticalAlignment.Top });
+        var text = new TextBlock { Text = title, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
+        Grid.SetColumn(text, 1);
+        row.Children.Add(text);
         return row;
     }
 
