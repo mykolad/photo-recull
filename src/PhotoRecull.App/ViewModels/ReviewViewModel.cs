@@ -89,9 +89,12 @@ public sealed partial class ReviewViewModel : ObservableObject
         static string Days(DayRange days) =>
             days.From == days.To ? DateRangeLabel.FormatDay(days.From) : DateRangeLabel.Format(days.From, days.To);
         var daysText = gaps.Count == 1 ? Days(gaps[0]) : AppText.Strings.Format("Review_GapDaysOr", Days(gaps[0]), Days(gaps[1]));
-        int removedFromGaps = _candidates.Count(t => !t.IsKept && t.Photo.Timestamp is { } taken
+        // Any copy of a tile counts: copies grouped as one photo can be a few ms apart
+        // across midnight, on either side of the pick's first or last day.
+        bool IsInGap(PhotoFile photo) => photo.Timestamp is { } taken
             && DateRangeFilter.CaptureDay(taken, TimeZoneInfo.Local) is var day
-            && gaps.Any(g => day >= g.From && day <= g.To));
+            && gaps.Any(g => day >= g.From && day <= g.To);
+        int removedFromGaps = _candidates.Count(t => !t.IsKept && t.CandidateCopies.Any(c => IsInGap(c.Photo)));
         return removedFromGaps == 0
             ? (AppText.Strings.Format("Review_GapNothingExtra", daysText, targetsLine), false)
             : (AppText.Strings.Plural("Review_GapWillRemove", removedFromGaps, daysText, targetsLine), true);
