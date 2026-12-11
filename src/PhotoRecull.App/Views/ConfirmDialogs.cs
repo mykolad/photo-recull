@@ -65,7 +65,8 @@ internal sealed class StageDialog
     {
         _allTargets = [.. flow.Targets.Union(AppServices.Database.LoadSettings().Targets)];
         var perTarget = flow.CandidatesPerTarget();
-        int total = perTarget.Sum(t => t.Count);
+        // Photos, as Review counts them: a photo on two backups is one photo, two files.
+        int total = flow.Review?.PhotosToActOn.Count ?? perTarget.Sum(t => t.Count);
         _dialog = ConfirmDialogContent.Create(xamlRoot, AppText.Strings.Plural("Stage_Title", total));
         _dialog.PrimaryButtonText = AppText.Strings.Plural("Stage_Button", total);
         _dialog.CloseButtonText = AppText.Strings.Get("Common_Cancel");
@@ -162,7 +163,8 @@ internal sealed class DeleteDialog
         IReadOnlyDictionary<TargetSettings, string?> nasRecycleBins)
     {
         var perTarget = flow.CandidatesPerTarget();
-        int total = perTarget.Sum(t => t.Count);
+        // Photos, as Review counts them: a photo on two backups is one photo, two files.
+        int total = flow.Review?.PhotosToActOn.Count ?? perTarget.Sum(t => t.Count);
         var targetNames = string.Join(", ", perTarget.Select(t => t.Target.Name));
         _dialog = ConfirmDialogContent.Create(xamlRoot, AppText.Strings.Plural("Delete_TitleFrom", total, targetNames));
         _dialog.SecondaryButtonText = AppText.Strings.Get("Delete_UseReviewFolder");
