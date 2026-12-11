@@ -46,16 +46,22 @@ public sealed partial class ReviewViewModel : ObservableObject
         _timeline = Tiles([.. Copies(ReviewTileKind.Candidate, m => m.Unmatched), .. Copies(ReviewTileKind.Match, m => m.Matched)]);
         _candidates = _timeline.Where(t => t.CanBeKept).ToList();
         _skipped = Tiles(Copies(ReviewTileKind.Skipped, m => m.Skipped));
-        var closestKept = new ClosestKept<ReviewTileViewModel>(
-            _timeline.Where(t => t.Kind == ReviewTileKind.Match), t => t.Photo.Timestamp, TimeZoneInfo.Local);
-        foreach (var candidate in _candidates)
-            if (candidate.Photo.Timestamp is { } taken)
-                candidate.ClosestKeptOffset = closestKept.Find(taken)?.Offset;
+        FindClosestKept();
         var settings = AppServices.Database.LoadSettings();
         ShowTimesInUtc = settings.ShowCaptureTimesInUtc;
         Filter = settings.ReviewFilter;
         RefreshChecks();
         ShowTab(ReviewTab.Timeline);
+    }
+
+    // For each photo that goes, the closest one that stays that day: matched, or kept by
+    // hand, so it's found again after each Keep or Undo.
+    private void FindClosestKept()
+    {
+        var closestKept = new ClosestKept<ReviewTileViewModel>(
+            _timeline.Where(t => t.Kind == ReviewTileKind.Match || t.IsKept), t => t.Photo.Timestamp, TimeZoneInfo.Local);
+        foreach (var candidate in _candidates)
+            candidate.ClosestKeptOffset = candidate.Photo.Timestamp is { } taken ? closestKept.Find(taken)?.Offset : null;
     }
 
     // ---------------------------------------------------------------- checks before acting
@@ -196,12 +202,17 @@ public sealed partial class ReviewViewModel : ObservableObject
 
     public bool HasNothingShown => Days.Count == 0;
 
+    // Kept photos stay in To remove, so Keep can be undone there; this says what that means.
+    public bool HasKeptEveryPhoto => !IsSkippedTab && Filter == ReviewFilter.ToRemove
+        && _candidates.Count > 0 && _candidates.All(t => t.IsKept);
+
+    public string KeptEveryPhotoText => AppText.Strings.Get("Review_KeptEveryPhoto");
+
     public string NothingShownText => (SelectedTab, Filter) switch
     {
         (ReviewTab.Skipped, _) => AppText.Strings.Get("Review_NothingSkipped"),
         (_, ReviewFilter.ToRemove) when _candidates.Count == 0 =>
             AppText.Strings.Format("Review_AlreadyMatches", _targetsLine, DateRangeLabel.Format(_cleanup.From, _cleanup.To)),
-        (_, ReviewFilter.ToRemove) => AppText.Strings.Get("Review_KeptEveryPhoto"),
         (_, ReviewFilter.Staying) => AppText.Strings.Get("Review_AllToRemove"),
         _ => AppText.Strings.Get("Review_NoPhotos"),
     };
@@ -319,6 +330,7 @@ public sealed partial class ReviewViewModel : ObservableObject
         _shownInOrder = shownInOrder;
         OnPropertyChanged(nameof(HasNothingShown));
         OnPropertyChanged(nameof(NothingShownText));
+        OnPropertyChanged(nameof(HasKeptEveryPhoto));
     }
 
     // "Burst · 4 frames in 2 s · you kept frame 2": the frame in Google Photos (the
@@ -396,6 +408,8 @@ public sealed partial class ReviewViewModel : ObservableObject
         OnPropertyChanged(nameof(ActionSummaryDetail));
         OnPropertyChanged(nameof(HasCandidatesToActOn));
         OnPropertyChanged(nameof(HasNothingToActOn));
+        OnPropertyChanged(nameof(HasKeptEveryPhoto));
+        FindClosestKept();
         RefreshChecks();
     }
 

@@ -581,6 +581,15 @@
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                 Visibility="{x:Bind ViewModel.Review.HasNothingShown, Mode=OneWay}" />
             <ScrollViewer x:Name="ReviewTimelineScroller" Grid.Row="1" SizeChanged="OnReviewTimelineSizeChanged">
+                <StackPanel>
+                <TextBlock
+                    Margin="40,0,40,16"
+                    MaxWidth="720"
+                    HorizontalAlignment="Left"
+                    TextWrapping="Wrap"
+                    Text="{x:Bind ViewModel.Review.KeptEveryPhotoText, Mode=OneWay}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Visibility="{x:Bind ViewModel.Review.HasKeptEveryPhoto, Mode=OneWay}" />
                 <ItemsRepeater Margin="40,0,40,24" ItemsSource="{x:Bind ViewModel.Review.Days, Mode=OneWay}">
                     <ItemsRepeater.Layout>
                         <StackLayout Spacing="20" />
@@ -608,10 +617,14 @@
                                                 BorderBrush="{ThemeResource TintedTileBorderBrush}"
                                                 BorderThickness="{x:Bind views:XamlFunctions.BurstBorder(IsBurst)}">
                                                 <StackPanel Spacing="6">
-                                                    <StackPanel Orientation="Horizontal" Spacing="6" Visibility="{x:Bind IsBurst}">
+                                                    <Grid ColumnSpacing="6" Visibility="{x:Bind IsBurst}">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="*" />
+                                                        </Grid.ColumnDefinitions>
                                                         <FontIcon Glyph="&#xE8C8;" FontSize="12" VerticalAlignment="Center" />
-                                                        <TextBlock FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap" Text="{x:Bind BurstLabel}" />
-                                                    </StackPanel>
+                                                        <TextBlock Grid.Column="1" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap" Text="{x:Bind BurstLabel}" />
+                                                    </Grid>
                                                     <ItemsRepeater ItemsSource="{x:Bind Tiles}">
                                                         <ItemsRepeater.Layout>
                                                             <UniformGridLayout
@@ -648,7 +661,7 @@
                                                                             <Image
                                                                                 Source="{x:Bind Thumbnail, Mode=OneWay}"
                                                                                 Stretch="UniformToFill"
-                                                                                Opacity="{x:Bind views:XamlFunctions.RemovedPhotoOpacity(IsDimmed), Mode=OneWay}">
+                                                                                Opacity="{x:Bind views:XamlFunctions.PhotoOpacity(IsDimmed, Layout.DimmedOpacity), Mode=OneWay}">
                                                                                 <Image.ScaleTransition>
                                                                                     <Vector3Transition Duration="0:0:0.25" />
                                                                                 </Image.ScaleTransition>
@@ -731,6 +744,7 @@
                         </DataTemplate>
                     </ItemsRepeater.ItemTemplate>
                 </ItemsRepeater>
+                </StackPanel>
             </ScrollViewer>
 
             <Border

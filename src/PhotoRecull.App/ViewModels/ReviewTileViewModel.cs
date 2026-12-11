@@ -102,7 +102,9 @@ public sealed partial class ReviewTileViewModel : ObservableObject
     // and for a photo that goes, how far the closest photo kept that day is.
     public int BurstFrame { get; set; }
     public int BurstFrames { get; set; }
-    public TimeSpan? ClosestKeptOffset { get; set; }
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Reason))]
+    public partial TimeSpan? ClosestKeptOffset { get; set; }
 
     // The frame of a burst that's in Google Photos: why the others go.
     public bool IsBurstFrameInYourPick => BurstFrames > 0 && Kind == ReviewTileKind.Match;
