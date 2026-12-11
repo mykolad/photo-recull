@@ -95,13 +95,14 @@ internal static class PurchaseDialog
         return row;
     }
 
+    // Each line wraps, so a size stays whole in a narrow tile at larger text sizes.
     private static Border StatTile(string caption, string? value, string rangeLabel)
     {
         var lines = new StackPanel { Spacing = 2 };
-        lines.Children.Add(new TextBlock { Text = caption, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"] });
+        lines.Children.Add(new TextBlock { Text = caption, Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"], TextWrapping = TextWrapping.Wrap });
         if (value is not null)
-            lines.Children.Add(new TextBlock { Text = value, FontSize = 20, FontWeight = FontWeights.SemiBold });
-        lines.Children.Add(new TextBlock { Text = rangeLabel, Style = (Style)Application.Current.Resources["SecondaryCaptionTextBlockStyle"] });
+            lines.Children.Add(new TextBlock { Text = value, FontSize = 20, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        lines.Children.Add(new TextBlock { Text = rangeLabel, Style = (Style)Application.Current.Resources["SecondaryCaptionTextBlockStyle"], TextWrapping = TextWrapping.Wrap });
         return new Border
         {
             Padding = new Thickness(14, 12, 14, 12),
