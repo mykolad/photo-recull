@@ -485,6 +485,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             EarliestPickedDay = earliest,
             LatestPickedDay = latest,
             ToRemoveCount = null,
+            ToRemoveBytes = null,
             KeptByUserCount = 0,
         };
 
@@ -582,6 +583,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             To = to,
             State = CleanupState.Picked,
             ToRemoveCount = null,
+            ToRemoveBytes = null,
             LastActivityAt = DateTimeOffset.Now,
         };
         SaveCleanup();
@@ -637,6 +639,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         {
             State = CleanupState.ReadyToAct,
             ToRemoveCount = ScanResults.Sum(r => r.Match.Unmatched.Count),
+            ToRemoveBytes = ScanResults.Sum(r => r.Match.Unmatched.Sum(p => p.SizeBytes)),
             LastActivityAt = DateTimeOffset.Now,
         };
         SaveCleanup();
@@ -836,6 +839,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                         ? CleanupState.Staged
                         : CleanupState.Done,
                 ToRemoveCount = failed > 0 ? failed : _cleanup.ToRemoveCount,
+                ToRemoveBytes = failed > 0 ? null : _cleanup.ToRemoveBytes,
                 StagedCount = action == CleanupAction.Staged ? _cleanup.StagedCount + succeeded : _cleanup.StagedCount,
                 RemovedCount = action == CleanupAction.Deleted ? _cleanup.RemovedCount + photosCompleted : _cleanup.RemovedCount,
                 FreedBytes = _cleanup.FreedBytes + runs.Sum(r => r.FreedBytes),
@@ -1049,7 +1053,41 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
         NotifyTitleChanged();
         ReviewAndDeleteCommand.NotifyCanExecuteChanged();
+        _ = ShowTrialCardIfFreeAsync();
         Step = CleanupFlowStep.Done;
+    }
+
+    // The trial's one cleanup, on a copy not bought: Done says it was free, and what
+    // the ones after it cost.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsTrialCard))]
+    public partial string? TrialCardText { get; set; }
+
+    [ObservableProperty]
+    public partial string TrialBuyText { get; set; } = AppText.Strings.Get("Purchase_Buy");
+
+    public bool ShowsTrialCard => TrialCardText is not null;
+
+    private async Task ShowTrialCardIfFreeAsync()
+    {
+        await StoreLicense.RefreshAsync();
+        if (StoreLicense.IsPurchased || _cleanup is null || StoreLicense.FreeCleanup()?.Id != _cleanup.Id)
+        {
+            TrialCardText = null;
+            return;
+        }
+        string? price = await StoreLicense.PriceAsync();
+        TrialBuyText = price is null ? AppText.Strings.Get("Purchase_Buy") : AppText.Strings.Format("Purchase_BuyForPrice", price);
+        TrialCardText = price is null
+            ? AppText.Strings.Format("Done_TrialNoPrice", Title)
+            : AppText.Strings.Format("Done_Trial", Title, price);
+    }
+
+    [RelayCommand]
+    private async Task BuyAsync()
+    {
+        if (await PurchaseDialog.PurchaseAsync())
+            TrialCardText = null;
     }
 
     // Called once the Done screen shows, so the deleted photos fade as the size counts up.
@@ -1086,6 +1124,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         {
             State = CleanupState.Done,
             ToRemoveCount = 0,
+            ToRemoveBytes = 0,
             KeptByUserCount = Review?.KeptByUserCount ?? _cleanup.KeptByUserCount,
             LastActivityAt = DateTimeOffset.Now,
         };

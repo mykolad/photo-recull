@@ -83,7 +83,7 @@ public sealed class AppStateDatabase
             SELECT id, from_day, to_day, state, picked_count, picked_at, last_activity_at, targets,
                    earliest_picked_day, latest_picked_day, to_remove_count, kept_by_user_count,
                    staged_count, removed_count, freed_bytes,
-                   has_ever_run, first_run_at
+                   has_ever_run, first_run_at, to_remove_bytes
             FROM cleanups
             ORDER BY from_day, to_day
             """;
@@ -110,6 +110,7 @@ public sealed class AppStateDatabase
                 FreedBytes = reader.GetInt64(14),
                 HasEverRun = reader.GetBoolean(15),
                 FirstRunAt = reader.IsDBNull(16) ? null : DateTimeOffset.Parse(reader.GetString(16), CultureInfo.InvariantCulture),
+                ToRemoveBytes = reader.IsDBNull(17) ? null : reader.GetInt64(17),
             });
         }
         return cleanups;
@@ -558,6 +559,7 @@ public sealed class AppStateDatabase
                                                  WHERE cleanup_id = cleanups.id AND status = 'Interrupting' AND action = 'Deleted'),
                 freed_bytes   = freed_bytes   + (SELECT COALESCE(SUM(freed_bytes), 0) FROM runs
                                                  WHERE cleanup_id = cleanups.id AND status = 'Interrupting'),
+                to_remove_bytes = NULL,
                 to_remove_count = CASE WHEN to_remove_count IS NULL THEN NULL ELSE MAX(0, to_remove_count
                                   - (SELECT COALESCE(SUM(succeeded_count), 0) FROM runs
                                      WHERE cleanup_id = cleanups.id AND status = 'Interrupting'
@@ -874,6 +876,10 @@ public sealed class AppStateDatabase
             photos     INTEGER NOT NULL,
             PRIMARY KEY (cleanup_id, day));
         """,
+        """
+        -- The size of the photos a scan found to remove, for the Library card.
+        ALTER TABLE cleanups ADD COLUMN to_remove_bytes INTEGER;
+        """,
     ];
 
     private static void UpsertCleanup(SqliteTransaction transaction, Cleanup cleanup)
@@ -883,9 +889,9 @@ public sealed class AppStateDatabase
         command.CommandText = """
             INSERT INTO cleanups (id, from_day, to_day, state, picked_count, picked_at, last_activity_at, targets,
                                   earliest_picked_day, latest_picked_day, to_remove_count, kept_by_user_count,
-                                  staged_count, removed_count, freed_bytes)
+                                  staged_count, removed_count, freed_bytes, to_remove_bytes)
             VALUES ($id, $from, $to, $state, $pickedCount, $pickedAt, $lastActivityAt, $targets,
-                    $earliest, $latest, $toRemove, $keptByUser, $staged, $removed, $freed)
+                    $earliest, $latest, $toRemove, $keptByUser, $staged, $removed, $freed, $toRemoveBytes)
             ON CONFLICT(id) DO UPDATE SET
                 from_day = excluded.from_day, to_day = excluded.to_day, state = excluded.state,
                 picked_count = excluded.picked_count, picked_at = excluded.picked_at,
@@ -893,7 +899,7 @@ public sealed class AppStateDatabase
                 earliest_picked_day = excluded.earliest_picked_day, latest_picked_day = excluded.latest_picked_day,
                 to_remove_count = excluded.to_remove_count, kept_by_user_count = excluded.kept_by_user_count,
                 staged_count = excluded.staged_count, removed_count = excluded.removed_count,
-                freed_bytes = excluded.freed_bytes
+                freed_bytes = excluded.freed_bytes, to_remove_bytes = excluded.to_remove_bytes
             """;
         command.Parameters.AddWithValue("$id", cleanup.Id.ToString());
         command.Parameters.AddWithValue("$from", FormatDay(cleanup.From));
@@ -907,6 +913,7 @@ public sealed class AppStateDatabase
         command.Parameters.AddWithValue("$earliest", cleanup.EarliestPickedDay is { } earliest ? FormatDay(earliest) : DBNull.Value);
         command.Parameters.AddWithValue("$latest", cleanup.LatestPickedDay is { } latest ? FormatDay(latest) : DBNull.Value);
         command.Parameters.AddWithValue("$toRemove", cleanup.ToRemoveCount is { } toRemove ? toRemove : DBNull.Value);
+        command.Parameters.AddWithValue("$toRemoveBytes", cleanup.ToRemoveBytes is { } toRemoveBytes ? toRemoveBytes : DBNull.Value);
         command.Parameters.AddWithValue("$keptByUser", cleanup.KeptByUserCount);
         command.Parameters.AddWithValue("$staged", cleanup.StagedCount);
         command.Parameters.AddWithValue("$removed", cleanup.RemovedCount);

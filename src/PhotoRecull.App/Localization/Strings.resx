@@ -45,8 +45,8 @@
     <comment>Notification at start-up after the app was closed or crashed during a stage or delete. 'History' is the page's name.</comment>
   </data>
   <data name="Purchase_Title" xml:space="preserve">
-    <value>Buy PhotoRecull to keep cleaning up</value>
-    <comment>Title of the dialog shown when the free trial is used up and the user tries to stage or delete.</comment>
+    <value>Buy PhotoRecull to finish this cleanup</value>
+    <comment>Buy dialog title, shown before moving or deleting in a cleanup after the free one.</comment>
   </data>
   <data name="Purchase_Buy" xml:space="preserve">
     <value>Buy</value>
@@ -60,17 +60,9 @@
     <value>Not now</value>
     <comment>Button: closes the purchase dialog. Nothing is moved or deleted.</comment>
   </data>
-  <data name="Purchase_Trial" xml:space="preserve">
-    <value>The free trial stages and deletes in one cleanup.</value>
-    <comment>In the purchase dialog. 'Stages' means moves photos to a review folder; a cleanup is one date range.</comment>
-  </data>
-  <data name="Purchase_TrialUsedOn" xml:space="preserve">
-    <value>The free trial stages and deletes in one cleanup, and you've used it on {0}.</value>
-    <comment>In the purchase dialog. {0}: the free cleanup's dates, e.g. 6 Jul – 31 Jul 2026.</comment>
-  </data>
   <data name="Purchase_WhatBuyingDoes" xml:space="preserve">
-    <value>Buy PhotoRecull once to stage and delete in this cleanup and every one after. It's yours on every PC you sign in to with the same Microsoft account. Picking, scanning and review stay free, and nothing more is moved or deleted unless you buy.</value>
-    <comment>In the purchase dialog: what buying gives. 'Picking' is choosing photos in Google Photos; 'scanning' is reading the backup folders.</comment>
+    <value>One purchase covers every cleanup from now on, on every PC you sign in to with your Microsoft account. Picking, scanning and review stay free, and nothing is moved or deleted unless you buy.</value>
+    <comment>Buy dialog, under the tiles.</comment>
   </data>
   <data name="Purchase_OpenSource" xml:space="preserve">
     <value>PhotoRecull is open source: buying it supports its development.</value>
@@ -2187,5 +2179,41 @@
   <data name="Staged_WaitingWhere_other" xml:space="preserve">
     <value>waiting in the review folder</value>
     <comment>Review folder command bar, after "17 photos · 21.6 MB" (the count picks the form; no number shown).</comment>
+  </data>
+  <data name="Purchase_YourFreeCleanup" xml:space="preserve">
+    <value>Your free cleanup</value>
+    <comment>Buy dialog: caption of the tile about the cleanup the free trial was used on.</comment>
+  </data>
+  <data name="Purchase_ThisOne" xml:space="preserve">
+    <value>This one</value>
+    <comment>Buy dialog: caption of the tile about the cleanup being finished now.</comment>
+  </data>
+  <data name="Purchase_Freed" xml:space="preserve">
+    <value>{0} freed</value>
+    <comment>Buy dialog tile. {0}: a size, e.g. "278 MB".</comment>
+  </data>
+  <data name="Purchase_ToFree" xml:space="preserve">
+    <value>{0} to free</value>
+    <comment>Buy dialog tile. {0}: a size, e.g. "21.6 MB".</comment>
+  </data>
+  <data name="Purchase_BuyAndContinue" xml:space="preserve">
+    <value>Buy and continue</value>
+    <comment>Buy dialog button when the price isn't known; the move or delete goes ahead after buying.</comment>
+  </data>
+  <data name="Purchase_BuyForPriceAndContinue" xml:space="preserve">
+    <value>Buy for {0} and continue</value>
+    <comment>Buy dialog button. {0}: the price, e.g. "€9.99". The move or delete goes ahead after buying.</comment>
+  </data>
+  <data name="Done_TrialTitle" xml:space="preserve">
+    <value>This was your free cleanup</value>
+    <comment>Done screen card, shown after the free trial's cleanup on a copy not bought.</comment>
+  </data>
+  <data name="Done_Trial" xml:space="preserve">
+    <value>Moving and deleting in {0} is free. For the cleanups after it, PhotoRecull is {1} once, with no subscription.</value>
+    <comment>Done screen trial card. {0}: the cleanup's dates, e.g. "1–31 Oct 2026". {1}: the price, e.g. "€9.99".</comment>
+  </data>
+  <data name="Done_TrialNoPrice" xml:space="preserve">
+    <value>Moving and deleting in {0} is free. For the cleanups after it, buy PhotoRecull once, with no subscription.</value>
+    <comment>Done screen trial card when the Store's price can't be read. {0}: the cleanup's dates.</comment>
   </data>
 </root>

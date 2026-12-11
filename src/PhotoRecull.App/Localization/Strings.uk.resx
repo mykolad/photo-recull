@@ -37,7 +37,7 @@
     <value>Минулого разу відкладення або видалення було перервано. В Історії видно, що зроблено; відкрийте це очищення, щоб завершити решту.</value>
   </data>
   <data name="Purchase_Title" xml:space="preserve">
-    <value>Придбайте PhotoRecull, щоб очищати далі</value>
+    <value>Придбайте PhotoRecull, щоб завершити це очищення</value>
   </data>
   <data name="Purchase_Buy" xml:space="preserve">
     <value>Придбати</value>
@@ -48,14 +48,8 @@
   <data name="Purchase_NotNow" xml:space="preserve">
     <value>Не зараз</value>
   </data>
-  <data name="Purchase_Trial" xml:space="preserve">
-    <value>Безкоштовна пробна версія відкладає й видаляє в одному очищенні.</value>
-  </data>
-  <data name="Purchase_TrialUsedOn" xml:space="preserve">
-    <value>Безкоштовна пробна версія відкладає й видаляє в одному очищенні, і ви вже використали її для {0}.</value>
-  </data>
   <data name="Purchase_WhatBuyingDoes" xml:space="preserve">
-    <value>Придбайте PhotoRecull один раз, щоб відкладати й видаляти в цьому очищенні та в усіх наступних. Він ваш на кожному ПК, де ви входите з тим самим обліковим записом Microsoft. Вибір, сканування й перегляд лишаються безкоштовними, і без придбання більше нічого не переміщується й не видаляється.</value>
+    <value>Одна покупка охоплює всі очищення відтепер, на кожному ПК, де ви входите зі своїм обліковим записом Microsoft. Вибір, сканування й перегляд лишаються безкоштовними, і без покупки нічого не переміщується й не видаляється.</value>
   </data>
   <data name="Purchase_OpenSource" xml:space="preserve">
     <value>PhotoRecull — програма з відкритим кодом: придбання підтримує її розвиток.</value>
@@ -2045,5 +2039,32 @@
   </data>
   <data name="Staged_WaitingWhere_other" xml:space="preserve">
     <value>чекають у папці для перегляду</value>
+  </data>
+  <data name="Purchase_YourFreeCleanup" xml:space="preserve">
+    <value>Ваше безкоштовне очищення</value>
+  </data>
+  <data name="Purchase_ThisOne" xml:space="preserve">
+    <value>Це очищення</value>
+  </data>
+  <data name="Purchase_Freed" xml:space="preserve">
+    <value>{0} звільнено</value>
+  </data>
+  <data name="Purchase_ToFree" xml:space="preserve">
+    <value>{0} до звільнення</value>
+  </data>
+  <data name="Purchase_BuyAndContinue" xml:space="preserve">
+    <value>Придбати й продовжити</value>
+  </data>
+  <data name="Purchase_BuyForPriceAndContinue" xml:space="preserve">
+    <value>Придбати за {0} і продовжити</value>
+  </data>
+  <data name="Done_TrialTitle" xml:space="preserve">
+    <value>Це було ваше безкоштовне очищення</value>
+  </data>
+  <data name="Done_Trial" xml:space="preserve">
+    <value>Переміщення й видалення в {0} безкоштовні. Для наступних очищень PhotoRecull коштує {1} один раз, без підписки.</value>
+  </data>
+  <data name="Done_TrialNoPrice" xml:space="preserve">
+    <value>Переміщення й видалення в {0} безкоштовні. Для наступних очищень придбайте PhotoRecull один раз, без підписки.</value>
   </data>
 </root>

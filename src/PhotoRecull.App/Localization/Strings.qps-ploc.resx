@@ -37,7 +37,7 @@
     <value>[Å šţåĝé öŕ đéļéţé ŵåš îñţéŕŕûþţéđ ļåšţ ţîɱé. Ĥîšţöŕý šĥöŵš ŵĥåţ ŵåš đöñé; öþéñ îţš çļéåñûþ ţö ƒîñîšĥ ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Purchase_Title" xml:space="preserve">
-    <value>[Ɓûý ÞĥöţöŔéçûļļ ţö ķééþ çļéåñîñĝ ûþ ~~~~~~~~~~~~~~]</value>
+    <value>[Ɓûý ÞĥöţöŔéçûļļ ţö ƒîñîšĥ ţĥîš çļéåñûþ ~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Purchase_Buy" xml:space="preserve">
     <value>[Ɓûý ~~~]</value>
@@ -48,14 +48,8 @@
   <data name="Purchase_NotNow" xml:space="preserve">
     <value>[Ñöţ ñöŵ ~~~~~~~]</value>
   </data>
-  <data name="Purchase_Trial" xml:space="preserve">
-    <value>[Ţĥé ƒŕéé ţŕîåļ šţåĝéš åñđ đéļéţéš îñ öñé çļéåñûþ. ~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Purchase_TrialUsedOn" xml:space="preserve">
-    <value>[Ţĥé ƒŕéé ţŕîåļ šţåĝéš åñđ đéļéţéš îñ öñé çļéåñûþ, åñđ ýöû'ṽé ûšéđ îţ öñ {0}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Purchase_WhatBuyingDoes" xml:space="preserve">
-    <value>[Ɓûý ÞĥöţöŔéçûļļ öñçé ţö šţåĝé åñđ đéļéţé îñ ţĥîš çļéåñûþ åñđ éṽéŕý öñé åƒţéŕ. Îţ'š ýöûŕš öñ éṽéŕý ÞÇ ýöû šîĝñ îñ ţö ŵîţĥ ţĥé šåɱé Ṁîçŕöšöƒţ åççöûñţ. Þîçķîñĝ, šçåññîñĝ åñđ ŕéṽîéŵ šţåý ƒŕéé, åñđ ñöţĥîñĝ ɱöŕé îš ɱöṽéđ öŕ đéļéţéđ ûñļéšš ýöû ƀûý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Öñé þûŕçĥåšé çöṽéŕš éṽéŕý çļéåñûþ ƒŕöɱ ñöŵ öñ, öñ éṽéŕý ÞÇ ýöû šîĝñ îñ ţö ŵîţĥ ýöûŕ Ṁîçŕöšöƒţ åççöûñţ. Þîçķîñĝ, šçåññîñĝ åñđ ŕéṽîéŵ šţåý ƒŕéé, åñđ ñöţĥîñĝ îš ɱöṽéđ öŕ đéļéţéđ ûñļéšš ýöû ƀûý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Purchase_OpenSource" xml:space="preserve">
     <value>[ÞĥöţöŔéçûļļ îš öþéñ šöûŕçé: ƀûýîñĝ îţ šûþþöŕţš îţš đéṽéļöþɱéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
@@ -1643,5 +1637,32 @@
   </data>
   <data name="Staged_WaitingWhere_other" xml:space="preserve">
     <value>[ŵåîţîñĝ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Purchase_YourFreeCleanup" xml:space="preserve">
+    <value>[Ýöûŕ ƒŕéé çļéåñûþ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Purchase_ThisOne" xml:space="preserve">
+    <value>[Ţĥîš öñé ~~~~~~~~]</value>
+  </data>
+  <data name="Purchase_Freed" xml:space="preserve">
+    <value>[{0} ƒŕééđ ~~~~~~]</value>
+  </data>
+  <data name="Purchase_ToFree" xml:space="preserve">
+    <value>[{0} ţö ƒŕéé ~~~~~~~~]</value>
+  </data>
+  <data name="Purchase_BuyAndContinue" xml:space="preserve">
+    <value>[Ɓûý åñđ çöñţîñûé ~~~~~~~~~]</value>
+  </data>
+  <data name="Purchase_BuyForPriceAndContinue" xml:space="preserve">
+    <value>[Ɓûý ƒöŕ {0} åñđ çöñţîñûé ~~~~~~~~]</value>
+  </data>
+  <data name="Done_TrialTitle" xml:space="preserve">
+    <value>[Ţĥîš ŵåš ýöûŕ ƒŕéé çļéåñûþ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Done_Trial" xml:space="preserve">
+    <value>[Ṁöṽîñĝ åñđ đéļéţîñĝ îñ {0} îš ƒŕéé. Ƒöŕ ţĥé çļéåñûþš åƒţéŕ îţ, ÞĥöţöŔéçûļļ îš {1} öñçé, ŵîţĥ ñö šûƀšçŕîþţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Done_TrialNoPrice" xml:space="preserve">
+    <value>[Ṁöṽîñĝ åñđ đéļéţîñĝ îñ {0} îš ƒŕéé. Ƒöŕ ţĥé çļéåñûþš åƒţéŕ îţ, ƀûý ÞĥöţöŔéçûļļ öñçé, ŵîţĥ ñö šûƀšçŕîþţîöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
 </root>

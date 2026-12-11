@@ -461,6 +461,29 @@
                         <Button Style="{StaticResource AccentButtonStyle}" Content="{l:Loc Key=Result_BackToLibrary}" Command="{x:Bind ViewModel.BackToLibraryCommand}" />
                         <Button Content="{l:Loc Key=Result_ViewHistory}" Command="{x:Bind ViewModel.ViewHistoryCommand}" />
                     </StackPanel>
+                    <Border
+                        Margin="0,16,0,0"
+                        MaxWidth="560"
+                        Padding="16"
+                        HorizontalAlignment="Center"
+                        CornerRadius="8"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        Visibility="{x:Bind ViewModel.ShowsTrialCard, Mode=OneWay}">
+                        <Grid ColumnSpacing="14" RowSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image Source="ms-appx:///Assets/AppIcon.48.png" Width="40" Height="40" VerticalAlignment="Top" />
+                            <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Left">
+                                <TextBlock Text="{l:Loc Key=Done_TrialTitle}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock Text="{x:Bind ViewModel.TrialCardText, Mode=OneWay}" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                <Button Margin="0,8,0,0" Content="{x:Bind ViewModel.TrialBuyText, Mode=OneWay}" Command="{x:Bind ViewModel.BuyCommand}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
                 </StackPanel>
             </Grid>
         </ScrollViewer>

@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PhotoRecull.App.Localization;
@@ -185,9 +186,10 @@ public sealed partial class ReviewViewModel : ObservableObject
         }
     }
 
-    public string ToRemoveCountText => ToRemoveCount.ToString("N0", DisplayLanguage.Culture);
-    public string StayingCountText => (_timeline.Count - ToRemoveCount).ToString("N0", DisplayLanguage.Culture);
-    public string AllCountText => _timeline.Count.ToString("N0", DisplayLanguage.Culture);
+    // Numbers in the regional format; words in the app's language.
+    public string ToRemoveCountText => ToRemoveCount.ToString("N0", CultureInfo.CurrentCulture);
+    public string StayingCountText => (_timeline.Count - ToRemoveCount).ToString("N0", CultureInfo.CurrentCulture);
+    public string AllCountText => _timeline.Count.ToString("N0", CultureInfo.CurrentCulture);
 
     public string ToRemoveFilterName => AppText.Strings.Plural("Review_FilterToRemoveSpoken", ToRemoveCount);
     public string StayingFilterName => AppText.Strings.Plural("Review_FilterStayingSpoken", _timeline.Count - ToRemoveCount);

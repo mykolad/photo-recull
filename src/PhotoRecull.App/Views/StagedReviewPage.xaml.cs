@@ -55,7 +55,8 @@ public sealed partial class StagedReviewPage : Page
         {
             // The free trial's one cleanup, or a bought copy; after a refund, another
             // cleanup's staged photos ask to buy first (StoreLicense).
-            if (!await ViewModel.MayDeleteAsync(id => PurchaseDialog.AllowActAsync(XamlRoot, id)))
+            if (!await ViewModel.MayDeleteAsync(id => PurchaseDialog.AllowActAsync(XamlRoot, id,
+                new PurchaseFor(ViewModel.Title, ViewModel.Photos.Sum(p => p.Photo.SizeBytes)))))
                 return;
             var thumbnails = ViewModel.Days.SelectMany(d => d.Tiles).Select(t => t.Photo.StagedPath).ToList();
             var dialog = new DeleteDialog(XamlRoot, ViewModel.Photos.Count, thumbnails, keptByUserCount: 0,
