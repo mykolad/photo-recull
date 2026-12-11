@@ -75,12 +75,15 @@ public sealed partial class StagedReviewViewModel : ObservableObject
     }
 
     // Only what's on this PC: showing the folder mustn't download online-only files,
-    // and a time it can't read (a NAS gone meanwhile) is left unknown.
+    // and a time it can't read (a NAS gone meanwhile) is left unknown. Videos are read
+    // apart from stills: a Live Photo's video staged on its own is a tile of its own,
+    // which the scanner would otherwise join to its still and not read.
     private static Dictionary<string, DateTimeOffset?> ReadCaptureTimes(List<string> paths)
     {
         try
         {
-            return PhotoScanner.ReadPhotos(paths.Where(p => !PhotoScanner.IsOnlineOnly(p)).ToList())
+            var local = paths.Where(p => !PhotoScanner.IsOnlineOnly(p)).ToLookup(PhotoScanner.IsVideo);
+            return PhotoScanner.ReadPhotos(local[false].ToList()).Concat(PhotoScanner.ReadPhotos(local[true].ToList()))
                 .ToDictionary(p => p.Path, p => p.Timestamp, StringComparer.OrdinalIgnoreCase);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
