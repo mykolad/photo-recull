@@ -122,7 +122,7 @@ public sealed partial class ReviewTileViewModel : ObservableObject
     public partial ReviewTileViewModel? ClosestKept { get; set; }
 
     // The frame of a burst that's in Google Photos: why the others go.
-    public bool IsBurstFrameInYourPick => BurstFrames > 0 && Kind == ReviewTileKind.Match;
+    public bool IsBurstFrameInYourPick => BurstFrames > 0 && StaysSomewhere;
 
     // Why the photo stays or goes, under its time.
     public string Reason => Kind == ReviewTileKind.Skipped
