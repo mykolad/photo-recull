@@ -1654,19 +1654,16 @@
     <value>Чому</value>
   </data>
   <data name="Preview_WhyNoMatch_one" xml:space="preserve">
-    <value>Жодне фото, яке ви залишили в Google Фото, не знято в межах {0:N0} секунди від цього.</value>
+    <value>Жодне фото, яке ви залишили в Google Фото, не збіглося з цим. Збіг — це знімок у межах {0:N0} секунди, і кожне залишене фото збігається лише з однією копією.</value>
   </data>
   <data name="Preview_WhyNoMatch_few" xml:space="preserve">
-    <value>Жодне фото, яке ви залишили в Google Фото, не знято в межах {0:N0} секунд від цього.</value>
+    <value>Жодне фото, яке ви залишили в Google Фото, не збіглося з цим. Збіг — це знімок у межах {0:N0} секунд, і кожне залишене фото збігається лише з однією копією.</value>
   </data>
   <data name="Preview_WhyNoMatch_many" xml:space="preserve">
-    <value>Жодне фото, яке ви залишили в Google Фото, не знято в межах {0:N0} секунд від цього.</value>
+    <value>Жодне фото, яке ви залишили в Google Фото, не збіглося з цим. Збіг — це знімок у межах {0:N0} секунд, і кожне залишене фото збігається лише з однією копією.</value>
   </data>
   <data name="Preview_WhyNoMatch_other" xml:space="preserve">
-    <value>Жодне фото, яке ви залишили в Google Фото, не знято в межах {0:N0} секунди від цього.</value>
-  </data>
-  <data name="Preview_WhyNoneKeptThatDay" xml:space="preserve">
-    <value>З цього дня ви не залишили жодного.</value>
+    <value>Жодне фото, яке ви залишили в Google Фото, не збіглося з цим. Збіг — це знімок у межах {0:N0} секунди, і кожне залишене фото збігається лише з однією копією.</value>
   </data>
   <data name="Preview_WhyBurstFrame_one" xml:space="preserve">
     <value>Частина серії з {0:N0} кадру за {1} с. Ви залишили кадр {2} в Google Фото; це кадр {3}.</value>
@@ -1721,5 +1718,8 @@
   </data>
   <data name="Review_GapNothingExtra" xml:space="preserve">
     <value>У вашій вибірці немає фото за {0}. Жодне фото за ці дні на {1} не буде прибрано.</value>
+  </data>
+  <data name="Preview_WhyNoneStaysThatDay" xml:space="preserve">
+    <value>З того дня не залишається жодного фото.</value>
   </data>
 </root>

@@ -1865,16 +1865,12 @@
     <comment>Small heading of the preview's box that explains why the photo stays or goes. Shown in capitals.</comment>
   </data>
   <data name="Preview_WhyNoMatch_one" xml:space="preserve">
-    <value>No photo you kept in Google Photos was taken within {0:N0} second of this one.</value>
-    <comment>Preview, why a photo will be removed. {0} is how many seconds apart photos can be and still match.</comment>
+    <value>None of the photos you kept in Google Photos matched this one. A match is taken within {0:N0} second, and each photo you kept matches one copy only.</value>
+    <comment>Preview's Why box for a photo that goes. {0}: the matching tolerance in seconds.</comment>
   </data>
   <data name="Preview_WhyNoMatch_other" xml:space="preserve">
-    <value>No photo you kept in Google Photos was taken within {0:N0} seconds of this one.</value>
-    <comment>Preview, why a photo will be removed. {0} is how many seconds apart photos can be and still match.</comment>
-  </data>
-  <data name="Preview_WhyNoneKeptThatDay" xml:space="preserve">
-    <value>You kept none from that day.</value>
-    <comment>Preview, after why a photo will be removed: no photo from the same day is in Google Photos.</comment>
+    <value>None of the photos you kept in Google Photos matched this one. A match is taken within {0:N0} seconds, and each photo you kept matches one copy only.</value>
+    <comment>Preview's Why box for a photo that goes. {0}: the matching tolerance in seconds.</comment>
   </data>
   <data name="Preview_WhyBurstFrame_one" xml:space="preserve">
     <value>Part of a burst of {0:N0} frame in {1} s. You kept frame {2} in Google Photos; this is frame {3}.</value>
@@ -1939,5 +1935,9 @@
   <data name="Review_GapNothingExtra" xml:space="preserve">
     <value>Your pick has no photos on {0}. No photos on {1} from those days will be removed.</value>
     <comment>Review, a note that can be closed. {0} is the days outside the pick, {1} the backup folder names.</comment>
+  </data>
+  <data name="Preview_WhyNoneStaysThatDay" xml:space="preserve">
+    <value>No photo that stays was taken that day.</value>
+    <comment>Added after Preview_WhyNoMatch when nothing from that day stays in the backups scanned.</comment>
   </data>
 </root>

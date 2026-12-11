@@ -1402,13 +1402,10 @@
     <value>Miks</value>
   </data>
   <data name="Preview_WhyNoMatch_one" xml:space="preserve">
-    <value>Ükski foto, mille Google Photosis alles jätsite, pole tehtud {0:N0} sekundi jooksul enne või pärast seda.</value>
+    <value>Ükski Google Photosesse alles jäetud foto ei sobinud selle fotoga. Sobivus tähendab, et foto on tehtud {0:N0} sekundi piires, ja iga alles jäetud foto sobib ainult ühe koopiaga.</value>
   </data>
   <data name="Preview_WhyNoMatch_other" xml:space="preserve">
-    <value>Ükski foto, mille Google Photosis alles jätsite, pole tehtud {0:N0} sekundi jooksul enne või pärast seda.</value>
-  </data>
-  <data name="Preview_WhyNoneKeptThatDay" xml:space="preserve">
-    <value>Sellest päevast ei jätnud te ühtegi alles.</value>
+    <value>Ükski Google Photosesse alles jäetud foto ei sobinud selle fotoga. Sobivus tähendab, et foto on tehtud {0:N0} sekundi piires, ja iga alles jäetud foto sobib ainult ühe koopiaga.</value>
   </data>
   <data name="Preview_WhyBurstFrame_one" xml:space="preserve">
     <value>Osa {0:N0} kaadrist koosnevast sarjast ({1} s). Jätsite Google Photosis alles kaadri {2}, see on kaader {3}.</value>
@@ -1457,5 +1454,8 @@
   </data>
   <data name="Review_GapNothingExtra" xml:space="preserve">
     <value>Teie valikus pole fotosid päevadest {0}. Nende päevade fotosid asukohast {1} ei eemaldata.</value>
+  </data>
+  <data name="Preview_WhyNoneStaysThatDay" xml:space="preserve">
+    <value>Sellest päevast ei jää alles ühtegi fotot.</value>
   </data>
 </root>

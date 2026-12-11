@@ -1402,13 +1402,10 @@
     <value>Warum</value>
   </data>
   <data name="Preview_WhyNoMatch_one" xml:space="preserve">
-    <value>Keines der Fotos, die Sie in Google Fotos behalten haben, wurde bis zu {0:N0} Sekunde vor oder nach diesem aufgenommen.</value>
+    <value>Keines der Fotos, die Sie in Google Fotos behalten haben, passt zu diesem. Ein Treffer liegt innerhalb von {0:N0} Sekunde, und jedes behaltene Foto passt nur zu einer Kopie.</value>
   </data>
   <data name="Preview_WhyNoMatch_other" xml:space="preserve">
-    <value>Keines der Fotos, die Sie in Google Fotos behalten haben, wurde bis zu {0:N0} Sekunden vor oder nach diesem aufgenommen.</value>
-  </data>
-  <data name="Preview_WhyNoneKeptThatDay" xml:space="preserve">
-    <value>Von diesem Tag haben Sie keines behalten.</value>
+    <value>Keines der Fotos, die Sie in Google Fotos behalten haben, passt zu diesem. Ein Treffer liegt innerhalb von {0:N0} Sekunden, und jedes behaltene Foto passt nur zu einer Kopie.</value>
   </data>
   <data name="Preview_WhyBurstFrame_one" xml:space="preserve">
     <value>Teil einer Serie aus {0:N0} Bild in {1} s. Sie haben Bild {2} in Google Fotos behalten, dies ist Bild {3}.</value>
@@ -1457,5 +1454,8 @@
   </data>
   <data name="Review_GapNothingExtra" xml:space="preserve">
     <value>Ihre Auswahl enthält keine Fotos vom {0}. Keine Fotos aus diesen Tagen auf {1} werden entfernt.</value>
+  </data>
+  <data name="Preview_WhyNoneStaysThatDay" xml:space="preserve">
+    <value>Von diesem Tag bleibt kein Foto.</value>
   </data>
 </root>
