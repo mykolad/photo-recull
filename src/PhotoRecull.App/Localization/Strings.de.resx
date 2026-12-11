@@ -1155,9 +1155,6 @@
   <data name="Review_GapDaysOr" xml:space="preserve">
     <value>{0} oder {1}</value>
   </data>
-  <data name="Review_GapNothingExtra" xml:space="preserve">
-    <value>Ihre Auswahl enthält keine Fotos vom {0}. Auf {1} gibt es von diesen Tagen auch keine, es wird also nichts zusätzlich entfernt.</value>
-  </data>
   <data name="Review_GapWillRemove_one" xml:space="preserve">
     <value>Ihre Auswahl enthält keine Fotos vom {1}. {0:N0} Foto auf {2} von diesen Tagen wird entfernt. Wenn Sie es behalten haben, wählen Sie erneut aus und nehmen Sie es auf.</value>
   </data>
@@ -1634,5 +1631,8 @@
   </data>
   <data name="Library_LongerThanUsualWeekly" xml:space="preserve">
     <value>Länger als sonst: Sie bereinigen meist etwa jede Woche</value>
+  </data>
+  <data name="Review_GapNothingExtra" xml:space="preserve">
+    <value>Ihre Auswahl enthält keine Fotos vom {0}. Keine Fotos aus diesen Tagen auf {1} werden entfernt.</value>
   </data>
 </root>
