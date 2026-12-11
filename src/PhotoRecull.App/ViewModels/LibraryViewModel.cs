@@ -30,7 +30,10 @@ public sealed partial class LibraryViewModel : ObservableObject
         FreedBars = FreedBarsOf(Freed);
 
         StripRows = PhotosByDay.Rows(cleanups, AppServices.Database.LoadDayCounts(), _today);
-        var targetNames = string.Join(", ", AppServices.Database.LoadSettings().Targets.Select(t => t.Name));
+        // The backups the bars were counted on; before any scan, the ones the next scan will use.
+        var scannedTargets = cleanups.Where(c => c.State is not CleanupState.Picked).SelectMany(c => c.Targets ?? []).ToList();
+        var targetNames = string.Join(", ", (scannedTargets.Count > 0 ? scannedTargets : AppServices.Database.LoadSettings().Targets)
+            .Select(t => t.Name).Distinct());
         PhotosByDayHint = AppText.Strings.Format("Library_PhotosByDayHint", targetNames);
 
         var gaps = NotCleanedGaps = PhotosByDay.NotCleanedGaps(cleanups, _today);
