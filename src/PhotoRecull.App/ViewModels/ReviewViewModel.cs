@@ -337,7 +337,7 @@ public sealed partial class ReviewViewModel : ObservableObject
     // first, if there are several) is why the others go.
     private static string BurstLabel(List<ReviewTileViewModel> newestFirst, int spanSeconds)
     {
-        var kept = newestFirst.LastOrDefault(f => f.Kind == ReviewTileKind.Match);
+        var kept = newestFirst.LastOrDefault(f => f.StaysSomewhere);
         return kept is null
             ? AppText.Strings.Plural("Review_BurstLabel", newestFirst.Count, spanSeconds)
             : AppText.Strings.Plural("Review_BurstLabelKept", newestFirst.Count, spanSeconds, kept.BurstFrame);
