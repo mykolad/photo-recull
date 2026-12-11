@@ -707,7 +707,23 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         if (_cleanup is null)
             return;
         Review = new ReviewViewModel(_cleanup, ScanResults, Targets, TargetsLine);
+        Review.ToRemoveChanged += (_, _) => SaveWhatReviewRemoves();
+        SaveWhatReviewRemoves();
         Step = CleanupFlowStep.Review;
+    }
+
+    // What Library's card shows: the photos Review would remove, with the ones kept by
+    // hand (now or in an earlier visit) taken out, and the space that frees.
+    private void SaveWhatReviewRemoves()
+    {
+        if (_cleanup is not { State: CleanupState.ReadyToAct } || Review is null)
+            return;
+        int photos = Review.PhotosToRemove;
+        long bytes = Review.CandidatesToActOn.Sum(c => c.Photo.SizeBytes);
+        if (_cleanup.ToRemoveCount == photos && _cleanup.ToRemoveBytes == bytes)
+            return;
+        _cleanup = _cleanup with { ToRemoveCount = photos, ToRemoveBytes = bytes };
+        SaveCleanup();
     }
 
     public string? DefaultStageFolderFor(TargetSettings target) =>
@@ -839,7 +855,6 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                         ? CleanupState.Staged
                         : CleanupState.Done,
                 ToRemoveCount = failed > 0 ? failed : _cleanup.ToRemoveCount,
-                ToRemoveBytes = failed > 0 ? null : _cleanup.ToRemoveBytes,
                 StagedCount = action == CleanupAction.Staged ? _cleanup.StagedCount + succeeded : _cleanup.StagedCount,
                 RemovedCount = action == CleanupAction.Deleted ? _cleanup.RemovedCount + photosCompleted : _cleanup.RemovedCount,
                 FreedBytes = _cleanup.FreedBytes + runs.Sum(r => r.FreedBytes),
@@ -847,7 +862,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                 LastActivityAt = ranAt,
             };
         }
-        _cleanup = _cleanup! with { HasEverRun = true };
+        // With failures left, what's left to free isn't known, even when nothing completed:
+        // a Live Photo's video can have gone before its photo failed.
+        _cleanup = _cleanup! with { HasEverRun = true, ToRemoveBytes = failed > 0 ? null : _cleanup.ToRemoveBytes };
         AppServices.Database.CompleteRunsWithCleanup(_cleanup, runs);
 
         _lastAction = action;
@@ -1077,6 +1094,12 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             return;
         }
         string? price = await StoreLicense.PriceAsync();
+        // Bought meanwhile (a retry shows Done again while the price is read).
+        if (StoreLicense.IsPurchased)
+        {
+            TrialCardText = null;
+            return;
+        }
         TrialBuyText = price is null ? AppText.Strings.Get("Purchase_Buy") : AppText.Strings.Format("Purchase_BuyForPrice", price);
         TrialCardText = price is null
             ? AppText.Strings.Format("Done_TrialNoPrice", Title)

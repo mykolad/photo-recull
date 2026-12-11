@@ -407,6 +407,11 @@ public sealed partial class ReviewViewModel : ObservableObject
 
     // Keeping a photo doesn't re-apply the filter, so it stays where it is
     // (and can be undone) until the filter changes.
+    // A Keep or its Undo changes what goes: Library's card says how much is left to remove.
+    public event EventHandler? ToRemoveChanged;
+
+    public int PhotosToRemove => ToRemoveCount;
+
     private void ToggleKeep(ReviewTileViewModel tile)
     {
         if (!tile.CanBeKept || IsActionRunning)
@@ -428,6 +433,7 @@ public sealed partial class ReviewViewModel : ObservableObject
         OnPropertyChanged(nameof(HasKeptEveryPhoto));
         FindClosestKept();
         RefreshChecks();
+        ToRemoveChanged?.Invoke(this, EventArgs.Empty);
     }
 
     // ---------------------------------------------------------------- export
