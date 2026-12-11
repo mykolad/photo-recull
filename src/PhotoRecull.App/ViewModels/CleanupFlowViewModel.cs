@@ -981,7 +981,13 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         var targetNames = string.Join(", ", _resultSoFar.Keys.Select(t => t.Name));
 
         ResultAction = action;
-        FreedBytes = action == CleanupAction.Deleted ? bytes : 0;
+        // Announced even when unchanged (all failed, or empty files): the page counts up
+        // and fades the deleted photos on it.
+        long freed = action == CleanupAction.Deleted ? bytes : 0;
+        if (freed == FreedBytes)
+            OnPropertyChanged(nameof(FreedBytes));
+        else
+            FreedBytes = freed;
         FreedOnText = AppText.Strings.Format("Done_FreedOn", targetNames);
         ResultTitle = action == CleanupAction.Staged
             ? AppText.Strings.Plural("Done_MovedTitle", succeeded)

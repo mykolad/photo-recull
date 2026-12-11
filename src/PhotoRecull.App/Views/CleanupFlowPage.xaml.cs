@@ -83,9 +83,6 @@ public sealed partial class CleanupFlowPage : Page
             Stepper.CurrentStepIndex = (int)ViewModel.Step;
             if (ViewModel.IsDoneStep)
                 PopDoneBadge();
-            // Nothing freed yet (every file busy, or all failed) raises no FreedBytes change.
-            if (ViewModel.IsDoneStep && ViewModel.FreedBytes == 0)
-                ShowFreed(0, 0);
         }
         if (e.PropertyName == nameof(CleanupFlowViewModel.FreedBytes))
         {
