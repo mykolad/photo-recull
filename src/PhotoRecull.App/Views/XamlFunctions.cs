@@ -69,6 +69,9 @@ public static class XamlFunctions
     public static Visibility KeepVisibility(bool canBeKept, bool isPointerOver, bool isFocusWithin, bool showsKeepAlways) =>
         canBeKept && (isPointerOver || isFocusWithin || showsKeepAlways) ? Visibility.Visible : Visibility.Collapsed;
 
+    public static Visibility HoverActionVisibility(bool isPointerOver, bool isFocusWithin, bool showsAlways) =>
+        KeepVisibility(true, isPointerOver, isFocusWithin, showsAlways);
+
     public static double PhotoOpacity(bool isDimmed, double dimmedOpacity) => isDimmed ? dimmedOpacity : 1;
 
     // The preview's status pill and its Why box share a tint: red for a photo that

@@ -449,7 +449,7 @@ public sealed partial class CleanupFlowPage : Page
     private async Task DeleteAsync()
     {
         var nasRecycleBins = await ViewModel.CheckNasRecycleBinsBeforeDeleteAsync();
-        var choice = await new DeleteDialog(XamlRoot, ViewModel, ViewModel.Review?.KeptByUserCount ?? 0, nasRecycleBins).ChooseAsync();
+        var choice = await DeleteDialog.ForReview(XamlRoot, ViewModel, ViewModel.Review?.KeptByUserCount ?? 0, nasRecycleBins).ChooseAsync();
         switch (choice)
         {
             case DeleteChoice.Delete:

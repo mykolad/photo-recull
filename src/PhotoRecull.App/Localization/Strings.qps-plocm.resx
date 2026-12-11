@@ -627,26 +627,17 @@
   <data name="Preview_ShowInFolder" xml:space="preserve">
     <value>[Šĥöŵ îñ ƒöļđéŕ (Ƒ) ~~~~~~~~~~]</value>
   </data>
-  <data name="Staged_Title" xml:space="preserve">
-    <value>[Šţåĝéđ þĥöţöš ~~~~~~~]</value>
-  </data>
   <data name="Staged_Checking" xml:space="preserve">
     <value>[Çĥéçķîñĝ ţĥé šţåĝé ƒöļđéŕš ~~~~~~~~~~]</value>
   </data>
   <data name="Staged_Explained" xml:space="preserve">
-    <value>[Ţĥéšé þĥöţöš ŵéŕé ɱöṽéđ öûţ öƒ ýöûŕ ţåŕĝéţš ƒöŕ å ļåšţ ļööķ. Ṁöṽé ƀåçķ åñý ýöû ŵåñţ ţö ķééþ, ţĥéñ đéļéţé ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Staged_OpenPhoto" xml:space="preserve">
-    <value>[Öþéñ ţĥé þĥöţö ~~~~~~~~]</value>
+    <value>[Ţĥéšé þĥöţöš åŕé öûţ öƒ ýöûŕ Çåɱéŕå Ŕöļļ ƀûţ ñöţ đéļéţéđ. Ṁöṽé ƀåçķ åñýţĥîñĝ ýöû ŵåñţ ţö ķééþ, ţĥéñ đéļéţé ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Staged_MoveBack" xml:space="preserve">
     <value>[Ṁöṽé ƀåçķ ~~~~~~~~~]</value>
   </data>
   <data name="Staged_MoveAllBack" xml:space="preserve">
     <value>[Ṁöṽé åļļ ƀåçķ ~~~~~~~]</value>
-  </data>
-  <data name="Staged_DeleteAll" xml:space="preserve">
-    <value>[Đéļéţé åļļ… ~~~~~~]</value>
   </data>
   <data name="Flow_RangeSetAfterPick" xml:space="preserve">
     <value>[đåţé ŕåñĝé îš šéţ åƒţéŕ ýöû þîçķ ~~~~~~~~~~~~]</value>
@@ -861,9 +852,6 @@
   <data name="Staged_NoneLeft" xml:space="preserve">
     <value>[Ñö šţåĝéđ þĥöţöš åŕé ļéƒţ. ~~~~~~~~~~]</value>
   </data>
-  <data name="Staged_Summary" xml:space="preserve">
-    <value>[Ŵåîţîñĝ: {0:N0} · {1} · {2} ~~~~~~~~~]</value>
-  </data>
   <data name="Staged_CantReach" xml:space="preserve">
     <value>[Çåñ'ţ ŕéåçĥ {0}. Îţš šţåĝéđ þĥöţöš šĥöŵ ĥéŕé öñçé îţ'š ƀåçķ. ~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
@@ -893,21 +881,6 @@
   </data>
   <data name="Staged_FromSubfolder" xml:space="preserve">
     <value>[Ƒŕöɱ {0} · {1} ~~~~~~~~]</value>
-  </data>
-  <data name="Staged_DeleteTitle_one" xml:space="preserve">
-    <value>[Đéļéţé {0:N0} šţåĝéđ þĥöţö? ~~~~~~~~]</value>
-  </data>
-  <data name="Staged_DeleteTitle_other" xml:space="preserve">
-    <value>[Đéļéţé {0:N0} šţåĝéđ þĥöţöš? ~~~~~~~~]</value>
-  </data>
-  <data name="Staged_DeleteButton" xml:space="preserve">
-    <value>[Đéļéţé ~~~~~~]</value>
-  </data>
-  <data name="Staged_DeletePermanentWarning" xml:space="preserve">
-    <value>[Šöɱé šţåĝé ƒöļđéŕš åŕé öñ å ñéţŵöŕķ đŕîṽé, ŵĥîçĥ šķîþš ţĥé Ŵîñđöŵš Ŕéçýçļé Ɓîñ: đéļéţîñĝ ţĥéŕé îš þéŕɱåñéñţ ûñļéšš ţĥé ÑÅŠ ķééþš îţš öŵñ ŕéçýçļé ƀîñ ƒöŕ ţĥé šĥåŕéđ ƒöļđéŕ. Ṁöṽé ƀåçķ åñý þĥöţö ýöû ŵåñţ ţö ķééþ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Staged_DeleteToRecycleBin" xml:space="preserve">
-    <value>[Ţĥéý ĝö ţö ţĥé Ŕéçýçļé Ɓîñ. Ṁöṽé ƀåçķ åñý þĥöţö ýöû ŵåñţ ţö ķééþ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Stage_Title_one" xml:space="preserve">
     <value>[Šţåĝé {0:N0} þĥöţö? ~~~~~~~]</value>
@@ -1643,5 +1616,32 @@
   </data>
   <data name="DayStrip_ShowOlder" xml:space="preserve">
     <value>[Šĥöŵ öļđéŕ ýéåŕš ~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_Breadcrumb" xml:space="preserve">
+    <value>[Ŕéṽîéŵ ƒöļđéŕ · {0} ~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_OpenFolder" xml:space="preserve">
+    <value>[Öþéñ ƒöļđéŕ ~~~~~~]</value>
+  </data>
+  <data name="Staged_WaitingCount_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö · {1} ~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_WaitingCount_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš · {1} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_MovedOn" xml:space="preserve">
+    <value>[Ṁöṽéđ öñ {0} · {1} ~~~~~~~]</value>
+  </data>
+  <data name="Staged_DeleteButtonCount_one" xml:space="preserve">
+    <value>[Đéļéţé {0:N0} þĥöţö… ~~~~~~~~]</value>
+  </data>
+  <data name="Staged_DeleteButtonCount_other" xml:space="preserve">
+    <value>[Đéļéţé {0:N0} þĥöţöš… ~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_WaitingWhere_one" xml:space="preserve">
+    <value>[ŵåîţîñĝ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_WaitingWhere_other" xml:space="preserve">
+    <value>[ŵåîţîñĝ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~~]</value>
   </data>
 </root>

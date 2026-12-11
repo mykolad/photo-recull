@@ -250,7 +250,7 @@ public static class PhotoScanner
         return nameDay >= first.AddDays(-1) && nameDay <= last.AddDays(1);
     }
 
-    private static bool IsOnlineOnly(string path)
+    public static bool IsOnlineOnly(string path)
     {
         try
         {
