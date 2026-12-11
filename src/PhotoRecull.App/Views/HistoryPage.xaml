@@ -18,7 +18,7 @@
                 Visibility="{x:Bind ViewModel.HasNoRuns}" />
 
             <!-- Two chart cards side by side, or one under the other in a narrow window. -->
-            <Grid x:Name="ChartRow" ColumnSpacing="16" RowSpacing="16" SizeChanged="OnChartRowSizeChanged" Visibility="{x:Bind ViewModel.HasRuns}">
+            <Grid x:Name="ChartRow" ColumnSpacing="16" RowSpacing="16" SizeChanged="OnChartRowSizeChanged" Visibility="{x:Bind ViewModel.HasCharts}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />

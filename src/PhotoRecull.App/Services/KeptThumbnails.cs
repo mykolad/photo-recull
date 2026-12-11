@@ -18,30 +18,40 @@ internal static class KeptThumbnails
     private static string FileFor(string photoPath) =>
         Path.Combine(Folder, Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(photoPath.ToUpperInvariant())))[..32]);
 
-    public static async Task KeepAsync(IEnumerable<string> photoPaths)
+    // Off the UI thread: a slow NAS mustn't freeze the window.
+    public static Task KeepAsync(IEnumerable<string> photoPaths)
     {
-        try
+        var paths = photoPaths.ToList();
+        return Task.Run(async () =>
         {
-            Directory.CreateDirectory(Folder);
-            foreach (var path in photoPaths)
-                if (await Thumbnails.EncodeAsync(path, Pixels) is { } encoded)
-                    await File.WriteAllBytesAsync(FileFor(path), encoded);
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        {
-            // Only History's pictures are lost.
-        }
+            try
+            {
+                Directory.CreateDirectory(Folder);
+                foreach (var path in paths)
+                    if (await Thumbnails.EncodeAsync(path, Pixels) is { } encoded)
+                        await File.WriteAllBytesAsync(FileFor(path), encoded);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                // Only History's pictures are lost.
+            }
+        });
     }
 
     // The photo where it is now, or the one kept before it was deleted.
+    // Read on a worker thread; the image is made on the caller's (UI) thread.
     public static async Task<ImageSource?> LoadAsync(string path)
     {
-        if (await Thumbnails.LoadAsync(path, Pixels) is { } image)
-            return image;
+        var encoded = await Task.Run(async () => await Thumbnails.EncodeAsync(path, Pixels) ?? ReadKept(path));
+        return encoded is null ? null : await Thumbnails.ToImageAsync(encoded);
+    }
+
+    private static byte[]? ReadKept(string path)
+    {
         try
         {
             var kept = FileFor(path);
-            return File.Exists(kept) ? await Thumbnails.ToImageAsync(await File.ReadAllBytesAsync(kept)) : null;
+            return File.Exists(kept) ? File.ReadAllBytes(kept) : null;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {

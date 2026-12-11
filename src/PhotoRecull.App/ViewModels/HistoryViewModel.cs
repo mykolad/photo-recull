@@ -80,6 +80,9 @@ public sealed class HistoryViewModel
 
     public bool HasRuns => Runs.Count > 0;
 
+    // Forget removes only list entries: deletes and kept shares still count.
+    public bool HasCharts => HasFreed || HasKeptRows;
+
     // Only the record goes; the files stay wherever the run put them.
     public void Remove(HistoryRunViewModel run)
     {
@@ -121,8 +124,8 @@ public sealed partial class HistoryRunViewModel(CleanupRun run, string? cleanupR
     // Day and month names in the app's language.
     public string WhenText => Run.RanAt.ToLocalTime().ToString(AppText.Strings.Get("Pattern_HistoryWhen"), DisplayLanguage.Culture);
 
-    // Photos, not files, where the run counted them: one deleted from two backups is one.
-    private int Photos => Run.PhotosCompleted ?? Run.SucceededCount;
+    // This backup's photos: a Live Photo and its video count once.
+    private int Photos => Run.SucceededCount;
 
     public string Title => Run.Action switch
     {
@@ -185,8 +188,7 @@ public sealed partial class HistoryRunViewModel(CleanupRun run, string? cleanupR
     private async Task LoadThumbnailsAsync()
     {
         // A moved photo is at its destination now.
-        var paths = await Task.Run(() => AppServices.Database.LoadRunFiles(Run.Id)
-            .Where(f => f.Succeeded).Take(ThumbnailsShown).ToList());
+        var paths = await Task.Run(() => AppServices.Database.LoadSucceededRunFiles(Run.Id, ThumbnailsShown));
         foreach (var file in paths)
         {
             var image = file.Destination is { } moved ? await KeptThumbnails.LoadAsync(moved) : null;

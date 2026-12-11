@@ -743,13 +743,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         ActOnAsync(CleanupAction.Staged, stageFolders,
             Review!.CandidatesToActOn.Select(t => (t.Target, t.Photo)).ToList());
 
-    public async Task DeleteAsync()
-    {
-        var photos = Review!.CandidatesToActOn.Select(t => (t.Target, t.Photo)).ToList();
-        await KeptThumbnails.KeepAsync(photos.GroupBy(p => p.Target)
-            .SelectMany(g => g.Take(KeptThumbnails.KeptPerTarget)).Select(p => p.Photo.Path));
-        await ActOnAsync(CleanupAction.Deleted, new Dictionary<TargetSettings, string>(), photos);
-    }
+    public Task DeleteAsync() =>
+        ActOnAsync(CleanupAction.Deleted, new Dictionary<TargetSettings, string>(),
+            Review!.CandidatesToActOn.Select(t => (t.Target, t.Photo)).ToList());
 
     [RelayCommand]
     private Task RetryFailedAsync() =>
@@ -774,6 +770,10 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         {
             if (!continuesLastRun)
                 StartDone(Review!.PhotosToActOn);
+            // While the review is locked, so the photos can't change meanwhile.
+            if (action == CleanupAction.Deleted && !continuesLastRun)
+                await KeptThumbnails.KeepAsync(photos.GroupBy(p => p.Target)
+                    .SelectMany(g => g.Take(KeptThumbnails.KeptPerTarget)).Select(p => p.Photo.Path));
             await ActAndShowResultAsync(action, stageFolders, photos);
             // Only when every failure is a busy file: any other failure leaves the
             // cleanup to retry by hand, and the busy ones with it.
