@@ -19,7 +19,12 @@ public sealed partial class LibraryPage : Page
                 ShowCoverageForSelectedYear();
         };
         Coverage.SegmentClicked += (_, segment) => ViewModel.OpenCleanup(segment.CleanupId);
-        ActualThemeChanged += (_, _) => RecreateCardsWithNewThemeBrushes();
+        ActualThemeChanged += (_, _) =>
+        {
+            RecreateCardsWithNewThemeBrushes();
+            // Brushes from x:Bind functions are looked up once, so they're looked up again.
+            Bindings.Update();
+        };
         Loaded += async (_, _) =>
         {
             await ViewModel.ShowReviewFolderReminderAsync();

@@ -132,4 +132,19 @@ public class RunJournalTests : IDisposable
         Assert.Empty(_database.LoadRunFiles(id));
         Assert.Single(_database.LoadCleanups());
     }
+
+    [Fact]
+    public void RemovingADeleteFromHistory_KeepsWhatItFreedForLibrary()
+    {
+        var delete = RunOf(CleanupAction.Deleted);
+        long deleteId = _database.StartRun(delete);
+        long stageId = _database.StartRun(RunOf(CleanupAction.Staged, @"C:\_staged"));
+        _database.CompleteRunsWithCleanup(_cleanup, [delete with { Id = deleteId, SucceededCount = 3, FreedBytes = 300 }]);
+
+        _database.RemoveRun(deleteId);
+        _database.RemoveRun(stageId);
+
+        Assert.Empty(_database.LoadRunsNewestFirst());
+        Assert.Equal([new FreedByDelete(_cleanup.Id, delete.RanAt, 3, 300)], _database.LoadFreedByDeletes());
+    }
 }

@@ -524,7 +524,35 @@ public sealed class AppStateDatabase
     }
 
     // Forgets a run in History: only the record goes, never any file.
-    public void RemoveRun(long runId) => Execute("DELETE FROM runs WHERE id = $id", ("$id", runId));
+    // What a delete freed stays in Library's yearly total: only the History entry goes.
+    public void RemoveRun(long runId) => Execute("""
+        BEGIN;
+        INSERT INTO removed_deletes (cleanup_id, ran_at, succeeded_count, freed_bytes)
+            SELECT cleanup_id, ran_at, succeeded_count, freed_bytes FROM runs WHERE id = $id AND action = 'Deleted';
+        DELETE FROM runs WHERE id = $id;
+        COMMIT;
+        """, ("$id", runId));
+
+    // Every delete, including those since removed from History.
+    public List<FreedByDelete> LoadFreedByDeletes()
+    {
+        using var connection = Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT cleanup_id, ran_at, succeeded_count, freed_bytes FROM runs WHERE action = 'Deleted'
+            UNION ALL
+            SELECT cleanup_id, ran_at, succeeded_count, freed_bytes FROM removed_deletes
+            """;
+        using var reader = command.ExecuteReader();
+        var deletes = new List<FreedByDelete>();
+        while (reader.Read())
+            deletes.Add(new FreedByDelete(
+                Guid.Parse(reader.GetString(0)),
+                DateTimeOffset.Parse(reader.GetString(1), CultureInfo.InvariantCulture),
+                reader.GetInt32(2),
+                reader.GetInt64(3)));
+        return deletes;
+    }
 
     // ------------------------------------------------------------------ key/value used by the Google token store
 
@@ -728,6 +756,14 @@ public sealed class AppStateDatabase
             position   INTEGER NOT NULL,
             file_path  TEXT NOT NULL,
             PRIMARY KEY (cleanup_id, position));
+        """,
+        """
+        -- Deletes removed from History, for Library's yearly total of space freed.
+        CREATE TABLE removed_deletes (
+            cleanup_id      TEXT NOT NULL REFERENCES cleanups(id) ON DELETE CASCADE,
+            ran_at          TEXT NOT NULL,
+            succeeded_count INTEGER NOT NULL,
+            freed_bytes     INTEGER NOT NULL);
         """,
     ];
 

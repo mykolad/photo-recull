@@ -105,7 +105,7 @@
                         <TextBlock
                             Grid.Row="2"
                             Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                            Text="{x:Bind Line}"
+                            Text="{x:Bind Line, Mode=OneWay}"
                             TextTrimming="CharacterEllipsis" />
                         <Grid Grid.Row="4" Margin="-8,4,-8,0">
                             <Grid.ColumnDefinitions>
@@ -255,18 +255,23 @@
                                 </Grid>
                             </StackPanel>
 
-                            <StackPanel Margin="0,4,0,0" Orientation="Horizontal" Spacing="12">
+                            <Grid Margin="0,4,0,0" ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
                                 <Button
                                     Style="{x:Bind views:XamlFunctions.StartButtonStyle(ViewModel.IsCaughtUp)}"
                                     Content="{x:Bind ViewModel.StartButtonText}"
                                     Command="{x:Bind ViewModel.NewCleanupCommand}" />
                                 <TextBlock
+                                    Grid.Column="1"
                                     VerticalAlignment="Center"
                                     TextWrapping="Wrap"
                                     Style="{StaticResource SecondaryCaptionTextBlockStyle}"
                                     Text="{x:Bind ViewModel.StartHint}"
                                     Visibility="{x:Bind views:XamlFunctions.CollapsedWhenTrue(ViewModel.IsCaughtUp)}" />
-                            </StackPanel>
+                            </Grid>
                         </StackPanel>
                     </Grid>
 

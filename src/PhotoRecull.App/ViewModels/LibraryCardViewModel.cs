@@ -58,7 +58,8 @@ public sealed partial class LibraryCardViewModel : ObservableObject
     [ObservableProperty]
     public partial string BigUnit { get; set; }
 
-    public string Line { get; }
+    [ObservableProperty]
+    public partial string Line { get; set; }
 
     public string ActionText { get; }
     public IRelayCommand ActionCommand { get; }
@@ -69,10 +70,12 @@ public sealed partial class LibraryCardViewModel : ObservableObject
     public ImageSource? Cover1 => CoverAt(1);
     public ImageSource? Cover2 => CoverAt(2);
 
-    public void ShowReviewFolderSize(long bytes)
+    // What's still in the review folder, measured: some may have been deleted by hand.
+    public void ShowReviewFolder(int photos, long bytes)
     {
         BigNumber = FileSizeText.Format(bytes);
         BigUnit = AppText.Strings.Get("Library_UnitWaiting");
+        Line = AppText.Strings.Plural("Library_InReviewFolder", photos);
     }
 
     private static string PickedLine(Cleanup cleanup) => cleanup.KeptByUserCount > 0

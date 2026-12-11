@@ -28,7 +28,7 @@ public sealed partial class LibraryViewModel : ObservableObject
             Cards.Add(new LibraryCardViewModel(entry.Cleanup, covers.GetValueOrDefault(entry.Cleanup.Id) ?? [], Open));
 
         Next = LibraryOverview.NextCleanup(cleanups, _today);
-        Freed = LibraryOverview.Freed(AppServices.Database.LoadRunsNewestFirst(), cleanups, _today.Year);
+        Freed = LibraryOverview.Freed(AppServices.Database.LoadFreedByDeletes(), cleanups, _today.Year);
         FreedBars = FreedBarsOf(Freed);
 
         CoverageSegments = cleanups
@@ -77,19 +77,30 @@ public sealed partial class LibraryViewModel : ObservableObject
         var staged = _cleanups.Where(c => c.State == CleanupState.Staged).OrderBy(c => c.From).ToList();
         if (staged.Count == 0)
             return;
-        // A folder that can't be checked (a NAS that's off) leaves its card showing the count.
-        var sizes = await Task.Run(() => staged
-            .Select(c => (c.Id, Inventory: StagedPhotos.Load(AppServices.Database, c.Id)))
-            .Where(c => c.Inventory.UnreachableFolders.Count == 0)
-            .ToDictionary(c => c.Id, c => c.Inventory.Photos.Sum(p => p.WithSizeRead().SizeBytes)));
-        foreach (var card in Cards.Where(c => sizes.ContainsKey(c.Cleanup.Id)))
-            card.ShowReviewFolderSize(sizes[card.Cleanup.Id]);
-        int photos = staged.Sum(c => c.StagedCount);
+        // A folder that can't be checked (a NAS that's off) keeps the saved count and no
+        // size; one that can counts what's still there, some maybe deleted by hand.
+        var stillThere = await Task.Run(() =>
+        {
+            var everyStageRun = StagedPhotos.LoadEveryStageRun(AppServices.Database);
+            var owners = new StagePathOwners(everyStageRun);
+            return staged
+                .Select(c => (c.Id, Inventory: StagedPhotos.StillStaged(everyStageRun.Where(r => r.Run.CleanupId == c.Id), owners)))
+                .Where(c => c.Inventory.UnreachableFolders.Count == 0)
+                .ToDictionary(c => c.Id, c => (c.Inventory.Photos.Count, Bytes: c.Inventory.Photos.Sum(p => p.WithSizeRead().SizeBytes)));
+        });
+        // Emptied by hand: Library settles it as Done next.
+        staged.RemoveAll(c => stillThere.TryGetValue(c.Id, out var left) && left.Count == 0);
+        if (staged.Count == 0)
+            return;
+        foreach (var card in Cards)
+            if (stillThere.TryGetValue(card.Cleanup.Id, out var left) && left.Count > 0)
+                card.ShowReviewFolder(left.Count, left.Bytes);
+        int photos = staged.Sum(c => stillThere.TryGetValue(c.Id, out var left) ? left.Count : c.StagedCount);
         ReviewFolderReminderTitle = staged.Count == 1
             ? AppText.Strings.Plural("Library_ReviewFolderReminder", photos, DateRangeLabel.Format(staged[0].From, staged[0].To))
             : AppText.Strings.Plural("Library_ReviewFolderReminderMany", photos, staged.Count);
-        ReviewFolderReminderMessage = sizes.Count == staged.Count
-            ? AppText.Strings.Format("Library_ReviewFolderReminderMessage", FileSizeText.Format(sizes.Values.Sum()))
+        ReviewFolderReminderMessage = staged.All(c => stillThere.ContainsKey(c.Id))
+            ? AppText.Strings.Format("Library_ReviewFolderReminderMessage", FileSizeText.Format(staged.Sum(c => stillThere[c.Id].Bytes)))
             : AppText.Strings.Get("Library_ReviewFolderReminderMessageNoSize");
         _reminderCleanup = staged[0];
         HasReviewFolderReminder = true;

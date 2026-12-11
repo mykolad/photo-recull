@@ -24,6 +24,8 @@ public sealed record NextCleanupFacts(DateOnly? LastCoveredDay, int UncoveredDay
 // a month's once there are too many cleanups for a bar each.
 public sealed record FreedBar(DateOnly From, DateOnly To, long Bytes, bool IsMonth);
 
+public sealed record FreedByDelete(Guid CleanupId, DateTimeOffset RanAt, int PhotosRemoved, long FreedBytes);
+
 public sealed record FreedInYear(int Year, long Bytes, int PhotosRemoved, int Cleanups, IReadOnlyList<FreedBar> Bars, long LastYearBytes);
 
 public static class LibraryOverview
@@ -49,10 +51,13 @@ public static class LibraryOverview
         return new(lastCovered, uncovered, usual);
     }
 
-    // Freed space counts in the year it was freed, whatever the photos' dates.
-    public static FreedInYear Freed(IEnumerable<CleanupRun> runs, IReadOnlyCollection<Cleanup> cleanups, int year)
+    // Freed space counts in the year it was freed, whatever the photos' dates; the
+    // year and month are the user's own (zone, the PC's by default), as History shows.
+    public static FreedInYear Freed(IEnumerable<FreedByDelete> deletesEverRun, IReadOnlyCollection<Cleanup> cleanups, int year, TimeZoneInfo? zone = null)
     {
-        var deletes = runs.Where(r => r.Action == CleanupAction.Deleted).ToList();
+        var deletes = deletesEverRun
+            .Select(d => d with { RanAt = TimeZoneInfo.ConvertTime(d.RanAt, zone ?? TimeZoneInfo.Local) })
+            .ToList();
         var thisYear = deletes.Where(r => r.RanAt.Year == year).ToList();
         var rangeOf = cleanups.ToDictionary(c => c.Id, c => (c.From, c.To));
         var perCleanup = thisYear
@@ -73,8 +78,8 @@ public static class LibraryOverview
         return new FreedInYear(
             year,
             thisYear.Sum(r => r.FreedBytes),
-            thisYear.Sum(r => r.SucceededCount),
-            thisYear.Where(r => r.SucceededCount > 0).Select(r => r.CleanupId).Distinct().Count(),
+            thisYear.Sum(r => r.PhotosRemoved),
+            thisYear.Where(r => r.PhotosRemoved > 0).Select(r => r.CleanupId).Distinct().Count(),
             bars,
             deletes.Where(r => r.RanAt.Year == year - 1).Sum(r => r.FreedBytes));
     }
