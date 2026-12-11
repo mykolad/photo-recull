@@ -147,4 +147,16 @@
   <data name="Suggest_UpToToday" xml:space="preserve">
     <value>Bis heute</value>
   </data>
+  <data name="Duration_UnderASecond" xml:space="preserve">
+    <value>unter 1 Sek.</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} Sek.</value>
+  </data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} Min. {1} Sek.</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} Std. {1} Min.</value>
+  </data>
 </root>

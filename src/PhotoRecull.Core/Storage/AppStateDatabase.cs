@@ -51,7 +51,7 @@ public sealed class AppStateDatabase
             ShowCaptureTimesInUtc = values.GetValueOrDefault(nameof(AppSettings.ShowCaptureTimesInUtc)) == "true",
             ReviewFilter = Enum.TryParse<ReviewFilter>(values.GetValueOrDefault(nameof(AppSettings.ReviewFilter)), out var filter)
                 ? filter
-                : ReviewFilter.All,
+                : ReviewFilter.ToRemove,
             DeveloperCredentialsPath = values.GetValueOrDefault(nameof(AppSettings.DeveloperCredentialsPath)),
             SetupCompletedAt = values.TryGetValue(nameof(AppSettings.SetupCompletedAt), out var completed)
                 ? DateTimeOffset.Parse(completed, CultureInfo.InvariantCulture)

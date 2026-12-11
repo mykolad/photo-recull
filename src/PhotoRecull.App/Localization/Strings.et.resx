@@ -609,32 +609,14 @@
   <data name="Result_ViewHistory" xml:space="preserve">
     <value>Vaata ajalugu</value>
   </data>
-  <data name="Review_ShowFilter" xml:space="preserve">
-    <value>Kuva</value>
-  </data>
   <data name="Review_FilterAll" xml:space="preserve">
-    <value>Kõik fotod</value>
-  </data>
-  <data name="Review_FilterHideToRemove" xml:space="preserve">
-    <value>Peida eemaldatavad</value>
-  </data>
-  <data name="Review_FilterOnlyToRemove" xml:space="preserve">
-    <value>Ainult eemaldatavad</value>
-  </data>
-  <data name="Review_TimeZone" xml:space="preserve">
-    <value>Ajavöönd</value>
+    <value>Kõik</value>
   </data>
   <data name="Review_ExportCsv" xml:space="preserve">
     <value>Ekspordi loend (CSV)</value>
   </data>
-  <data name="Review_StackAgain" xml:space="preserve">
-    <value>Pane sari uuesti virna</value>
-  </data>
-  <data name="Review_Stack" xml:space="preserve">
-    <value>Virna</value>
-  </data>
   <data name="Review_KeptBadge" xml:space="preserve">
-    <value>Alles</value>
+    <value>Teie alles jäetud</value>
   </data>
   <data name="Review_ToRemove" xml:space="preserve">
     <value>Eemaldada</value>
@@ -642,26 +624,11 @@
   <data name="Review_VideoBadge" xml:space="preserve">
     <value>Video</value>
   </data>
-  <data name="Review_Stay" xml:space="preserve">
-    <value>Jäävad alles</value>
-  </data>
-  <data name="Review_OpenOriginal" xml:space="preserve">
-    <value>Ava originaal</value>
-  </data>
-  <data name="Review_ShowInFolder" xml:space="preserve">
-    <value>Näita kaustas</value>
-  </data>
-  <data name="Review_ShowFrames" xml:space="preserve">
-    <value>Kuva kaadrid</value>
-  </data>
   <data name="Review_MarkAsDone" xml:space="preserve">
     <value>Märgi valmis</value>
   </data>
   <data name="Review_Delete" xml:space="preserve">
     <value>Kustuta kohe…</value>
-  </data>
-  <data name="Review_StageCandidates" xml:space="preserve">
-    <value>Teisalda ülevaatuskausta…</value>
   </data>
   <data name="Preview_PreviousTooltip" xml:space="preserve">
     <value>Eelmine (←)</value>
@@ -876,26 +843,17 @@
   <data name="Scan_Percent" xml:space="preserve">
     <value>{0:0}%</value>
   </data>
-  <data name="Review_TimelineExplained" xml:space="preserve">
-    <value>Uusimad eespool. Fotod, millel pole Google Photoses vastet, on tuhmid ja märgitud eemaldamiseks. Sarjad on virnas: klõpsake sarja, et näha selle kaadreid.</value>
-  </data>
   <data name="Review_SkippedExplained" xml:space="preserve">
     <value>Pildistamise ajata, ainult iPhone'i fotodele määratud kaustas teise kaameraga tehtud või ajavööndita vahemiku servade lähedal. PhotoRecull ei teisalda ega kustuta neid kunagi.</value>
   </data>
   <data name="Review_NothingSkipped" xml:space="preserve">
     <value>Midagi ei jäetud vahele.</value>
   </data>
-  <data name="Review_NothingToRemove" xml:space="preserve">
-    <value>Midagi pole eemaldada: igal fotol on Google Photoses vaste.</value>
-  </data>
   <data name="Review_AllToRemove" xml:space="preserve">
     <value>Iga foto selles vahemikus on märgitud eemaldamiseks. Nende ülevaatamiseks kuvage kõik fotod.</value>
   </data>
   <data name="Review_NoPhotos" xml:space="preserve">
     <value>Selles vahemikus pole fotosid.</value>
-  </data>
-  <data name="Review_LocalTime" xml:space="preserve">
-    <value>Kohalik aeg ({0})</value>
   </data>
   <data name="Preview_BurstFrame" xml:space="preserve">
     <value>Kaader {0}/{1}, {2} s jooksul</value>
@@ -908,24 +866,6 @@
   </data>
   <data name="Review_NoCaptureTime" xml:space="preserve">
     <value>Pildistamise aeg puudub</value>
-  </data>
-  <data name="Review_ToActOn_one" xml:space="preserve">
-    <value>{0:N0} foto kõrvale panna või kustutada · {1}</value>
-  </data>
-  <data name="Review_ToActOn_other" xml:space="preserve">
-    <value>{0:N0} fotot kõrvale panna või kustutada · {1}</value>
-  </data>
-  <data name="Review_ToActOnWithFiles_one" xml:space="preserve">
-    <value>{0:N0} foto kõrvale panna või kustutada · faile: {2:N0} · {1}</value>
-  </data>
-  <data name="Review_ToActOnWithFiles_other" xml:space="preserve">
-    <value>{0:N0} fotot kõrvale panna või kustutada · faile: {2:N0} · {1}</value>
-  </data>
-  <data name="Review_KeptExcluded" xml:space="preserve">
-    <value>Teie alles jäetud, välja jäetud: {0:N0}</value>
-  </data>
-  <data name="Review_PressKeep" xml:space="preserve">
-    <value>Vajutage „Jäta alles” igal fotol, mille unustasite valida</value>
   </data>
   <data name="Review_CsvFileType" xml:space="preserve">
     <value>CSV-fail</value>
@@ -969,9 +909,6 @@
   <data name="Preview_TimeFromVideo" xml:space="preserve">
     <value>Video metaandmed</value>
   </data>
-  <data name="Review_Undo" xml:space="preserve">
-    <value>Võta tagasi</value>
-  </data>
   <data name="Review_Keep" xml:space="preserve">
     <value>Jäta alles</value>
   </data>
@@ -986,15 +923,6 @@
   </data>
   <data name="Preview_LivePhotoType" xml:space="preserve">
     <value>{0} + {1} (Live Photo)</value>
-  </data>
-  <data name="Review_BurstTitle_one" xml:space="preserve">
-    <value>Sari · {0:N0} kaader {1} s jooksul</value>
-  </data>
-  <data name="Review_BurstTitle_other" xml:space="preserve">
-    <value>Sari · {0:N0} kaadrit {1} s jooksul</value>
-  </data>
-  <data name="Review_BurstSpoken" xml:space="preserve">
-    <value>{0}, {1}. Kuva kaadrid</value>
   </data>
   <data name="Review_DayPhotos_one" xml:space="preserve">
     <value>{0:N0} foto</value>
@@ -1151,12 +1079,6 @@
   </data>
   <data name="Bars_NoValidRange" xml:space="preserve">
     <value>Kehtivat vahemikku pole</value>
-  </data>
-  <data name="Review_TimelineTab" xml:space="preserve">
-    <value>Ajajoon · {0:N0}</value>
-  </data>
-  <data name="Review_SkippedTab" xml:space="preserve">
-    <value>Vahele jäetud · {0:N0}</value>
   </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
     <value>Alles · Võta tagasi (K)</value>
@@ -1319,5 +1241,161 @@
   </data>
   <data name="Review_MostRemoved" xml:space="preserve">
     <value>See eemaldaks {0:P0} asukoha {1} fotodest nendest päevadest, tavalisest rohkem. Veenduge, et teie valik sisaldab kõike, mis alles jäi.</value>
+  </data>
+  <data name="Review_FilterToRemove" xml:space="preserve">
+    <value>Eemaldada</value>
+  </data>
+  <data name="Review_FilterStaying" xml:space="preserve">
+    <value>Jäävad alles</value>
+  </data>
+  <data name="Review_FilterToRemoveSpoken_one" xml:space="preserve">
+    <value>Eemaldada, {0:N0} foto</value>
+  </data>
+  <data name="Review_FilterToRemoveSpoken_other" xml:space="preserve">
+    <value>Eemaldada, {0:N0} fotot</value>
+  </data>
+  <data name="Review_FilterStayingSpoken_one" xml:space="preserve">
+    <value>Jäävad alles, {0:N0} foto</value>
+  </data>
+  <data name="Review_FilterStayingSpoken_other" xml:space="preserve">
+    <value>Jäävad alles, {0:N0} fotot</value>
+  </data>
+  <data name="Review_FilterAllSpoken_one" xml:space="preserve">
+    <value>Kõik, {0:N0} foto</value>
+  </data>
+  <data name="Review_FilterAllSpoken_other" xml:space="preserve">
+    <value>Kõik, {0:N0} fotot</value>
+  </data>
+  <data name="Review_PhotosToRemove_one" xml:space="preserve">
+    <value>{0:N0} foto eemaldada</value>
+  </data>
+  <data name="Review_PhotosToRemove_other" xml:space="preserve">
+    <value>{0:N0} fotot eemaldada</value>
+  </data>
+  <data name="Review_NothingToRemoveTitle" xml:space="preserve">
+    <value>Pole midagi eemaldada</value>
+  </data>
+  <data name="Review_SizeOnTargets" xml:space="preserve">
+    <value>{0} asukohas {1}</value>
+  </data>
+  <data name="Review_MatchYourPick_one" xml:space="preserve">
+    <value>{0:N0} vastab teie valikule</value>
+  </data>
+  <data name="Review_MatchYourPick_other" xml:space="preserve">
+    <value>{0:N0} vastavad teie valikule</value>
+  </data>
+  <data name="Review_KeptByYouCount_one" xml:space="preserve">
+    <value>{0:N0} teie alles jäetud</value>
+  </data>
+  <data name="Review_KeptByYouCount_other" xml:space="preserve">
+    <value>{0:N0} teie alles jäetud</value>
+  </data>
+  <data name="Review_SkippedLink_one" xml:space="preserve">
+    <value>{0:N0} fail jäeti vahele</value>
+  </data>
+  <data name="Review_SkippedLink_other" xml:space="preserve">
+    <value>{0:N0} faili jäeti vahele</value>
+  </data>
+  <data name="Review_MoreOptions" xml:space="preserve">
+    <value>Rohkem valikuid</value>
+  </data>
+  <data name="Review_ShowUtcTimes" xml:space="preserve">
+    <value>Näita aegu UTC-s</value>
+  </data>
+  <data name="Review_ShowLocalTimes" xml:space="preserve">
+    <value>Näita kohalikke aegu ({0})</value>
+  </data>
+  <data name="Review_PickAgainInGooglePhotos" xml:space="preserve">
+    <value>Vali uuesti Google Photoses</value>
+  </data>
+  <data name="Review_DayToRemove_one" xml:space="preserve">
+    <value>{0:N0} eemaldada</value>
+  </data>
+  <data name="Review_DayToRemove_other" xml:space="preserve">
+    <value>{0:N0} eemaldada</value>
+  </data>
+  <data name="Review_DayStaying_one" xml:space="preserve">
+    <value>{0:N0} jääb alles</value>
+  </data>
+  <data name="Review_DayStaying_other" xml:space="preserve">
+    <value>{0:N0} jäävad alles</value>
+  </data>
+  <data name="Review_DayCounts" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Review_ReasonKeptByYou" xml:space="preserve">
+    <value>jätsite alles</value>
+  </data>
+  <data name="Review_ReasonMatches" xml:space="preserve">
+    <value>vastab teie valikule</value>
+  </data>
+  <data name="Review_ReasonFrame" xml:space="preserve">
+    <value>Kaader {0}/{1}</value>
+  </data>
+  <data name="Review_ReasonNoneKeptThatDay" xml:space="preserve">
+    <value>sel päeval ei jäetud midagi alles</value>
+  </data>
+  <data name="Review_ReasonKeptEarlier" xml:space="preserve">
+    <value>{0} varem jäeti üks alles</value>
+  </data>
+  <data name="Review_ReasonKeptLater" xml:space="preserve">
+    <value>{0} hiljem jäeti üks alles</value>
+  </data>
+  <data name="Review_UndoKeep" xml:space="preserve">
+    <value>Võta „Jäta alles” tagasi</value>
+  </data>
+  <data name="Review_InYourPickBadge" xml:space="preserve">
+    <value>✓ Teie valikus</value>
+  </data>
+  <data name="Review_RemoveBadge" xml:space="preserve">
+    <value>Eemalda</value>
+  </data>
+  <data name="Review_AlreadyMatches" xml:space="preserve">
+    <value>{0} vastab juba sellele, mille jätsite Google Photoses alles vahemikus {1}.</value>
+  </data>
+  <data name="Review_KeptEveryPhoto" xml:space="preserve">
+    <value>Jätsite iga foto alles. Midagi ei eemaldata.</value>
+  </data>
+  <data name="Review_BurstLabel_one" xml:space="preserve">
+    <value>Sari · {0:N0} kaader {1} s jooksul</value>
+  </data>
+  <data name="Review_BurstLabel_other" xml:space="preserve">
+    <value>Sari · {0:N0} kaadrit {1} s jooksul</value>
+  </data>
+  <data name="Review_BurstLabelKept_one" xml:space="preserve">
+    <value>Sari · {0:N0} kaader {1} s jooksul · jätsite alles kaadri {2}</value>
+  </data>
+  <data name="Review_BurstLabelKept_other" xml:space="preserve">
+    <value>Sari · {0:N0} kaadrit {1} s jooksul · jätsite alles kaadri {2}</value>
+  </data>
+  <data name="Review_LeaveTargets_one" xml:space="preserve">
+    <value>{0:N0} foto · {1} lahkub asukohast {2}</value>
+  </data>
+  <data name="Review_LeaveTargets_other" xml:space="preserve">
+    <value>{0:N0} fotot · {1} lahkuvad asukohast {2}</value>
+  </data>
+  <data name="Review_LeaveTargetsWithFiles_one" xml:space="preserve">
+    <value>{0:N0} foto ({3:N0} faili) · {1} lahkuvad asukohast {2}</value>
+  </data>
+  <data name="Review_LeaveTargetsWithFiles_other" xml:space="preserve">
+    <value>{0:N0} fotot ({3:N0} faili) · {1} lahkuvad asukohast {2}</value>
+  </data>
+  <data name="Review_NothingLeaves" xml:space="preserve">
+    <value>Asukohast {0} ei lahku midagi.</value>
+  </data>
+  <data name="Review_GooglePhotosUnchanged" xml:space="preserve">
+    <value>Google Photost ei muudeta. Vajutage „Jäta alles” igal fotol, mille unustasite valida.</value>
+  </data>
+  <data name="Review_GooglePhotosUnchangedKept_one" xml:space="preserve">
+    <value>Google Photost ei muudeta. {0:N0} teie alles jäetud. Vajutage „Jäta alles” igal fotol, mille unustasite valida.</value>
+  </data>
+  <data name="Review_GooglePhotosUnchangedKept_other" xml:space="preserve">
+    <value>Google Photost ei muudeta. {0:N0} teie alles jäetud. Vajutage „Jäta alles” igal fotol, mille unustasite valida.</value>
+  </data>
+  <data name="Review_MoveToReviewFolder_one" xml:space="preserve">
+    <value>Teisalda {0:N0} ülevaatuskausta…</value>
+  </data>
+  <data name="Review_MoveToReviewFolder_other" xml:space="preserve">
+    <value>Teisalda {0:N0} ülevaatuskausta…</value>
   </data>
 </root>

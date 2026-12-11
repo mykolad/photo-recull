@@ -808,41 +808,17 @@
     <value>View history</value>
     <comment>Button: opens the History page.</comment>
   </data>
-  <data name="Review_ShowFilter" xml:space="preserve">
-    <value>Show</value>
-    <comment>Screen-reader name of the review's filter dropdown (all photos / hide photos to remove / only photos to remove).</comment>
-  </data>
   <data name="Review_FilterAll" xml:space="preserve">
-    <value>All photos</value>
-    <comment>Review filter: show all photos.</comment>
-  </data>
-  <data name="Review_FilterHideToRemove" xml:space="preserve">
-    <value>Hide photos to remove</value>
-    <comment>Review filter: hide the photos marked to remove.</comment>
-  </data>
-  <data name="Review_FilterOnlyToRemove" xml:space="preserve">
-    <value>Only photos to remove</value>
-    <comment>Review filter: show only the photos marked to remove.</comment>
-  </data>
-  <data name="Review_TimeZone" xml:space="preserve">
-    <value>Time zone</value>
-    <comment>Screen-reader name of the dropdown choosing local time or UTC for photo times.</comment>
+    <value>All</value>
+    <comment>Review filter segment: every photo in the range. A count badge follows it.</comment>
   </data>
   <data name="Review_ExportCsv" xml:space="preserve">
     <value>Export list (CSV)</value>
     <comment>Button: saves the list of photos to remove as a CSV file.</comment>
   </data>
-  <data name="Review_StackAgain" xml:space="preserve">
-    <value>Stack the burst again</value>
-    <comment>Screen-reader name of the button that folds an expanded burst back into one stack.</comment>
-  </data>
-  <data name="Review_Stack" xml:space="preserve">
-    <value>Stack</value>
-    <comment>Button on an expanded burst: folds its frames back into one stack. Short.</comment>
-  </data>
   <data name="Review_KeptBadge" xml:space="preserve">
-    <value>Kept</value>
-    <comment>Small badge on a photo the user marked Keep. Very short.</comment>
+    <value>Kept by you</value>
+    <comment>Label on a photo the person kept by hand.</comment>
   </data>
   <data name="Review_ToRemove" xml:space="preserve">
     <value>To remove</value>
@@ -852,22 +828,6 @@
     <value>Video</value>
     <comment>Small badge on a video's tile. Very short.</comment>
   </data>
-  <data name="Review_Stay" xml:space="preserve">
-    <value>Stay</value>
-    <comment>Tooltip of a burst's count of frames that stay.</comment>
-  </data>
-  <data name="Review_OpenOriginal" xml:space="preserve">
-    <value>Open original</value>
-    <comment>Tooltip and screen-reader name of the button that opens the photo file in Windows' default viewer.</comment>
-  </data>
-  <data name="Review_ShowInFolder" xml:space="preserve">
-    <value>Show in folder</value>
-    <comment>Tooltip and screen-reader name of the button that opens the photo's folder in File Explorer, with the photo selected.</comment>
-  </data>
-  <data name="Review_ShowFrames" xml:space="preserve">
-    <value>Show frames</value>
-    <comment>Tooltip and screen-reader name of the button that expands a burst to show its frames.</comment>
-  </data>
   <data name="Review_MarkAsDone" xml:space="preserve">
     <value>Mark as done</value>
     <comment>Button when review has nothing to remove: finishes the cleanup without moving or deleting anything.</comment>
@@ -875,10 +835,6 @@
   <data name="Review_Delete" xml:space="preserve">
     <value>Delete now…</value>
     <comment>Review button: deletes the photos to remove without the review folder.</comment>
-  </data>
-  <data name="Review_StageCandidates" xml:space="preserve">
-    <value>Move to review folder…</value>
-    <comment>Review button: moves the photos to remove into a review folder, where they wait to be deleted.</comment>
   </data>
   <data name="Preview_PreviousTooltip" xml:space="preserve">
     <value>Previous (←)</value>
@@ -1164,10 +1120,6 @@
     <value>{0:0}%</value>
     <comment>Scan step: progress. {0}: the percentage. Write it the way the language writes percentages, e.g. '{0:0} %'.</comment>
   </data>
-  <data name="Review_TimelineExplained" xml:space="preserve">
-    <value>Newest first. Photos with no match in Google Photos are dimmed and marked to remove. Bursts are stacked: click one to see its frames.</value>
-    <comment>Review's Timeline tab explanation.</comment>
-  </data>
   <data name="Review_SkippedExplained" xml:space="preserve">
     <value>Without a capture time, from another camera in a folder set to iPhone photos only, or without a time zone near the range's edges. PhotoRecull never moves or deletes these.</value>
     <comment>Review's Skipped tab explanation: why photos are listed there.</comment>
@@ -1176,10 +1128,6 @@
     <value>Nothing was skipped.</value>
     <comment>Review's Skipped tab, when empty.</comment>
   </data>
-  <data name="Review_NothingToRemove" xml:space="preserve">
-    <value>Nothing to remove: every photo matched one in Google Photos.</value>
-    <comment>Review, filtered to photos to remove, when there are none.</comment>
-  </data>
   <data name="Review_AllToRemove" xml:space="preserve">
     <value>Every photo in this range is marked to remove. Show all photos to review them.</value>
     <comment>Review, hiding photos to remove, when all are.</comment>
@@ -1187,10 +1135,6 @@
   <data name="Review_NoPhotos" xml:space="preserve">
     <value>No photos in this range.</value>
     <comment>Review, when the range has no photos.</comment>
-  </data>
-  <data name="Review_LocalTime" xml:space="preserve">
-    <value>Local time ({0})</value>
-    <comment>Choice in the time dropdown: show photo times in the PC's time zone. {0}: its offset, e.g. UTC+2.</comment>
   </data>
   <data name="Preview_BurstFrame" xml:space="preserve">
     <value>Frame {0} of {1}, within {2} s</value>
@@ -1207,30 +1151,6 @@
   <data name="Review_NoCaptureTime" xml:space="preserve">
     <value>No capture time</value>
     <comment>Review: heading of photos with no date, and where their time came from.</comment>
-  </data>
-  <data name="Review_ToActOn_one" xml:space="preserve">
-    <value>{0:N0} photo to stage or delete · {1}</value>
-    <comment>Above the Stage and Delete buttons. {0}: photos marked to remove, {1}: their size, e.g. 1.2 GB.</comment>
-  </data>
-  <data name="Review_ToActOn_other" xml:space="preserve">
-    <value>{0:N0} photos to stage or delete · {1}</value>
-    <comment>Above the Stage and Delete buttons. {0}: photos marked to remove, {1}: their size, e.g. 1.2 GB.</comment>
-  </data>
-  <data name="Review_ToActOnWithFiles_one" xml:space="preserve">
-    <value>{0:N0} photo to stage or delete · files: {2:N0} · {1}</value>
-    <comment>Same, when Live Photos make more files than photos. {2}: files, {1}: size.</comment>
-  </data>
-  <data name="Review_ToActOnWithFiles_other" xml:space="preserve">
-    <value>{0:N0} photos to stage or delete · files: {2:N0} · {1}</value>
-    <comment>Same, when Live Photos make more files than photos. {2}: files, {1}: size.</comment>
-  </data>
-  <data name="Review_KeptExcluded" xml:space="preserve">
-    <value>Kept by you, excluded: {0:N0}</value>
-    <comment>Under the Stage and Delete buttons: photos the user pressed Keep on. A label and a count.</comment>
-  </data>
-  <data name="Review_PressKeep" xml:space="preserve">
-    <value>Press Keep on any photo you forgot to pick</value>
-    <comment>Under the Stage and Delete buttons. 'Keep' is the button's name (Review_Keep).</comment>
   </data>
   <data name="Review_CsvFileType" xml:space="preserve">
     <value>CSV file</value>
@@ -1288,10 +1208,6 @@
     <value>Video metadata</value>
     <comment>Preview details, Time from: the capture time was read from the video's metadata.</comment>
   </data>
-  <data name="Review_Undo" xml:space="preserve">
-    <value>Undo</value>
-    <comment>Button on a photo marked Keep: undoes it.</comment>
-  </data>
   <data name="Review_Keep" xml:space="preserve">
     <value>Keep</value>
     <comment>Button on a photo marked to remove: keeps it (it won't be staged or deleted). A verb.</comment>
@@ -1311,18 +1227,6 @@
   <data name="Preview_LivePhotoType" xml:space="preserve">
     <value>{0} + {1} (Live Photo)</value>
     <comment>Preview details, Type: a Live Photo's two files. {0}: the photo's type, e.g. HEIC, {1}: the video's, e.g. MOV. Keep 'Live Photo' as Apple names it.</comment>
-  </data>
-  <data name="Review_BurstTitle_one" xml:space="preserve">
-    <value>Burst · {0:N0} frame within {1} s</value>
-    <comment>Title of a burst stack. {0}: frames, {1}: seconds the burst lasts.</comment>
-  </data>
-  <data name="Review_BurstTitle_other" xml:space="preserve">
-    <value>Burst · {0:N0} frames within {1} s</value>
-    <comment>Title of a burst stack. {0}: frames, {1}: seconds the burst lasts.</comment>
-  </data>
-  <data name="Review_BurstSpoken" xml:space="preserve">
-    <value>{0}, {1}. Show frames</value>
-    <comment>What screen readers say for a burst. {0}: its title, {1}: its caption, e.g. '1 stays · 4 go'.</comment>
   </data>
   <data name="Review_DayPhotos_one" xml:space="preserve">
     <value>{0:N0} photo</value>
@@ -1531,14 +1435,6 @@
   <data name="Bars_NoValidRange" xml:space="preserve">
     <value>No valid range</value>
     <comment>Range step chart, when the chosen dates are invalid.</comment>
-  </data>
-  <data name="Review_TimelineTab" xml:space="preserve">
-    <value>Timeline · {0:N0}</value>
-    <comment>Review tab: all photos by date. {0}: how many.</comment>
-  </data>
-  <data name="Review_SkippedTab" xml:space="preserve">
-    <value>Skipped · {0:N0}</value>
-    <comment>Review tab: photos that couldn't be matched. {0}: how many.</comment>
   </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
     <value>Kept · Undo (K)</value>
@@ -1755,5 +1651,213 @@
   <data name="Review_MostRemoved" xml:space="preserve">
     <value>This would remove {0:P0} of the photos on {1} from these dates, more than usual. Make sure your pick includes everything you kept.</value>
     <comment>Review warning. {0} is the share of photos to remove, as a percentage; {1} the backup folder names.</comment>
+  </data>
+  <data name="Review_FilterToRemove" xml:space="preserve">
+    <value>To remove</value>
+    <comment>Review filter segment: photos that will be moved or deleted. A count badge follows it.</comment>
+  </data>
+  <data name="Review_FilterStaying" xml:space="preserve">
+    <value>Staying</value>
+    <comment>Review filter segment: photos that stay (they match the pick, or were kept by hand). A count badge follows it.</comment>
+  </data>
+  <data name="Review_FilterToRemoveSpoken_one" xml:space="preserve">
+    <value>To remove, {0:N0} photo</value>
+    <comment>Screen reader name of the To remove filter segment, with its count.</comment>
+  </data>
+  <data name="Review_FilterToRemoveSpoken_other" xml:space="preserve">
+    <value>To remove, {0:N0} photos</value>
+    <comment>Screen reader name of the To remove filter segment, with its count.</comment>
+  </data>
+  <data name="Review_FilterStayingSpoken_one" xml:space="preserve">
+    <value>Staying, {0:N0} photo</value>
+    <comment>Screen reader name of the Staying filter segment, with its count.</comment>
+  </data>
+  <data name="Review_FilterStayingSpoken_other" xml:space="preserve">
+    <value>Staying, {0:N0} photos</value>
+    <comment>Screen reader name of the Staying filter segment, with its count.</comment>
+  </data>
+  <data name="Review_FilterAllSpoken_one" xml:space="preserve">
+    <value>All, {0:N0} photo</value>
+    <comment>Screen reader name of the All filter segment, with its count.</comment>
+  </data>
+  <data name="Review_FilterAllSpoken_other" xml:space="preserve">
+    <value>All, {0:N0} photos</value>
+    <comment>Screen reader name of the All filter segment, with its count.</comment>
+  </data>
+  <data name="Review_PhotosToRemove_one" xml:space="preserve">
+    <value>{0:N0} photo to remove</value>
+    <comment>Review headline.</comment>
+  </data>
+  <data name="Review_PhotosToRemove_other" xml:space="preserve">
+    <value>{0:N0} photos to remove</value>
+    <comment>Review headline.</comment>
+  </data>
+  <data name="Review_NothingToRemoveTitle" xml:space="preserve">
+    <value>Nothing to remove</value>
+    <comment>Review headline when no photo would be moved or deleted.</comment>
+  </data>
+  <data name="Review_SizeOnTargets" xml:space="preserve">
+    <value>{0} on {1}</value>
+    <comment>Review summary, first part: the size of the photos to remove, then the backup folders, such as "21.6 MB on OneDrive".</comment>
+  </data>
+  <data name="Review_MatchYourPick_one" xml:space="preserve">
+    <value>{0:N0} matches your pick</value>
+    <comment>Review summary, after the size: photos that match one picked in Google Photos.</comment>
+  </data>
+  <data name="Review_MatchYourPick_other" xml:space="preserve">
+    <value>{0:N0} match your pick</value>
+    <comment>Review summary, after the size: photos that match one picked in Google Photos.</comment>
+  </data>
+  <data name="Review_KeptByYouCount_one" xml:space="preserve">
+    <value>{0:N0} kept by you</value>
+    <comment>Review summary, last part: photos the person kept by hand.</comment>
+  </data>
+  <data name="Review_KeptByYouCount_other" xml:space="preserve">
+    <value>{0:N0} kept by you</value>
+    <comment>Review summary, last part: photos the person kept by hand.</comment>
+  </data>
+  <data name="Review_SkippedLink_one" xml:space="preserve">
+    <value>{0:N0} file skipped</value>
+    <comment>Link under the Review summary that shows the files the scan skipped.</comment>
+  </data>
+  <data name="Review_SkippedLink_other" xml:space="preserve">
+    <value>{0:N0} files skipped</value>
+    <comment>Link under the Review summary that shows the files the scan skipped.</comment>
+  </data>
+  <data name="Review_MoreOptions" xml:space="preserve">
+    <value>More options</value>
+    <comment>Review: the ⋯ button's tooltip and name, for a menu with time zone, export and pick again.</comment>
+  </data>
+  <data name="Review_ShowUtcTimes" xml:space="preserve">
+    <value>Show times in UTC</value>
+    <comment>Review ⋯ menu item.</comment>
+  </data>
+  <data name="Review_ShowLocalTimes" xml:space="preserve">
+    <value>Show local times ({0})</value>
+    <comment>Review ⋯ menu item, while times show in UTC. {0} is the local offset, such as "UTC+2".</comment>
+  </data>
+  <data name="Review_PickAgainInGooglePhotos" xml:space="preserve">
+    <value>Pick again in Google Photos</value>
+    <comment>Review ⋯ menu item that opens the Google Photos Picker again.</comment>
+  </data>
+  <data name="Review_DayToRemove_one" xml:space="preserve">
+    <value>{0:N0} to remove</value>
+    <comment>Review day header, after the date: photos of that day that will be removed.</comment>
+  </data>
+  <data name="Review_DayToRemove_other" xml:space="preserve">
+    <value>{0:N0} to remove</value>
+    <comment>Review day header, after the date: photos of that day that will be removed.</comment>
+  </data>
+  <data name="Review_DayStaying_one" xml:space="preserve">
+    <value>{0:N0} staying</value>
+    <comment>Review day header, after the date: photos of that day that stay.</comment>
+  </data>
+  <data name="Review_DayStaying_other" xml:space="preserve">
+    <value>{0:N0} staying</value>
+    <comment>Review day header, after the date: photos of that day that stay.</comment>
+  </data>
+  <data name="Review_DayCounts" xml:space="preserve">
+    <value>{0} · {1}</value>
+    <comment>Review day header: {0} is how many go ("4 to remove"), {1} how many stay ("4 staying").</comment>
+  </data>
+  <data name="Review_ReasonKeptByYou" xml:space="preserve">
+    <value>you kept it</value>
+    <comment>Reason under a photo the person kept by hand.</comment>
+  </data>
+  <data name="Review_ReasonMatches" xml:space="preserve">
+    <value>matches your pick</value>
+    <comment>Reason under a photo that stays because it matches one picked in Google Photos.</comment>
+  </data>
+  <data name="Review_ReasonFrame" xml:space="preserve">
+    <value>Frame {0} of {1}</value>
+    <comment>Reason under a photo in a burst. {0} is the frame's number by capture time, {1} the burst's frame count.</comment>
+  </data>
+  <data name="Review_ReasonNoneKeptThatDay" xml:space="preserve">
+    <value>nothing kept that day</value>
+    <comment>Reason under a photo to remove when no photo from that day stays.</comment>
+  </data>
+  <data name="Review_ReasonKeptEarlier" xml:space="preserve">
+    <value>kept one {0} earlier</value>
+    <comment>Reason under a photo to remove: the closest photo that stays was taken {0} earlier, such as "2 min 37 s".</comment>
+  </data>
+  <data name="Review_ReasonKeptLater" xml:space="preserve">
+    <value>kept one {0} later</value>
+    <comment>Reason under a photo to remove: the closest photo that stays was taken {0} later, such as "2 min 37 s".</comment>
+  </data>
+  <data name="Review_UndoKeep" xml:space="preserve">
+    <value>Undo keep</value>
+    <comment>Button on a photo kept by hand: it goes back to being removed.</comment>
+  </data>
+  <data name="Review_InYourPickBadge" xml:space="preserve">
+    <value>✓ In your pick</value>
+    <comment>Label on the frame of a burst that was picked in Google Photos, the reason the other frames go.</comment>
+  </data>
+  <data name="Review_RemoveBadge" xml:space="preserve">
+    <value>Remove</value>
+    <comment>Label on a photo that will be removed, in the All view where those are dimmed.</comment>
+  </data>
+  <data name="Review_AlreadyMatches" xml:space="preserve">
+    <value>{0} already matches what you kept in Google Photos for {1}.</value>
+    <comment>Review, in place of the photos when nothing would be removed. {0} is the backup folders, {1} the date range.</comment>
+  </data>
+  <data name="Review_KeptEveryPhoto" xml:space="preserve">
+    <value>You kept every photo. Nothing will be removed.</value>
+    <comment>Review, To remove filter, when every photo to remove was kept by hand.</comment>
+  </data>
+  <data name="Review_BurstLabel_one" xml:space="preserve">
+    <value>Burst · {0:N0} frame in {1} s</value>
+    <comment>Label above a burst's frames. {1} is how many seconds they span.</comment>
+  </data>
+  <data name="Review_BurstLabel_other" xml:space="preserve">
+    <value>Burst · {0:N0} frames in {1} s</value>
+    <comment>Label above a burst's frames. {1} is how many seconds they span.</comment>
+  </data>
+  <data name="Review_BurstLabelKept_one" xml:space="preserve">
+    <value>Burst · {0:N0} frame in {1} s · you kept frame {2}</value>
+    <comment>Label above a burst's frames. {1} is how many seconds they span, {2} the number of the frame picked in Google Photos.</comment>
+  </data>
+  <data name="Review_BurstLabelKept_other" xml:space="preserve">
+    <value>Burst · {0:N0} frames in {1} s · you kept frame {2}</value>
+    <comment>Label above a burst's frames. {1} is how many seconds they span, {2} the number of the frame picked in Google Photos.</comment>
+  </data>
+  <data name="Review_LeaveTargets_one" xml:space="preserve">
+    <value>{0:N0} photo · {1} leaves {2}</value>
+    <comment>Review command bar. {1} is their size, {2} the backup folders, such as "OneDrive".</comment>
+  </data>
+  <data name="Review_LeaveTargets_other" xml:space="preserve">
+    <value>{0:N0} photos · {1} leave {2}</value>
+    <comment>Review command bar. {1} is their size, {2} the backup folders, such as "OneDrive".</comment>
+  </data>
+  <data name="Review_LeaveTargetsWithFiles_one" xml:space="preserve">
+    <value>{0:N0} photo ({3:N0} files) · {1} leave {2}</value>
+    <comment>Review command bar, when Live Photos add video files. {1} is their size, {2} the backup folders, {3} the number of files (always 2 or more).</comment>
+  </data>
+  <data name="Review_LeaveTargetsWithFiles_other" xml:space="preserve">
+    <value>{0:N0} photos ({3:N0} files) · {1} leave {2}</value>
+    <comment>Review command bar, when Live Photos add video files. {1} is their size, {2} the backup folders, {3} the number of files (always 2 or more).</comment>
+  </data>
+  <data name="Review_NothingLeaves" xml:space="preserve">
+    <value>Nothing leaves {0}.</value>
+    <comment>Review command bar when nothing would be moved or deleted. {0} is the backup folders.</comment>
+  </data>
+  <data name="Review_GooglePhotosUnchanged" xml:space="preserve">
+    <value>Google Photos isn't changed. Press Keep on any photo you forgot to pick.</value>
+    <comment>Review command bar, under the count.</comment>
+  </data>
+  <data name="Review_GooglePhotosUnchangedKept_one" xml:space="preserve">
+    <value>Google Photos isn't changed. {0:N0} kept by you. Press Keep on any photo you forgot to pick.</value>
+    <comment>Review command bar, under the count, once photos were kept by hand.</comment>
+  </data>
+  <data name="Review_GooglePhotosUnchangedKept_other" xml:space="preserve">
+    <value>Google Photos isn't changed. {0:N0} kept by you. Press Keep on any photo you forgot to pick.</value>
+    <comment>Review command bar, under the count, once photos were kept by hand.</comment>
+  </data>
+  <data name="Review_MoveToReviewFolder_one" xml:space="preserve">
+    <value>Move {0:N0} to review folder…</value>
+    <comment>Review command bar's main button. {0} is how many photos.</comment>
+  </data>
+  <data name="Review_MoveToReviewFolder_other" xml:space="preserve">
+    <value>Move {0:N0} to review folder…</value>
+    <comment>Review command bar's main button. {0} is how many photos.</comment>
   </data>
 </root>

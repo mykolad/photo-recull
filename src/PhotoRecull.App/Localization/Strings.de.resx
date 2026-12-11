@@ -609,32 +609,14 @@
   <data name="Result_ViewHistory" xml:space="preserve">
     <value>Verlauf anzeigen</value>
   </data>
-  <data name="Review_ShowFilter" xml:space="preserve">
-    <value>Anzeigen</value>
-  </data>
   <data name="Review_FilterAll" xml:space="preserve">
-    <value>Alle Fotos</value>
-  </data>
-  <data name="Review_FilterHideToRemove" xml:space="preserve">
-    <value>Zu entfernende ausblenden</value>
-  </data>
-  <data name="Review_FilterOnlyToRemove" xml:space="preserve">
-    <value>Nur zu entfernende</value>
-  </data>
-  <data name="Review_TimeZone" xml:space="preserve">
-    <value>Zeitzone</value>
+    <value>Alle</value>
   </data>
   <data name="Review_ExportCsv" xml:space="preserve">
     <value>Liste exportieren (CSV)</value>
   </data>
-  <data name="Review_StackAgain" xml:space="preserve">
-    <value>Serie wieder stapeln</value>
-  </data>
-  <data name="Review_Stack" xml:space="preserve">
-    <value>Stapeln</value>
-  </data>
   <data name="Review_KeptBadge" xml:space="preserve">
-    <value>Behalten</value>
+    <value>Von Ihnen behalten</value>
   </data>
   <data name="Review_ToRemove" xml:space="preserve">
     <value>Zu entfernen</value>
@@ -642,26 +624,11 @@
   <data name="Review_VideoBadge" xml:space="preserve">
     <value>Video</value>
   </data>
-  <data name="Review_Stay" xml:space="preserve">
-    <value>Bleiben</value>
-  </data>
-  <data name="Review_OpenOriginal" xml:space="preserve">
-    <value>Original öffnen</value>
-  </data>
-  <data name="Review_ShowInFolder" xml:space="preserve">
-    <value>Im Ordner anzeigen</value>
-  </data>
-  <data name="Review_ShowFrames" xml:space="preserve">
-    <value>Bilder anzeigen</value>
-  </data>
   <data name="Review_MarkAsDone" xml:space="preserve">
     <value>Als erledigt markieren</value>
   </data>
   <data name="Review_Delete" xml:space="preserve">
     <value>Jetzt löschen…</value>
-  </data>
-  <data name="Review_StageCandidates" xml:space="preserve">
-    <value>In den Prüfordner verschieben…</value>
   </data>
   <data name="Preview_PreviousTooltip" xml:space="preserve">
     <value>Vorheriges (←)</value>
@@ -876,26 +843,17 @@
   <data name="Scan_Percent" xml:space="preserve">
     <value>{0:0} %</value>
   </data>
-  <data name="Review_TimelineExplained" xml:space="preserve">
-    <value>Neueste zuerst. Fotos ohne Gegenstück in Google Fotos sind abgeblendet und zum Entfernen markiert. Serien sind gestapelt: Klicken Sie auf eine, um ihre Bilder zu sehen.</value>
-  </data>
   <data name="Review_SkippedExplained" xml:space="preserve">
     <value>Ohne Aufnahmezeit, von einer anderen Kamera in einem Ordner nur für iPhone-Fotos oder ohne Zeitzone nahe den Rändern des Zeitraums. PhotoRecull verschiebt oder löscht diese nie.</value>
   </data>
   <data name="Review_NothingSkipped" xml:space="preserve">
     <value>Nichts wurde übersprungen.</value>
   </data>
-  <data name="Review_NothingToRemove" xml:space="preserve">
-    <value>Nichts zu entfernen: Jedes Foto hat ein Gegenstück in Google Fotos.</value>
-  </data>
   <data name="Review_AllToRemove" xml:space="preserve">
     <value>Jedes Foto in diesem Zeitraum ist zum Entfernen markiert. Zeigen Sie alle Fotos an, um sie zu prüfen.</value>
   </data>
   <data name="Review_NoPhotos" xml:space="preserve">
     <value>Keine Fotos in diesem Zeitraum.</value>
-  </data>
-  <data name="Review_LocalTime" xml:space="preserve">
-    <value>Ortszeit ({0})</value>
   </data>
   <data name="Preview_BurstFrame" xml:space="preserve">
     <value>Bild {0} von {1}, innerhalb von {2} s</value>
@@ -908,24 +866,6 @@
   </data>
   <data name="Review_NoCaptureTime" xml:space="preserve">
     <value>Keine Aufnahmezeit</value>
-  </data>
-  <data name="Review_ToActOn_one" xml:space="preserve">
-    <value>{0:N0} Foto zum Auslagern oder Löschen · {1}</value>
-  </data>
-  <data name="Review_ToActOn_other" xml:space="preserve">
-    <value>{0:N0} Fotos zum Auslagern oder Löschen · {1}</value>
-  </data>
-  <data name="Review_ToActOnWithFiles_one" xml:space="preserve">
-    <value>{0:N0} Foto zum Auslagern oder Löschen · Dateien: {2:N0} · {1}</value>
-  </data>
-  <data name="Review_ToActOnWithFiles_other" xml:space="preserve">
-    <value>{0:N0} Fotos zum Auslagern oder Löschen · Dateien: {2:N0} · {1}</value>
-  </data>
-  <data name="Review_KeptExcluded" xml:space="preserve">
-    <value>Von Ihnen behalten, ausgenommen: {0:N0}</value>
-  </data>
-  <data name="Review_PressKeep" xml:space="preserve">
-    <value>Klicken Sie bei jedem Foto, das Sie vergessen haben auszuwählen, auf „Behalten“</value>
   </data>
   <data name="Review_CsvFileType" xml:space="preserve">
     <value>CSV-Datei</value>
@@ -969,9 +909,6 @@
   <data name="Preview_TimeFromVideo" xml:space="preserve">
     <value>Video-Metadaten</value>
   </data>
-  <data name="Review_Undo" xml:space="preserve">
-    <value>Rückgängig</value>
-  </data>
   <data name="Review_Keep" xml:space="preserve">
     <value>Behalten</value>
   </data>
@@ -986,15 +923,6 @@
   </data>
   <data name="Preview_LivePhotoType" xml:space="preserve">
     <value>{0} + {1} (Live Photo)</value>
-  </data>
-  <data name="Review_BurstTitle_one" xml:space="preserve">
-    <value>Serie · {0:N0} Bild in {1} s</value>
-  </data>
-  <data name="Review_BurstTitle_other" xml:space="preserve">
-    <value>Serie · {0:N0} Bilder in {1} s</value>
-  </data>
-  <data name="Review_BurstSpoken" xml:space="preserve">
-    <value>{0}, {1}. Bilder anzeigen</value>
   </data>
   <data name="Review_DayPhotos_one" xml:space="preserve">
     <value>{0:N0} Foto</value>
@@ -1151,12 +1079,6 @@
   </data>
   <data name="Bars_NoValidRange" xml:space="preserve">
     <value>Kein gültiger Zeitraum</value>
-  </data>
-  <data name="Review_TimelineTab" xml:space="preserve">
-    <value>Zeitleiste · {0:N0}</value>
-  </data>
-  <data name="Review_SkippedTab" xml:space="preserve">
-    <value>Übersprungen · {0:N0}</value>
   </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
     <value>Behalten · Rückgängig (K)</value>
@@ -1319,5 +1241,161 @@
   </data>
   <data name="Review_MostRemoved" xml:space="preserve">
     <value>Damit würden {0:P0} der Fotos auf {1} aus diesem Zeitraum entfernt, mehr als üblich. Prüfen Sie, ob Ihre Auswahl alles enthält, was Sie behalten haben.</value>
+  </data>
+  <data name="Review_FilterToRemove" xml:space="preserve">
+    <value>Zu entfernen</value>
+  </data>
+  <data name="Review_FilterStaying" xml:space="preserve">
+    <value>Bleiben</value>
+  </data>
+  <data name="Review_FilterToRemoveSpoken_one" xml:space="preserve">
+    <value>Zu entfernen, {0:N0} Foto</value>
+  </data>
+  <data name="Review_FilterToRemoveSpoken_other" xml:space="preserve">
+    <value>Zu entfernen, {0:N0} Fotos</value>
+  </data>
+  <data name="Review_FilterStayingSpoken_one" xml:space="preserve">
+    <value>Bleiben, {0:N0} Foto</value>
+  </data>
+  <data name="Review_FilterStayingSpoken_other" xml:space="preserve">
+    <value>Bleiben, {0:N0} Fotos</value>
+  </data>
+  <data name="Review_FilterAllSpoken_one" xml:space="preserve">
+    <value>Alle, {0:N0} Foto</value>
+  </data>
+  <data name="Review_FilterAllSpoken_other" xml:space="preserve">
+    <value>Alle, {0:N0} Fotos</value>
+  </data>
+  <data name="Review_PhotosToRemove_one" xml:space="preserve">
+    <value>{0:N0} Foto zu entfernen</value>
+  </data>
+  <data name="Review_PhotosToRemove_other" xml:space="preserve">
+    <value>{0:N0} Fotos zu entfernen</value>
+  </data>
+  <data name="Review_NothingToRemoveTitle" xml:space="preserve">
+    <value>Nichts zu entfernen</value>
+  </data>
+  <data name="Review_SizeOnTargets" xml:space="preserve">
+    <value>{0} auf {1}</value>
+  </data>
+  <data name="Review_MatchYourPick_one" xml:space="preserve">
+    <value>{0:N0} passt zu Ihrer Auswahl</value>
+  </data>
+  <data name="Review_MatchYourPick_other" xml:space="preserve">
+    <value>{0:N0} passen zu Ihrer Auswahl</value>
+  </data>
+  <data name="Review_KeptByYouCount_one" xml:space="preserve">
+    <value>{0:N0} von Ihnen behalten</value>
+  </data>
+  <data name="Review_KeptByYouCount_other" xml:space="preserve">
+    <value>{0:N0} von Ihnen behalten</value>
+  </data>
+  <data name="Review_SkippedLink_one" xml:space="preserve">
+    <value>{0:N0} Datei übersprungen</value>
+  </data>
+  <data name="Review_SkippedLink_other" xml:space="preserve">
+    <value>{0:N0} Dateien übersprungen</value>
+  </data>
+  <data name="Review_MoreOptions" xml:space="preserve">
+    <value>Weitere Optionen</value>
+  </data>
+  <data name="Review_ShowUtcTimes" xml:space="preserve">
+    <value>Zeiten in UTC anzeigen</value>
+  </data>
+  <data name="Review_ShowLocalTimes" xml:space="preserve">
+    <value>Ortszeiten anzeigen ({0})</value>
+  </data>
+  <data name="Review_PickAgainInGooglePhotos" xml:space="preserve">
+    <value>Erneut in Google Fotos auswählen</value>
+  </data>
+  <data name="Review_DayToRemove_one" xml:space="preserve">
+    <value>{0:N0} zu entfernen</value>
+  </data>
+  <data name="Review_DayToRemove_other" xml:space="preserve">
+    <value>{0:N0} zu entfernen</value>
+  </data>
+  <data name="Review_DayStaying_one" xml:space="preserve">
+    <value>{0:N0} bleibt</value>
+  </data>
+  <data name="Review_DayStaying_other" xml:space="preserve">
+    <value>{0:N0} bleiben</value>
+  </data>
+  <data name="Review_DayCounts" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Review_ReasonKeptByYou" xml:space="preserve">
+    <value>von Ihnen behalten</value>
+  </data>
+  <data name="Review_ReasonMatches" xml:space="preserve">
+    <value>passt zu Ihrer Auswahl</value>
+  </data>
+  <data name="Review_ReasonFrame" xml:space="preserve">
+    <value>Bild {0} von {1}</value>
+  </data>
+  <data name="Review_ReasonNoneKeptThatDay" xml:space="preserve">
+    <value>an dem Tag nichts behalten</value>
+  </data>
+  <data name="Review_ReasonKeptEarlier" xml:space="preserve">
+    <value>eines {0} früher behalten</value>
+  </data>
+  <data name="Review_ReasonKeptLater" xml:space="preserve">
+    <value>eines {0} später behalten</value>
+  </data>
+  <data name="Review_UndoKeep" xml:space="preserve">
+    <value>Behalten rückgängig</value>
+  </data>
+  <data name="Review_InYourPickBadge" xml:space="preserve">
+    <value>✓ In Ihrer Auswahl</value>
+  </data>
+  <data name="Review_RemoveBadge" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="Review_AlreadyMatches" xml:space="preserve">
+    <value>{0} stimmt für {1} bereits mit dem überein, was Sie in Google Fotos behalten haben.</value>
+  </data>
+  <data name="Review_KeptEveryPhoto" xml:space="preserve">
+    <value>Sie haben jedes Foto behalten. Es wird nichts entfernt.</value>
+  </data>
+  <data name="Review_BurstLabel_one" xml:space="preserve">
+    <value>Serie · {0:N0} Bild in {1} s</value>
+  </data>
+  <data name="Review_BurstLabel_other" xml:space="preserve">
+    <value>Serie · {0:N0} Bilder in {1} s</value>
+  </data>
+  <data name="Review_BurstLabelKept_one" xml:space="preserve">
+    <value>Serie · {0:N0} Bild in {1} s · Sie haben Bild {2} behalten</value>
+  </data>
+  <data name="Review_BurstLabelKept_other" xml:space="preserve">
+    <value>Serie · {0:N0} Bilder in {1} s · Sie haben Bild {2} behalten</value>
+  </data>
+  <data name="Review_LeaveTargets_one" xml:space="preserve">
+    <value>{0:N0} Foto · {1} wird von {2} entfernt</value>
+  </data>
+  <data name="Review_LeaveTargets_other" xml:space="preserve">
+    <value>{0:N0} Fotos · {1} werden von {2} entfernt</value>
+  </data>
+  <data name="Review_LeaveTargetsWithFiles_one" xml:space="preserve">
+    <value>{0:N0} Foto ({3:N0} Dateien) · {1} werden von {2} entfernt</value>
+  </data>
+  <data name="Review_LeaveTargetsWithFiles_other" xml:space="preserve">
+    <value>{0:N0} Fotos ({3:N0} Dateien) · {1} werden von {2} entfernt</value>
+  </data>
+  <data name="Review_NothingLeaves" xml:space="preserve">
+    <value>Von {0} wird nichts entfernt.</value>
+  </data>
+  <data name="Review_GooglePhotosUnchanged" xml:space="preserve">
+    <value>Google Fotos wird nicht geändert. Klicken Sie bei jedem Foto, das Sie vergessen haben auszuwählen, auf „Behalten“.</value>
+  </data>
+  <data name="Review_GooglePhotosUnchangedKept_one" xml:space="preserve">
+    <value>Google Fotos wird nicht geändert. {0:N0} von Ihnen behalten. Klicken Sie bei jedem Foto, das Sie vergessen haben auszuwählen, auf „Behalten“.</value>
+  </data>
+  <data name="Review_GooglePhotosUnchangedKept_other" xml:space="preserve">
+    <value>Google Fotos wird nicht geändert. {0:N0} von Ihnen behalten. Klicken Sie bei jedem Foto, das Sie vergessen haben auszuwählen, auf „Behalten“.</value>
+  </data>
+  <data name="Review_MoveToReviewFolder_one" xml:space="preserve">
+    <value>{0:N0} in den Prüfordner verschieben…</value>
+  </data>
+  <data name="Review_MoveToReviewFolder_other" xml:space="preserve">
+    <value>{0:N0} in den Prüfordner verschieben…</value>
   </data>
 </root>

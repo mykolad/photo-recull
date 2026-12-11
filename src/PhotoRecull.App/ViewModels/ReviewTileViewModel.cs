@@ -39,15 +39,18 @@ public sealed partial class ReviewTileViewModel : ObservableObject
     private bool _thumbnailRequested;
 
     public ReviewTileViewModel(
-        IReadOnlyList<ReviewCopy> copies, bool isKept,
+        IReadOnlyList<ReviewCopy> copies, bool isKept, ReviewTileLayout layout,
         Action<ReviewTileViewModel> toggleKeep, Action<ReviewTileViewModel> openPreview, Func<bool> isActionRunning)
     {
         Copies = copies;
         IsKept = isKept;
+        Layout = layout;
         _toggleKeep = toggleKeep;
         _openPreview = openPreview;
         _isActionRunning = isActionRunning;
     }
+
+    public ReviewTileLayout Layout { get; }
 
     // One per target the photo is backed up to; the first stands for the photo
     // in the timeline and the preview.
@@ -59,6 +62,7 @@ public sealed partial class ReviewTileViewModel : ObservableObject
     public string FullPath => Photo.Path;
     public string TargetGlyphs => string.Join(" ", Copies.Select(c => ShellPage.TargetGlyph(c.Target)));
     public string TargetNames => NamesOf(Copies);
+    public bool IsOnSeveralTargets => Copies.Count > 1;
 
     // Where each copy stands, for the target badge's tooltip: a photo can stay on
     // one target and go from another.
@@ -94,10 +98,53 @@ public sealed partial class ReviewTileViewModel : ObservableObject
     // Burst position text ("Frame 3 of 5, within 3 s"), set when grouped.
     public string BurstPositionText { get; set; } = AppText.Strings.Get("Preview_NotABurst");
 
+    // Set when grouped: the frame's number by capture time (0 when not in a burst),
+    // and for a photo that goes, how far the closest photo kept that day is.
+    public int BurstFrame { get; set; }
+    public int BurstFrames { get; set; }
+    public TimeSpan? ClosestKeptOffset { get; set; }
+
+    // The frame of a burst that's in Google Photos: why the others go.
+    public bool IsBurstFrameInYourPick => BurstFrames > 0 && Kind == ReviewTileKind.Match;
+
+    // Why the photo stays or goes, under its time.
+    public string Reason => Kind == ReviewTileKind.Skipped
+        ? PhotoMatcher.WhySkipped(Copies[0].Photo, Copies[0].Target.PhotoFilter)
+        : Mark switch
+        {
+            ReviewMark.KeptByYou => AppText.Strings.Get("Review_ReasonKeptByYou"),
+            ReviewMark.ToRemove when StaysSomewhere => MarkText,
+            _ when BurstFrames > 0 => AppText.Strings.Format("Review_ReasonFrame", BurstFrame, BurstFrames),
+            ReviewMark.Stays => AppText.Strings.Get("Review_ReasonMatches"),
+            _ => ClosestKeptOffset switch
+            {
+                null => AppText.Strings.Get("Review_ReasonNoneKeptThatDay"),
+                { } offset when offset < TimeSpan.Zero => AppText.Strings.Format("Review_ReasonKeptEarlier", DurationText.Format(offset)),
+                { } offset => AppText.Strings.Format("Review_ReasonKeptLater", DurationText.Format(offset)),
+            },
+        };
+
+    // In the All view, photos that go are dimmed among the ones that stay.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsDimmed))]
+    public partial bool IsInAllView { get; set; }
+
+    public bool IsDimmed => IsInAllView && IsMarkedToRemove;
+
+    // Keep shows while the pointer is over the photo or focus is in it, so photos
+    // rest without buttons.
+    [ObservableProperty]
+    public partial bool IsPointerOver { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsFocusWithin { get; set; }
+
+    public string AutomationName => $"{TimeLine}, {MarkText}, {Reason}";
+
     public long SizeBytes => Photo.SizeBytes;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(KeepButtonText), nameof(Mark), nameof(IsMarkedToRemove), nameof(MarkText), nameof(ThumbnailOpacity), nameof(CopiesText), nameof(CopyMarksText))]
+    [NotifyPropertyChangedFor(nameof(KeepButtonText), nameof(Mark), nameof(IsMarkedToRemove), nameof(MarkText), nameof(Reason), nameof(IsDimmed), nameof(AutomationName), nameof(CopiesText), nameof(CopyMarksText))]
     public partial bool IsKept { get; set; }
 
     // Read by the tile's Image binding when the tile is first laid out, which is
@@ -114,13 +161,13 @@ public sealed partial class ReviewTileViewModel : ObservableObject
     private ImageSource? _thumbnail;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(TimeLine))]
+    [NotifyPropertyChangedFor(nameof(TimeLine), nameof(AutomationName))]
     public partial bool ShowTimesInUtc { get; set; }
 
     // Where the time came from (TimeSourceLabel) is in the preview, for when a match looks wrong.
     public string TimeLine => Photo.Timestamp is null ? TimeSourceLabel : ShortTimeText(ShowTimesInUtc);
 
-    public string KeepButtonText => IsKept ? AppText.Strings.Get("Review_Undo") : AppText.Strings.Get("Review_Keep");
+    public string KeepButtonText => IsKept ? AppText.Strings.Get("Review_UndoKeep") : AppText.Strings.Get("Review_Keep");
     public ReviewMark Mark => Kind != ReviewTileKind.Candidate ? ReviewMark.Stays
         : IsKept ? ReviewMark.KeptByYou
         : ReviewMark.ToRemove;
@@ -137,10 +184,6 @@ public sealed partial class ReviewTileViewModel : ObservableObject
             ReviewMark.KeptByYou => AppText.Strings.Get("Review_KeptByYou"),
             _ => AppText.Strings.Get("Review_Stays"),
         };
-
-    // Dimmed rather than hidden, so a photo to remove is still seen next to the
-    // ones around it that stay.
-    public double ThumbnailOpacity => IsMarkedToRemove ? 0.4 : 1;
 
     public string ShortTimeText(bool inUtc) => Photo.Timestamp is { } time
         ? (inUtc ? time.UtcDateTime : time.ToLocalTime().DateTime).ToString("HH:mm:ss", CultureInfo.CurrentCulture) + (inUtc ? " UTC" : "")

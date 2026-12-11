@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 using PhotoRecull.App.Localization;
+using PhotoRecull.App.Services;
 using PhotoRecull.App.ViewModels;
 
 namespace PhotoRecull.App.Views;
@@ -33,25 +34,31 @@ public static class XamlFunctions
     public static Brush DoneOrAccentBrush(bool isDone) =>
         ThemeBrush(isDone ? "SystemFillColorSuccessBrush" : "AccentFillColorDefaultBrush");
 
-    public static string TimelineTabText(int count) => AppText.Strings.Format("Review_TimelineTab", count);
-
-    public static string SkippedTabText(int count) => AppText.Strings.Format("Review_SkippedTab", count);
-
     public static Thickness BurstPadding(bool isBurst) => isBurst ? new Thickness(10, 8, 10, 10) : new Thickness(0);
 
     public static Brush BurstBackground(bool isBurst) =>
         isBurst ? ThemeBrush("SubtleFillColorSecondaryBrush") : new SolidColorBrush(Microsoft.UI.Colors.Transparent);
 
-    // A burst's cover sits lower left, so the frame behind it shows upper right.
-    public static Thickness StackCoverMargin(bool isBurst) => isBurst ? new Thickness(0, 6, 6, 0) : new Thickness(0);
+    // A burst's box is as wide as its frames (and their gaps, its padding and border), so it
+    // reads as one group. A run of single photos, or a burst that fills rows, takes the row.
+    public static double SegmentWidth(bool isBurst, int frames, double columnWidth, int columns) =>
+        isBurst && frames < columns ? frames * columnWidth + (frames - 1) * 10 + 22 : double.NaN;
 
-    public static Thickness ToRemoveOutline(bool isMarkedToRemove) => new(isMarkedToRemove ? 2 : 0);
+    public static HorizontalAlignment SegmentAlignment(bool isBurst, int frames, int columns) =>
+        isBurst && frames < columns ? HorizontalAlignment.Left : HorizontalAlignment.Stretch;
 
-    public static Brush StackBackCardBorder(bool isMarkedToRemove) =>
-        ThemeBrush(isMarkedToRemove ? "SystemFillColorCriticalBrush" : "CardBackgroundFillColorDefaultBrush");
+    // The tint doesn't show in a contrast theme, where the box gets an outline (TintedTileBorderBrush).
+    public static Thickness BurstBorder(bool isBurst) => new(isBurst ? 1 : 0);
 
-    public static Visibility ShowsKeepButton(bool isBurst, bool canBeKept) =>
-        !isBurst && canBeKept ? Visibility.Visible : Visibility.Collapsed;
+    public static Visibility KeepVisibility(bool canBeKept, bool isPointerOver, bool isFocusWithin, bool showsKeepAlways) =>
+        canBeKept && (isPointerOver || isFocusWithin || showsKeepAlways) ? Visibility.Visible : Visibility.Collapsed;
+
+    // Photos that go are dimmed in the All view; on a dark page more of them shows, so
+    // they stay visible. A contrast theme doesn't dim at all: the Remove chip says it.
+    public static double RemovedPhotoOpacity(bool isDimmed) =>
+        !isDimmed || SystemLook.IsHighContrast ? 1
+        : App.MainWindow.Content is FrameworkElement { ActualTheme: ElementTheme.Dark } ? 0.5
+        : 0.42;
 
     public static Brush PreviewStatusBrush(bool isMarkedToRemove) =>
         ThemeBrush(isMarkedToRemove ? "SystemFillColorCriticalBrush" : "TextFillColorSecondaryBrush");

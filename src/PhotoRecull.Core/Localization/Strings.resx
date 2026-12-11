@@ -192,4 +192,20 @@
     <value>Up to today</value>
     <comment>Suggested date range: from the first day of the earliest picked photo's month to today.</comment>
   </data>
+  <data name="Duration_UnderASecond" xml:space="preserve">
+    <value>under 1 s</value>
+    <comment>Time between two photos, under one second. Shown as "kept one under 1 s earlier".</comment>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+    <comment>Time between two photos. {0} is a number of seconds.</comment>
+  </data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} min {1} s</value>
+    <comment>Time between two photos. {0} is minutes, {1} seconds.</comment>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} h {1} min</value>
+    <comment>Time between two photos. {0} is hours, {1} minutes.</comment>
+  </data>
 </root>

@@ -34,6 +34,20 @@
                     <SolidColorBrush x:Key="PillDoneBackground" Color="#DFF6DD" />
 
                     <SolidColorBrush x:Key="TintedTileBorderBrush" Color="Transparent" />
+
+                    <SolidColorBrush x:Key="SegmentTrackBackground" Color="{ThemeResource SubtleFillColorSecondary}" />
+                    <SolidColorBrush x:Key="SegmentSelectedBackground" Color="{ThemeResource ControlFillColorDefault}" />
+                    <SolidColorBrush x:Key="SegmentSelectedBorder" Color="{ThemeResource ControlStrokeColorDefault}" />
+                    <SolidColorBrush x:Key="SegmentSelectedForeground" Color="{ThemeResource TextFillColorPrimary}" />
+                    <SolidColorBrush x:Key="CountBadgeBackground" Color="#14000000" />
+                    <SolidColorBrush x:Key="CountBadgeForeground" Color="{ThemeResource TextFillColorPrimary}" />
+                    <SolidColorBrush x:Key="RemovalBadgeBackground" Color="#C42B1C" />
+                    <SolidColorBrush x:Key="RemovalBadgeForeground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="PhotoChipDarkBackground" Color="#C71B1B1B" />
+                    <SolidColorBrush x:Key="PhotoChipDarkForeground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="PhotoActionBackground" Color="#F5FFFFFF" />
+                    <SolidColorBrush x:Key="PhotoActionForeground" Color="#1B1B1B" />
+                    <SolidColorBrush x:Key="PhotoActionBorder" Color="#1A000000" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="CleanupDoneBrush" Color="#6CCB5F" />
@@ -59,6 +73,20 @@
                     <SolidColorBrush x:Key="PillDoneBackground" Color="#393D1B" />
 
                     <SolidColorBrush x:Key="TintedTileBorderBrush" Color="Transparent" />
+
+                    <SolidColorBrush x:Key="SegmentTrackBackground" Color="{ThemeResource SubtleFillColorSecondary}" />
+                    <SolidColorBrush x:Key="SegmentSelectedBackground" Color="{ThemeResource ControlFillColorDefault}" />
+                    <SolidColorBrush x:Key="SegmentSelectedBorder" Color="{ThemeResource ControlStrokeColorDefault}" />
+                    <SolidColorBrush x:Key="SegmentSelectedForeground" Color="{ThemeResource TextFillColorPrimary}" />
+                    <SolidColorBrush x:Key="CountBadgeBackground" Color="#1FFFFFFF" />
+                    <SolidColorBrush x:Key="CountBadgeForeground" Color="{ThemeResource TextFillColorPrimary}" />
+                    <SolidColorBrush x:Key="RemovalBadgeBackground" Color="#C42B1C" />
+                    <SolidColorBrush x:Key="RemovalBadgeForeground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="PhotoChipDarkBackground" Color="#C71B1B1B" />
+                    <SolidColorBrush x:Key="PhotoChipDarkForeground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="PhotoActionBackground" Color="{ThemeResource SolidBackgroundFillColorTertiary}" />
+                    <SolidColorBrush x:Key="PhotoActionForeground" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="PhotoActionBorder" Color="#1FFFFFFF" />
                 </ResourceDictionary>
                 <!-- Contrast themes: states are told apart by their labels, so use the system's contrast colors. -->
                 <ResourceDictionary x:Key="HighContrast">
@@ -86,6 +114,20 @@
 
                     <!-- Tints don't show in a contrast theme, so a tinted tile gets an outline instead. -->
                     <SolidColorBrush x:Key="TintedTileBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+
+                    <SolidColorBrush x:Key="SegmentTrackBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="SegmentSelectedBackground" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="SegmentSelectedBorder" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="SegmentSelectedForeground" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <SolidColorBrush x:Key="CountBadgeBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="CountBadgeForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="RemovalBadgeBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="RemovalBadgeForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="PhotoChipDarkBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="PhotoChipDarkForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="PhotoActionBackground" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                    <SolidColorBrush x:Key="PhotoActionForeground" Color="{ThemeResource SystemColorButtonTextColor}" />
+                    <SolidColorBrush x:Key="PhotoActionBorder" Color="{ThemeResource SystemColorButtonTextColor}" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
 
@@ -103,6 +145,89 @@
                 <Setter Property="BorderThickness" Value="1" />
                 <Setter Property="CornerRadius" Value="6" />
                 <Setter Property="Padding" Value="12,10" />
+            </Style>
+
+            <!-- A segmented filter: RadioButtons on a track, the selected one raised. -->
+            <Style x:Key="SegmentTrackStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource SegmentTrackBackground}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource TintedTileBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="6" />
+                <Setter Property="Padding" Value="2" />
+            </Style>
+
+            <Style x:Key="SegmentRadioButtonStyle" TargetType="RadioButton">
+                <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                <Setter Property="Padding" Value="10,4" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="UseSystemFocusVisuals" Value="True" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Grid x:Name="Root" CornerRadius="4" Background="Transparent" BorderBrush="Transparent" BorderThickness="1">
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Target="Hover.Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <VisualState.Setters>
+                                                <Setter Target="Hover.Background" Value="{ThemeResource SubtleFillColorTertiaryBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Disabled">
+                                            <VisualState.Setters>
+                                                <Setter Target="Content.Foreground" Value="{ThemeResource TextFillColorDisabledBrush}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                    <VisualStateGroup x:Name="CheckStates">
+                                        <VisualState x:Name="Checked">
+                                            <VisualState.Setters>
+                                                <Setter Target="Root.Background" Value="{ThemeResource SegmentSelectedBackground}" />
+                                                <Setter Target="Root.BorderBrush" Value="{ThemeResource SegmentSelectedBorder}" />
+                                                <Setter Target="Content.Foreground" Value="{ThemeResource SegmentSelectedForeground}" />
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                        <VisualState x:Name="Unchecked" />
+                                        <VisualState x:Name="Indeterminate" />
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                                <Border x:Name="Hover" CornerRadius="3" Background="Transparent" />
+                                <ContentPresenter
+                                    x:Name="Content"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    Foreground="{TemplateBinding Foreground}" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="CountBadgeStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource CountBadgeBackground}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource TintedTileBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="Padding" Value="6,0,6,1" />
+                <Setter Property="MinWidth" Value="20" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+
+            <!-- A label on a photo, such as "Kept by you". -->
+            <Style x:Key="PhotoChipStyle" TargetType="Border">
+                <Setter Property="BorderBrush" Value="{ThemeResource TintedTileBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="4" />
+                <Setter Property="Padding" Value="6,1,6,2" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
             </Style>
 
             <Style x:Key="PageTitleTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource TitleTextBlockStyle}">
