@@ -19,6 +19,8 @@ internal static class Thumbnails
     // Keyed by the file's version too, so a photo replaced at the same path (and
     // scanned again) never shows the previous file's picture.
     private static readonly Dictionary<(string Path, DateTime LastWriteUtc, long Length, int Size), byte[]> EncodedCache = [];
+    // The version each path had when last shown, for the picture of a file gone since.
+    private static readonly Dictionary<string, (DateTime LastWriteUtc, long Length)> LastSeenVersion = new(StringComparer.OrdinalIgnoreCase);
     private const int MaxCachedThumbnails = 600;
 
     public static bool IsVideo(string path) => VideoExtensions.Contains(Path.GetExtension(path));
@@ -52,13 +54,17 @@ internal static class Thumbnails
     {
         var file = new FileInfo(path);
         // Moved or deleted since it was shown (Done shows what was just acted on): the
-        // picture already decoded for it, at the size closest to the one asked for.
+        // picture already decoded for the version last shown, at the size closest to
+        // the one asked for.
         if (!file.Exists)
-            return CachedAtAnySize(path, longestSidePixels);
+            return CachedForLastSeenVersion(path, longestSidePixels);
         var cacheKey = (path, file.LastWriteTimeUtc, file.Length, longestSidePixels);
         lock (EncodedCache)
+        {
+            LastSeenVersion[path] = (file.LastWriteTimeUtc, file.Length);
             if (EncodedCache.TryGetValue(cacheKey, out var cached))
                 return cached;
+        }
 
         await DecodeSlots.WaitAsync();
         try
@@ -75,7 +81,11 @@ internal static class Thumbnails
             lock (EncodedCache)
             {
                 if (EncodedCache.Count >= MaxCachedThumbnails)
+                {
                     EncodedCache.Clear();
+                    LastSeenVersion.Clear();
+                    LastSeenVersion[path] = (cacheKey.LastWriteTimeUtc, cacheKey.Length);
+                }
                 EncodedCache[cacheKey] = encoded;
             }
             return encoded;
@@ -86,14 +96,19 @@ internal static class Thumbnails
         }
     }
 
-    private static byte[]? CachedAtAnySize(string path, int longestSidePixels)
+    private static byte[]? CachedForLastSeenVersion(string path, int longestSidePixels)
     {
         lock (EncodedCache)
+        {
+            if (!LastSeenVersion.TryGetValue(path, out var version))
+                return null;
             return EncodedCache
-                .Where(entry => string.Equals(entry.Key.Path, path, StringComparison.OrdinalIgnoreCase))
+                .Where(entry => string.Equals(entry.Key.Path, path, StringComparison.OrdinalIgnoreCase)
+                    && (entry.Key.LastWriteUtc, entry.Key.Length) == version)
                 .OrderBy(entry => Math.Abs(entry.Key.Size - longestSidePixels))
                 .Select(entry => entry.Value)
                 .FirstOrDefault();
+        }
     }
 
     private static async Task<byte[]?> LoadVideoThumbnailAsync(string path, int longestSidePixels)
