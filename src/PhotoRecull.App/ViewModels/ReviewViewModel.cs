@@ -54,12 +54,12 @@ public sealed partial class ReviewViewModel : ObservableObject
         ShowTab(ReviewTab.Timeline);
     }
 
-    // For each photo that goes, the closest one that stays that day: matched, or kept by
-    // hand, so it's found again after each Keep or Undo.
+    // For each photo that goes, the closest one that stays that day: matched (on any
+    // backup), or kept by hand, so it's found again after each Keep or Undo.
     private void FindClosestKept()
     {
         var closestKept = new ClosestKept<ReviewTileViewModel>(
-            _timeline.Where(t => t.Kind == ReviewTileKind.Match || t.IsKept), t => t.Photo.Timestamp, TimeZoneInfo.Local);
+            _timeline.Where(t => t.Kind == ReviewTileKind.Match || t.StaysSomewhere || t.IsKept), t => t.Photo.Timestamp, TimeZoneInfo.Local);
         foreach (var candidate in _candidates)
             candidate.ClosestKeptOffset = candidate.Photo.Timestamp is { } taken ? closestKept.Find(taken)?.Offset : null;
     }

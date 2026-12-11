@@ -73,7 +73,7 @@ public sealed partial class ReviewTileViewModel : ObservableObject
 
     // Each target is matched on its own, so a copy can stay on one target and go
     // from another (say, when one file's capture time is off).
-    private bool StaysSomewhere => Copies.Any(c => c.Kind == ReviewTileKind.Match);
+    public bool StaysSomewhere => Copies.Any(c => c.Kind == ReviewTileKind.Match);
 
     private static string NamesOf(IEnumerable<ReviewCopy> copies) =>
         string.Join(", ", copies.Select(c => c.Target.Name));
