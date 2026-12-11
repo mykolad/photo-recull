@@ -29,7 +29,7 @@ internal static class KeptThumbnails
             {
                 Directory.CreateDirectory(Folder);
                 // Reading an online-only photo would download all of it, just for History.
-                foreach (var path in paths.Where(p => !PhotoScanner.IsOnlineOnly(p)))
+                foreach (var path in paths.Where(IsReadableHere))
                     if (await Thumbnails.EncodeAsync(path, Pixels) is { } encoded)
                         await File.WriteAllBytesAsync(FileFor(path), encoded);
             }
@@ -45,8 +45,21 @@ internal static class KeptThumbnails
     public static async Task<ImageSource?> LoadAsync(string path)
     {
         var encoded = await Task.Run(async () =>
-            (PhotoScanner.IsOnlineOnly(path) ? null : await Thumbnails.EncodeAsync(path, Pixels)) ?? ReadKept(path));
+            (IsReadableHere(path) ? await Thumbnails.EncodeAsync(path, Pixels) : null) ?? ReadKept(path));
         return encoded is null ? null : await Thumbnails.ToImageAsync(encoded);
+    }
+
+    // An unreachable NAS throws here rather than in the encoder.
+    private static bool IsReadableHere(string path)
+    {
+        try
+        {
+            return !PhotoScanner.IsOnlineOnly(path);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
     }
 
     private static byte[]? ReadKept(string path)
