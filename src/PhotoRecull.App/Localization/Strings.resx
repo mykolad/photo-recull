@@ -1168,21 +1168,9 @@
     <value>Couldn't export the list: {0}</value>
     <comment>Error. {0}: the reason.</comment>
   </data>
-  <data name="Preview_ToRemove" xml:space="preserve">
-    <value>To remove · no match in Google Photos</value>
-    <comment>Preview's status for a photo marked to remove.</comment>
-  </data>
-  <data name="Preview_KeptByYou" xml:space="preserve">
-    <value>Kept by you · not staged or deleted</value>
-    <comment>Preview's status for a photo the user marked Keep.</comment>
-  </data>
   <data name="Preview_Skipped" xml:space="preserve">
     <value>{0} · never moved or deleted</value>
     <comment>Preview's status for a skipped photo. {0}: why it was skipped.</comment>
-  </data>
-  <data name="Preview_Stays" xml:space="preserve">
-    <value>Stays · matched a picked photo</value>
-    <comment>Preview's status for a photo that matched one in Google Photos.</comment>
   </data>
   <data name="Preview_Position" xml:space="preserve">
     <value>{0} of {1}</value>
@@ -1437,8 +1425,8 @@
     <comment>Range step chart, when the chosen dates are invalid.</comment>
   </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
-    <value>Kept · Undo (K)</value>
-    <comment>Preview button on a photo marked Keep. (K) is its keyboard key.</comment>
+    <value>Undo keep (K)</value>
+    <comment>Preview button on a photo marked Keep: it goes back to being removed. (K) is its keyboard key.</comment>
   </data>
   <data name="Preview_KeepThisPhoto" xml:space="preserve">
     <value>Keep this photo (K)</value>
@@ -1856,8 +1844,104 @@
     <value>Move {0:N0} to review folder…</value>
     <comment>Review command bar's main button. {0} is how many photos.</comment>
   </data>
+  <data name="Preview_PillToRemove" xml:space="preserve">
+    <value>Will be removed</value>
+    <comment>Preview's status pill for a photo that will be moved to the review folder or deleted.</comment>
+  </data>
+  <data name="Preview_PillStays" xml:space="preserve">
+    <value>Stays</value>
+    <comment>Preview's status pill for a photo that matched one picked in Google Photos.</comment>
+  </data>
+  <data name="Preview_PillKeptByYou" xml:space="preserve">
+    <value>Kept by you</value>
+    <comment>Preview's status pill for a photo the user pressed Keep on.</comment>
+  </data>
+  <data name="Preview_PillSkipped" xml:space="preserve">
+    <value>Skipped</value>
+    <comment>Preview's status pill for a photo that isn't matched (no capture time, or not a phone's photo). It's never moved or deleted.</comment>
+  </data>
+  <data name="Preview_Why" xml:space="preserve">
+    <value>Why</value>
+    <comment>Small heading of the preview's box that explains why the photo stays or goes. Shown in capitals.</comment>
+  </data>
+  <data name="Preview_WhyNoMatch_one" xml:space="preserve">
+    <value>None of the photos you kept in Google Photos matched this one. A match is taken within {0:N0} second, and each photo you kept matches one copy only.</value>
+    <comment>Preview's Why box for a photo that goes. {0}: the matching tolerance in seconds.</comment>
+  </data>
+  <data name="Preview_WhyNoMatch_other" xml:space="preserve">
+    <value>None of the photos you kept in Google Photos matched this one. A match is taken within {0:N0} seconds, and each photo you kept matches one copy only.</value>
+    <comment>Preview's Why box for a photo that goes. {0}: the matching tolerance in seconds.</comment>
+  </data>
+  <data name="Preview_WhyBurstFrame_one" xml:space="preserve">
+    <value>Part of a burst of {0:N0} frame in {1} s. You kept frame {2} in Google Photos; this is frame {3}.</value>
+    <comment>Preview, why a burst frame will be removed. {0}: frames in the burst, {1}: seconds it spans, {2}: the frame picked in Google Photos, {3}: this frame.</comment>
+  </data>
+  <data name="Preview_WhyBurstFrame_other" xml:space="preserve">
+    <value>Part of a burst of {0:N0} frames in {1} s. You kept frame {2} in Google Photos; this is frame {3}.</value>
+    <comment>Preview, why a burst frame will be removed. {0}: frames in the burst, {1}: seconds it spans, {2}: the frame picked in Google Photos, {3}: this frame.</comment>
+  </data>
+  <data name="Preview_WhyMatches" xml:space="preserve">
+    <value>Matches a photo you picked in Google Photos.</value>
+    <comment>Preview, why a photo stays.</comment>
+  </data>
+  <data name="Preview_WhyMatchesApart" xml:space="preserve">
+    <value>Matches a photo you picked in Google Photos, {0} apart.</value>
+    <comment>Preview, why a photo stays. {0} is how far apart the two were taken, e.g. '0.2 s'.</comment>
+  </data>
+  <data name="Preview_SecondsApart" xml:space="preserve">
+    <value>{0} s</value>
+    <comment>Seconds between two photos, with tenths, e.g. '0.2 s'. {0} is the number.</comment>
+  </data>
+  <data name="Preview_WhyKeptByYou" xml:space="preserve">
+    <value>It isn't in your pick, but you pressed Keep, so it stays on {0}.</value>
+    <comment>Preview, why a photo stays. {0}: the backup names, e.g. 'OneDrive'.</comment>
+  </data>
+  <data name="Preview_ClosestYouKept" xml:space="preserve">
+    <value>Closest photo you kept</value>
+    <comment>Preview, a button that shows the photo taken closest to this one among those kept in Google Photos.</comment>
+  </data>
+  <data name="Preview_TheFrameYouKept" xml:space="preserve">
+    <value>The frame you kept</value>
+    <comment>Preview, a button that shows the burst's frame kept in Google Photos.</comment>
+  </data>
+  <data name="Preview_DecidingClosest" xml:space="preserve">
+    <value>{0} · {1}</value>
+    <comment>Under 'Closest photo you kept'. {0}: its time, {1}: how far, e.g. '2 min 37 s earlier'.</comment>
+  </data>
+  <data name="Preview_DecidingFrame" xml:space="preserve">
+    <value>{0} · frame {1}</value>
+    <comment>Under 'The frame you kept'. {0}: its time, {1}: its number in the burst.</comment>
+  </data>
+  <data name="Preview_Earlier" xml:space="preserve">
+    <value>{0} earlier</value>
+    <comment>How much earlier the kept photo was taken, e.g. '2 min 37 s earlier'.</comment>
+  </data>
+  <data name="Preview_Later" xml:space="preserve">
+    <value>{0} later</value>
+    <comment>How much later the kept photo was taken, e.g. '2 min 37 s later'.</comment>
+  </data>
+  <data name="Preview_KeysHint" xml:space="preserve">
+    <value>← → to move · K to keep · Esc to close</value>
+    <comment>Hint under the photo in the preview: its keyboard keys.</comment>
+  </data>
+  <data name="Preview_KeysHintNoKeep" xml:space="preserve">
+    <value>← → to move · Esc to close</value>
+    <comment>Hint under the photo in the preview, for a photo that can't be kept: its keyboard keys.</comment>
+  </data>
+  <data name="Preview_WhyMatchesExactly" xml:space="preserve">
+    <value>Matches a photo you picked in Google Photos, taken at the same moment.</value>
+    <comment>Preview, why a photo stays: it was taken at the same time as a photo picked in Google Photos, to the tenth of a second.</comment>
+  </data>
   <data name="Review_GapNothingExtra" xml:space="preserve">
     <value>Your pick has no photos on {0}. No photos on {1} from those days will be removed.</value>
     <comment>Review, a note that can be closed. {0} is the days outside the pick, {1} the backup folder names.</comment>
+  </data>
+  <data name="Preview_WhyNoneStaysThatDay" xml:space="preserve">
+    <value>No photo that stays was taken that day.</value>
+    <comment>Added after Preview_WhyNoMatch when nothing from that day stays in the backups scanned.</comment>
+  </data>
+  <data name="Preview_WhyKeptByYouAlsoOn" xml:space="preserve">
+    <value>It matches your pick on {0}. On {1} it wasn't matched, but you pressed Keep, so it stays there too.</value>
+    <comment>Preview, why a photo stays when it matched on some backups and the user pressed Keep for the others. {0}: backups it matched on; {1}: backups it was kept on by hand, e.g. 'OneDrive'.</comment>
   </data>
 </root>
