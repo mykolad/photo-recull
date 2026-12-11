@@ -99,6 +99,8 @@ public static class XamlFunctions
 
     public static string DoneBadgeGlyph(bool isStaged) => isStaged ? "\uE8B7" : "\uE73E";
 
-    // A photo still failing (busy, or left to retry) is faded among those that went.
-    public static double DonePhotoOpacity(bool hasFailed, bool isGone) => hasFailed ? 0.35 : isGone ? 0.3 : 1;
+    // A photo still failing (busy, or left to retry) is faded among those that went. Not
+    // in a contrast theme, as in Review: the failures are listed by name below.
+    public static double DonePhotoOpacity(bool hasFailed, bool isGone) =>
+        Services.SystemLook.IsHighContrast ? 1 : hasFailed ? 0.35 : isGone ? 0.3 : 1;
 }
