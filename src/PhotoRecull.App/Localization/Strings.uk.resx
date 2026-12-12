@@ -624,12 +624,6 @@
   <data name="Flow_ScanExplained" xml:space="preserve">
     <value>Час зйомки читається з назв файлів та EXIF, а тоді кожне фото зіставляється із залишеним, з точністю до 2 секунд.</value>
   </data>
-  <data name="Result_FailedLabel" xml:space="preserve">
-    <value>Не вдалося</value>
-  </data>
-  <data name="Result_Failures" xml:space="preserve">
-    <value>Помилки</value>
-  </data>
   <data name="Result_RetryFailed" xml:space="preserve">
     <value>Повторити невдалі</value>
   </data>
@@ -882,29 +876,8 @@
   <data name="Result_SomeFailed_other" xml:space="preserve">
     <value>Не вдалося обробити {0:N0} файла. {1} лишається в Бібліотеці в стані «Готово до очищення», тож їх можна повторити зараз або пізніше.</value>
   </data>
-  <data name="Result_NowStaged" xml:space="preserve">
-    <value>{0} тепер у Бібліотеці має стан «У папці для перегляду».</value>
-  </data>
   <data name="Result_NowDone" xml:space="preserve">
     <value>{0} тепер у Бібліотеці має стан «Готово».</value>
-  </data>
-  <data name="Result_RecycleBin" xml:space="preserve">
-    <value>Кошик</value>
-  </data>
-  <data name="Result_InNasRecycleBin" xml:space="preserve">
-    <value>Видалено. Якщо кошик NAS увімкнено, вони в {0} на ньому</value>
-  </data>
-  <data name="Result_OpenNasRecycleBin" xml:space="preserve">
-    <value>Відкрити кошик</value>
-  </data>
-  <data name="Result_DeletedPermanently" xml:space="preserve">
-    <value>Видалено остаточно, якщо NAS не має власного кошика</value>
-  </data>
-  <data name="Result_MovedLabel" xml:space="preserve">
-    <value>Переміщено</value>
-  </data>
-  <data name="Result_DeletedLabel" xml:space="preserve">
-    <value>Видалено</value>
   </data>
   <data name="Result_NothingToRemove" xml:space="preserve">
     <value>Нічого видаляти.</value>
@@ -1080,9 +1053,6 @@
   <data name="Staged_DeleteToRecycleBin" xml:space="preserve">
     <value>Вони потрапляють до Кошика. Спершу поверніть кожне фото, яке хочете залишити.</value>
   </data>
-  <data name="Confirm_FilesAndSize" xml:space="preserve">
-    <value>Файлів: {0:N0} · {1}</value>
-  </data>
   <data name="Stage_Title_one" xml:space="preserve">
     <value>Відкласти {0:N0} фото?</value>
   </data>
@@ -1131,17 +1101,11 @@
   <data name="Delete_Title_other" xml:space="preserve">
     <value>Видалити {0:N0} фото?</value>
   </data>
-  <data name="Delete_StageInstead" xml:space="preserve">
-    <value>Натомість відкласти</value>
-  </data>
   <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
     <value>Видалення на {0} оминає Кошик Windows, тож воно остаточне, якщо NAS не має власного кошика для спільної папки. Його папка кошика свідчить, що колись його було ввімкнено; перевірте, чи він досі ввімкнений (на Synology: Control Panel › Shared Folder › Edit). Переконайтеся, що вибрано кожне фото, яке ви залишили.</value>
   </data>
   <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
     <value>Видалення на {0} оминає Кошик Windows, тож воно остаточне, якщо NAS не має власного кошика для спільної папки. Щоб мати змогу скасувати, спершу ввімкніть його (на Synology: Control Panel › Shared Folder › Edit; на QNAP: Network Recycle Bin спільної папки). Переконайтеся, що вибрано кожне фото, яке ви залишили.</value>
-  </data>
-  <data name="Delete_ToRecycleBin" xml:space="preserve">
-    <value>Видалені фото потрапляють до Кошика. Переконайтеся, що вибрано кожне фото, яке ви залишили.</value>
   </data>
   <data name="Delete_PermanentShort" xml:space="preserve">
     <value>Остаточно, якщо кошик NAS не ввімкнено</value>
@@ -1715,6 +1679,132 @@
   </data>
   <data name="Preview_WhyMatchesExactly" xml:space="preserve">
     <value>Збігається з фото, яке ви вибрали в Google Фото, знятим у ту саму мить.</value>
+  </data>
+  <data name="Confirm_FilesAndSize_one" xml:space="preserve">
+    <value>{0:N0} файл · {1}</value>
+  </data>
+  <data name="Confirm_FilesAndSize_few" xml:space="preserve">
+    <value>{0:N0} файли · {1}</value>
+  </data>
+  <data name="Confirm_FilesAndSize_many" xml:space="preserve">
+    <value>{0:N0} файлів · {1}</value>
+  </data>
+  <data name="Confirm_FilesAndSize_other" xml:space="preserve">
+    <value>{0:N0} файлу · {1}</value>
+  </data>
+  <data name="Delete_TitleFrom_one" xml:space="preserve">
+    <value>Видалити {0:N0} фото з {1}?</value>
+  </data>
+  <data name="Delete_TitleFrom_few" xml:space="preserve">
+    <value>Видалити {0:N0} фото з {1}?</value>
+  </data>
+  <data name="Delete_TitleFrom_many" xml:space="preserve">
+    <value>Видалити {0:N0} фото з {1}?</value>
+  </data>
+  <data name="Delete_TitleFrom_other" xml:space="preserve">
+    <value>Видалити {0:N0} фото з {1}?</value>
+  </data>
+  <data name="Delete_Button_one" xml:space="preserve">
+    <value>Видалити {0:N0} фото</value>
+  </data>
+  <data name="Delete_Button_few" xml:space="preserve">
+    <value>Видалити {0:N0} фото</value>
+  </data>
+  <data name="Delete_Button_many" xml:space="preserve">
+    <value>Видалити {0:N0} фото</value>
+  </data>
+  <data name="Delete_Button_other" xml:space="preserve">
+    <value>Видалити {0:N0} фото</value>
+  </data>
+  <data name="Delete_UseReviewFolder" xml:space="preserve">
+    <value>Використати папку для перегляду</value>
+  </data>
+  <data name="Delete_More" xml:space="preserve">
+    <value>+{0:N0}</value>
+  </data>
+  <data name="Delete_KeptStay_one" xml:space="preserve">
+    <value>{0:N0} фото, яке ви залишили, залишається.</value>
+  </data>
+  <data name="Delete_KeptStay_few" xml:space="preserve">
+    <value>{0:N0} фото, які ви залишили, залишаються.</value>
+  </data>
+  <data name="Delete_KeptStay_many" xml:space="preserve">
+    <value>{0:N0} фото, які ви залишили, залишаються.</value>
+  </data>
+  <data name="Delete_KeptStay_other" xml:space="preserve">
+    <value>{0:N0} фото, які ви залишили, залишаються.</value>
+  </data>
+  <data name="Delete_CanRestore" xml:space="preserve">
+    <value>Файли можна відновити з кошика.</value>
+  </data>
+  <data name="Done_MovedTitle_one" xml:space="preserve">
+    <value>{0:N0} фото переміщено в папку для перегляду</value>
+  </data>
+  <data name="Done_MovedTitle_few" xml:space="preserve">
+    <value>{0:N0} фото переміщено в папку для перегляду</value>
+  </data>
+  <data name="Done_MovedTitle_many" xml:space="preserve">
+    <value>{0:N0} фото переміщено в папку для перегляду</value>
+  </data>
+  <data name="Done_MovedTitle_other" xml:space="preserve">
+    <value>{0:N0} фото переміщено в папку для перегляду</value>
+  </data>
+  <data name="Done_MovedMessage_one" xml:space="preserve">
+    <value>Його вже немає в {1}, але його ще не видалено. Перегляньте востаннє, а потім видаліть, щоб звільнити {2}.</value>
+  </data>
+  <data name="Done_MovedMessage_few" xml:space="preserve">
+    <value>Їх уже немає в {1}, але їх ще не видалено. Перегляньте востаннє, а потім видаліть, щоб звільнити {2}.</value>
+  </data>
+  <data name="Done_MovedMessage_many" xml:space="preserve">
+    <value>Їх уже немає в {1}, але їх ще не видалено. Перегляньте востаннє, а потім видаліть, щоб звільнити {2}.</value>
+  </data>
+  <data name="Done_MovedMessage_other" xml:space="preserve">
+    <value>Їх уже немає в {1}, але їх ще не видалено. Перегляньте востаннє, а потім видаліть, щоб звільнити {2}.</value>
+  </data>
+  <data name="Done_FreedOn" xml:space="preserve">
+    <value>звільнено на {0}</value>
+  </data>
+  <data name="Done_Removed_one" xml:space="preserve">
+    <value>Прибрано {0:N0} фото.</value>
+  </data>
+  <data name="Done_Removed_few" xml:space="preserve">
+    <value>Прибрано {0:N0} фото.</value>
+  </data>
+  <data name="Done_Removed_many" xml:space="preserve">
+    <value>Прибрано {0:N0} фото.</value>
+  </data>
+  <data name="Done_Removed_other" xml:space="preserve">
+    <value>Прибрано {0:N0} фото.</value>
+  </data>
+  <data name="Done_RemovedMessage_one" xml:space="preserve">
+    <value>Прибрано {0:N0} фото. {1} тепер відповідає тому, що ви залишили в Google Фото за {2}.</value>
+  </data>
+  <data name="Done_RemovedMessage_few" xml:space="preserve">
+    <value>Прибрано {0:N0} фото. {1} тепер відповідає тому, що ви залишили в Google Фото за {2}.</value>
+  </data>
+  <data name="Done_RemovedMessage_many" xml:space="preserve">
+    <value>Прибрано {0:N0} фото. {1} тепер відповідає тому, що ви залишили в Google Фото за {2}.</value>
+  </data>
+  <data name="Done_RemovedMessage_other" xml:space="preserve">
+    <value>Прибрано {0:N0} фото. {1} тепер відповідає тому, що ви залишили в Google Фото за {2}.</value>
+  </data>
+  <data name="Done_Busy_one" xml:space="preserve">
+    <value>{0:N0} фото було зайняте ({1} використовувався, часто синхронізацією OneDrive). Пробуємо ще раз…</value>
+  </data>
+  <data name="Done_Busy_few" xml:space="preserve">
+    <value>{0:N0} фото були зайняті ({1} та інші використовувалися, часто синхронізацією OneDrive). Пробуємо ще раз…</value>
+  </data>
+  <data name="Done_Busy_many" xml:space="preserve">
+    <value>{0:N0} фото були зайняті ({1} та інші використовувалися, часто синхронізацією OneDrive). Пробуємо ще раз…</value>
+  </data>
+  <data name="Done_Busy_other" xml:space="preserve">
+    <value>{0:N0} фото були зайняті ({1} та інші використовувалися, часто синхронізацією OneDrive). Пробуємо ще раз…</value>
+  </data>
+  <data name="Done_ReviewAndDelete" xml:space="preserve">
+    <value>Переглянути й видалити…</value>
+  </data>
+  <data name="Done_Later" xml:space="preserve">
+    <value>Пізніше</value>
   </data>
   <data name="Review_GapNothingExtra" xml:space="preserve">
     <value>У вашій вибірці немає фото за {0}. Жодне фото за ці дні на {1} не буде прибрано.</value>
