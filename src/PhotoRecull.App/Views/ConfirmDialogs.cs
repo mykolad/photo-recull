@@ -173,7 +173,7 @@ internal sealed class DeleteDialog
         var permanentTargets = perTarget.Where(t => !CleanupFlowViewModel.DeletesGoToRecycleBin(t.Target)).ToList();
         var content = new StackPanel { Spacing = 14, Width = 560 };
         // One per photo, as the title counts them, not one per copy on each backup.
-        content.Children.Add(ThumbnailRow(flow.Review?.PhotosToActOn.Select(copies => copies[0].Path).ToList() ?? []));
+        content.Children.Add(ThumbnailRow(flow.Review?.PhotosToActOn.Select(p => p.ThumbnailPath).ToList() ?? []));
         if (permanentTargets.Count > 0)
             content.Children.Add(new InfoBar
             {

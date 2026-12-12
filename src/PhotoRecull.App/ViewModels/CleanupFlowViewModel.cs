@@ -962,12 +962,12 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     public partial string FreedOnText { get; set; } = "";
 
     // One per photo, as Review tiles them: a photo on two backups is acted on twice.
-    private void StartDone(IReadOnlyList<IReadOnlyList<PhotoFile>> photos)
+    private void StartDone(IReadOnlyList<PhotoToActOn> photos)
     {
         _resultSoFar = [];
         DonePhotos.Clear();
-        foreach (var copies in photos)
-            DonePhotos.Add(new DonePhotoViewModel(copies));
+        foreach (var photo in photos)
+            DonePhotos.Add(new DonePhotoViewModel(photo));
     }
 
     private void ShowResult(CleanupAction action, List<(TargetSettings Target, FileActionResult Result)> perTarget)
