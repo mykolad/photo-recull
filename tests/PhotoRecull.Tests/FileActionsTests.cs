@@ -132,8 +132,28 @@ public class FileActionsTests : IDisposable
         var failure = Assert.Single(result.Failures);
         Assert.Equal(locked, failure.Photo);
         Assert.Equal("Locked: another app or OneDrive sync is using it", failure.Reason);
+        Assert.True(failure.IsBusy);
         Assert.False(File.Exists(unlocked.Path));
     }
+
+    [Fact]
+    public void AMissingFile_IsNotBusy()
+    {
+        var gone = CreatePhoto("gone.heic");
+        File.Delete(gone.Path);
+
+        var failure = Assert.Single(FileActions.DeletePermanently([gone]).Failures);
+
+        Assert.False(failure.IsBusy);
+    }
+
+    [Theory]
+    [InlineData(32, true)]
+    [InlineData(33, true)]
+    [InlineData(unchecked((int)0x80070020), true)]
+    [InlineData(5, false)]
+    public void IsBusy_KnowsSharingAndLockViolations(int code, bool busy) =>
+        Assert.Equal(busy, FileActions.IsBusy(new IOException("x", code)));
 
     [Fact]
     public void Results_CountTheBytesOfFilesThatSucceeded()

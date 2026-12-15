@@ -6,7 +6,9 @@ using PhotoRecull.Core.Localization;
 
 namespace PhotoRecull.Core;
 
-public record FileFailure(PhotoFile Photo, string Reason);
+// IsBusy: another app (often OneDrive syncing it) had the file open, so trying
+// again a little later usually works.
+public record FileFailure(PhotoFile Photo, string Reason, bool IsBusy = false);
 
 /// <summary>A name PhotoRecull's own check found taken: its message is already the reason to show.</summary>
 public sealed class NameTakenException(string message) : IOException(message, unchecked((int)0x80070050));
@@ -154,15 +156,21 @@ public static class FileActions
     {
         FileNotFoundException or DirectoryNotFoundException => CoreText.Strings.Get("Fail_Missing"),
         UnauthorizedAccessException => CoreText.Strings.Get("Fail_AccessDenied"),
-        IOException { HResult: SharingViolation or LockViolation } => CoreText.Strings.Get("Fail_Locked"),
+        _ when IsBusy(exception) => CoreText.Strings.Get("Fail_Locked"),
         // PhotoRecull's own name checks say where the name is taken.
         NameTakenException taken => taken.Message,
         IOException { HResult: FileExists or AlreadyExists } => CoreText.Strings.Get("Fail_NameTakenInStageFolder"),
         _ => exception.Message,
     };
 
+    // .NET reports these as HRESULTs; the shell's delete, as plain Win32 codes.
+    public static bool IsBusy(Exception exception) =>
+        exception is IOException { HResult: SharingViolation or LockViolation or ErrorSharingViolation or ErrorLockViolation };
+
     private const int SharingViolation = unchecked((int)0x80070020);
     private const int LockViolation = unchecked((int)0x80070021);
+    private const int ErrorSharingViolation = 32;
+    private const int ErrorLockViolation = 33;
     private const int FileExists = unchecked((int)0x80070050);
     private const int AlreadyExists = unchecked((int)0x800700B7);
 
@@ -203,7 +211,7 @@ public static class FileActions
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
             {
                 failureReason = DescribeFailure(ex);
-                failures.Add(new FileFailure(photo, failureReason));
+                failures.Add(new FileFailure(photo, failureReason, IsBusy(ex)));
                 if (undoFile is not null)
                     photoBytes -= UndoWhatMoved(wentTo, undoFile);
             }

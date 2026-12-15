@@ -65,6 +65,8 @@ public sealed partial class CleanupFlowPage : Page
             OnStageClick(this, new RoutedEventArgs());
         if (step == "change-range")
             OnChangeRangeClick(this, new RoutedEventArgs());
+        if (step == "delete-dialog")
+            OnDeleteClick(this, new RoutedEventArgs());
     }
 #endif
 
@@ -77,7 +79,16 @@ public sealed partial class CleanupFlowPage : Page
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(CleanupFlowViewModel.Step))
+        {
             Stepper.CurrentStepIndex = (int)ViewModel.Step;
+            if (ViewModel.IsDoneStep)
+                PopDoneBadge();
+        }
+        if (e.PropertyName == nameof(CleanupFlowViewModel.FreedBytes))
+        {
+            CountFreedUpTo(ViewModel.FreedBytes);
+            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, ViewModel.FadeDeletedPhotos);
+        }
         // The header can keep its size while what's in it grows: a new pick's date range
         // as the title, Discard and Change range shown, another step's label.
         if (e.PropertyName is nameof(CleanupFlowViewModel.Step) or nameof(CleanupFlowViewModel.Title)
@@ -93,6 +104,63 @@ public sealed partial class CleanupFlowPage : Page
             // A note closed in an earlier review comes back with new results.
             GapInfoBar.IsOpen = ViewModel.Review?.GapMessage is not null;
         }
+    }
+
+    // ---------------------------------------------------------------- Done
+
+    private static readonly TimeSpan CountUpDuration = TimeSpan.FromSeconds(1.3);
+    private Microsoft.UI.Dispatching.DispatcherQueueTimer? _countUpTimer;
+    private long _freedShown;
+
+    private void PopDoneBadge()
+    {
+        if (!Services.SystemLook.AnimationsEnabled)
+            return;
+        var storyboard = new Microsoft.UI.Xaml.Media.Animation.Storyboard();
+        foreach (var property in (string[])["ScaleX", "ScaleY"])
+        {
+            var pop = new Microsoft.UI.Xaml.Media.Animation.DoubleAnimation
+            {
+                From = 0.4,
+                To = 1,
+                Duration = TimeSpan.FromMilliseconds(350),
+                EasingFunction = new Microsoft.UI.Xaml.Media.Animation.BackEase { Amplitude = 0.4, EasingMode = Microsoft.UI.Xaml.Media.Animation.EasingMode.EaseOut },
+            };
+            Microsoft.UI.Xaml.Media.Animation.Storyboard.SetTarget(pop, DoneBadgeScale);
+            Microsoft.UI.Xaml.Media.Animation.Storyboard.SetTargetProperty(pop, property);
+            storyboard.Children.Add(pop);
+        }
+        storyboard.Begin();
+    }
+
+    // From what's shown to the new total (a retry of busy files adds to it), easing out.
+    private void CountFreedUpTo(long freedBytes)
+    {
+        _countUpTimer?.Stop();
+        long from = _freedShown;
+        if (!Services.SystemLook.AnimationsEnabled || freedBytes <= from)
+        {
+            ShowFreed(freedBytes, freedBytes);
+            return;
+        }
+        var started = DateTime.UtcNow;
+        _countUpTimer = DispatcherQueue.CreateTimer();
+        _countUpTimer.Interval = TimeSpan.FromMilliseconds(16);
+        _countUpTimer.Tick += (timer, _) =>
+        {
+            double progress = Math.Min(1, (DateTime.UtcNow - started) / CountUpDuration);
+            double eased = 1 - Math.Pow(1 - progress, 3);
+            ShowFreed(from + (long)((freedBytes - from) * eased), freedBytes);
+            if (progress >= 1)
+                timer.Stop();
+        };
+        _countUpTimer.Start();
+    }
+
+    private void ShowFreed(long bytes, long finalBytes)
+    {
+        _freedShown = bytes;
+        FreedCountText.Text = Core.FileSizeText.FormatCountingUp(bytes, finalBytes);
     }
 
     // The stepper sits beside the title while both fit, else on a row of its own under it;
@@ -222,13 +290,16 @@ public sealed partial class CleanupFlowPage : Page
             : ActualTheme == ElementTheme.Dark ? 0.5
             : 0.42;
 
-    // A theme picked in Windows while Review is open, contrast themes included.
+    // A theme picked in Windows while Review or Done is open, contrast themes included.
     // Brushes from x:Bind functions are looked up once, so they're looked up again.
     private void OnLookChanged()
     {
         Bindings.Update();
         if (ViewModel?.Review is { } review)
             ShowRemovedPhotosForTheme(review);
+        bool isContrastTheme = Services.SystemLook.IsHighContrast;
+        foreach (var photo in ViewModel?.DonePhotos ?? [])
+            photo.IsContrastTheme = isContrastTheme;
     }
 
     // Keep shows while the pointer is over a photo or focus is in it. Touch and pen have no

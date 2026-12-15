@@ -660,6 +660,23 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     }
 
 #if DEBUG
+    // The Done screen as if the review's photos were moved or deleted, the last one
+    // still busy and being retried; no file is touched.
+    public void ShowDoneForCapture(CleanupAction action, bool withBusyFile)
+    {
+        var photos = Review!.CandidatesToActOn.Select(c => (c.Target, c.Photo)).ToList();
+        StartDone(Review.PhotosToActOn);
+        var busy = withBusyFile ? photos[^1] : default;
+        _lastFailures = withBusyFile ? [(busy.Target, new FileFailure(busy.Photo, "busy", IsBusy: true))] : [];
+        ShowResult(action, photos.GroupBy(p => p.Target).Select(g =>
+        {
+            var done = g.Where(p => !withBusyFile || p.Photo != busy.Photo).ToList();
+            return (g.Key, new FileActionResult(done.Count, _lastFailures.Where(f => f.Target == g.Key).Select(f => f.Failure).ToList(),
+                done.Sum(p => p.Photo.SizeBytes)));
+        }).ToList());
+        IsRetryingBusy = withBusyFile;
+    }
+
     // The picked card as a scan of the saved pick starts; no file is read, so it stays.
     public void ShowScanStartingForCapture()
     {
@@ -709,22 +726,42 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
     [RelayCommand]
     private Task RetryFailedAsync() =>
-        ActOnAsync(_lastAction, _lastStageFolders, _lastFailures.Select(f => (f.Target, f.Failure.Photo)).ToList());
+        ActOnAsync(_lastAction, _lastStageFolders, FailedPhotos(), continuesLastRun: true);
 
-    // The review stays locked until the result shows, including while the NAS is
-    // asked about its Recycle Bin, so no second run can start on the same photos.
+    private List<(TargetSettings Target, PhotoFile Photo)> FailedPhotos() =>
+        _lastFailures.Select(f => (f.Target, f.Failure.Photo)).ToList();
+
+    // A file OneDrive is syncing is usually free again within seconds, so busy
+    // files are tried again on their own before any failure is shown.
+    private static readonly TimeSpan[] BusyRetryWaits = [TimeSpan.FromSeconds(2), TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(10)];
+
+    // The review stays locked until the result shows, and through the retries of
+    // busy files, so no second run can start on the same photos.
     private async Task ActOnAsync(
         CleanupAction action, IReadOnlyDictionary<TargetSettings, string> stageFolders,
-        List<(TargetSettings Target, PhotoFile Photo)> photos)
+        List<(TargetSettings Target, PhotoFile Photo)> photos, bool continuesLastRun = false)
     {
         IsActing = true;
         AppServices.IsRunInProgress = true;
         try
         {
+            if (!continuesLastRun)
+                StartDone(Review!.PhotosToActOn);
             await ActAndShowResultAsync(action, stageFolders, photos);
+            // Only when every failure is a busy file: any other failure leaves the
+            // cleanup to retry by hand, and the busy ones with it.
+            foreach (var wait in BusyRetryWaits)
+            {
+                if (_lastFailures.Count == 0 || !_lastFailures.All(f => f.Failure.IsBusy))
+                    break;
+                IsRetryingBusy = true;
+                await Task.Delay(wait);
+                await ActAndShowResultAsync(action, stageFolders, FailedPhotos());
+            }
         }
         finally
         {
+            IsRetryingBusy = false;
             AppServices.IsRunInProgress = false;
             IsActing = false;
         }
@@ -798,10 +835,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         _lastAction = action;
         _lastStageFolders = stageFolders.ToDictionary();
         _lastFailures = perTarget.SelectMany(r => r.Result.Failures.Select(f => (r.Target, f))).ToList();
-        var nasRecycleBins = action == CleanupAction.Deleted
-            ? await NasRecycleBinFoldersAsync(perTarget.Select(r => r.Target).ToList())
-            : new Dictionary<TargetSettings, string?>();
-        ShowResult(action, perTarget.Select(r => (r.Target, r.Result)).ToList(), stageFolders, nasRecycleBins);
+        ShowResult(action, perTarget.Select(r => (r.Target, r.Result)).ToList());
     }
 
     private static FileActionResult DeleteFrom(
@@ -858,7 +892,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     }
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(PickAgainCommand), nameof(PickErrorActionCommand), nameof(BackToLibraryCommand), nameof(ViewHistoryCommand))]
+    [NotifyCanExecuteChangedFor(nameof(PickAgainCommand), nameof(PickErrorActionCommand), nameof(BackToLibraryCommand), nameof(ViewHistoryCommand), nameof(ReviewAndDeleteCommand))]
     public partial bool IsActing { get; set; }
 
     // Leaving mid-run would let the same cleanup be reopened and scanned or acted
@@ -872,9 +906,30 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         OnPropertyChanged(nameof(CanChangeRange));
     }
 
-    public ObservableCollection<ResultTargetRow> ResultTargets { get; } = [];
+    // ---------------------------------------------------------------- Done
+
+    // What moved or was deleted so far, per target, across retries of the same run.
+    private Dictionary<TargetSettings, FileActionResult> _resultSoFar = [];
+
+    // Every photo the run acts on, shown on the Done screen; ones still failing are faded.
+    public ObservableCollection<DonePhotoViewModel> DonePhotos { get; } = [];
 
     public ObservableCollection<ResultFailureRow> ResultFailures { get; } = [];
+
+    // Null after Mark as done: nothing was moved or deleted.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsStagedResult), nameof(IsDeletedResult), nameof(IsNothingResult), nameof(HasResultTitle), nameof(EndsWithLibraryButtons))]
+    public partial CleanupAction? ResultAction { get; set; }
+
+    public bool IsStagedResult => ResultAction == CleanupAction.Staged;
+    public bool IsDeletedResult => ResultAction == CleanupAction.Deleted;
+    public bool IsNothingResult => ResultAction is null;
+
+    // After deleting, the freed size stands in for the title.
+    public bool HasResultTitle => !IsDeletedResult;
+
+    // After moving, the review folder is the way on; otherwise Library or History.
+    public bool EndsWithLibraryButtons => !IsStagedResult;
 
     [ObservableProperty]
     public partial string ResultTitle { get; set; } = "";
@@ -882,47 +937,105 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [ObservableProperty]
     public partial string ResultMessage { get; set; } = "";
 
+    // Shown with the failures once retrying is over.
     [ObservableProperty]
+    public partial string ResultFailureMessage { get; set; } = "";
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsFailures))]
     public partial bool ResultHasFailures { get; set; }
 
-    private void ShowResult(
-        CleanupAction action,
-        List<(TargetSettings Target, FileActionResult Result)> perTarget,
-        IReadOnlyDictionary<TargetSettings, string> stageFolders,
-        IReadOnlyDictionary<TargetSettings, string?> nasRecycleBins)
-    {
-        int succeeded = perTarget.Sum(r => r.Result.SucceededCount);
-        int failed = perTarget.Sum(r => r.Result.Failures.Count);
-        ResultTitle = action == CleanupAction.Staged
-            ? AppText.Strings.Plural("Result_StagedFiles", succeeded)
-            : AppText.Strings.Plural("Result_DeletedFiles", succeeded);
-        ResultMessage = failed > 0
-            ? AppText.Strings.Plural("Result_SomeFailed", failed, Title)
-            : _cleanup!.State == CleanupState.Staged
-                ? AppText.Strings.Format("Result_NowStaged", Title)
-                : AppText.Strings.Format("Result_NowDone", Title);
-        ResultHasFailures = failed > 0;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsFailures))]
+    public partial bool IsRetryingBusy { get; set; }
 
-        ResultTargets.Clear();
+    public bool ShowsFailures => ResultHasFailures && !IsRetryingBusy;
+
+    [ObservableProperty]
+    public partial string BusyText { get; set; } = "";
+
+    // Counted up on the Done screen after deleting.
+    [ObservableProperty]
+    public partial long FreedBytes { get; set; }
+
+    [ObservableProperty]
+    public partial string FreedOnText { get; set; } = "";
+
+    // One per photo, as Review tiles them: a photo on two backups is acted on twice.
+    private void StartDone(IReadOnlyList<PhotoToActOn> photos)
+    {
+        _resultSoFar = [];
+        DonePhotos.Clear();
+        foreach (var photo in photos)
+            DonePhotos.Add(new DonePhotoViewModel(photo));
+    }
+
+    private void ShowResult(CleanupAction action, List<(TargetSettings Target, FileActionResult Result)> perTarget)
+    {
         foreach (var (target, result) in perTarget)
-        {
-            var nasRecycleBin = nasRecycleBins.GetValueOrDefault(target);
-            var (location, folderToOpen, openButtonText) = action == CleanupAction.Staged
-                ? (stageFolders[target], stageFolders[target], AppText.Strings.Get("History_OpenFolder"))
-                : DeletesGoToRecycleBin(target) ? (AppText.Strings.Get("History_ToRecycleBin"), null, AppText.Strings.Get("Result_RecycleBin"))
-                : nasRecycleBin is not null ? (AppText.Strings.Format("Result_InNasRecycleBin", Path.GetFileName(nasRecycleBin)), nasRecycleBin, AppText.Strings.Get("Result_OpenNasRecycleBin"))
-                : (AppText.Strings.Get("Result_DeletedPermanently"), (string?)null, (string?)null);
-            ResultTargets.Add(new ResultTargetRow(
-                ShellPage.TargetGlyph(target), target.Name, location,
-                action == CleanupAction.Staged ? AppText.Strings.Get("Result_MovedLabel") : AppText.Strings.Get("Result_DeletedLabel"), result.SucceededCount, result.Failures.Count,
-                folderToOpen, openButtonText));
-        }
+            _resultSoFar[target] = _resultSoFar.TryGetValue(target, out var before)
+                ? new FileActionResult(before.SucceededCount + result.SucceededCount, result.Failures, before.SucceededBytes + result.SucceededBytes)
+                : result;
+        long bytes = _resultSoFar.Values.Sum(r => r.SucceededBytes);
+        int failed = _lastFailures.Count;
+        var failedPaths = _lastFailures.Select(f => f.Failure.Photo.Path).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        foreach (var photo in DonePhotos)
+            photo.HasFailed = photo.Copies.Any(c => failedPaths.Contains(c.Path));
+        // Photos, not files: Result_SomeFailed below counts the files, listed by backup.
+        int succeeded = DonePhotos.Count(p => !p.HasFailed);
+        int failedPhotos = DonePhotos.Count(p => p.HasFailed);
+        var targetNames = string.Join(", ", _resultSoFar.Keys.Select(t => t.Name));
+
+        ResultAction = action;
+        // Announced even when unchanged (all failed, or empty files): the page counts up
+        // and fades the deleted photos on it.
+        long freed = action == CleanupAction.Deleted ? bytes : 0;
+        if (freed == FreedBytes)
+            OnPropertyChanged(nameof(FreedBytes));
+        else
+            FreedBytes = freed;
+        FreedOnText = AppText.Strings.Format("Done_FreedOn", targetNames);
+        ResultTitle = action == CleanupAction.Staged
+            ? AppText.Strings.Plural("Done_MovedTitle", succeeded)
+            : "";
+        ResultMessage = action == CleanupAction.Staged
+            ? AppText.Strings.Plural("Done_MovedMessage", succeeded, targetNames, FileSizeText.Format(bytes))
+            : failed > 0
+                ? AppText.Strings.Plural("Done_Removed", succeeded)
+                : AppText.Strings.Plural("Done_RemovedMessage", succeeded, targetNames, Title);
+        ResultFailureMessage = failed > 0 ? AppText.Strings.Plural("Result_SomeFailed", failed, Title) : "";
+        ResultHasFailures = failed > 0;
+        BusyText = failed > 0
+            ? AppText.Strings.Plural("Done_Busy", failedPhotos, _lastFailures[0].Failure.Photo.FileName)
+            : "";
+
         ResultFailures.Clear();
         foreach (var (target, failure) in _lastFailures)
             ResultFailures.Add(new ResultFailureRow(failure.Photo.FileName, target.Name, failure.Reason));
 
         NotifyTitleChanged();
+        ReviewAndDeleteCommand.NotifyCanExecuteChanged();
         Step = CleanupFlowStep.Done;
+    }
+
+    // Called once the Done screen shows, so the deleted photos fade as the size counts up.
+    public void FadeDeletedPhotos()
+    {
+        if (!IsDeletedResult)
+            return;
+        foreach (var photo in DonePhotos)
+            photo.IsGone = !photo.HasFailed;
+    }
+
+    // Only once every photo is in the review folder: emptying it there marks the cleanup
+    // Done, which would leave the photos that failed to move behind.
+    private bool CanReviewStaged() => !IsActing && _cleanup is { State: CleanupState.Staged };
+
+    [RelayCommand(CanExecute = nameof(CanReviewStaged))]
+    private void ReviewAndDelete()
+    {
+        if (_cleanup is not null)
+            ShellPage.Current?.OpenStagedReview(_cleanup.Id);
     }
 
     [RelayCommand(CanExecute = nameof(CanLeave))]
@@ -943,10 +1056,12 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             LastActivityAt = DateTimeOffset.Now,
         };
         SaveCleanup();
+        ResultAction = null;
         ResultTitle = AppText.Strings.Get("Result_NothingToRemove");
         ResultMessage = AppText.Strings.Format("Result_MarkedDone", Title);
         ResultHasFailures = false;
-        ResultTargets.Clear();
+        FreedBytes = 0;
+        DonePhotos.Clear();
         ResultFailures.Clear();
         _lastFailures = [];
         NotifyTitleChanged();

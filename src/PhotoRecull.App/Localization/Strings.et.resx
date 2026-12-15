@@ -594,12 +594,6 @@
   <data name="Flow_ScanExplained" xml:space="preserve">
     <value>Pildistamise ajad loetakse failinimedest ja EXIF-ist ning iga foto vastendatakse allesjäetuga 2 sekundi täpsusega.</value>
   </data>
-  <data name="Result_FailedLabel" xml:space="preserve">
-    <value>Nurjus</value>
-  </data>
-  <data name="Result_Failures" xml:space="preserve">
-    <value>Nurjumised</value>
-  </data>
   <data name="Result_RetryFailed" xml:space="preserve">
     <value>Proovi nurjunuid uuesti</value>
   </data>
@@ -810,29 +804,8 @@
   <data name="Result_SomeFailed_other" xml:space="preserve">
     <value>{0:N0} faili puhul nurjus. {1} jääb kogus olekusse „Puhastamiseks valmis”, nii et saate neid kohe või hiljem uuesti proovida.</value>
   </data>
-  <data name="Result_NowStaged" xml:space="preserve">
-    <value>{0} on nüüd kogus olekus „Ülevaatuskaustas”.</value>
-  </data>
   <data name="Result_NowDone" xml:space="preserve">
     <value>{0} on nüüd kogus märgitud olekuga „Valmis”.</value>
-  </data>
-  <data name="Result_RecycleBin" xml:space="preserve">
-    <value>Prügikast</value>
-  </data>
-  <data name="Result_InNasRecycleBin" xml:space="preserve">
-    <value>Kustutatud. Kui NAS-i prügikast on sees, on need seal kaustas {0}</value>
-  </data>
-  <data name="Result_OpenNasRecycleBin" xml:space="preserve">
-    <value>Ava prügikast</value>
-  </data>
-  <data name="Result_DeletedPermanently" xml:space="preserve">
-    <value>Jäädavalt kustutatud, kui NAS-il pole oma prügikasti</value>
-  </data>
-  <data name="Result_MovedLabel" xml:space="preserve">
-    <value>Teisaldatud</value>
-  </data>
-  <data name="Result_DeletedLabel" xml:space="preserve">
-    <value>Kustutatud</value>
   </data>
   <data name="Result_NothingToRemove" xml:space="preserve">
     <value>Midagi pole eemaldada.</value>
@@ -972,9 +945,6 @@
   <data name="Staged_DeleteToRecycleBin" xml:space="preserve">
     <value>Need lähevad prügikasti. Teisaldage esmalt tagasi iga foto, mida soovite alles jätta.</value>
   </data>
-  <data name="Confirm_FilesAndSize" xml:space="preserve">
-    <value>Faile: {0:N0} · {1}</value>
-  </data>
   <data name="Stage_Title_one" xml:space="preserve">
     <value>Kas panna {0:N0} foto kõrvale?</value>
   </data>
@@ -1005,17 +975,11 @@
   <data name="Delete_Title_other" xml:space="preserve">
     <value>Kas kustutada {0:N0} fotot?</value>
   </data>
-  <data name="Delete_StageInstead" xml:space="preserve">
-    <value>Pane hoopis kõrvale</value>
-  </data>
   <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
     <value>Kustutamine sihtkohas {0} jätab Windowsi prügikasti vahele, nii et see on jäädav, kui NAS-il pole ühiskausta jaoks oma prügikasti. Selle prügikasti kaust näitab, et see oli kunagi sees; kontrollige, kas on endiselt (Synologys: Control Panel › Shared Folder › Edit). Veenduge, et iga alles jäetud foto oleks valitud.</value>
   </data>
   <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
     <value>Kustutamine sihtkohas {0} jätab Windowsi prügikasti vahele, nii et see on jäädav, kui NAS-il pole ühiskausta jaoks oma prügikasti. Et saaksite seda tagasi võtta, lülitage see esmalt sisse (Synologys: Control Panel › Shared Folder › Edit; QNAP-is: ühiskausta Network Recycle Bin). Veenduge, et iga alles jäetud foto oleks valitud.</value>
-  </data>
-  <data name="Delete_ToRecycleBin" xml:space="preserve">
-    <value>Kustutatud fotod lähevad prügikasti. Veenduge, et iga alles jäetud foto oleks valitud.</value>
   </data>
   <data name="Delete_PermanentShort" xml:space="preserve">
     <value>Jäädav, kui NAS-i prügikast pole sees</value>
@@ -1451,6 +1415,78 @@
   </data>
   <data name="Preview_WhyMatchesExactly" xml:space="preserve">
     <value>Vastab fotole, mille Google Photosis valisite, tehtud samal hetkel.</value>
+  </data>
+  <data name="Confirm_FilesAndSize_one" xml:space="preserve">
+    <value>{0:N0} fail · {1}</value>
+  </data>
+  <data name="Confirm_FilesAndSize_other" xml:space="preserve">
+    <value>{0:N0} faili · {1}</value>
+  </data>
+  <data name="Delete_TitleFrom_one" xml:space="preserve">
+    <value>Kas kustutada {0:N0} foto asukohast {1}?</value>
+  </data>
+  <data name="Delete_TitleFrom_other" xml:space="preserve">
+    <value>Kas kustutada {0:N0} fotot asukohast {1}?</value>
+  </data>
+  <data name="Delete_Button_one" xml:space="preserve">
+    <value>Kustuta {0:N0} foto</value>
+  </data>
+  <data name="Delete_Button_other" xml:space="preserve">
+    <value>Kustuta {0:N0} fotot</value>
+  </data>
+  <data name="Delete_UseReviewFolder" xml:space="preserve">
+    <value>Kasuta ülevaatuskausta</value>
+  </data>
+  <data name="Delete_More" xml:space="preserve">
+    <value>+{0:N0}</value>
+  </data>
+  <data name="Delete_KeptStay_one" xml:space="preserve">
+    <value>{0:N0} foto, mille alles jätsite, jääb alles.</value>
+  </data>
+  <data name="Delete_KeptStay_other" xml:space="preserve">
+    <value>{0:N0} fotot, mille alles jätsite, jäävad alles.</value>
+  </data>
+  <data name="Delete_CanRestore" xml:space="preserve">
+    <value>Faile saab prügikastist taastada.</value>
+  </data>
+  <data name="Done_MovedTitle_one" xml:space="preserve">
+    <value>{0:N0} foto teisaldati ülevaatuskausta</value>
+  </data>
+  <data name="Done_MovedTitle_other" xml:space="preserve">
+    <value>{0:N0} fotot teisaldati ülevaatuskausta</value>
+  </data>
+  <data name="Done_MovedMessage_one" xml:space="preserve">
+    <value>See pole enam asukohas {1}, kuid pole veel kustutatud. Vaadake see viimast korda üle ja kustutage, et vabastada {2}.</value>
+  </data>
+  <data name="Done_MovedMessage_other" xml:space="preserve">
+    <value>Need pole enam asukohas {1}, kuid pole veel kustutatud. Vaadake need viimast korda üle ja kustutage, et vabastada {2}.</value>
+  </data>
+  <data name="Done_FreedOn" xml:space="preserve">
+    <value>vabastatud: {0}</value>
+  </data>
+  <data name="Done_Removed_one" xml:space="preserve">
+    <value>{0:N0} foto eemaldati.</value>
+  </data>
+  <data name="Done_Removed_other" xml:space="preserve">
+    <value>{0:N0} fotot eemaldati.</value>
+  </data>
+  <data name="Done_RemovedMessage_one" xml:space="preserve">
+    <value>{0:N0} foto eemaldati. {1} vastab nüüd sellele, mille Google Photosis perioodiks {2} alles jätsite.</value>
+  </data>
+  <data name="Done_RemovedMessage_other" xml:space="preserve">
+    <value>{0:N0} fotot eemaldati. {1} vastab nüüd sellele, mille Google Photosis perioodiks {2} alles jätsite.</value>
+  </data>
+  <data name="Done_Busy_one" xml:space="preserve">
+    <value>{0:N0} foto oli hõivatud ({1} oli kasutusel, sageli OneDrive'i sünkroonimise tõttu). Proovime uuesti…</value>
+  </data>
+  <data name="Done_Busy_other" xml:space="preserve">
+    <value>{0:N0} fotot olid hõivatud ({1} ja teised olid kasutusel, sageli OneDrive'i sünkroonimise tõttu). Proovime uuesti…</value>
+  </data>
+  <data name="Done_ReviewAndDelete" xml:space="preserve">
+    <value>Vaata üle ja kustuta…</value>
+  </data>
+  <data name="Done_Later" xml:space="preserve">
+    <value>Hiljem</value>
   </data>
   <data name="Review_GapNothingExtra" xml:space="preserve">
     <value>Teie valikus pole fotosid päevadest {0}. Nende päevade fotosid asukohast {1} ei eemaldata.</value>

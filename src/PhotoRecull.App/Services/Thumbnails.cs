@@ -10,8 +10,8 @@ namespace PhotoRecull.App.Services;
 
 // iPhone photos are HEIC, which Windows can only decode with optional codecs
 // installed, so photos are decoded here with Magick.NET; videos use the shell's
-// thumbnails. Decoding is CPU-bound, so only a few run at once, and results are
-// cached for the session so scrolling back doesn't decode again.
+// thumbnails. Decoding is CPU-bound, so only a few run at once, and results (videos'
+// too) are cached for the session so scrolling back doesn't decode again.
 internal static class Thumbnails
 {
     private static readonly HashSet<string> VideoExtensions = new(StringComparer.OrdinalIgnoreCase) { ".mp4", ".mov" };
@@ -19,6 +19,9 @@ internal static class Thumbnails
     // Keyed by the file's version too, so a photo replaced at the same path (and
     // scanned again) never shows the previous file's picture.
     private static readonly Dictionary<(string Path, DateTime LastWriteUtc, long Length, int Size), byte[]> EncodedCache = [];
+    // The version each path had when last shown, for the picture of a file gone since.
+    // Small (a path and a version each), so it outlives the pictures' cache.
+    private static readonly Dictionary<string, (DateTime LastWriteUtc, long Length)> LastSeenVersion = new(StringComparer.OrdinalIgnoreCase);
     private const int MaxCachedThumbnails = 600;
 
     public static bool IsVideo(string path) => VideoExtensions.Contains(Path.GetExtension(path));
@@ -27,9 +30,7 @@ internal static class Thumbnails
     {
         try
         {
-            var encoded = IsVideo(path)
-                ? await LoadVideoThumbnailAsync(path, longestSidePixels)
-                : await LoadPhotoThumbnailAsync(path, longestSidePixels);
+            var encoded = await LoadEncodedAsync(path, longestSidePixels);
             if (encoded is null)
                 return null;
 
@@ -48,18 +49,42 @@ internal static class Thumbnails
         }
     }
 
-    private static async Task<byte[]?> LoadPhotoThumbnailAsync(string path, int longestSidePixels)
+    private static async Task<byte[]?> LoadEncodedAsync(string path, int longestSidePixels)
     {
         var file = new FileInfo(path);
+        // Moved or deleted since it was shown (Done shows what was just acted on): the
+        // picture already decoded for the version last shown, at the size closest to
+        // the one asked for.
+        if (!file.Exists)
+            return CachedForLastSeenVersion(path, longestSidePixels);
         var cacheKey = (path, file.LastWriteTimeUtc, file.Length, longestSidePixels);
         lock (EncodedCache)
+        {
+            LastSeenVersion[path] = (file.LastWriteTimeUtc, file.Length);
             if (EncodedCache.TryGetValue(cacheKey, out var cached))
                 return cached;
+        }
 
+        var encoded = IsVideo(path)
+            ? await LoadVideoThumbnailAsync(path, longestSidePixels)
+            : await DecodePhotoThumbnailAsync(path, longestSidePixels);
+        if (encoded is null)
+            return null;
+        lock (EncodedCache)
+        {
+            if (EncodedCache.Count >= MaxCachedThumbnails)
+                EncodedCache.Clear();
+            EncodedCache[cacheKey] = encoded;
+        }
+        return encoded;
+    }
+
+    private static async Task<byte[]> DecodePhotoThumbnailAsync(string path, int longestSidePixels)
+    {
         await DecodeSlots.WaitAsync();
         try
         {
-            var encoded = await Task.Run(() =>
+            return await Task.Run(() =>
             {
                 using var image = new MagickImage(path);
                 image.AutoOrient();
@@ -68,17 +93,25 @@ internal static class Thumbnails
                 image.Quality = 82;
                 return image.ToByteArray();
             });
-            lock (EncodedCache)
-            {
-                if (EncodedCache.Count >= MaxCachedThumbnails)
-                    EncodedCache.Clear();
-                EncodedCache[cacheKey] = encoded;
-            }
-            return encoded;
         }
         finally
         {
             DecodeSlots.Release();
+        }
+    }
+
+    private static byte[]? CachedForLastSeenVersion(string path, int longestSidePixels)
+    {
+        lock (EncodedCache)
+        {
+            if (!LastSeenVersion.TryGetValue(path, out var version))
+                return null;
+            return EncodedCache
+                .Where(entry => string.Equals(entry.Key.Path, path, StringComparison.OrdinalIgnoreCase)
+                    && (entry.Key.LastWriteUtc, entry.Key.Length) == version)
+                .OrderBy(entry => Math.Abs(entry.Key.Size - longestSidePixels))
+                .Select(entry => entry.Value)
+                .FirstOrDefault();
         }
     }
 
