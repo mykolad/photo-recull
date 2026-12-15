@@ -27,6 +27,8 @@ public sealed partial class ConnectedServiceRow(string glyph, string name, strin
 
     public string AutomationName => $"{Name}, {Detail}";
 
+    public int LatestCheck { get; set; }
+
     // Neither this nor IsNotReachable until the folder has been looked for.
     [ObservableProperty]
     public partial bool IsReachable { get; set; }
@@ -115,7 +117,11 @@ public sealed partial class ShellPage : Page
     // A network folder that's gone can take a while to say so.
     private static async Task CheckFolderAsync(ConnectedServiceRow row)
     {
+        int check = ++row.LatestCheck;
         bool exists = await Task.Run(() => Directory.Exists(row.FolderPath));
+        // A slower, earlier check mustn't replace a newer answer.
+        if (check != row.LatestCheck)
+            return;
         row.IsReachable = exists;
         row.IsNotReachable = !exists;
     }

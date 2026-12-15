@@ -37,6 +37,10 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     private void ShowPhotoFilter()
     {
+        // A folder not saved yet follows the choice shown, which removing another can change.
+        if (SharedPhotoFilter is { } current)
+            foreach (var row in Targets.Where(row => row.Saved is null))
+                row.UsePhotoFilter(current);
         PhotoFilterIndex = SharedPhotoFilter is { } shared ? (int)shared : -1;
         PhotoFilterSummary = SharedPhotoFilter switch
         {
@@ -149,7 +153,12 @@ public sealed partial class GooglePhotosSettingsViewModel : ObservableObject
         SelectedSignInBrowserIndex = SignInBrowserChoice.IndexFor(signInBrowser);
         if (SignInBrowserChoices[SelectedSignInBrowserIndex].IsCustomPath)
             CustomBrowserPath = signInBrowser!;
-        Credentials = new DeveloperCredentialsViewModel(onChanged: () => IsSignedIn = AppServices.Google.IsSignedIn);
+        // Sign-ins are kept per credentials file, so another one can change this.
+        Credentials = new DeveloperCredentialsViewModel(onChanged: () =>
+        {
+            IsSignedIn = AppServices.Google.IsSignedIn;
+            ShellPage.Current?.RefreshConnectedServices();
+        });
         _isLoaded = true;
     }
 
