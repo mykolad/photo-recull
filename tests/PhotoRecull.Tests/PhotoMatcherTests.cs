@@ -38,6 +38,27 @@ public class PhotoMatcherTests
         Assert.Empty(result.Unmatched);
     }
 
+    [Fact]
+    public void Match_RecordsHowFarEachMatchIsFromItsPickedPhoto()
+    {
+        var early = IphonePhoto(Base, "early_iOS.heic");
+        var late = IphonePhoto(Base.AddMilliseconds(1800), "late_iOS.heic");
+        var result = PhotoMatcher.Match([Base.AddMilliseconds(200), Base.AddMilliseconds(1700)], [early, late]);
+
+        Assert.Equal(TimeSpan.FromMilliseconds(200), result.TimeApart[early]);
+        Assert.Equal(TimeSpan.FromMilliseconds(100), result.TimeApart[late]);
+    }
+
+    [Fact]
+    public void Match_HasNoTimeApart_ForAPhotoKeptByAClockTimeWithoutZone()
+    {
+        var photo = IphonePhoto(Base);
+        var result = PhotoMatcher.Match([], [photo], keptClockTimesWithoutZone: [Base.DateTime]);
+
+        Assert.Single(result.Matched);
+        Assert.False(result.TimeApart.ContainsKey(photo));
+    }
+
     // -----------------------------------------------------------------------
     // Tolerance boundary (default ±2 seconds)
     // -----------------------------------------------------------------------

@@ -113,6 +113,7 @@ public sealed partial class CleanupFlowPage : Page
     }
 
     private Control? _focusedBeforePreview;
+    private ReviewTileViewModel? _previewOpenedFrom;
 
     // The preview acts as a modal: focus moves into it when it opens and goes back
     // to where it was (usually the photo that opened it) when it closes.
@@ -125,15 +126,41 @@ public sealed partial class CleanupFlowPage : Page
             return;
         if (review.IsPreviewOpen)
         {
-            _focusedBeforePreview ??= FocusManager.GetFocusedElement(XamlRoot) as Control;
+            if (_focusedBeforePreview is null)
+            {
+                _focusedBeforePreview = FocusManager.GetFocusedElement(XamlRoot) as Control;
+                _previewOpenedFrom = _focusedBeforePreview?.DataContext as ReviewTileViewModel;
+            }
             DispatcherQueue.TryEnqueue(() => ClosePreviewButton.Focus(FocusState.Programmatic));
         }
         else
         {
-            var restore = _focusedBeforePreview;
-            _focusedBeforePreview = null;
-            DispatcherQueue.TryEnqueue(() => restore?.Focus(FocusState.Programmatic));
+            var (restore, tile) = (_focusedBeforePreview, _previewOpenedFrom);
+            (_focusedBeforePreview, _previewOpenedFrom) = (null, null);
+            // Low priority: after the photos are laid out again, if the filter changed.
+            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => RestoreFocusAfterPreview(restore, tile));
         }
+    }
+
+    // Following the deciding photo can switch the filter to All, which builds the photos
+    // again: the control focused before may be gone, so the photo that opened Preview is
+    // found again, or else focus goes to the filters.
+    private void RestoreFocusAfterPreview(Control? focusedBefore, ReviewTileViewModel? openedFrom)
+    {
+        if (focusedBefore is { IsLoaded: true } && (openedFrom is null || ReferenceEquals(focusedBefore.DataContext, openedFrom)))
+        {
+            focusedBefore.Focus(FocusState.Programmatic);
+            return;
+        }
+        var photoButton = openedFrom is null ? null : FindChild<Button>(ReviewTimelineScroller,
+            b => ReferenceEquals(b.DataContext, openedFrom) && ReferenceEquals(b.Command, openedFrom.OpenPreviewCommand));
+        if (photoButton is not null)
+        {
+            photoButton.StartBringIntoView();
+            photoButton.Focus(FocusState.Programmatic);
+        }
+        else if (FocusManager.FindFirstFocusableElement(ReviewFilterBar) is Control filter)
+            filter.Focus(FocusState.Programmatic);
     }
 
     // ---------------------------------------------------------------- Review
@@ -196,8 +223,10 @@ public sealed partial class CleanupFlowPage : Page
             : 0.42;
 
     // A theme picked in Windows while Review is open, contrast themes included.
+    // Brushes from x:Bind functions are looked up once, so they're looked up again.
     private void OnLookChanged()
     {
+        Bindings.Update();
         if (ViewModel?.Review is { } review)
             ShowRemovedPhotosForTheme(review);
     }
@@ -259,14 +288,14 @@ public sealed partial class CleanupFlowPage : Page
         image.Scale = zoomIn ? new System.Numerics.Vector3(1.04f) : System.Numerics.Vector3.One;
     }
 
-    private static T? FindChild<T>(DependencyObject parent) where T : DependencyObject
+    private static T? FindChild<T>(DependencyObject parent, Func<T, bool>? matches = null) where T : DependencyObject
     {
         for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
         {
             var child = VisualTreeHelper.GetChild(parent, i);
-            if (child is T found)
+            if (child is T found && (matches is null || matches(found)))
                 return found;
-            if (FindChild<T>(child) is { } nested)
+            if (FindChild(child, matches) is { } nested)
                 return nested;
         }
         return null;
