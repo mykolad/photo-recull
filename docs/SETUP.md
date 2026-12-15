@@ -43,7 +43,7 @@ Google), use `--browser chrome`. See [USAGE.md](USAGE.md).
 ## Windows app: built-in Google client
 
 Store builds of the Windows app have a Google OAuth client built in, so users only click
-**Sign in with Google**. The client isn't in the repository. A build picks it up from:
+**Sign in now**. The client isn't in the repository. A build picks it up from:
 
 - **Locally:** copy `src/PhotoRecull.App/GoogleOAuthClient.local.props.example` to
   `GoogleOAuthClient.local.props` (git-ignored) and fill in a Desktop OAuth client's ID and

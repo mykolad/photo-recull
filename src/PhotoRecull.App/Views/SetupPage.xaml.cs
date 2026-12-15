@@ -1,3 +1,4 @@
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using PhotoRecull.App.ViewModels;
 
@@ -14,4 +15,11 @@ public sealed partial class SetupPage : Page
     }
 
     public SetupViewModel ViewModel { get; } = new();
+
+    // Choosing it asks for the folder at once; with one chosen, Browse changes it.
+    private void OnAnotherFolderClick(object sender, RoutedEventArgs e)
+    {
+        if (!ViewModel.HasAnotherFolder)
+            ViewModel.AnotherFolder.BrowseFolderCommand.Execute(null);
+    }
 }

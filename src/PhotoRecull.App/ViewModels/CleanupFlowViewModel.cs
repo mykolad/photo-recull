@@ -772,8 +772,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                 StartDone(Review!.PhotosToActOn);
             // While the review is locked, so the photos can't change meanwhile.
             if (action == CleanupAction.Deleted && !continuesLastRun)
-                await KeptThumbnails.KeepAsync(photos.GroupBy(p => p.Target)
-                    .SelectMany(g => g.Take(KeptThumbnails.KeptPerTarget)).Select(p => p.Photo.Path));
+                await ThumbnailCache.KeepSomeAsync(photos, p => p.Target, p => p.Photo.Path);
             await ActAndShowResultAsync(action, stageFolders, photos);
             // Only when every failure is a busy file: any other failure leaves the
             // cleanup to retry by hand, and the busy ones with it.

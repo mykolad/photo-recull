@@ -240,8 +240,7 @@ public sealed partial class StagedReviewViewModel : ObservableObject
         {
             // Both History rows, the move here and this delete, find them by this path.
             if (action == CleanupAction.Deleted)
-                await KeptThumbnails.KeepAsync(photos.GroupBy(p => p.Target)
-                    .SelectMany(g => g.Take(KeptThumbnails.KeptPerTarget)).Select(p => p.StagedPath));
+                await ThumbnailCache.KeepSomeAsync(photos, p => p.Target, p => p.StagedPath);
             var ranAt = DateTimeOffset.Now;
             var ownerWindow = App.MainWindow.Handle;
             var runs = await Task.Run(() => photos

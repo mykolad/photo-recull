@@ -11,6 +11,7 @@
 
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="ChosenCardBackground" Color="#F3F8FD" />
                     <SolidColorBrush x:Key="CleanupDoneBrush" Color="#0F7B0F" />
                     <!-- History: the newest bar; Done: the cleanup just finished. -->
                     <SolidColorBrush x:Key="FreedBarHighlightBrush" Color="#0A5A0A" />
@@ -79,6 +80,7 @@
                     <SolidColorBrush x:Key="CadenceCautionBrush" Color="#9D5D00" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="ChosenCardBackground" Color="#1F2D3A" />
                     <SolidColorBrush x:Key="CleanupDoneBrush" Color="#6CCB5F" />
                     <SolidColorBrush x:Key="FreedBarHighlightBrush" Color="#B4EBAC" />
                     <SolidColorBrush x:Key="KeptBarBrush" Color="#5E9E5E" />
@@ -147,6 +149,7 @@
                 </ResourceDictionary>
                 <!-- Contrast themes: states are told apart by their labels, so use the system's contrast colors. -->
                 <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="ChosenCardBackground" Color="{ThemeResource SystemColorWindowColor}" />
                     <SolidColorBrush x:Key="CleanupDoneBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
                     <SolidColorBrush x:Key="FreedBarHighlightBrush" Color="{ThemeResource SystemColorHighlightColor}" />
                     <SolidColorBrush x:Key="KeptBarBrush" Color="{ThemeResource SystemColorHighlightColor}" />
@@ -318,6 +321,28 @@
 
             <Style x:Key="SecondaryCaptionTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
                 <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+            </Style>
+
+            <!-- Setup: the number of a step, and a choice whose whole card is the radio button. -->
+            <Style x:Key="SetupStepBadgeStyle" TargetType="Border">
+                <Setter Property="Width" Value="24" />
+                <Setter Property="Height" Value="24" />
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="Background" Value="{ThemeResource AccentFillColorDefaultBrush}" />
+            </Style>
+            <Style x:Key="SetupStepNumberStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="IsTextScaleFactorEnabled" Value="False" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+            </Style>
+            <Style x:Key="ChoiceCardRadioButtonStyle" TargetType="RadioButton" BasedOn="{StaticResource DefaultRadioButtonStyle}">
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Margin" Value="12,6,16,10" />
             </Style>
 
             <Style x:Key="SettingRowDividerStyle" TargetType="Border">

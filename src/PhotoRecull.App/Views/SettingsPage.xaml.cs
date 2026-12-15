@@ -10,7 +10,16 @@ public sealed record SettingsItem(int? TargetIndex);
 
 public sealed partial class SettingsPage : Page
 {
-    public SettingsPage() => InitializeComponent();
+    public SettingsPage()
+    {
+        InitializeComponent();
+        // The cards look up the folder check's colour for the current theme.
+        ActualThemeChanged += (_, _) =>
+        {
+            TargetsList.ItemsSource = null;
+            TargetsList.ItemsSource = ViewModel.Targets;
+        };
+    }
 
     public SettingsViewModel ViewModel { get; } = new();
 

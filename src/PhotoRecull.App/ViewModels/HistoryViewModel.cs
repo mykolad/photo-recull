@@ -187,12 +187,13 @@ public sealed partial class HistoryRunViewModel(CleanupRun run, string? cleanupR
 
     private async Task LoadThumbnailsAsync()
     {
+        int generation = ThumbnailCache.Generation;
         // A moved photo is at its destination now.
         var paths = await Task.Run(() => AppServices.Database.LoadSucceededRunFiles(Run.Id, ThumbnailsShown));
         foreach (var file in paths)
         {
-            var image = file.Destination is { } moved ? await KeptThumbnails.LoadAsync(moved) : null;
-            image ??= await KeptThumbnails.LoadAsync(file.Path);
+            var image = file.Destination is { } moved ? await ThumbnailCache.LoadAsync(moved, generation) : null;
+            image ??= await ThumbnailCache.LoadAsync(file.Path, generation);
             if (image is not null)
                 _thumbnails.Add(image);
         }
