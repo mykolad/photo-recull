@@ -360,9 +360,10 @@ public sealed partial class ReviewViewModel : ObservableObject
     public IReadOnlyList<ReviewCopy> CandidatesToActOn =>
         _candidates.Where(t => !t.IsKept).SelectMany(t => t.CandidateCopies).ToList();
 
-    // The same files by photo, as tiled here, for Done to show each photo once.
-    public IReadOnlyList<IReadOnlyList<PhotoFile>> PhotosToActOn =>
-        _candidates.Where(t => !t.IsKept).Select(t => (IReadOnlyList<PhotoFile>)t.CandidateCopies.Select(c => c.Photo).ToList()).ToList();
+    // The same files by photo, as tiled here, for Done to show each photo once, with
+    // the picture Review showed: that copy may be one that stays.
+    public IReadOnlyList<PhotoToActOn> PhotosToActOn =>
+        _candidates.Where(t => !t.IsKept).Select(t => new PhotoToActOn(t.Photo.Path, t.CandidateCopies.Select(c => c.Photo).ToList())).ToList();
 
     public int KeptByUserCount => _candidates.Count(t => t.IsKept);
 
@@ -528,3 +529,5 @@ public sealed partial class ReviewViewModel : ObservableObject
             PreviewImage = fullSize;
     }
 }
+
+public sealed record PhotoToActOn(string ThumbnailPath, IReadOnlyList<PhotoFile> Copies);
