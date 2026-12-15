@@ -10,13 +10,12 @@ public enum ReviewMark
     ToRemove,
 }
 
-// Like a reject filter in a photo editor: photos to remove are dimmed in the
-// timeline but stay visible unless they're explicitly hidden.
+// What Review shows. To remove comes first: it's what the person has to check.
 public enum ReviewFilter
 {
+    ToRemove,
+    Staying,
     All,
-    HideToRemove,
-    OnlyToRemove,
 }
 
 // One press of the shutter: a single photo, or a burst shown as one stack.
@@ -37,22 +36,30 @@ public static class ReviewTimeline
     // under either filter and can be undone from there.
     public static bool IsShown(ReviewMark mark, ReviewFilter filter) => filter switch
     {
-        ReviewFilter.HideToRemove => mark != ReviewMark.ToRemove,
-        ReviewFilter.OnlyToRemove => mark != ReviewMark.Stays,
+        ReviewFilter.Staying => mark != ReviewMark.ToRemove,
+        ReviewFilter.ToRemove => mark != ReviewMark.Stays,
         _ => true,
     };
 
     // Bursts are found among all photos, so a filtered stack is still the same
-    // burst; stacks and days the filter empties are left out.
+    // burst; stacks and days the filter empties are left out. Under To remove a
+    // burst with a frame to remove shows whole: the frame that stays is why the
+    // others go.
     public static List<TimelineDay> NewestFirst(
         IEnumerable<PhotoFile> photos, Func<PhotoFile, ReviewMark> markOf, ReviewFilter filter, TimeZoneInfo dayTimeZone) =>
         ReviewGrouping.NewestFirstByDayWithBursts(photos, dayTimeZone)
             .Select(day => new TimelineDay(day.Day, day.Groups.SelectMany(g => g.Photos).ToList(), day.Groups
-                .Select(group => new TimelineStack(group.Photos, group.Photos.Where(p => IsShown(markOf(p), filter)).ToList(), group.SpanSeconds))
+                .Select(group => new TimelineStack(group.Photos, Shown(group, markOf, filter), group.SpanSeconds))
                 .Where(stack => stack.Shown.Count > 0)
                 .ToList()))
             .Where(day => day.Stacks.Count > 0)
             .ToList();
+
+    private static List<PhotoFile> Shown(BurstGroup group, Func<PhotoFile, ReviewMark> markOf, ReviewFilter filter)
+    {
+        var shown = group.Photos.Where(p => IsShown(markOf(p), filter)).ToList();
+        return filter == ReviewFilter.ToRemove && group.IsBurst && shown.Count > 0 ? group.Photos : shown;
+    }
 
     // The frame that stays stands for the burst, like the top pick of a stack in
     // Google Photos; a burst that goes entirely shows its newest frame.

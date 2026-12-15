@@ -45,7 +45,7 @@ internal static partial class DebugScreenshot
     public static string? RequestedPage() => Environment.GetEnvironmentVariable("PHOTORECULL_DEBUG_OPEN_PAGE");
 
     // PHOTORECULL_DEBUG_OPEN_CLEANUP=<step>:<cleanup id> opens that cleanup's flow
-    // and drives it to the step (waiting | scan | review | review-expanded |
+    // and drives it to the step (waiting | scan | review | review-staying | review-all | review-touch |
     // preview | change-range | purchase | stage | staged | staged-moveback) using its saved pick, without signing in to Google, so each
     // step can be captured.
     public static (string Step, Guid CleanupId)? RequestedCleanupStep()
@@ -65,13 +65,21 @@ internal static partial class DebugScreenshot
             case "scan":
                 flow.ShowScanStartingForCapture();
                 break;
-            case "review" or "review-expanded" or "preview" or "purchase" or "stage" or "change-range":
+            case "review" or "review-staying" or "review-all" or "review-touch" or "preview" or "purchase" or "stage" or "change-range":
                 await flow.ContinueFromSavedPickCommand.ExecuteAsync(null);
-                var stacks = flow.Review?.Days.SelectMany(d => d.Stacks).ToList() ?? [];
-                if (step == "review-expanded" && stacks.FirstOrDefault(s => s.IsBurst) is { } burst)
-                    burst.ToggleExpandedCommand.Execute(null);
-                if (step == "preview" && stacks.FirstOrDefault() is { } stack)
-                    stack.Cover.OpenPreviewCommand.Execute(null);
+                if (step == "review-staying")
+                    flow.Review?.ShowFilter(Core.Library.ReviewFilter.Staying);
+                if (step == "review-all")
+                    flow.Review?.ShowFilter(Core.Library.ReviewFilter.All);
+                var tiles = flow.Review?.Days.SelectMany(d => d.Segments).SelectMany(s => s.Tiles).ToList() ?? [];
+                if (step == "preview" && tiles.FirstOrDefault() is { } tile)
+                    tile.OpenPreviewCommand.Execute(null);
+                // As on a touch screen, with the first photo kept by hand.
+                if (step == "review-touch" && flow.Review is { } review)
+                {
+                    review.Layout.ShowsKeepAlways = true;
+                    tiles.FirstOrDefault(t => t.CanBeKept)?.ToggleKeepCommand.Execute(null);
+                }
                 if (step == "stage")
                     await flow.StageAsync(flow.CandidatesPerTarget().ToDictionary(t => t.Target, t => flow.DefaultStageFolderFor(t.Target)!));
                 break;

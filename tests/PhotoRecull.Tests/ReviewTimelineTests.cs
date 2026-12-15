@@ -45,9 +45,9 @@ public class ReviewTimelineTests
     }
 
     [Fact]
-    public void HideToRemove_KeepsTheBurstButShowsOnlyItsStayingFrame()
+    public void Staying_KeepsTheBurstButShowsOnlyItsStayingFrame()
     {
-        var day = ReviewTimeline.NewestFirst(AllPhotos, MarkOf, ReviewFilter.HideToRemove, Utc).Single();
+        var day = ReviewTimeline.NewestFirst(AllPhotos, MarkOf, ReviewFilter.Staying, Utc).Single();
 
         var burst = day.Stacks[^1];
         Assert.Equal([BurstNewest, BurstMiddle, BurstOldest], burst.Frames);
@@ -57,13 +57,21 @@ public class ReviewTimelineTests
     }
 
     [Fact]
-    public void OnlyToRemove_ShowsCandidates_IncludingThoseKeptByHand()
+    public void ToRemove_ShowsCandidates_IncludingThoseKeptByHand_AndBurstsWhole()
     {
-        var day = ReviewTimeline.NewestFirst(AllPhotos, MarkOf, ReviewFilter.OnlyToRemove, Utc).Single();
+        var day = ReviewTimeline.NewestFirst(AllPhotos, MarkOf, ReviewFilter.ToRemove, Utc).Single();
 
         Assert.Collection(day.Stacks,
             s => Assert.Equal([KeptByHand], s.Shown),
-            s => Assert.Equal([BurstNewest, BurstOldest], s.Shown));
+            s => Assert.Equal([BurstNewest, BurstMiddle, BurstOldest], s.Shown));
+    }
+
+    [Fact]
+    public void ToRemove_LeavesOutABurstWhereEveryFrameStays()
+    {
+        var days = ReviewTimeline.NewestFirst([BurstOldest, BurstMiddle], _ => ReviewMark.Stays, ReviewFilter.ToRemove, Utc);
+
+        Assert.Empty(days);
     }
 
     [Fact]
@@ -72,7 +80,7 @@ public class ReviewTimelineTests
         var removedDay = PhotoAt("f.heic", At(15, 9, 0, 0));
 
         var days = ReviewTimeline.NewestFirst([Single, removedDay], p => p == Single ? ReviewMark.Stays : ReviewMark.ToRemove,
-            ReviewFilter.HideToRemove, Utc);
+            ReviewFilter.Staying, Utc);
 
         Assert.Equal([new DateOnly(2026, 7, 14)], days.Select(d => d.Day));
     }

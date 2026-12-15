@@ -1,12 +1,12 @@
 using System.ComponentModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using PhotoRecull.App.Localization;
 using PhotoRecull.App.ViewModels;
+using PhotoRecull.Core.Library;
 using FocusManager = Microsoft.UI.Xaml.Input.FocusManager;
 using VirtualKey = Windows.System.VirtualKey;
 
@@ -21,7 +21,17 @@ public sealed partial class CleanupFlowPage : Page
         Loaded += (_, _) => ShellPage.Current?.CollapseNavigationPane();
         KeyDown += OnPreviewKeyDown;
         FlowHeader.SizeChanged += (_, _) => PlaceStepper();
+        ActualThemeChanged += (_, _) => OnLookChanged();
+        // A contrast theme changes the system colors; HighContrastChanged needs a CoreWindow.
+        _systemColors.ColorValuesChanged += OnSystemColorsChanged;
+        Unloaded += (_, _) => _systemColors.ColorValuesChanged -= OnSystemColorsChanged;
     }
+
+    private readonly Windows.UI.ViewManagement.UISettings _systemColors = new();
+
+    // Raised off the UI thread.
+    private void OnSystemColorsChanged(Windows.UI.ViewManagement.UISettings sender, object args) =>
+        DispatcherQueue.TryEnqueue(OnLookChanged);
 
     public CleanupFlowViewModel ViewModel { get; private set; } = null!;
 
@@ -75,11 +85,10 @@ public sealed partial class CleanupFlowPage : Page
             DispatcherQueue.TryEnqueue(PlaceStepper);
         if (e.PropertyName == nameof(CleanupFlowViewModel.Review))
         {
-            ReviewTabs.SelectedItem = TimelineTab;
             if (ViewModel.Review is { } review)
             {
                 review.PropertyChanged += OnReviewPropertyChanged;
-                review.BurstToggled += OnBurstToggled;
+                UpdateTileLayout(review);
             }
             // A note closed in an earlier review comes back with new results.
             GapInfoBar.IsOpen = ViewModel.Review?.GapMessage is not null;
@@ -101,33 +110,6 @@ public sealed partial class CleanupFlowPage : Page
         Grid.SetRow(Stepper, fitsBeside ? 0 : 1);
         Grid.SetColumn(Stepper, fitsBeside ? 1 : 0);
         Stepper.HorizontalAlignment = fitsBeside ? HorizontalAlignment.Right : HorizontalAlignment.Left;
-    }
-
-    // Opening or stacking a burst rebuilds its day's rows, which takes away the button
-    // that was clicked, and the timeline jumped to the top. It stays where it was, and
-    // focus goes to the burst's new button (its Stack button, or its stacked cell).
-    private void OnBurstToggled(object? sender, ReviewStackViewModel burst)
-    {
-        var offset = ReviewTimelineScroller.VerticalOffset;
-        DispatcherQueue.TryEnqueue(() =>
-        {
-            ReviewTimelineScroller.UpdateLayout();
-            ButtonFor(burst, ReviewTimelineScroller)?.Focus(FocusState.Programmatic);
-            ReviewTimelineScroller.ChangeView(null, offset, null, disableAnimation: true);
-        });
-    }
-
-    private static ButtonBase? ButtonFor(ReviewStackViewModel burst, DependencyObject parent)
-    {
-        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
-        {
-            var child = VisualTreeHelper.GetChild(parent, i);
-            if (child is ButtonBase { Tag: ReviewStackViewModel tagged } button && tagged == burst)
-                return button;
-            if (ButtonFor(burst, child) is { } found)
-                return found;
-        }
-        return null;
     }
 
     private Control? _focusedBeforePreview;
@@ -156,16 +138,138 @@ public sealed partial class CleanupFlowPage : Page
 
     // ---------------------------------------------------------------- Review
 
-    private void OnReviewTabChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs args)
+    private void OnReviewFilterChecked(object sender, RoutedEventArgs e)
     {
-        var review = ViewModel?.Review;
-        if (review is null)
+        if (sender is RadioButton { Tag: string name } && Enum.TryParse<ReviewFilter>(name, out var filter))
+            ViewModel.Review?.ShowFilter(filter);
+    }
+
+    // The filter sits beside the headline while both fit, else on a row of its own under it.
+    private void OnReviewSummarySizeChanged(object sender, SizeChangedEventArgs e) =>
+        PlaceBesideOrUnder(ReviewSummary, ReviewHeadline, ReviewFilterBar, e.NewSize.Width, HorizontalAlignment.Left);
+
+    // The buttons sit beside the text while both fit, else under it on the right.
+    private void OnReviewCommandBarSizeChanged(object sender, SizeChangedEventArgs e) =>
+        PlaceBesideOrUnder(ReviewCommandBar, (FrameworkElement)ReviewCommandBar.Children[0], ReviewCommandButtons, e.NewSize.Width, HorizontalAlignment.Right);
+
+    private static void PlaceBesideOrUnder(Grid grid, FrameworkElement text, FrameworkElement side, double width, HorizontalAlignment alignmentUnder)
+    {
+        var unlimited = new Windows.Foundation.Size(double.PositiveInfinity, double.PositiveInfinity);
+        text.Measure(unlimited);
+        side.Measure(unlimited);
+        // The text may wrap, so it needs only a reasonable share of the row to sit beside.
+        bool fitsBeside = Math.Min(text.DesiredSize.Width, 320) + grid.ColumnSpacing + side.DesiredSize.Width <= width;
+        Grid.SetRow(side, fitsBeside ? 0 : 1);
+        Grid.SetColumn(side, fitsBeside ? 1 : 0);
+        side.HorizontalAlignment = fitsBeside ? HorizontalAlignment.Right : alignmentUnder;
+    }
+
+    // Photos are 4:3 at the width of a column: as many columns of at least 150 px as fit, six at most,
+    // like the UniformGridLayout that places them.
+    private void OnReviewTimelineSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (ViewModel.Review is { } review)
+            UpdateTileLayout(review);
+    }
+
+    // Each segment is inset by a burst's padding and border (XamlFunctions.BurstPadding).
+    private const double TileMinWidth = 150, TileSpacing = 10, TimelineSideMargins = 80, SegmentInsets = 22;
+
+    private void UpdateTileLayout(ReviewViewModel review)
+    {
+        double width = ReviewTimelineScroller.ActualWidth - TimelineSideMargins - SegmentInsets;
+        if (width <= 0)
             return;
-        switch (sender.Items.IndexOf(sender.SelectedItem))
+        int columns = Math.Clamp((int)((width + TileSpacing) / (TileMinWidth + TileSpacing)), 1, 6);
+        double columnWidth = (width - (columns - 1) * TileSpacing) / columns;
+        review.Layout.ColumnWidth = columnWidth;
+        review.Layout.Columns = columns;
+        review.Layout.ImageHeight = Math.Round(columnWidth * 3 / 4);
+        ShowRemovedPhotosForTheme(review);
+    }
+
+    // Photos that go are dimmed in the All view; on a dark page more of them shows, so
+    // they stay visible. A contrast theme doesn't dim at all: the Remove chip says it.
+    private void ShowRemovedPhotosForTheme(ReviewViewModel review) =>
+        review.Layout.DimmedOpacity = Services.SystemLook.IsHighContrast ? 1
+            : ActualTheme == ElementTheme.Dark ? 0.5
+            : 0.42;
+
+    // A theme picked in Windows while Review is open, contrast themes included.
+    private void OnLookChanged()
+    {
+        if (ViewModel?.Review is { } review)
+            ShowRemovedPhotosForTheme(review);
+    }
+
+    // Keep shows while the pointer is over a photo or focus is in it. Touch and pen have no
+    // hover, so once one is seen, Keep shows on every photo.
+    private void OnTilePointerEntered(object sender, PointerRoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { DataContext: ReviewTileViewModel tile } element)
+            return;
+        if (e.Pointer.PointerDeviceType != Microsoft.UI.Input.PointerDeviceType.Mouse)
         {
-            case 0: review.ShowTimelineCommand.Execute(null); break;
-            case 1: review.ShowSkippedCommand.Execute(null); break;
+            tile.Layout.ShowsKeepAlways = true;
+            return;
         }
+        tile.IsPointerOver = true;
+        ZoomPhoto(element, zoomIn: true);
+    }
+
+    private void OnTilePointerExited(object sender, PointerRoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { DataContext: ReviewTileViewModel tile } element)
+            return;
+        tile.IsPointerOver = false;
+        ZoomPhoto(element, zoomIn: false);
+    }
+
+    private void OnTileGotFocus(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: ReviewTileViewModel tile })
+            tile.IsFocusWithin = true;
+    }
+
+    // Focus moving from the photo to its Keep button stays within the tile.
+    private void OnTileLostFocus(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { DataContext: ReviewTileViewModel tile } element)
+            return;
+        var focused = FocusManager.GetFocusedElement(XamlRoot) as DependencyObject;
+        tile.IsFocusWithin = focused is not null && IsWithin(focused, element);
+    }
+
+    private static bool IsWithin(DependencyObject child, DependencyObject parent)
+    {
+        for (var current = child; current is not null; current = VisualTreeHelper.GetParent(current))
+            if (current == parent)
+                return true;
+        return false;
+    }
+
+    // A slight zoom on hover, left out when Windows' animation effects or a contrast theme are on.
+    private static void ZoomPhoto(FrameworkElement tile, bool zoomIn)
+    {
+        if (FindChild<Image>(tile) is not { } image)
+            return;
+        if (zoomIn && (!Services.SystemLook.AnimationsEnabled || Services.SystemLook.IsHighContrast))
+            return;
+        image.CenterPoint = new System.Numerics.Vector3((float)image.ActualWidth / 2, (float)image.ActualHeight / 2, 0);
+        image.Scale = zoomIn ? new System.Numerics.Vector3(1.04f) : System.Numerics.Vector3.One;
+    }
+
+    private static T? FindChild<T>(DependencyObject parent) where T : DependencyObject
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is T found)
+                return found;
+            if (FindChild<T>(child) is { } nested)
+                return nested;
+        }
+        return null;
     }
 
     // Only one confirmation at a time: WinUI allows one open ContentDialog, and a
