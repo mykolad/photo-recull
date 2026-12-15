@@ -167,7 +167,7 @@ internal sealed class DeleteDialog
         // Photos, as Review counts them: a photo on two backups is one photo, two files.
         int total = flow.Review?.PhotosToActOn.Count ?? perTarget.Sum(t => t.Count);
         // One per photo, as the title counts them, not one per copy on each backup.
-        var thumbnails = flow.Review?.PhotosToActOn.Select(copies => copies[0].Path).ToList() ?? [];
+        var thumbnails = flow.Review?.PhotosToActOn.Select(p => p.ThumbnailPath).ToList() ?? [];
         return new DeleteDialog(xamlRoot, total, thumbnails, keptByUserCount, nasRecycleBins, offersReviewFolder: true,
             perTarget.Select(t => new DeleteTarget(t.Target, t.Count, t.Bytes, !CleanupFlowViewModel.DeletesGoToRecycleBin(t.Target))).ToList());
     }
