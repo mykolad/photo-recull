@@ -23,6 +23,10 @@ public record Cleanup(
     public DateOnly? EarliestPickedDay { get; init; }
     public DateOnly? LatestPickedDay { get; init; }
     public int? ToRemoveCount { get; init; }
+
+    // What removing them frees, every copy on every backup; unknown once a run has
+    // left some of them behind.
+    public long? ToRemoveBytes { get; init; }
     public int KeptByUserCount { get; init; }
     public int StagedCount { get; init; }
     public int RemovedCount { get; init; }

@@ -89,7 +89,12 @@
                                     Foreground="{x:Bind views:XamlFunctions.PillForeground(Status)}" />
                             </Border>
                         </Grid>
-                        <StackPanel Grid.Row="1" Margin="0,6,0,0" Orientation="Horizontal" Spacing="6">
+                        <!-- A grid, so a long unit ("to remove · 21.6 MB") wraps inside the card. -->
+                        <Grid Grid.Row="1" Margin="0,6,0,0" ColumnSpacing="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
                             <TextBlock
                                 FontSize="20"
                                 LineHeight="26"
@@ -97,11 +102,13 @@
                                 Text="{x:Bind BigNumber, Mode=OneWay}"
                                 Foreground="{x:Bind views:XamlFunctions.FreedOrPrimaryBrush(IsDone)}" />
                             <TextBlock
+                                Grid.Column="1"
                                 VerticalAlignment="Bottom"
                                 Margin="0,0,0,3"
+                                TextWrapping="Wrap"
                                 Style="{StaticResource SecondaryCaptionTextBlockStyle}"
                                 Text="{x:Bind BigUnit, Mode=OneWay}" />
-                        </StackPanel>
+                        </Grid>
                         <TextBlock
                             Grid.Row="2"
                             Style="{StaticResource SecondaryCaptionTextBlockStyle}"

@@ -37,7 +37,7 @@
     <value>Ein Auslagern oder Löschen wurde beim letzten Mal unterbrochen. Der Verlauf zeigt, was erledigt wurde; öffnen Sie die Bereinigung, um den Rest abzuschließen.</value>
   </data>
   <data name="Purchase_Title" xml:space="preserve">
-    <value>PhotoRecull kaufen, um weiter zu bereinigen</value>
+    <value>PhotoRecull kaufen, um diese Bereinigung abzuschließen</value>
   </data>
   <data name="Purchase_Buy" xml:space="preserve">
     <value>Kaufen</value>
@@ -48,14 +48,8 @@
   <data name="Purchase_NotNow" xml:space="preserve">
     <value>Nicht jetzt</value>
   </data>
-  <data name="Purchase_Trial" xml:space="preserve">
-    <value>Die kostenlose Testversion lagert in einer Bereinigung aus und löscht dort.</value>
-  </data>
-  <data name="Purchase_TrialUsedOn" xml:space="preserve">
-    <value>Die kostenlose Testversion lagert in einer Bereinigung aus und löscht dort, und Sie haben sie für {0} genutzt.</value>
-  </data>
   <data name="Purchase_WhatBuyingDoes" xml:space="preserve">
-    <value>Kaufen Sie PhotoRecull einmal, um in dieser und jeder weiteren Bereinigung auszulagern und zu löschen. Es gehört Ihnen auf jedem PC, auf dem Sie sich mit demselben Microsoft-Konto anmelden. Auswählen, Scannen und Überprüfen bleiben kostenlos, und ohne Kauf wird nichts weiter verschoben oder gelöscht.</value>
+    <value>Ein Kauf gilt für jede Bereinigung ab jetzt, auf jedem PC, auf dem Sie sich mit Ihrem Microsoft-Konto anmelden. Auswählen, Scannen und Überprüfen bleiben kostenlos, und ohne Kauf wird nichts verschoben oder gelöscht.</value>
   </data>
   <data name="Purchase_OpenSource" xml:space="preserve">
     <value>PhotoRecull ist Open Source: Mit dem Kauf unterstützen Sie die Weiterentwicklung.</value>
@@ -1643,5 +1637,32 @@
   </data>
   <data name="Staged_WaitingWhere_other" xml:space="preserve">
     <value>warten im Prüfordner</value>
+  </data>
+  <data name="Purchase_YourFreeCleanup" xml:space="preserve">
+    <value>Ihre kostenlose Bereinigung</value>
+  </data>
+  <data name="Purchase_ThisOne" xml:space="preserve">
+    <value>Diese hier</value>
+  </data>
+  <data name="Purchase_Freed" xml:space="preserve">
+    <value>{0} freigegeben</value>
+  </data>
+  <data name="Purchase_ToFree" xml:space="preserve">
+    <value>{0} freizugeben</value>
+  </data>
+  <data name="Purchase_BuyAndContinue" xml:space="preserve">
+    <value>Kaufen und fortfahren</value>
+  </data>
+  <data name="Purchase_BuyForPriceAndContinue" xml:space="preserve">
+    <value>Für {0} kaufen und fortfahren</value>
+  </data>
+  <data name="Done_TrialTitle" xml:space="preserve">
+    <value>Das war Ihre kostenlose Bereinigung</value>
+  </data>
+  <data name="Done_Trial" xml:space="preserve">
+    <value>Verschieben und Löschen in {0} ist kostenlos. Für die Bereinigungen danach kostet PhotoRecull einmalig {1}, ohne Abo.</value>
+  </data>
+  <data name="Done_TrialNoPrice" xml:space="preserve">
+    <value>Verschieben und Löschen in {0} ist kostenlos. Für die Bereinigungen danach kaufen Sie PhotoRecull einmalig, ohne Abo.</value>
   </data>
 </root>

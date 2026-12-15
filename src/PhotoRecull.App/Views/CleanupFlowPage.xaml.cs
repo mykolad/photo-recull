@@ -372,6 +372,9 @@ public sealed partial class CleanupFlowPage : Page
         return null;
     }
 
+    private PurchaseFor ThisCleanupForPurchase() =>
+        new(ViewModel.Title, ViewModel.CandidatesPerTarget().Sum(t => t.Bytes));
+
     // Only one confirmation at a time: WinUI allows one open ContentDialog, and a
     // second click while the first is opening would otherwise throw.
     private bool _isConfirming;
@@ -380,14 +383,14 @@ public sealed partial class CleanupFlowPage : Page
     private async void OnStageClick(object sender, RoutedEventArgs e) =>
         await ConfirmOnceAsync(async () =>
         {
-            if (await ViewModel.MayActAsync(id => PurchaseDialog.AllowActAsync(XamlRoot, id)))
+            if (await ViewModel.MayActAsync(id => PurchaseDialog.AllowActAsync(XamlRoot, id, ThisCleanupForPurchase())))
                 await StageAsync();
         });
 
     private async void OnDeleteClick(object sender, RoutedEventArgs e) =>
         await ConfirmOnceAsync(async () =>
         {
-            if (await ViewModel.MayActAsync(id => PurchaseDialog.AllowActAsync(XamlRoot, id)))
+            if (await ViewModel.MayActAsync(id => PurchaseDialog.AllowActAsync(XamlRoot, id, ThisCleanupForPurchase())))
                 await DeleteAsync();
         });
 
@@ -396,7 +399,7 @@ public sealed partial class CleanupFlowPage : Page
     private async void OnRetryFailedClick(object sender, RoutedEventArgs e) =>
         await ConfirmOnceAsync(async () =>
         {
-            if (await ViewModel.MayActAsync(id => PurchaseDialog.AllowActAsync(XamlRoot, id)))
+            if (await ViewModel.MayActAsync(id => PurchaseDialog.AllowActAsync(XamlRoot, id, new PurchaseFor(ViewModel.Title, null))))
                 await ViewModel.RetryFailedCommand.ExecuteAsync(null);
         });
 

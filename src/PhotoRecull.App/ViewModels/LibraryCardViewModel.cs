@@ -38,7 +38,8 @@ public sealed partial class LibraryCardViewModel : ObservableObject
         {
             CleanupState.Picked => (cleanup.PickedCount.ToString("N0", culture), AppText.Strings.Get("Library_UnitPicked"),
                 AppText.Strings.Get("Library_NotScanned"), AppText.Strings.Get("Library_Continue")),
-            CleanupState.ReadyToAct => ((cleanup.ToRemoveCount ?? 0).ToString("N0", culture), AppText.Strings.Get("Library_UnitToRemove"),
+            CleanupState.ReadyToAct => ((cleanup.ToRemoveCount ?? 0).ToString("N0", culture),
+                AppText.Strings.Get("Library_UnitToRemove") + (cleanup.ToRemoveBytes is { } bytes ? $" · {FileSizeText.Format(bytes)}" : ""),
                 PickedLine(cleanup), AppText.Strings.Get("Library_ContinueReview")),
             // Shown as the size it frees once the review folder is measured.
             CleanupState.Staged => (cleanup.StagedCount.ToString("N0", culture), AppText.Strings.Plural("Library_UnitPhotosWaiting", cleanup.StagedCount),
