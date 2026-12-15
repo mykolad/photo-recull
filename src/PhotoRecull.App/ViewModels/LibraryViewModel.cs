@@ -50,7 +50,7 @@ public sealed partial class LibraryViewModel : ObservableObject
     // each time it opens, away from the UI thread, since a NAS can be slow or off, and
     // the same check shows what's still in the review folders. IsOutdated says whether
     // Library should be rebuilt: a state changed since it was read, here or by the check
-    // of a Library opened earlier. Message says which cleanups this check made Done.
+    // of a Library opened earlier. Message says which cleanups this check finished.
     public async Task<(bool IsOutdated, string? Message)> CheckReviewFoldersAsync()
     {
         if (!_cleanups.Any(c => c.State == CleanupState.Staged))
@@ -64,12 +64,7 @@ public sealed partial class LibraryViewModel : ObservableObject
         var shown = _cleanups.ToDictionary(c => c.Id, c => c.State);
         bool isOutdated = now.Count != shown.Count
             || now.Any(c => !shown.TryGetValue(c.Id, out var state) || state != c.State);
-        return (isOutdated, settled switch
-        {
-            [] => null,
-            [var cleanup] => AppText.Strings.Format("Toast_CleanupNowDone", DateRangeLabel.Format(cleanup.From, cleanup.To)),
-            _ => AppText.Strings.Plural("Toast_CleanupsNowDone", settled.Count),
-        });
+        return (isOutdated, settled.Count == 0 ? null : FinishedMessage(settled));
     }
 
     // A folder that can't be checked (a NAS that's off) keeps the saved count and no
@@ -98,6 +93,20 @@ public sealed partial class LibraryViewModel : ObservableObject
             : AppText.Strings.Get("Library_ReviewFolderReminderMessageNoSize");
         _reminderCleanup = staged[0];
         HasReviewFolderReminder = true;
+    }
+
+    private static string FinishedMessage(List<Cleanup> settled)
+    {
+        var done = settled.Where(c => c.State == CleanupState.Done).ToList();
+        var messages = settled
+            .Where(c => c.State == CleanupState.KeptEverything)
+            .Select(c => AppText.Strings.Format("Toast_CleanupKeptEverything", DateRangeLabel.Format(c.From, c.To)))
+            .ToList();
+        if (done.Count == 1)
+            messages.Insert(0, AppText.Strings.Format("Toast_CleanupNowDone", DateRangeLabel.Format(done[0].From, done[0].To)));
+        else if (done.Count > 1)
+            messages.Insert(0, AppText.Strings.Plural("Toast_CleanupsNowDone", done.Count));
+        return string.Join(" ", messages);
     }
 
     private Cleanup? _reminderCleanup;

@@ -876,22 +876,6 @@
     <value>Couldn't scan: {0}</value>
     <comment>Scan step error. {0}: the reason.</comment>
   </data>
-  <data name="Result_StagedFiles_one" xml:space="preserve">
-    <value>Staged {0:N0} file.</value>
-    <comment>Result step heading after staging. {0}: how many files were moved to the review folder.</comment>
-  </data>
-  <data name="Result_StagedFiles_other" xml:space="preserve">
-    <value>Staged {0:N0} files.</value>
-    <comment>Result step heading after staging. {0}: how many files were moved to the review folder.</comment>
-  </data>
-  <data name="Result_DeletedFiles_one" xml:space="preserve">
-    <value>Deleted {0:N0} file.</value>
-    <comment>Result step heading after deleting. {0}: how many files.</comment>
-  </data>
-  <data name="Result_DeletedFiles_other" xml:space="preserve">
-    <value>Deleted {0:N0} files.</value>
-    <comment>Result step heading after deleting. {0}: how many files.</comment>
-  </data>
   <data name="Result_SomeFailed_one" xml:space="preserve">
     <value>{0:N0} file failed. {1} stays Ready to clean up in Library, so you can retry it now or later.</value>
     <comment>Result after a move or delete with failures. {1} is the cleanup's date range.</comment>
@@ -1120,14 +1104,6 @@
     <value>Goes to the Recycle Bin</value>
     <comment>Delete dialog, next to a local backup.</comment>
   </data>
-  <data name="Delete_KeptUntouched_one" xml:space="preserve">
-    <value>{0:N0} photo you marked Keep stays untouched. Google Photos is not changed.</value>
-    <comment>Delete dialog note. {0}: photos marked Keep.</comment>
-  </data>
-  <data name="Delete_KeptUntouched_other" xml:space="preserve">
-    <value>{0:N0} photos you marked Keep stay untouched. Google Photos is not changed.</value>
-    <comment>Delete dialog note. {0}: photos marked Keep.</comment>
-  </data>
   <data name="Delete_GooglePhotosUnchanged" xml:space="preserve">
     <value>Google Photos is not changed.</value>
     <comment>Delete dialog note.</comment>
@@ -1171,18 +1147,6 @@
   <data name="Hold_KeepHolding" xml:space="preserve">
     <value>Keep holding… {0:0.0} s</value>
     <comment>The hold-to-delete button while held. {0}: seconds left.</comment>
-  </data>
-  <data name="Bars_YourPick" xml:space="preserve">
-    <value>Your pick</value>
-    <comment>Range step chart: label of the bar for the picked photos' dates.</comment>
-  </data>
-  <data name="Bars_CleanUp" xml:space="preserve">
-    <value>Clean up</value>
-    <comment>Range step chart: label of the bar for the dates to clean up.</comment>
-  </data>
-  <data name="Bars_NoValidRange" xml:space="preserve">
-    <value>No valid range</value>
-    <comment>Range step chart, when the chosen dates are invalid.</comment>
   </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
     <value>Undo keep (K)</value>
@@ -2271,5 +2235,49 @@
   <data name="Shell_NotReachable" xml:space="preserve">
     <value>Not reachable</value>
     <comment>Sidebar, under a backup folder whose drive or NAS can't be found.</comment>
+  </data>
+  <data name="Status_KeptEverything" xml:space="preserve">
+    <value>Kept everything</value>
+    <comment>A cleanup's status: every photo it had moved to the review folder was moved back, so nothing was removed. Short: it's on a small pill.</comment>
+  </data>
+  <data name="Library_Nothing" xml:space="preserve">
+    <value>Nothing</value>
+    <comment>Big text on a cleanup's card, followed by Library_UnitRemoved: 'Nothing removed'.</comment>
+  </data>
+  <data name="Library_UnitRemoved" xml:space="preserve">
+    <value>removed</value>
+    <comment>After Library_Nothing on a cleanup's card: 'Nothing removed'.</comment>
+  </data>
+  <data name="Library_MovedAllBack" xml:space="preserve">
+    <value>You moved all photos back</value>
+    <comment>Line on a Kept everything card, followed by ' · 23 photos picked'.</comment>
+  </data>
+  <data name="Library_InSync" xml:space="preserve">
+    <value>In sync</value>
+    <comment>Big text on a Done card when the backup already matched the pick and nothing was removed.</comment>
+  </data>
+  <data name="Toast_CleanupKeptEverything" xml:space="preserve">
+    <value>{0} is now Kept everything: all its photos were moved back.</value>
+    <comment>Notification when a cleanup was found with every photo moved back. {0}: the cleanup's dates. 'Kept everything' is the status's name (Status_KeptEverything).</comment>
+  </data>
+  <data name="Result_NowKeptEverything" xml:space="preserve">
+    <value>{0} is now marked Kept everything in Library.</value>
+    <comment>Notification after moving every photo back from the review folder. {0}: the cleanup's dates. 'Kept everything' is the status's name (Status_KeptEverything).</comment>
+  </data>
+  <data name="Staged_NoneLeftKept" xml:space="preserve">
+    <value>All photos were moved back, so this cleanup is now marked Kept everything.</value>
+    <comment>Review folder page, when it's found empty because every photo went back. 'Kept everything' is the status's name (Status_KeptEverything).</comment>
+  </data>
+  <data name="Preview_WhyInReviewFolder" xml:space="preserve">
+    <value>Moved here on {0} because no photo you kept in Google Photos matches it.</value>
+    <comment>Preview of a photo in the review folder: why it's there. {0}: a day, e.g. 'Thu 10 Dec'.</comment>
+  </data>
+  <data name="Preview_WhyInReviewFolderNoDate" xml:space="preserve">
+    <value>Moved here because no photo you kept in Google Photos matches it.</value>
+    <comment>Same as Preview_WhyInReviewFolder, when the day isn't known.</comment>
+  </data>
+  <data name="Preview_MoveBack" xml:space="preserve">
+    <value>Move back to Camera Roll</value>
+    <comment>Button in the preview of a photo in the review folder: puts the photo back where it was.</comment>
   </data>
 </root>

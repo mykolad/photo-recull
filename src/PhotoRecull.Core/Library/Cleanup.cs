@@ -8,6 +8,8 @@ public enum CleanupState
     ReadyToAct,
     Staged,
     Done,
+    // Every photo moved to the review folder was moved back: nothing was removed.
+    KeptEverything,
 }
 
 public record Cleanup(

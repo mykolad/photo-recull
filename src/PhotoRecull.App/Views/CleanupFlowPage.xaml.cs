@@ -8,7 +8,6 @@ using PhotoRecull.App.Localization;
 using PhotoRecull.App.ViewModels;
 using PhotoRecull.Core.Library;
 using FocusManager = Microsoft.UI.Xaml.Input.FocusManager;
-using VirtualKey = Windows.System.VirtualKey;
 
 namespace PhotoRecull.App.Views;
 
@@ -19,7 +18,7 @@ public sealed partial class CleanupFlowPage : Page
         InitializeComponent();
         // The flow needs the width, so the pane collapses to icons while it's open.
         Loaded += (_, _) => ShellPage.Current?.CollapseNavigationPane();
-        KeyDown += OnPreviewKeyDown;
+        KeyDown += (_, e) => PreviewOverlay.HandleKey(e);
         FlowHeader.SizeChanged += (_, _) => PlaceStepper();
         ActualThemeChanged += (_, _) => OnLookChanged();
         // A contrast theme changes the system colors; HighContrastChanged needs a CoreWindow.
@@ -182,48 +181,19 @@ public sealed partial class CleanupFlowPage : Page
         Stepper.HorizontalAlignment = fitsBeside ? HorizontalAlignment.Right : HorizontalAlignment.Left;
     }
 
-    private Control? _focusedBeforePreview;
-    private ReviewTileViewModel? _previewOpenedFrom;
-
-    // The preview acts as a modal: focus moves into it when it opens and goes back
-    // to where it was (usually the photo that opened it) when it closes.
     private void OnReviewPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         // An Undo that makes files from the gap days go again brings back a closed note, now a warning.
         if (e.PropertyName == nameof(ReviewViewModel.IsGapWarning) && sender is ReviewViewModel { IsGapWarning: true })
             GapInfoBar.IsOpen = true;
-        if (e.PropertyName != nameof(ReviewViewModel.IsPreviewOpen) || sender is not ReviewViewModel review)
-            return;
-        if (review.IsPreviewOpen)
-        {
-            if (_focusedBeforePreview is null)
-            {
-                _focusedBeforePreview = FocusManager.GetFocusedElement(XamlRoot) as Control;
-                _previewOpenedFrom = _focusedBeforePreview?.DataContext as ReviewTileViewModel;
-            }
-            DispatcherQueue.TryEnqueue(() => ClosePreviewButton.Focus(FocusState.Programmatic));
-        }
-        else
-        {
-            var (restore, tile) = (_focusedBeforePreview, _previewOpenedFrom);
-            (_focusedBeforePreview, _previewOpenedFrom) = (null, null);
-            // Low priority: after the photos are laid out again, if the filter changed.
-            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => RestoreFocusAfterPreview(restore, tile));
-        }
     }
 
     // Following the deciding photo can switch the filter to All, which builds the photos
-    // again: the control focused before may be gone, so the photo that opened Preview is
-    // found again, or else focus goes to the filters.
-    private void RestoreFocusAfterPreview(Control? focusedBefore, ReviewTileViewModel? openedFrom)
+    // again: the photo that opened Preview is found again, or else focus goes to the filters.
+    private void OnPreviewFocusLost(object? sender, object? openedFrom)
     {
-        if (focusedBefore is { IsLoaded: true } && (openedFrom is null || ReferenceEquals(focusedBefore.DataContext, openedFrom)))
-        {
-            focusedBefore.Focus(FocusState.Programmatic);
-            return;
-        }
-        var photoButton = openedFrom is null ? null : FindChild<Button>(ReviewTimelineScroller,
-            b => ReferenceEquals(b.DataContext, openedFrom) && ReferenceEquals(b.Command, openedFrom.OpenPreviewCommand));
+        var photoButton = openedFrom is not ReviewTileViewModel tile ? null : FindChild<Button>(ReviewTimelineScroller,
+            b => ReferenceEquals(b.DataContext, tile) && ReferenceEquals(b.Command, tile.OpenPreviewCommand));
         if (photoButton is not null)
         {
             photoButton.StartBringIntoView();
@@ -464,25 +434,5 @@ public sealed partial class CleanupFlowPage : Page
                 await StageAsync();
                 break;
         }
-    }
-
-    private void OnPreviewKeyDown(object sender, KeyRoutedEventArgs e)
-    {
-        if (ViewModel?.Review is not { IsPreviewOpen: true } review)
-            return;
-        var command = e.Key switch
-        {
-            VirtualKey.Left => review.ShowPreviousPreviewCommand,
-            VirtualKey.Right => review.ShowNextPreviewCommand,
-            VirtualKey.K => review.ToggleKeepInPreviewCommand,
-            VirtualKey.O => review.OpenOriginalInPreviewCommand,
-            VirtualKey.F => review.ShowInFolderInPreviewCommand,
-            VirtualKey.Escape => review.ClosePreviewCommand,
-            _ => null,
-        };
-        if (command is null)
-            return;
-        command.Execute(null);
-        e.Handled = true;
     }
 }

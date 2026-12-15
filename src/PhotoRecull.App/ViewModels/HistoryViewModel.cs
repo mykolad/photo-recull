@@ -31,7 +31,7 @@ public sealed class HistoryViewModel
         FreedSubtext = AppText.Strings.Format("History_FreedPerCleanup", Freed.Year, string.Join(", ", freedOn));
 
         // Kept: the photos picked in Google Photos; removed: the ones deleted for them.
-        var finished = cleanups.Where(c => c.State == CleanupState.Done && c.PickedCount + c.RemovedCount > 0)
+        var finished = cleanups.Where(c => c.State is CleanupState.Done or CleanupState.KeptEverything && c.PickedCount + c.RemovedCount > 0)
             .OrderBy(c => c.From).ToList();
         KeptRows = finished.TakeLast(MostKeptRows).Select(c => new KeptRowViewModel(DateRangeLabel.Format(c.From, c.To), c.PickedCount, c.RemovedCount)).ToList();
         int kept = finished.Sum(c => c.PickedCount), all = finished.Sum(c => c.PickedCount + c.RemovedCount);

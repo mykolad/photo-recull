@@ -714,30 +714,6 @@
   <data name="Scan_Failed" xml:space="preserve">
     <value>Не вдалося просканувати: {0}</value>
   </data>
-  <data name="Result_StagedFiles_one" xml:space="preserve">
-    <value>Відкладено {0:N0} файл.</value>
-  </data>
-  <data name="Result_StagedFiles_few" xml:space="preserve">
-    <value>Відкладено {0:N0} файли.</value>
-  </data>
-  <data name="Result_StagedFiles_many" xml:space="preserve">
-    <value>Відкладено {0:N0} файлів.</value>
-  </data>
-  <data name="Result_StagedFiles_other" xml:space="preserve">
-    <value>Відкладено {0:N0} файла.</value>
-  </data>
-  <data name="Result_DeletedFiles_one" xml:space="preserve">
-    <value>Видалено {0:N0} файл.</value>
-  </data>
-  <data name="Result_DeletedFiles_few" xml:space="preserve">
-    <value>Видалено {0:N0} файли.</value>
-  </data>
-  <data name="Result_DeletedFiles_many" xml:space="preserve">
-    <value>Видалено {0:N0} файлів.</value>
-  </data>
-  <data name="Result_DeletedFiles_other" xml:space="preserve">
-    <value>Видалено {0:N0} файла.</value>
-  </data>
   <data name="Result_SomeFailed_one" xml:space="preserve">
     <value>Не вдалося обробити {0:N0} файл. {1} лишається в Бібліотеці в стані «Готово до очищення», тож його можна повторити зараз або пізніше.</value>
   </data>
@@ -963,18 +939,6 @@
   <data name="Delete_ToRecycleBinShort" xml:space="preserve">
     <value>Потрапляє до Кошика</value>
   </data>
-  <data name="Delete_KeptUntouched_one" xml:space="preserve">
-    <value>{0:N0} фото, позначене «Залишити», не змінюється. Google Фото не змінюється.</value>
-  </data>
-  <data name="Delete_KeptUntouched_few" xml:space="preserve">
-    <value>{0:N0} фото, позначені «Залишити», не змінюються. Google Фото не змінюється.</value>
-  </data>
-  <data name="Delete_KeptUntouched_many" xml:space="preserve">
-    <value>{0:N0} фото, позначених «Залишити», не змінюються. Google Фото не змінюється.</value>
-  </data>
-  <data name="Delete_KeptUntouched_other" xml:space="preserve">
-    <value>{0:N0} фото, позначені «Залишити», не змінюються. Google Фото не змінюється.</value>
-  </data>
   <data name="Delete_GooglePhotosUnchanged" xml:space="preserve">
     <value>Google Фото не змінюється.</value>
   </data>
@@ -1013,15 +977,6 @@
   </data>
   <data name="Hold_KeepHolding" xml:space="preserve">
     <value>Утримуйте… {0:0.0} с</value>
-  </data>
-  <data name="Bars_YourPick" xml:space="preserve">
-    <value>Ваша вибірка</value>
-  </data>
-  <data name="Bars_CleanUp" xml:space="preserve">
-    <value>Очистити</value>
-  </data>
-  <data name="Bars_NoValidRange" xml:space="preserve">
-    <value>Некоректний період</value>
   </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
     <value>Скасувати «Залишити» (K)</value>
@@ -2108,5 +2063,38 @@
   </data>
   <data name="Shell_NotReachable" xml:space="preserve">
     <value>Недоступна</value>
+  </data>
+  <data name="Status_KeptEverything" xml:space="preserve">
+    <value>Усе залишено</value>
+  </data>
+  <data name="Library_Nothing" xml:space="preserve">
+    <value>Нічого</value>
+  </data>
+  <data name="Library_UnitRemoved" xml:space="preserve">
+    <value>не видалено</value>
+  </data>
+  <data name="Library_MovedAllBack" xml:space="preserve">
+    <value>Ви повернули всі фото</value>
+  </data>
+  <data name="Library_InSync" xml:space="preserve">
+    <value>Усе збігається</value>
+  </data>
+  <data name="Toast_CleanupKeptEverything" xml:space="preserve">
+    <value>{0} тепер має стан «Усе залишено»: усі фото повернуто.</value>
+  </data>
+  <data name="Result_NowKeptEverything" xml:space="preserve">
+    <value>{0} тепер у Бібліотеці має стан «Усе залишено».</value>
+  </data>
+  <data name="Staged_NoneLeftKept" xml:space="preserve">
+    <value>Усі фото повернуто, тож це очищення тепер має стан «Усе залишено».</value>
+  </data>
+  <data name="Preview_WhyInReviewFolder" xml:space="preserve">
+    <value>Переміщено сюди {0}, бо жодне фото, яке ви залишили в Google Фото, з ним не збігається.</value>
+  </data>
+  <data name="Preview_WhyInReviewFolderNoDate" xml:space="preserve">
+    <value>Переміщено сюди, бо жодне фото, яке ви залишили в Google Фото, з ним не збігається.</value>
+  </data>
+  <data name="Preview_MoveBack" xml:space="preserve">
+    <value>Повернути в «Альбом камери»</value>
   </data>
 </root>

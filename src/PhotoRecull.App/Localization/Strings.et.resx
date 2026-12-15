@@ -660,18 +660,6 @@
   <data name="Scan_Failed" xml:space="preserve">
     <value>Skannimine nurjus: {0}</value>
   </data>
-  <data name="Result_StagedFiles_one" xml:space="preserve">
-    <value>{0:N0} fail kõrvale pandud.</value>
-  </data>
-  <data name="Result_StagedFiles_other" xml:space="preserve">
-    <value>{0:N0} faili kõrvale pandud.</value>
-  </data>
-  <data name="Result_DeletedFiles_one" xml:space="preserve">
-    <value>{0:N0} fail kustutatud.</value>
-  </data>
-  <data name="Result_DeletedFiles_other" xml:space="preserve">
-    <value>{0:N0} faili kustutatud.</value>
-  </data>
   <data name="Result_SomeFailed_one" xml:space="preserve">
     <value>{0:N0} faili puhul nurjus. {1} jääb kogus olekusse „Puhastamiseks valmis”, nii et saate seda kohe või hiljem uuesti proovida.</value>
   </data>
@@ -843,12 +831,6 @@
   <data name="Delete_ToRecycleBinShort" xml:space="preserve">
     <value>Läheb prügikasti</value>
   </data>
-  <data name="Delete_KeptUntouched_one" xml:space="preserve">
-    <value>{0:N0} foto, mille märkisite „Jäta alles”, jääb puutumata. Google Photost ei muudeta.</value>
-  </data>
-  <data name="Delete_KeptUntouched_other" xml:space="preserve">
-    <value>{0:N0} fotot, mille märkisite „Jäta alles”, jäävad puutumata. Google Photost ei muudeta.</value>
-  </data>
   <data name="Delete_GooglePhotosUnchanged" xml:space="preserve">
     <value>Google Photost ei muudeta.</value>
   </data>
@@ -881,15 +863,6 @@
   </data>
   <data name="Hold_KeepHolding" xml:space="preserve">
     <value>Hoidke edasi… {0:0.0} s</value>
-  </data>
-  <data name="Bars_YourPick" xml:space="preserve">
-    <value>Teie valik</value>
-  </data>
-  <data name="Bars_CleanUp" xml:space="preserve">
-    <value>Puhastus</value>
-  </data>
-  <data name="Bars_NoValidRange" xml:space="preserve">
-    <value>Kehtivat vahemikku pole</value>
   </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
     <value>Võta „Jäta alles” tagasi (K)</value>
@@ -1706,5 +1679,38 @@
   </data>
   <data name="Shell_NotReachable" xml:space="preserve">
     <value>Pole kättesaadav</value>
+  </data>
+  <data name="Status_KeptEverything" xml:space="preserve">
+    <value>Kõik alles</value>
+  </data>
+  <data name="Library_Nothing" xml:space="preserve">
+    <value>Midagi</value>
+  </data>
+  <data name="Library_UnitRemoved" xml:space="preserve">
+    <value>ei eemaldatud</value>
+  </data>
+  <data name="Library_MovedAllBack" xml:space="preserve">
+    <value>Teisaldasite kõik fotod tagasi</value>
+  </data>
+  <data name="Library_InSync" xml:space="preserve">
+    <value>Kõik klapib</value>
+  </data>
+  <data name="Toast_CleanupKeptEverything" xml:space="preserve">
+    <value>{0} on nüüd olekus „Kõik alles”: kõik fotod teisaldati tagasi.</value>
+  </data>
+  <data name="Result_NowKeptEverything" xml:space="preserve">
+    <value>{0} on nüüd kogus märgitud olekuga „Kõik alles”.</value>
+  </data>
+  <data name="Staged_NoneLeftKept" xml:space="preserve">
+    <value>Kõik fotod teisaldati tagasi, nii et see puhastus on nüüd märgitud olekuga „Kõik alles”.</value>
+  </data>
+  <data name="Preview_WhyInReviewFolder" xml:space="preserve">
+    <value>Teisaldati siia {0}, sest ükski foto, mille Google Photosis alles jätsite, ei vasta sellele.</value>
+  </data>
+  <data name="Preview_WhyInReviewFolderNoDate" xml:space="preserve">
+    <value>Teisaldati siia, sest ükski foto, mille Google Photosis alles jätsite, ei vasta sellele.</value>
+  </data>
+  <data name="Preview_MoveBack" xml:space="preserve">
+    <value>Teisalda tagasi kaamerarulli</value>
   </data>
 </root>

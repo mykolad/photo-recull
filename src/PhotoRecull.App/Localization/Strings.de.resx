@@ -660,18 +660,6 @@
   <data name="Scan_Failed" xml:space="preserve">
     <value>Scannen fehlgeschlagen: {0}</value>
   </data>
-  <data name="Result_StagedFiles_one" xml:space="preserve">
-    <value>{0:N0} Datei ausgelagert.</value>
-  </data>
-  <data name="Result_StagedFiles_other" xml:space="preserve">
-    <value>{0:N0} Dateien ausgelagert.</value>
-  </data>
-  <data name="Result_DeletedFiles_one" xml:space="preserve">
-    <value>{0:N0} Datei gelöscht.</value>
-  </data>
-  <data name="Result_DeletedFiles_other" xml:space="preserve">
-    <value>{0:N0} Dateien gelöscht.</value>
-  </data>
   <data name="Result_SomeFailed_one" xml:space="preserve">
     <value>Bei {0:N0} Datei ist es fehlgeschlagen. {1} bleibt in der Bibliothek „Bereit zum Bereinigen“, sodass Sie es jetzt oder später erneut versuchen können.</value>
   </data>
@@ -843,12 +831,6 @@
   <data name="Delete_ToRecycleBinShort" xml:space="preserve">
     <value>Kommt in den Papierkorb</value>
   </data>
-  <data name="Delete_KeptUntouched_one" xml:space="preserve">
-    <value>{0:N0} Foto, das Sie auf „Behalten“ gesetzt haben, bleibt unberührt. Google Fotos wird nicht verändert.</value>
-  </data>
-  <data name="Delete_KeptUntouched_other" xml:space="preserve">
-    <value>{0:N0} Fotos, die Sie auf „Behalten“ gesetzt haben, bleiben unberührt. Google Fotos wird nicht verändert.</value>
-  </data>
   <data name="Delete_GooglePhotosUnchanged" xml:space="preserve">
     <value>Google Fotos wird nicht verändert.</value>
   </data>
@@ -881,15 +863,6 @@
   </data>
   <data name="Hold_KeepHolding" xml:space="preserve">
     <value>Weiter halten… {0:0.0} s</value>
-  </data>
-  <data name="Bars_YourPick" xml:space="preserve">
-    <value>Ihre Auswahl</value>
-  </data>
-  <data name="Bars_CleanUp" xml:space="preserve">
-    <value>Bereinigen</value>
-  </data>
-  <data name="Bars_NoValidRange" xml:space="preserve">
-    <value>Kein gültiger Zeitraum</value>
   </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
     <value>Behalten rückgängig (K)</value>
@@ -1706,5 +1679,38 @@
   </data>
   <data name="Shell_NotReachable" xml:space="preserve">
     <value>Nicht erreichbar</value>
+  </data>
+  <data name="Status_KeptEverything" xml:space="preserve">
+    <value>Alles behalten</value>
+  </data>
+  <data name="Library_Nothing" xml:space="preserve">
+    <value>Nichts</value>
+  </data>
+  <data name="Library_UnitRemoved" xml:space="preserve">
+    <value>entfernt</value>
+  </data>
+  <data name="Library_MovedAllBack" xml:space="preserve">
+    <value>Sie haben alle Fotos zurückverschoben</value>
+  </data>
+  <data name="Library_InSync" xml:space="preserve">
+    <value>Synchron</value>
+  </data>
+  <data name="Toast_CleanupKeptEverything" xml:space="preserve">
+    <value>{0} hat jetzt den Status „Alles behalten“: Alle Fotos wurden zurückverschoben.</value>
+  </data>
+  <data name="Result_NowKeptEverything" xml:space="preserve">
+    <value>{0} ist in der Bibliothek jetzt als „Alles behalten“ markiert.</value>
+  </data>
+  <data name="Staged_NoneLeftKept" xml:space="preserve">
+    <value>Alle Fotos wurden zurückverschoben, daher ist diese Bereinigung jetzt als „Alles behalten“ markiert.</value>
+  </data>
+  <data name="Preview_WhyInReviewFolder" xml:space="preserve">
+    <value>Am {0} hierher verschoben, weil kein Foto, das Sie in Google Fotos behalten haben, dazu passt.</value>
+  </data>
+  <data name="Preview_WhyInReviewFolderNoDate" xml:space="preserve">
+    <value>Hierher verschoben, weil kein Foto, das Sie in Google Fotos behalten haben, dazu passt.</value>
+  </data>
+  <data name="Preview_MoveBack" xml:space="preserve">
+    <value>Zurück in „Eigene Aufnahmen“ verschieben</value>
   </data>
 </root>

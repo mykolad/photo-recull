@@ -14,8 +14,8 @@ using PhotoRecull.Core.Localization;
 namespace PhotoRecull.App.ViewModels;
 
 // A Staged cleanup's photos waiting in their stage folders: delete them for good,
-// or move any back to keep them. The cleanup is Done once none are left.
-public sealed partial class StagedReviewViewModel : ObservableObject
+// or move any back to keep them. The cleanup is finished once none are left.
+public sealed partial class StagedReviewViewModel : PhotoPreviewViewModel
 {
     private Cleanup _cleanup;
 
@@ -34,7 +34,7 @@ public sealed partial class StagedReviewViewModel : ObservableObject
             if (_isClosed)
                 return;
             _cleanup = AppServices.Database.LoadCleanups().First(c => c.Id == _cleanup.Id);
-            SettleIfNothingIsLeft(Show(inventory));
+            await SettleIfNothingIsLeftAsync(Show(inventory));
         }
         finally
         {
@@ -62,7 +62,7 @@ public sealed partial class StagedReviewViewModel : ObservableObject
 
     // Read with the inventory, in the background, as the scan reads them: the photos
     // are grouped by the day they were taken, like Review's.
-    private readonly Dictionary<string, DateTimeOffset?> _takenAt = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, CaptureTime> _takenAt = new(StringComparer.OrdinalIgnoreCase);
 
     private StagedInventory LoadWithCaptureTimes(Guid cleanupId)
     {
@@ -73,7 +73,7 @@ public sealed partial class StagedReviewViewModel : ObservableObject
         var read = ReadCaptureTimes(unread);
         lock (_takenAt)
             foreach (var path in unread)
-                _takenAt[path] = read.GetValueOrDefault(path);
+                _takenAt[path] = read.GetValueOrDefault(path) ?? new(null, null);
         return inventory;
     }
 
@@ -81,13 +81,13 @@ public sealed partial class StagedReviewViewModel : ObservableObject
     // and a time it can't read (a NAS gone meanwhile) is left unknown. Videos are read
     // apart from stills: a Live Photo's video staged on its own is a tile of its own,
     // which the scanner would otherwise join to its still and not read.
-    private static Dictionary<string, DateTimeOffset?> ReadCaptureTimes(List<string> paths)
+    private static Dictionary<string, CaptureTime> ReadCaptureTimes(List<string> paths)
     {
         try
         {
             var local = paths.Where(p => !PhotoScanner.IsOnlineOnly(p)).ToLookup(PhotoScanner.IsVideo);
             return PhotoScanner.ReadPhotos(local[false].ToList()).Concat(PhotoScanner.ReadPhotos(local[true].ToList()))
-                .ToDictionary(p => p.Path, p => p.Timestamp, StringComparer.OrdinalIgnoreCase);
+                .ToDictionary(p => p.Path, p => new CaptureTime(p.Timestamp, p.TimestampSource), StringComparer.OrdinalIgnoreCase);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -144,6 +144,8 @@ public sealed partial class StagedReviewViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(MoveAllBackCommand))]
     public partial bool IsActing { get; set; }
 
+    partial void OnIsActingChanged(bool value) => ActInPreviewCommand.NotifyCanExecuteChanged();
+
     [ObservableProperty]
     public partial string? ResultMessage { get; set; }
 
@@ -179,11 +181,11 @@ public sealed partial class StagedReviewViewModel : ObservableObject
     {
         Photos.Clear();
         Days.Clear();
-        Dictionary<string, DateTimeOffset?> takenAt;
+        Dictionary<string, CaptureTime> takenAt;
         lock (_takenAt)
             takenAt = new(_takenAt, StringComparer.OrdinalIgnoreCase);
         foreach (var photo in inventory.Photos)
-            Photos.Add(new StagedTileViewModel(photo, takenAt.GetValueOrDefault(photo.StagedPath), _showTimesInUtc, Layout, MoveBack));
+            Photos.Add(new StagedTileViewModel(photo, takenAt.GetValueOrDefault(photo.StagedPath), _showTimesInUtc, Layout, MoveBack, ShowPreview));
         // Newest first, as in Review; photos with no capture time last.
         foreach (var day in Photos
             .GroupBy(t => t.TakenAt is { } at ? DateRangeFilter.CaptureDay(at, _showTimesInUtc ? TimeZoneInfo.Utc : TimeZoneInfo.Local) : (DateOnly?)null)
@@ -194,6 +196,7 @@ public sealed partial class StagedReviewViewModel : ObservableObject
                 : AppText.Strings.Get("Review_NoCaptureTime");
             Days.Add(new StagedDayViewModel(label, day.OrderByDescending(t => t.TakenAt).ThenBy(t => t.FileName).ToList()));
         }
+        _shownInOrder = Days.SelectMany(d => d.Tiles).ToList();
         UnreachableMessage = inventory.UnreachableFolders.Count == 0 ? null
             : AppText.Strings.Format("Staged_CantReach", string.Join(", ", inventory.UnreachableFolders));
         OnPropertyChanged(nameof(HasPhotos));
@@ -205,15 +208,47 @@ public sealed partial class StagedReviewViewModel : ObservableObject
         return inventory;
     }
 
-    private void SettleIfNothingIsLeft(StagedInventory inventory)
+    private async Task SettleIfNothingIsLeftAsync(StagedInventory inventory)
     {
-        if (StagedPhotos.SettledIfNothingIsLeft(_cleanup, inventory) is not { } done)
+        var cleanup = _cleanup;
+        var finished = await Task.Run(() => StagedPhotos.SettledIfNothingIsLeft(AppServices.Database, cleanup, inventory));
+        if (finished is null || _isClosed)
             return;
-        _cleanup = done;
+        _cleanup = finished;
         AppServices.Database.SaveCleanup(_cleanup);
         ResultHasFailures = false;
-        ResultMessage = AppText.Strings.Get("Staged_NoneLeftDone");
+        ResultMessage = KeptEverything ? AppText.Strings.Get("Staged_NoneLeftKept") : AppText.Strings.Get("Staged_NoneLeftDone");
     }
+
+    public bool KeptEverything => _cleanup.State == CleanupState.KeptEverything;
+
+    // ---------------------------------------------------------------- preview
+
+    private List<StagedTileViewModel> _shownInOrder = [];
+
+    protected override IReadOnlyList<PreviewedPhoto> PhotosInOrder => _shownInOrder;
+
+    protected override bool CanActInPreview() => !IsActing;
+
+    // Once the photo is back, the preview goes on to the next one, unless another was
+    // opened meanwhile.
+    protected override async void ActOn(PreviewedPhoto photo)
+    {
+        if (IsActing || photo is not StagedTileViewModel tile)
+            return;
+        int position = _shownInOrder.IndexOf(tile);
+        await ActAsync(CleanupAction.MovedBack, [tile.Photo]);
+        if (PreviewTile is not { } shown)
+            return;
+        // Why it failed is said on the page.
+        if (ResultHasFailures || _shownInOrder.Count == 0)
+            PreviewTile = null;
+        else
+            ShowPreview(_shownInOrder.FirstOrDefault(t => t.FullPath == shown.FullPath)
+                ?? _shownInOrder[Math.Min(position, _shownInOrder.Count - 1)]);
+    }
+
+    // ---------------------------------------------------------------- actions
 
     [RelayCommand(CanExecute = nameof(CanAct))]
     private Task MoveAllBackAsync() => ActAsync(CleanupAction.MovedBack, Photos.Select(p => p.Photo).ToList());
@@ -279,7 +314,7 @@ public sealed partial class StagedReviewViewModel : ObservableObject
             int succeeded = runs.Sum(r => r.SucceededCount), failed = runs.Sum(r => r.FailedCount);
             _cleanup = _cleanup with
             {
-                State = remaining.IsVerifiedEmpty ? CleanupState.Done : CleanupState.Staged,
+                State = CleanupState.Staged,
                 StagedCount = remaining.Photos.Count,
                 RemovedCount = _cleanup.RemovedCount + (action == CleanupAction.Deleted ? succeeded : 0),
                 KeptByUserCount = _cleanup.KeptByUserCount + (action == CleanupAction.MovedBack ? succeeded : 0),
@@ -287,6 +322,11 @@ public sealed partial class StagedReviewViewModel : ObservableObject
                 LastActivityAt = ranAt,
                 HasEverRun = true,
             };
+            if (remaining.IsVerifiedEmpty)
+            {
+                var emptied = _cleanup;
+                _cleanup = emptied with { State = await Task.Run(() => StagedPhotos.StateOnceEmpty(AppServices.Database, emptied)) };
+            }
             AppServices.Database.CompleteRunsWithCleanup(_cleanup, runs);
 
             ResultHasFailures = failed > 0;
@@ -328,17 +368,31 @@ public sealed class StagedDayViewModel(string dayLabel, List<StagedTileViewModel
     public string AutomationName => $"{DayLabel}, {CountsText}";
 }
 
+// When a photo was taken, and where that was read from (PhotoFile.TimestampSource).
+public sealed record CaptureTime(DateTimeOffset? At, string? Source);
+
 public sealed partial class StagedTileViewModel(
-    StagedPhoto photo, DateTimeOffset? takenAt, bool showTimeInUtc, ReviewTileLayout layout, Action<StagedTileViewModel> moveBack) : ObservableObject
+    StagedPhoto photo, CaptureTime? taken, bool showTimeInUtc, ReviewTileLayout layout,
+    Action<StagedTileViewModel> moveBack, Action<StagedTileViewModel> openPreview) : PreviewedPhoto
 {
     private bool _thumbnailRequested;
     private ImageSource? _thumbnail;
 
     public StagedPhoto Photo { get; } = photo;
-    public DateTimeOffset? TakenAt { get; } = takenAt;
+    public override DateTimeOffset? TakenAt => taken?.At;
+    public override string? TakenAtSource => taken?.Source;
     public ReviewTileLayout Layout { get; } = layout;
-    public string FileName => Photo.FileName;
-    public bool IsVideo => Thumbnails.IsVideo(Photo.StagedPath);
+    public override string FileName => Photo.FileName;
+    public override string FullPath => Photo.StagedPath;
+    public override long SizeBytes => Photo.SizeBytes;
+    public override string? VideoOfLivePhoto => Photo.StagedVideoPath;
+    public override ReviewPill StatusPill => ReviewPill.InReviewFolder;
+    public override string WhyText => Photo.StagedAt is { } at
+        ? AppText.Strings.Format("Preview_WhyInReviewFolder", at.ToLocalTime().ToString(AppText.Strings.Get("Pattern_ReviewDay"), DisplayLanguage.Culture))
+        : AppText.Strings.Get("Preview_WhyInReviewFolderNoDate");
+    public override string FilesText => $"{OriginalFolder}{Environment.NewLine}{Photo.StagedPath}";
+    public override bool HasAction => true;
+    public override string ActionText => AppText.Strings.Get("Preview_MoveBack");
     public string TimeText => TakenAt is not { } at ? "–"
         : showTimeInUtc ? at.UtcDateTime.ToString("HH:mm:ss", CultureInfo.CurrentCulture) + " UTC"
         : at.ToLocalTime().ToString("HH:mm:ss", CultureInfo.CurrentCulture);
@@ -364,7 +418,7 @@ public sealed partial class StagedTileViewModel(
     }
 
     // Decoded when the tile is first laid out, like the Review timeline's tiles.
-    public ImageSource? Thumbnail
+    public override ImageSource? Thumbnail
     {
         get
         {
@@ -375,17 +429,15 @@ public sealed partial class StagedTileViewModel(
             }
             return _thumbnail;
         }
+        protected set => SetProperty(ref _thumbnail, value);
     }
 
-    private async Task LoadThumbnailAsync()
-    {
-        _thumbnail = await Thumbnails.LoadAsync(Photo.StagedPath, ReviewTileViewModel.TileThumbnailPixels);
-        OnPropertyChanged(nameof(Thumbnail));
-    }
+    private async Task LoadThumbnailAsync() =>
+        Thumbnail = await Thumbnails.LoadAsync(Photo.StagedPath, ReviewTileViewModel.TileThumbnailPixels);
 
     [RelayCommand]
     private void MoveBack() => moveBack(this);
 
     [RelayCommand]
-    private void OpenOriginal() => BrowserLauncher.Open(Photo.StagedPath);
+    private void OpenPreview() => openPreview(this);
 }

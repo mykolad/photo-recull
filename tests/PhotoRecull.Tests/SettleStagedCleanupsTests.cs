@@ -1,4 +1,5 @@
 using Microsoft.Data.Sqlite;
+using PhotoRecull.Core;
 using PhotoRecull.Core.Library;
 using PhotoRecull.Core.Settings;
 using PhotoRecull.Core.Storage;
@@ -62,6 +63,78 @@ public class SettleStagedCleanupsTests : IDisposable
         Assert.Equal((CleanupState.Done, 0), (saved.State, saved.StagedCount));
     }
 
+    private void MoveBackAll(Cleanup cleanup)
+    {
+        var photos = StagedPhotos.Load(_database, cleanup.Id).Photos;
+        Directory.CreateDirectory(Target);
+        var run = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch.AddDays(1), CleanupAction.MovedBack, new TargetSettings("OneDrive", Target),
+            Target, 0, 0, 0);
+        long id = _database.StartRun(run);
+        FileActions.MoveBack(photos, file => _database.RecordRunFile(id, file, keptFor: cleanup.Id));
+    }
+
+    // As after a crash that cut off Move all back once its last photo was back.
+    [Fact]
+    public void AStagedCleanupWhosePhotosAllWentBack_KeptEverything()
+    {
+        var stageFolder = Path.Combine(_folder, "_staged");
+        var cleanup = StagedCleanup(stageFolder, StagedFile(stageFolder));
+        MoveBackAll(cleanup);
+        _database.FinishInterruptedRuns();
+
+        Assert.Equal(CleanupState.KeptEverything, Assert.Single(StagedPhotos.SettleStagedCleanups(_database)).State);
+        Assert.Equal(CleanupState.KeptEverything, StateOf(cleanup));
+    }
+
+    [Fact]
+    public void AMoveBackRemovedFromHistory_StillCountsAsKept()
+    {
+        var stageFolder = Path.Combine(_folder, "_staged");
+        var cleanup = StagedCleanup(stageFolder, StagedFile(stageFolder));
+        MoveBackAll(cleanup);
+        _database.FinishInterruptedRuns();
+        _database.RemoveRun(_database.LoadRunsNewestFirst().First(r => r.Action == CleanupAction.MovedBack).Id);
+
+        Assert.Equal(CleanupState.KeptEverything, StagedPhotos.StateOnceEmpty(_database, cleanup));
+    }
+
+    [Fact]
+    public void ACleanupThatAlsoDeletedPhotos_IsDoneOnceTheRestWentBack()
+    {
+        var stageFolder = Path.Combine(_folder, "_staged");
+        var cleanup = StagedCleanup(stageFolder, StagedFile(stageFolder));
+        MoveBackAll(cleanup);
+
+        Assert.Equal(CleanupState.Done, StagedPhotos.StateOnceEmpty(_database, cleanup with { RemovedCount = 1 }));
+        Assert.Equal(CleanupState.Done, StagedPhotos.StateOnceEmpty(_database, cleanup with { FreedBytes = 10 }));
+    }
+
+    // Back once, then moved to the review folder again and deleted there by hand.
+    [Fact]
+    public void APhotoStagedAgainAfterItWentBack_AndDeletedByHand_IsDone()
+    {
+        var stageFolder = Path.Combine(_folder, "_staged");
+        var stagedPath = StagedFile(stageFolder);
+        var cleanup = StagedCleanup(stageFolder, stagedPath);
+        MoveBackAll(cleanup);
+        var original = Path.Combine(Target, "IMG_1.HEIC");
+        _database.SetPhotoKept(cleanup.Id, original, isKept: false);
+        long id = _database.StartRun(new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch.AddDays(2), CleanupAction.Staged,
+            new TargetSettings("OneDrive", Target), stageFolder, 0, 0, 0));
+        _database.RecordRunFile(id, new RunFile(original, stagedPath, null, null, Succeeded: true, null, 10));
+
+        Assert.Equal(CleanupState.Done, StagedPhotos.StateOnceEmpty(_database, cleanup));
+    }
+
+    [Fact]
+    public void AStagedPhoto_KnowsWhenItWasMoved()
+    {
+        var stageFolder = Path.Combine(_folder, "_staged");
+        var cleanup = StagedCleanup(stageFolder, StagedFile(stageFolder));
+
+        Assert.Equal(DateTimeOffset.UnixEpoch, Assert.Single(StagedPhotos.Load(_database, cleanup.Id).Photos).StagedAt);
+    }
+
     [Fact]
     public void Settling_ChangesOnlyTheState_KeepingWhatEarlierRunsRemovedAndFreed()
     {
@@ -86,7 +159,7 @@ public class SettleStagedCleanupsTests : IDisposable
         _database.StartRun(new CleanupRun(cleanup.Id, DateTimeOffset.Now, CleanupAction.MovedBack,
             new TargetSettings("OneDrive", Target), Target, 0, 0, 0));
 
-        Assert.False(_database.SettleStagedCleanup(cleanup.Id, checkedUpTo, DateTimeOffset.Now));
+        Assert.False(_database.SettleStagedCleanup(cleanup.Id, CleanupState.Done, checkedUpTo, DateTimeOffset.Now));
         Assert.Equal(CleanupState.Staged, StateOf(cleanup));
     }
 

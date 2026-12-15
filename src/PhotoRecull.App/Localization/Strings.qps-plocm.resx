@@ -660,18 +660,6 @@
   <data name="Scan_Failed" xml:space="preserve">
     <value>[Çöûļđñ'ţ šçåñ: {0} ~~~~~~~~~]</value>
   </data>
-  <data name="Result_StagedFiles_one" xml:space="preserve">
-    <value>[Šţåĝéđ {0:N0} ƒîļé. ~~~~~~~]</value>
-  </data>
-  <data name="Result_StagedFiles_other" xml:space="preserve">
-    <value>[Šţåĝéđ {0:N0} ƒîļéš. ~~~~~~~~]</value>
-  </data>
-  <data name="Result_DeletedFiles_one" xml:space="preserve">
-    <value>[Đéļéţéđ {0:N0} ƒîļé. ~~~~~~~~]</value>
-  </data>
-  <data name="Result_DeletedFiles_other" xml:space="preserve">
-    <value>[Đéļéţéđ {0:N0} ƒîļéš. ~~~~~~~~~]</value>
-  </data>
   <data name="Result_SomeFailed_one" xml:space="preserve">
     <value>[{0:N0} ƒîļé ƒåîļéđ. {1} šţåýš Ŕéåđý ţö çļéåñ ûþ îñ Ļîƀŕåŕý, šö ýöû çåñ ŕéţŕý îţ ñöŵ öŕ ļåţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
@@ -843,12 +831,6 @@
   <data name="Delete_ToRecycleBinShort" xml:space="preserve">
     <value>[Ĝöéš ţö ţĥé Ŕéçýçļé Ɓîñ ~~~~~~~~~]</value>
   </data>
-  <data name="Delete_KeptUntouched_one" xml:space="preserve">
-    <value>[{0:N0} þĥöţö ýöû ɱåŕķéđ Ķééþ šţåýš ûñţöûçĥéđ. Ĝööĝļé Þĥöţöš îš ñöţ çĥåñĝéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Delete_KeptUntouched_other" xml:space="preserve">
-    <value>[{0:N0} þĥöţöš ýöû ɱåŕķéđ Ķééþ šţåý ûñţöûçĥéđ. Ĝööĝļé Þĥöţöš îš ñöţ çĥåñĝéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Delete_GooglePhotosUnchanged" xml:space="preserve">
     <value>[Ĝööĝļé Þĥöţöš îš ñöţ çĥåñĝéđ. ~~~~~~~~~~~]</value>
   </data>
@@ -881,15 +863,6 @@
   </data>
   <data name="Hold_KeepHolding" xml:space="preserve">
     <value>[Ķééþ ĥöļđîñĝ… {0:0.0} š ~~~~~~~~~]</value>
-  </data>
-  <data name="Bars_YourPick" xml:space="preserve">
-    <value>[Ýöûŕ þîçķ ~~~~~~~~~]</value>
-  </data>
-  <data name="Bars_CleanUp" xml:space="preserve">
-    <value>[Çļéåñ ûþ ~~~~~~~~]</value>
-  </data>
-  <data name="Bars_NoValidRange" xml:space="preserve">
-    <value>[Ñö ṽåļîđ ŕåñĝé ~~~~~~~~]</value>
   </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
     <value>[Ûñđö ķééþ (Ķ) ~~~~~~~]</value>
@@ -1706,5 +1679,38 @@
   </data>
   <data name="Shell_NotReachable" xml:space="preserve">
     <value>[Ñöţ ŕéåçĥåƀļé ~~~~~~~]</value>
+  </data>
+  <data name="Status_KeptEverything" xml:space="preserve">
+    <value>[Ķéþţ éṽéŕýţĥîñĝ ~~~~~~~~~]</value>
+  </data>
+  <data name="Library_Nothing" xml:space="preserve">
+    <value>[Ñöţĥîñĝ ~~~~~~~]</value>
+  </data>
+  <data name="Library_UnitRemoved" xml:space="preserve">
+    <value>[ŕéɱöṽéđ ~~~~~~~]</value>
+  </data>
+  <data name="Library_MovedAllBack" xml:space="preserve">
+    <value>[Ýöû ɱöṽéđ åļļ þĥöţöš ƀåçķ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_InSync" xml:space="preserve">
+    <value>[Îñ šýñç ~~~~~~~]</value>
+  </data>
+  <data name="Toast_CleanupKeptEverything" xml:space="preserve">
+    <value>[{0} îš ñöŵ Ķéþţ éṽéŕýţĥîñĝ: åļļ îţš þĥöţöš ŵéŕé ɱöṽéđ ƀåçķ. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Result_NowKeptEverything" xml:space="preserve">
+    <value>[{0} îš ñöŵ ɱåŕķéđ Ķéþţ éṽéŕýţĥîñĝ îñ Ļîƀŕåŕý. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_NoneLeftKept" xml:space="preserve">
+    <value>[Åļļ þĥöţöš ŵéŕé ɱöṽéđ ƀåçķ, šö ţĥîš çļéåñûþ îš ñöŵ ɱåŕķéđ Ķéþţ éṽéŕýţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_WhyInReviewFolder" xml:space="preserve">
+    <value>[Ṁöṽéđ ĥéŕé öñ {0} ƀéçåûšé ñö þĥöţö ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš ɱåţçĥéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_WhyInReviewFolderNoDate" xml:space="preserve">
+    <value>[Ṁöṽéđ ĥéŕé ƀéçåûšé ñö þĥöţö ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš ɱåţçĥéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_MoveBack" xml:space="preserve">
+    <value>[Ṁöṽé ƀåçķ ţö Çåɱéŕå Ŕöļļ ~~~~~~~~~]</value>
   </data>
 </root>

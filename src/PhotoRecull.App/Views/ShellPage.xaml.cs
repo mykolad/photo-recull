@@ -58,7 +58,7 @@ public sealed partial class ShellPage : Page
         if (e.Parameter is string toastMessage)
             ShowToast(toastMessage);
 #if DEBUG
-        if (DebugScreenshot.RequestedCleanupStep() is { Step: "staged" or "staged-moveback" } stagedRequest)
+        if (DebugScreenshot.RequestedCleanupStep() is { Step: "staged" or "staged-moveback" or "staged-preview" } stagedRequest)
             OpenStagedReview(stagedRequest.CleanupId);
         else if (DebugScreenshot.RequestedCleanupStep() is { } debugRequest)
             OpenCleanupFlow(new CleanupFlowRequest(debugRequest.CleanupId,

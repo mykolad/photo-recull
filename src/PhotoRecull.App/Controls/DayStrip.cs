@@ -212,7 +212,7 @@ public sealed class DayStrip : UserControl
 
     private static string StateBrushKey(LibraryCardStatus status) => status switch
     {
-        LibraryCardStatus.Done => "CleanupDoneBrush",
+        LibraryCardStatus.Done or LibraryCardStatus.KeptEverything => "CleanupDoneBrush",
         LibraryCardStatus.Staged => "CleanupStagedBrush",
         _ => "CleanupReadyToActBrush",
     };

@@ -17,6 +17,9 @@ public sealed record StagedPhoto(
     // the pair (the scanner joins them again).
     public string? OriginalStillPath { get; init; }
 
+    // When it was moved to the review folder.
+    public DateTimeOffset? StagedAt { get; init; }
+
     public StagedPhoto WithSizeRead() =>
         this with { SizeBytes = SizeOrZero(StagedPath) + (StagedVideoPath is { } video ? SizeOrZero(video) : 0) };
 
@@ -75,16 +78,59 @@ public static class StagedPhotos
     }
 
     // A Staged cleanup whose staged photos have all gone, handled by hand (e.g. deleted
-    // in File Explorer) or by a run cut off after its last photo, is Done. Returns it as
-    // Done, or null while any of its photos is still staged or can't be checked.
-    public static Cleanup? SettledIfNothingIsLeft(Cleanup cleanup, StagedInventory inventory) =>
+    // in File Explorer) or by a run cut off after its last photo, is finished. Returns it
+    // as Done or KeptEverything, or null while any of its photos is still staged or can't
+    // be checked.
+    public static Cleanup? SettledIfNothingIsLeft(AppStateDatabase database, Cleanup cleanup, StagedInventory inventory) =>
         cleanup.State == CleanupState.Staged && inventory.IsVerifiedEmpty
-            ? cleanup with { State = CleanupState.Done, StagedCount = 0, LastActivityAt = DateTimeOffset.Now }
+            ? cleanup with { State = StateOnceEmpty(database, cleanup), StagedCount = 0, LastActivityAt = DateTimeOffset.Now }
             : null;
+
+    // What a cleanup is once its review folder is empty: KeptEverything if it removed
+    // nothing and every photo moved there was moved back, else Done. A photo gone some
+    // other way (deleted in File Explorer) wasn't kept.
+    public static CleanupState StateOnceEmpty(AppStateDatabase database, Cleanup cleanup) =>
+        cleanup.RemovedCount == 0 && cleanup.FreedBytes == 0 && WasEveryPhotoMovedBack(database, cleanup.Id)
+            ? CleanupState.KeptEverything
+            : CleanupState.Done;
+
+    private static bool WasEveryPhotoMovedBack(AppStateDatabase database, Guid cleanupId)
+    {
+        // Each file still away, by its place in the review folder, with the photo it's from.
+        var away = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        bool anyStaged = false;
+        foreach (var run in database.LoadRunsNewestFirst().Where(r => r.CleanupId == cleanupId).OrderBy(r => r.RanAt).ThenBy(r => r.Id))
+        {
+            if (run.Action == CleanupAction.Staged && !run.PhotosRecorded)
+                return false;
+            foreach (var file in database.LoadRunFiles(run.Id))
+            {
+                if (run.Action == CleanupAction.Staged)
+                {
+                    foreach (var staged in (string?[])[file.Destination, file.VideoDestination])
+                    {
+                        if (staged is null)
+                            continue;
+                        away[staged] = file.Path;
+                        anyStaged = true;
+                    }
+                }
+                else if (run.Action == CleanupAction.MovedBack && file.Succeeded)
+                {
+                    away.Remove(file.Path);
+                    if (file.VideoPath is { } video)
+                        away.Remove(video);
+                }
+            }
+        }
+        // The entry of a move back can be removed from History; the photo stays kept.
+        var kept = away.Count == 0 ? [] : database.LoadKeptPhotoPaths(cleanupId);
+        return anyStaged && away.Values.All(kept.Contains);
+    }
 
     // Settles every Staged cleanup that has nothing left in its stage folders, as Library
     // does each time it opens, away from the UI thread. Returns the cleanups that are now
-    // Done. Only their state is saved, and not for one that started a run meanwhile (see
+    // finished. Only their state is saved, and not for one that started a run meanwhile (see
     // AppStateDatabase.SettleStagedCleanup), so newer counts are never overwritten.
     public static List<Cleanup> SettleStagedCleanups(AppStateDatabase database) => SettleStagedCleanups(database, out _);
 
@@ -108,9 +154,9 @@ public static class StagedPhotos
             if (runs.Any(r => r.CleanupId == cleanup.Id && r.Status == RunStatus.InProgress))
                 continue;
             long lastRunId = runs.Where(r => r.CleanupId == cleanup.Id).Select(r => r.Id).DefaultIfEmpty(0).Max();
-            if (SettledIfNothingIsLeft(cleanup, inventory) is { } done
-                && database.SettleStagedCleanup(cleanup.Id, lastRunId, done.LastActivityAt))
-                settled.Add(done);
+            if (SettledIfNothingIsLeft(database, cleanup, inventory) is { } finished
+                && database.SettleStagedCleanup(cleanup.Id, finished.State, lastRunId, finished.LastActivityAt))
+                settled.Add(finished);
         }
         return settled;
     }
@@ -149,7 +195,7 @@ public static class StagedPhotos
                 case PathCheck.Present:
                     try
                     {
-                        photos.AddRange(FromStageFolder(run.Target, stageFolder));
+                        photos.AddRange(FromStageFolder(run.Target, stageFolder).Select(p => p with { StagedAt = run.RanAt }));
                     }
                     catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                     {
@@ -188,6 +234,7 @@ public static class StagedPhotos
             yield return new StagedPhoto(photo.Target, photo.StagedVideoPath!, originalVideo, null, null)
             {
                 OriginalStillPath = photo.OriginalPath,
+                StagedAt = photo.StagedAt,
             };
     }
 
@@ -199,6 +246,7 @@ public static class StagedPhotos
         List<(CleanupRun Run, List<RunFile> Files)> runs, Func<string, bool> isOwn, HashSet<string> unreachable)
     {
         var byOriginal = new Dictionary<string, RecordedPhoto>(StringComparer.OrdinalIgnoreCase);
+        var stagedAt = new Dictionary<string, DateTimeOffset>(StringComparer.OrdinalIgnoreCase);
         foreach (var (run, files) in runs.OrderBy(r => r.Run.RanAt).ThenBy(r => r.Run.Id))
         {
             foreach (var file in files)
@@ -206,6 +254,9 @@ public static class StagedPhotos
                 if (!byOriginal.TryGetValue(file.Path, out var photo))
                     byOriginal[file.Path] = photo = new RecordedPhoto(run.Target);
                 photo.VideoPath ??= file.VideoPath;
+                foreach (var path in (string?[])[file.Destination, file.VideoDestination])
+                    if (path is not null)
+                        stagedAt[path] = run.RanAt;
                 if (file.Destination is { } staged)
                     photo.Stills.Add((staged, run.Destination));
                 if (file.VideoDestination is { } stagedVideo)
@@ -240,13 +291,17 @@ public static class StagedPhotos
             {
                 bool withVideo = i == stills.Count - 1 && newestVideo is not null;
                 photos.Add(new StagedPhoto(photo.Target, stills[i], original,
-                    withVideo ? newestVideo : null, withVideo ? photo.VideoPath : null));
+                    withVideo ? newestVideo : null, withVideo ? photo.VideoPath : null) { StagedAt = stagedAt[stills[i]] });
             }
             // A video with no still left to go with (the photo failed to stage, or
             // was moved away by hand) goes back or is deleted on its own; one that
             // can't be checked isn't listed, its stage folder is unreachable.
             foreach (var video in (stills.Count > 0 ? videos.SkipLast(1) : videos).Where(v => v.Check == PathCheck.Present))
-                photos.Add(new StagedPhoto(photo.Target, video.Path, photo.VideoPath!, null, null) { OriginalStillPath = original });
+                photos.Add(new StagedPhoto(photo.Target, video.Path, photo.VideoPath!, null, null)
+                {
+                    OriginalStillPath = original,
+                    StagedAt = stagedAt[video.Path],
+                });
         }
         return photos;
     }
