@@ -13,21 +13,57 @@ public sealed partial class LibraryPage : Page
     {
         InitializeComponent();
         ShowCoverageForSelectedYear();
+        ShowFreedBars();
         ViewModel.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(LibraryViewModel.CoverageYear))
                 ShowCoverageForSelectedYear();
         };
         Coverage.SegmentClicked += (_, segment) => ViewModel.OpenCleanup(segment.CleanupId);
-        ActualThemeChanged += (_, _) => RecreateCardsWithNewThemeBrushes();
-        Loaded += async (_, _) => await ShowStagedCleanupsSettledAsync();
+        ActualThemeChanged += (_, _) =>
+        {
+            RecreateCardsWithNewThemeBrushes();
+            // Brushes from x:Bind functions are looked up once, so they're looked up again.
+            Bindings.Update();
+        };
+        Loaded += async (_, _) => await CheckReviewFoldersAsync();
+    }
+
+    private const double NarrowestSideBySide = 720;
+
+    // Next cleanup and Freed side by side, or Freed under it in a narrow window.
+    private void OnTopRowSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        bool isNarrow = e.NewSize.Width < NarrowestSideBySide;
+        Grid.SetColumn(FreedCard, isNarrow ? 0 : 1);
+        Grid.SetRow(FreedCard, isNarrow ? 1 : 0);
+        Grid.SetColumnSpan(NextCleanupCard, isNarrow ? 2 : 1);
+        Grid.SetColumnSpan(FreedCard, isNarrow ? 2 : 1);
+    }
+
+    private void ShowFreedBars()
+    {
+        var template = (DataTemplate)Resources["FreedBarTemplate"];
+        foreach (var (bar, column) in ViewModel.FreedBars.Select((bar, column) => (bar, column)))
+        {
+            FreedChart.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            var cell = new ContentPresenter
+            {
+                Content = bar,
+                ContentTemplate = template,
+                HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                VerticalAlignment = VerticalAlignment.Bottom,
+            };
+            Grid.SetColumn(cell, column);
+            FreedChart.Children.Add(cell);
+        }
     }
 
     // Library is shown at once, then rebuilt if a cleanup's state changed meanwhile (a
     // Staged one turned out to be Done), unless the user has moved on to another page.
-    private async Task ShowStagedCleanupsSettledAsync()
+    private async Task CheckReviewFoldersAsync()
     {
-        var (isOutdated, message) = await ViewModel.SettleStagedCleanupsAsync();
+        var (isOutdated, message) = await ViewModel.CheckReviewFoldersAsync();
         if (!ReferenceEquals(Frame?.Content, this))
             return;
         if (isOutdated)

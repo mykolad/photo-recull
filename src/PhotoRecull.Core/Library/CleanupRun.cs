@@ -40,6 +40,10 @@ public record CleanupRun(
 
     // Whether a delete went to the Windows Recycle Bin; null when not recorded.
     public bool? WentToRecycleBin { get; init; }
+
+    // Photos, not files: see PhotosCompleted. Null when not counted (older runs, the
+    // review folder's), where SucceededCount stands in.
+    public int? PhotosCompleted { get; init; }
 }
 
 // One photo of a run: where it was, where it went (for a stage), and how it went.
@@ -52,4 +56,8 @@ public sealed record RunFile(
     string? VideoDestination,
     bool Succeeded,
     string? FailureReason,
-    long Bytes);
+    long Bytes)
+{
+    // Which photo of the act this file is a copy of; null when not recorded.
+    public ActPhoto? Photo { get; init; }
+}

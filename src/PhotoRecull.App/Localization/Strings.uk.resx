@@ -225,9 +225,6 @@
   <data name="Library_Empty" xml:space="preserve">
     <value>Ще немає очищень</value>
   </data>
-  <data name="Library_EmptyExplained" xml:space="preserve">
-    <value>Почніть очищення: виберіть фото, які ви залишили в Google Фото, і PhotoRecull знайде видалені у ваших інших копіях.</value>
-  </data>
   <data name="History_Title" xml:space="preserve">
     <value>Історія</value>
   </data>
@@ -414,9 +411,6 @@
   <data name="Toast_CleanupsNowDone_other" xml:space="preserve">
     <value>{0} очищення тепер мають стан «Готово»: відкладених фото не лишилося.</value>
   </data>
-  <data name="Library_ContinueRange" xml:space="preserve">
-    <value>Продовжити {0}</value>
-  </data>
   <data name="Toast_Discarded" xml:space="preserve">
     <value>{0} відкинуто. Жодні файли не переміщено й не видалено.</value>
   </data>
@@ -435,35 +429,20 @@
   <data name="Library_Days_other" xml:space="preserve">
     <value>{0} дня</value>
   </data>
-  <data name="Library_GapNotCleaned" xml:space="preserve">
-    <value>Ще не очищено</value>
-  </data>
   <data name="Library_NotScanned" xml:space="preserve">
     <value>Ще не скановано</value>
   </data>
   <data name="Library_Continue" xml:space="preserve">
     <value>Продовжити</value>
   </data>
-  <data name="Library_ToRemove" xml:space="preserve">
-    <value>До видалення: {0:N0}</value>
-  </data>
   <data name="Library_ContinueReview" xml:space="preserve">
     <value>Продовжити перегляд</value>
-  </data>
-  <data name="Library_StagedWaiting" xml:space="preserve">
-    <value>Відкладено, чекають на видалення: {0:N0}</value>
   </data>
   <data name="Library_ReviewStaged" xml:space="preserve">
     <value>Переглянути й видалити</value>
   </data>
-  <data name="Library_RemovedAndFreed" xml:space="preserve">
-    <value>Видалено: {0:N0} · Звільнено: {1}</value>
-  </data>
   <data name="Library_RunAgain" xml:space="preserve">
     <value>Запустити знову</value>
-  </data>
-  <data name="Library_PhotosPicked" xml:space="preserve">
-    <value>Вибрано фото: {0:N0}</value>
   </data>
   <data name="Library_DiscardRange" xml:space="preserve">
     <value>Відкинути {0}</value>
@@ -1805,6 +1784,234 @@
   </data>
   <data name="Done_Later" xml:space="preserve">
     <value>Пізніше</value>
+  </data>
+  <data name="Library_StartCleanup" xml:space="preserve">
+    <value>Почати очищення</value>
+  </data>
+  <data name="Library_StartFirstCleanup" xml:space="preserve">
+    <value>Почати перше очищення</value>
+  </data>
+  <data name="Library_NextCleanupEyebrow" xml:space="preserve">
+    <value>Наступне очищення</value>
+  </data>
+  <data name="Library_FirstCleanupEyebrow" xml:space="preserve">
+    <value>Ваше перше очищення</value>
+  </data>
+  <data name="Library_FirstCleanupTitle" xml:space="preserve">
+    <value>Очистьте перший проміжок фото</value>
+  </data>
+  <data name="Library_FirstTipPick" xml:space="preserve">
+    <value>1 · Вибір: виберіть фото, які ви залишили в Google Фото.</value>
+  </data>
+  <data name="Library_FirstTipReview" xml:space="preserve">
+    <value>2 · Перегляд: подивіться, що PhotoRecull прибрав би з OneDrive і чому.</value>
+  </data>
+  <data name="Library_FirstTipCleanUp" xml:space="preserve">
+    <value>3 · Очищення: перемістіть їх у папку перегляду, потім видаліть. Нічого не зникне без вашої згоди.</value>
+  </data>
+  <data name="Library_NothingMovesUntilYouSay" xml:space="preserve">
+    <value>Нічого не переміщується й не видаляється без вашої згоди.</value>
+  </data>
+  <data name="Library_DaysNotCleanedUp_one" xml:space="preserve">
+    <value>день ще не очищено</value>
+  </data>
+  <data name="Library_DaysNotCleanedUp_few" xml:space="preserve">
+    <value>дні ще не очищено</value>
+  </data>
+  <data name="Library_DaysNotCleanedUp_many" xml:space="preserve">
+    <value>днів ще не очищено</value>
+  </data>
+  <data name="Library_DaysNotCleanedUp_other" xml:space="preserve">
+    <value>дня ще не очищено</value>
+  </data>
+  <data name="Library_UsuallyEvery_one" xml:space="preserve">
+    <value>Зазвичай ви очищаєте приблизно раз на {0} тиждень</value>
+  </data>
+  <data name="Library_UsuallyEvery_few" xml:space="preserve">
+    <value>Зазвичай ви очищаєте приблизно раз на {0} тижні</value>
+  </data>
+  <data name="Library_UsuallyEvery_many" xml:space="preserve">
+    <value>Зазвичай ви очищаєте приблизно раз на {0} тижнів</value>
+  </data>
+  <data name="Library_UsuallyEvery_other" xml:space="preserve">
+    <value>Зазвичай ви очищаєте приблизно раз на {0} тижня</value>
+  </data>
+  <data name="Library_LongerThanUsual_one" xml:space="preserve">
+    <value>Довше, ніж зазвичай: ви очищаєте приблизно раз на {0} тиждень</value>
+  </data>
+  <data name="Library_LongerThanUsual_few" xml:space="preserve">
+    <value>Довше, ніж зазвичай: ви очищаєте приблизно раз на {0} тижні</value>
+  </data>
+  <data name="Library_LongerThanUsual_many" xml:space="preserve">
+    <value>Довше, ніж зазвичай: ви очищаєте приблизно раз на {0} тижнів</value>
+  </data>
+  <data name="Library_LongerThanUsual_other" xml:space="preserve">
+    <value>Довше, ніж зазвичай: ви очищаєте приблизно раз на {0} тижня</value>
+  </data>
+  <data name="Library_LastEnded" xml:space="preserve">
+    <value>Останнє очищення закінчилося {0}</value>
+  </data>
+  <data name="Library_StartFromHint" xml:space="preserve">
+    <value>У вибірці почніть з {0}.</value>
+  </data>
+  <data name="Library_AllCaughtUp" xml:space="preserve">
+    <value>Усе очищено</value>
+  </data>
+  <data name="Library_AllCaughtUpText" xml:space="preserve">
+    <value>Кожен день до сьогодні очищено. Поверніться, коли приберете ще щось у Google Фото.</value>
+  </data>
+  <data name="Library_FreedInYear" xml:space="preserve">
+    <value>Звільнено у {0}</value>
+  </data>
+  <data name="Library_FreedPhotos_one" xml:space="preserve">
+    <value>{0:N0} фото прибрано</value>
+  </data>
+  <data name="Library_FreedPhotos_few" xml:space="preserve">
+    <value>{0:N0} фото прибрано</value>
+  </data>
+  <data name="Library_FreedPhotos_many" xml:space="preserve">
+    <value>{0:N0} фото прибрано</value>
+  </data>
+  <data name="Library_FreedPhotos_other" xml:space="preserve">
+    <value>{0:N0} фото прибрано</value>
+  </data>
+  <data name="Library_FreedInCleanups_one" xml:space="preserve">
+    <value>за {0:N0} очищення</value>
+  </data>
+  <data name="Library_FreedInCleanups_few" xml:space="preserve">
+    <value>за {0:N0} очищення</value>
+  </data>
+  <data name="Library_FreedInCleanups_many" xml:space="preserve">
+    <value>за {0:N0} очищень</value>
+  </data>
+  <data name="Library_FreedInCleanups_other" xml:space="preserve">
+    <value>за {0:N0} очищення</value>
+  </data>
+  <data name="Library_NothingFreedYet" xml:space="preserve">
+    <value>Ще нічого не звільнено</value>
+  </data>
+  <data name="Library_NothingFreedInYear" xml:space="preserve">
+    <value>У {0} ще нічого не звільнено</value>
+  </data>
+  <data name="Library_LastYearFreed" xml:space="preserve">
+    <value>Минулого року: {0}.</value>
+  </data>
+  <data name="Library_FreedShowsHere" xml:space="preserve">
+    <value>Тут буде місце, яке звільнять ваші очищення.</value>
+  </data>
+  <data name="Library_Cleanups" xml:space="preserve">
+    <value>Очищення</value>
+  </data>
+  <data name="Library_NoCleanupsCard" xml:space="preserve">
+    <value>Ще немає очищень. Кожне з них з’явиться тут разом із тим, скільки воно звільнило.</value>
+  </data>
+  <data name="Library_UnitPicked" xml:space="preserve">
+    <value>вибрано</value>
+  </data>
+  <data name="Library_UnitToRemove" xml:space="preserve">
+    <value>прибрати</value>
+  </data>
+  <data name="Library_UnitWaiting" xml:space="preserve">
+    <value>чекають</value>
+  </data>
+  <data name="Library_UnitPhotosWaiting_one" xml:space="preserve">
+    <value>фото чекає</value>
+  </data>
+  <data name="Library_UnitPhotosWaiting_few" xml:space="preserve">
+    <value>фото чекають</value>
+  </data>
+  <data name="Library_UnitPhotosWaiting_many" xml:space="preserve">
+    <value>фото чекають</value>
+  </data>
+  <data name="Library_UnitPhotosWaiting_other" xml:space="preserve">
+    <value>фото чекають</value>
+  </data>
+  <data name="Library_UnitFreed" xml:space="preserve">
+    <value>звільнено</value>
+  </data>
+  <data name="Library_PickedCount_one" xml:space="preserve">
+    <value>{0:N0} фото вибрано</value>
+  </data>
+  <data name="Library_PickedCount_few" xml:space="preserve">
+    <value>{0:N0} фото вибрано</value>
+  </data>
+  <data name="Library_PickedCount_many" xml:space="preserve">
+    <value>{0:N0} фото вибрано</value>
+  </data>
+  <data name="Library_PickedCount_other" xml:space="preserve">
+    <value>{0:N0} фото вибрано</value>
+  </data>
+  <data name="Library_InReviewFolder_one" xml:space="preserve">
+    <value>{0:N0} фото в папці перегляду</value>
+  </data>
+  <data name="Library_InReviewFolder_few" xml:space="preserve">
+    <value>{0:N0} фото в папці перегляду</value>
+  </data>
+  <data name="Library_InReviewFolder_many" xml:space="preserve">
+    <value>{0:N0} фото в папці перегляду</value>
+  </data>
+  <data name="Library_InReviewFolder_other" xml:space="preserve">
+    <value>{0:N0} фото в папці перегляду</value>
+  </data>
+  <data name="Library_RemovedAndPicked_one" xml:space="preserve">
+    <value>{0:N0} прибрано · {1:N0} вибрано</value>
+  </data>
+  <data name="Library_RemovedAndPicked_few" xml:space="preserve">
+    <value>{0:N0} прибрано · {1:N0} вибрано</value>
+  </data>
+  <data name="Library_RemovedAndPicked_many" xml:space="preserve">
+    <value>{0:N0} прибрано · {1:N0} вибрано</value>
+  </data>
+  <data name="Library_RemovedAndPicked_other" xml:space="preserve">
+    <value>{0:N0} прибрано · {1:N0} вибрано</value>
+  </data>
+  <data name="Library_ReviewFolderReminder_one" xml:space="preserve">
+    <value>{0:N0} фото за {1} досі в папці перегляду.</value>
+  </data>
+  <data name="Library_ReviewFolderReminder_few" xml:space="preserve">
+    <value>{0:N0} фото за {1} досі в папці перегляду.</value>
+  </data>
+  <data name="Library_ReviewFolderReminder_many" xml:space="preserve">
+    <value>{0:N0} фото за {1} досі в папці перегляду.</value>
+  </data>
+  <data name="Library_ReviewFolderReminder_other" xml:space="preserve">
+    <value>{0:N0} фото за {1} досі в папці перегляду.</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMany_one" xml:space="preserve">
+    <value>{0:N0} фото з {1:N0} очищень досі в папці перегляду.</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMany_few" xml:space="preserve">
+    <value>{0:N0} фото з {1:N0} очищень досі в папці перегляду.</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMany_many" xml:space="preserve">
+    <value>{0:N0} фото з {1:N0} очищень досі в папці перегляду.</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMany_other" xml:space="preserve">
+    <value>{0:N0} фото з {1:N0} очищень досі в папці перегляду.</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMessage" xml:space="preserve">
+    <value>Видаліть їх, щоб звільнити {0}, або поверніть ті, які хочете залишити.</value>
+  </data>
+  <data name="Library_ReviewFolderReminderMessageNoSize" xml:space="preserve">
+    <value>Видаліть їх, щоб звільнити місце, або поверніть ті, які хочете залишити.</value>
+  </data>
+  <data name="Library_OpenReviewFolder" xml:space="preserve">
+    <value>Відкрити папку перегляду</value>
+  </data>
+  <data name="Settings_ThumbnailCache" xml:space="preserve">
+    <value>Мініатюри обкладинок</value>
+  </data>
+  <data name="Settings_ThumbnailCacheSize" xml:space="preserve">
+    <value>Бібліотека зберігає маленькі копії кількох фото кожного очищення, навіть після їх видалення. Займає {0}.</value>
+  </data>
+  <data name="Settings_ClearCache" xml:space="preserve">
+    <value>Очистити кеш</value>
+  </data>
+  <data name="Library_UsuallyWeekly" xml:space="preserve">
+    <value>Зазвичай ви очищаєте приблизно щотижня</value>
+  </data>
+  <data name="Library_LongerThanUsualWeekly" xml:space="preserve">
+    <value>Довше, ніж зазвичай: ви очищаєте приблизно щотижня</value>
   </data>
   <data name="Review_GapNothingExtra" xml:space="preserve">
     <value>У вашій вибірці немає фото за {0}. Жодне фото за ці дні на {1} не буде прибрано.</value>
