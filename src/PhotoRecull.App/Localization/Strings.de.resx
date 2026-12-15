@@ -195,15 +195,6 @@
   <data name="Library_NewCleanup" xml:space="preserve">
     <value>Neue Bereinigung</value>
   </data>
-  <data name="Library_Coverage" xml:space="preserve">
-    <value>Abdeckung</value>
-  </data>
-  <data name="Library_PreviousYear" xml:space="preserve">
-    <value>Vorheriges Jahr</value>
-  </data>
-  <data name="Library_NextYear" xml:space="preserve">
-    <value>Nächstes Jahr</value>
-  </data>
   <data name="Status_Done" xml:space="preserve">
     <value>Erledigt</value>
   </data>
@@ -509,12 +500,6 @@
   </data>
   <data name="History_RemoveText" xml:space="preserve">
     <value>{0}, {1}. PhotoRecull vergisst diesen Eintrag; es werden keine Dateien zurückverschoben oder gelöscht.</value>
-  </data>
-  <data name="Coverage_SpokenEmpty" xml:space="preserve">
-    <value>Abdeckung {0}: keine Bereinigungen</value>
-  </data>
-  <data name="Coverage_Spoken" xml:space="preserve">
-    <value>Abdeckung {0}: {1}</value>
   </data>
   <data name="Common_Connected" xml:space="preserve">
     <value>Verbunden</value>
@@ -1637,5 +1622,26 @@
   </data>
   <data name="Preview_WhyKeptByYouAlsoOn" xml:space="preserve">
     <value>Auf {0} passt es zu deiner Auswahl. Auf {1} gab es keine Übereinstimmung, aber du hast „Behalten“ gedrückt, also bleibt es auch dort.</value>
+  </data>
+  <data name="Library_PhotosByDay" xml:space="preserve">
+    <value>Fotos pro Tag</value>
+  </data>
+  <data name="Library_PhotosByDayHint" xml:space="preserve">
+    <value>Jeder Balken ist ein Tag, so hoch wie die Fotos, die eine Bereinigung an diesem Tag auf {0} gefunden hat. Noch nicht bereinigte Tage bleiben flach.</value>
+  </data>
+  <data name="DayStrip_Spoken" xml:space="preserve">
+    <value>{0}: Fotos pro Tag, nach Status der Bereinigung gefärbt. {1}</value>
+  </data>
+  <data name="DayStrip_NotCounted" xml:space="preserve">
+    <value>{0} · noch nicht bereinigt, daher nicht gezählt</value>
+  </data>
+  <data name="DayStrip_Photos_one" xml:space="preserve">
+    <value>{0:N0} Foto</value>
+  </data>
+  <data name="DayStrip_Photos_other" xml:space="preserve">
+    <value>{0:N0} Fotos</value>
+  </data>
+  <data name="DayStrip_ShowOlder" xml:space="preserve">
+    <value>Ältere Jahre anzeigen</value>
   </data>
 </root>

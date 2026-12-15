@@ -14,8 +14,8 @@
                     <SolidColorBrush x:Key="CleanupDoneBrush" Color="#0F7B0F" />
                     <SolidColorBrush x:Key="CleanupStagedBrush" Color="#C19C00" />
                     <SolidColorBrush x:Key="CleanupReadyToActBrush" Color="{ThemeResource SystemAccentColor}" />
-                    <SolidColorBrush x:Key="CleanupPickedBrush" Color="#6EA6DC" />
-                    <SolidColorBrush x:Key="NotCleanedHatchBrush" Color="#1F000000" />
+                    <SolidColorBrush x:Key="DayStripUncoveredBrush" Color="#C3C8CE" />
+                    <SolidColorBrush x:Key="DayStripFutureBrush" Color="#E3E3E3" />
                     <SolidColorBrush x:Key="TodayLineBrush" Color="#1B1B1B" />
                     <SolidColorBrush x:Key="HoldToConfirmBackgroundBrush" Color="#C42B1C" />
                     <SolidColorBrush x:Key="HoldToConfirmBorderBrush" Color="#A52A1B" />
@@ -78,8 +78,8 @@
                     <SolidColorBrush x:Key="CleanupDoneBrush" Color="#6CCB5F" />
                     <SolidColorBrush x:Key="CleanupStagedBrush" Color="#FCE100" />
                     <SolidColorBrush x:Key="CleanupReadyToActBrush" Color="{ThemeResource SystemAccentColorLight2}" />
-                    <SolidColorBrush x:Key="CleanupPickedBrush" Color="#4A7BAF" />
-                    <SolidColorBrush x:Key="NotCleanedHatchBrush" Color="#2EFFFFFF" />
+                    <SolidColorBrush x:Key="DayStripUncoveredBrush" Color="#5C6268" />
+                    <SolidColorBrush x:Key="DayStripFutureBrush" Color="#383838" />
                     <SolidColorBrush x:Key="TodayLineBrush" Color="#FFFFFF" />
                     <SolidColorBrush x:Key="HoldToConfirmBackgroundBrush" Color="#C42B1C" />
                     <SolidColorBrush x:Key="HoldToConfirmBorderBrush" Color="#E0503F" />
@@ -143,8 +143,8 @@
                     <SolidColorBrush x:Key="CleanupDoneBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
                     <SolidColorBrush x:Key="CleanupStagedBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
                     <SolidColorBrush x:Key="CleanupReadyToActBrush" Color="{ThemeResource SystemColorHighlightColor}" />
-                    <SolidColorBrush x:Key="CleanupPickedBrush" Color="{ThemeResource SystemColorHotlightColor}" />
-                    <SolidColorBrush x:Key="NotCleanedHatchBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+                    <SolidColorBrush x:Key="DayStripUncoveredBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
+                    <SolidColorBrush x:Key="DayStripFutureBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
                     <SolidColorBrush x:Key="TodayLineBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
                     <SolidColorBrush x:Key="HoldToConfirmBackgroundBrush" Color="{ThemeResource SystemColorButtonFaceColor}" />
                     <SolidColorBrush x:Key="HoldToConfirmBorderBrush" Color="{ThemeResource SystemColorButtonTextColor}" />
