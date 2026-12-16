@@ -11,13 +11,7 @@
         <StackPanel Padding="{StaticResource PageScrollingContentPadding}" Spacing="16" MaxWidth="720" HorizontalAlignment="Left">
             <TextBlock Text="{l:Loc Key=Settings_Title}" Style="{StaticResource PageTitleTextBlockStyle}" />
 
-            <StackPanel Spacing="4">
-                <TextBlock Text="{l:Loc Key=Settings_Source}" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                <TextBlock
-                    Text="{l:Loc Key=Settings_SourceExplained}"
-                    Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                    TextWrapping="Wrap" />
-            </StackPanel>
+            <TextBlock Text="Google Photos" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
 
             <Border Style="{StaticResource CardBorderStyle}">
                 <StackPanel>
@@ -29,7 +23,7 @@
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE91B;" FontSize="24" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="Google Photos" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                            <TextBlock Text="{x:Bind ViewModel.GooglePhotos.StatusTitle, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
                             <TextBlock
                                 Text="{x:Bind ViewModel.GooglePhotos.StatusText, Mode=OneWay}"
                                 Style="{StaticResource SecondaryCaptionTextBlockStyle}"
@@ -41,7 +35,6 @@
                                 Command="{x:Bind ViewModel.GooglePhotos.SignOutCommand}"
                                 Visibility="{x:Bind ViewModel.GooglePhotos.IsSignedIn, Mode=OneWay}" />
                             <Button
-                                Style="{StaticResource AccentButtonStyle}"
                                 Content="{l:Loc Key=Settings_SignIn}"
                                 Command="{x:Bind ViewModel.GooglePhotos.SignInCommand}"
                                 Visibility="{x:Bind ViewModel.GooglePhotos.CanSignIn, Mode=OneWay}" />
@@ -62,12 +55,7 @@
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
-                                <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="{l:Loc Key=Common_SignInBrowser}" />
-                                    <TextBlock
-                                        Text="{l:Loc Key=Common_SignInBrowserHint}"
-                                        Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
-                                </StackPanel>
+                                <TextBlock Text="{l:Loc Key=Common_SignInBrowser}" TextWrapping="Wrap" VerticalAlignment="Center" />
                                 <ComboBox
                                     Grid.Column="1"
                                     MinWidth="220"
@@ -89,11 +77,14 @@
                                 Message="{x:Bind ViewModel.GooglePhotos.SignInError, Mode=OneWay}" />
                         </StackPanel>
                     </Border>
+                    <Border Style="{StaticResource SettingRowDividerStyle}" Visibility="{x:Bind ViewModel.GooglePhotos.Credentials.IsNeeded}">
+                        <views:DeveloperCredentialsRow Credentials="{x:Bind ViewModel.GooglePhotos.Credentials}" />
+                    </Border>
                 </StackPanel>
             </Border>
 
             <StackPanel Spacing="4" Margin="0,16,0,0">
-                <TextBlock Text="{l:Loc Key=Settings_Targets}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                <TextBlock Text="{l:Loc Key=Settings_Targets}" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
                 <TextBlock
                     Text="{l:Loc Key=Settings_TargetsExplained}"
                     Style="{StaticResource SecondaryCaptionTextBlockStyle}"
@@ -117,25 +108,69 @@
                                     <FontIcon Glyph="{x:Bind Folder.Glyph, Mode=OneWay}" FontSize="24" />
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="{x:Bind Folder.Name, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                        <StackPanel Visibility="{x:Bind ShowsFolder, Mode=OneWay}">
+                                            <TextBlock
+                                                Text="{x:Bind FolderText, Mode=OneWay}"
+                                                Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                                                TextWrapping="Wrap" />
+                                            <TextBlock
+                                                Text="{x:Bind Folder.FolderValidationText, Mode=OneWay}"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                TextWrapping="Wrap"
+                                                Foreground="{x:Bind views:XamlFunctions.ValidationResultBrush(Folder.IsFolderValid, Folder.IsCheckingFolder), Mode=OneWay}" />
+                                        </StackPanel>
                                         <TextBlock
                                             Text="{x:Bind StatusText, Mode=OneWay}"
                                             Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                                            TextWrapping="Wrap" />
+                                            TextWrapping="Wrap"
+                                            Visibility="{x:Bind ShowsStatus, Mode=OneWay}" />
                                     </StackPanel>
                                     <Button
                                         Grid.Column="2"
-                                        Content="{l:Loc Key=Settings_RemoveTarget}"
+                                        Content="{x:Bind EditButtonText, Mode=OneWay}"
+                                        AutomationProperties.Name="{x:Bind EditButtonName, Mode=OneWay}"
                                         VerticalAlignment="Center"
-                                        Command="{x:Bind RemoveCommand}" />
+                                        Command="{x:Bind ToggleEditingCommand}" />
                                 </Grid>
-                                <Border Style="{StaticResource SettingRowDividerStyle}">
-                                    <views:TargetFolderEditor Folder="{x:Bind Folder}" />
+                                <Border Style="{StaticResource SettingRowDividerStyle}" Visibility="{x:Bind IsEditing, Mode=OneWay}">
+                                    <StackPanel Spacing="12">
+                                        <views:TargetFolderEditor Folder="{x:Bind Folder}" />
+                                        <Button Content="{l:Loc Key=Settings_RemoveTarget}" Command="{x:Bind RemoveCommand}" />
+                                    </StackPanel>
                                 </Border>
                             </StackPanel>
                         </Border>
                     </DataTemplate>
                 </ItemsRepeater.ItemTemplate>
             </ItemsRepeater>
+
+            <Expander
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                AutomationProperties.Name="{x:Bind ViewModel.PhotoFilterAutomationName, Mode=OneWay}">
+                <Expander.Header>
+                    <StackPanel Padding="4,12" Spacing="2">
+                        <TextBlock Text="{l:Loc Key=Settings_OtherCameras}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.PhotoFilterSummary, Mode=OneWay}"
+                            Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Expander.Header>
+                <StackPanel Spacing="8">
+                    <RadioButtons
+                        Header="{l:Loc Key=Target_Photos}"
+                        SelectedIndex="{x:Bind ViewModel.PhotoFilterIndex, Mode=TwoWay}">
+                        <RadioButton Content="{l:Loc Key=Target_PhotosIphone}" />
+                        <RadioButton Content="{l:Loc Key=Target_PhotosPhones}" />
+                        <RadioButton Content="{l:Loc Key=Target_PhotosAll}" />
+                    </RadioButtons>
+                    <TextBlock
+                        Text="{l:Loc Key=Target_PhotosExplained}"
+                        Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+            </Expander>
 
             <Button HorizontalAlignment="Left" Command="{x:Bind ViewModel.AddTargetCommand}">
                 <StackPanel Orientation="Horizontal" Spacing="8">
@@ -144,14 +179,7 @@
                 </StackPanel>
             </Button>
 
-            <StackPanel Spacing="4" Margin="0,16,0,0">
-                <TextBlock Text="PhotoRecull" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                <TextBlock
-                    Text="{l:Loc Key=Settings_StoreCopy}"
-                    Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                    TextWrapping="Wrap"
-                    Visibility="{x:Bind ViewModel.License.IsVisible, Mode=OneWay}" />
-            </StackPanel>
+            <TextBlock Margin="0,16,0,0" Text="PhotoRecull" Style="{StaticResource BodyStrongTextBlockStyle}" AutomationProperties.HeadingLevel="Level2" />
 
             <Border Style="{StaticResource CardBorderStyle}" Visibility="{x:Bind ViewModel.License.IsVisible, Mode=OneWay}">
                 <Grid Padding="20,16" ColumnSpacing="16">
@@ -209,16 +237,12 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <FontIcon Glyph="&#xE946;" FontSize="24" />
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock
-                            Text="{x:Bind ViewModel.AppVersionText}"
-                            Style="{StaticResource BodyStrongTextBlockStyle}"
-                            IsTextSelectionEnabled="True" />
-                        <TextBlock
-                            Text="{x:Bind ViewModel.AppBuildText}"
-                            Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                            TextWrapping="Wrap" />
-                    </StackPanel>
+                    <TextBlock
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Text="{x:Bind ViewModel.AppVersionText}"
+                        TextWrapping="Wrap"
+                        IsTextSelectionEnabled="True" />
                     <Button
                         Grid.Column="2"
                         VerticalAlignment="Center"

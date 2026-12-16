@@ -7,177 +7,225 @@
     xmlns:views="using:PhotoRecull.App.Views">
 
     <ScrollViewer>
-        <StackPanel MaxWidth="820" Margin="40,24,40,40" Spacing="16">
+        <StackPanel MaxWidth="760" Margin="40,24,40,40" Spacing="16">
 
-            <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,0,0,8">
-                <Image Source="ms-appx:///Assets/AppIcon.48.png" Width="48" Height="48" />
-                <StackPanel VerticalAlignment="Center" Spacing="2">
-                    <TextBlock Text="{l:Loc Key=Setup_Title}" Style="{StaticResource TitleTextBlockStyle}" />
+            <Grid ColumnSpacing="16" Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Image Source="ms-appx:///Assets/AppIcon.256.png" Width="56" Height="56" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                     <TextBlock
-                        Text="{l:Loc Key=App_Tagline}"
-                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        Text="{l:Loc Key=Setup_Title}"
+                        Style="{StaticResource TitleTextBlockStyle}"
+                        TextWrapping="Wrap"
+                        AutomationProperties.HeadingLevel="Level1" />
+                    <TextBlock
+                        Text="{l:Loc Key=Setup_Subtitle}"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        TextWrapping="Wrap" />
                 </StackPanel>
-            </StackPanel>
+            </Grid>
 
-            <!-- Source -->
-            <Border Style="{StaticResource CardBorderStyle}">
-                <StackPanel>
-                    <Grid Padding="20,16" ColumnSpacing="16">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="32" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <FontIcon Glyph="&#xE91B;" FontSize="24" />
-                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="Google Photos" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                            <TextBlock
-                                Text="{l:Loc Key=Setup_GooglePhotosExplained}"
-                                Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                                TextWrapping="Wrap" />
-                        </StackPanel>
-                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                            <FontIcon
-                                Glyph="&#xE73E;"
-                                FontSize="14"
-                                Foreground="{ThemeResource SystemFillColorSuccessBrush}"
-                                Visibility="{x:Bind ViewModel.IsConnected, Mode=OneWay}" />
-                            <TextBlock
-                                Text="{x:Bind views:XamlFunctions.ConnectionLabel(ViewModel.IsConnected), Mode=OneWay}"
-                                Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
-                        </StackPanel>
-                    </Grid>
-
-                    <Border
-                        Style="{StaticResource SettingRowDividerStyle}"
-                        Visibility="{x:Bind ViewModel.NeedsDeveloperCredentialsFile}">
-                        <StackPanel Spacing="6">
-                            <TextBlock Text="{l:Loc Key=Setup_CredentialsFile}" />
-                            <Grid ColumnSpacing="8">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <TextBox
-                                    Text="{x:Bind ViewModel.DeveloperCredentialsPath, Mode=OneWay}"
-                                    IsReadOnly="True"
-                                    PlaceholderText="credentials.json" />
-                                <Button Grid.Column="1" Content="{l:Loc Key=Common_Browse}" Command="{x:Bind ViewModel.BrowseDeveloperCredentialsCommand}" />
-                            </Grid>
-                            <StackPanel Orientation="Horizontal" Spacing="4">
-                                <TextBlock
-                                    Text="{l:Loc Key=Setup_CredentialsFileHint}"
-                                    Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                                    VerticalAlignment="Center" />
-                                <HyperlinkButton
-                                    Content="{l:Loc Key=Setup_SetupGuide}"
-                                    NavigateUri="https://photorecull.com/SETUP"
-                                    Padding="2,0"
-                                    FontSize="12" />
-                            </StackPanel>
-                            <TextBlock
-                                Text="{x:Bind ViewModel.DeveloperCredentialsError, Mode=OneWay}"
-                                Foreground="{ThemeResource SystemFillColorCriticalBrush}"
-                                Style="{StaticResource CaptionTextBlockStyle}"
-                                Visibility="{x:Bind views:XamlFunctions.VisibleWhenNotEmpty(ViewModel.DeveloperCredentialsError), Mode=OneWay}" />
-                        </StackPanel>
+            <!-- 1: the backup folder -->
+            <Border Style="{StaticResource CardBorderStyle}" Padding="20,16">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource SetupStepBadgeStyle}">
+                        <TextBlock Text="1" Style="{StaticResource SetupStepNumberStyle}" />
                     </Border>
-
-                    <Border Style="{StaticResource SettingRowDividerStyle}">
-                        <Grid ColumnSpacing="16" RowSpacing="8">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-                            <StackPanel VerticalAlignment="Center">
-                                <TextBlock Text="{l:Loc Key=Common_SignInBrowser}" />
-                                <TextBlock
-                                    Text="{l:Loc Key=Common_SignInBrowserHint}"
-                                    Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
-                            </StackPanel>
-                            <ComboBox
-                                Grid.Column="1"
-                                MinWidth="220"
-                                AutomationProperties.Name="{l:Loc Key=Common_SignInBrowser}"
-                                ItemsSource="{x:Bind ViewModel.SignInBrowserChoices}"
-                                DisplayMemberPath="Label"
-                                SelectedIndex="{x:Bind ViewModel.SelectedSignInBrowserIndex, Mode=TwoWay}" />
-                            <TextBox
-                                Grid.Row="1"
-                                Grid.ColumnSpan="2"
-                                PlaceholderText="C:\Program Files\Browser\browser.exe"
-                                Text="{x:Bind ViewModel.CustomBrowserPath, Mode=TwoWay}"
-                                Visibility="{x:Bind ViewModel.IsCustomBrowserPathVisible, Mode=OneWay}" />
-                        </Grid>
-                    </Border>
-
-                    <Border Style="{StaticResource SettingRowDividerStyle}">
-                        <StackPanel Spacing="8">
-                            <Grid ColumnSpacing="16">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock
-                                    Text="{x:Bind ViewModel.SignInStatusText, Mode=OneWay}"
-                                    TextWrapping="Wrap"
-                                    VerticalAlignment="Center" />
-                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
-                                    <HyperlinkButton
-                                        Content="{l:Loc Key=Common_Cancel}"
-                                        Command="{x:Bind ViewModel.SignInCancelCommand}"
-                                        Visibility="{x:Bind ViewModel.IsWaitingForBrowser, Mode=OneWay}" />
-                                    <Button
-                                        Style="{StaticResource AccentButtonStyle}"
-                                        Content="{x:Bind ViewModel.SignInButtonText, Mode=OneWay}"
-                                        Command="{x:Bind ViewModel.SignInCommand}"
-                                        Visibility="{x:Bind views:XamlFunctions.CollapsedWhenTrue(ViewModel.IsConnected), Mode=OneWay}" />
-                                </StackPanel>
-                            </Grid>
-                            <InfoBar
-                                Severity="Error"
-                                IsOpen="{x:Bind views:XamlFunctions.IsNotEmpty(ViewModel.SignInError), Mode=OneWay}"
-                                IsClosable="False"
-                                Message="{x:Bind ViewModel.SignInError, Mode=OneWay}" />
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-            </Border>
-
-            <!-- First target -->
-            <Border Style="{StaticResource CardBorderStyle}">
-                <StackPanel>
-                    <Grid Padding="20,16" ColumnSpacing="16">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="32" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <FontIcon Glyph="{x:Bind ViewModel.TargetFolder.Glyph, Mode=OneWay}" FontSize="24" />
-                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="{l:Loc Key=Setup_FirstTarget}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <StackPanel Grid.Column="1" Spacing="12">
+                        <StackPanel Spacing="2">
+                            <TextBlock
+                                Text="{l:Loc Key=Setup_FirstTarget}"
+                                Style="{StaticResource BodyStrongTextBlockStyle}"
+                                TextWrapping="Wrap"
+                                AutomationProperties.HeadingLevel="Level2" />
                             <TextBlock
                                 Text="{l:Loc Key=Setup_FirstTargetExplained}"
                                 Style="{StaticResource SecondaryCaptionTextBlockStyle}"
                                 TextWrapping="Wrap" />
                         </StackPanel>
-                    </Grid>
 
-                    <Border Style="{StaticResource SettingRowDividerStyle}">
-                        <views:TargetFolderEditor Folder="{x:Bind ViewModel.TargetFolder}" />
+                        <Border
+                            CornerRadius="8"
+                            BorderThickness="1"
+                            BorderBrush="{x:Bind views:XamlFunctions.ChoiceCardBorder(ViewModel.IsOneDriveChosen), Mode=OneWay}"
+                            Background="{x:Bind views:XamlFunctions.ChoiceCardBackground(ViewModel.IsOneDriveChosen), Mode=OneWay}"
+                            Visibility="{x:Bind ViewModel.HasOneDriveFolder}">
+                            <RadioButton
+                                GroupName="BackupFolder"
+                                Style="{StaticResource ChoiceCardRadioButtonStyle}"
+                                AutomationProperties.Name="{l:Loc Key=Setup_OneDriveCameraRoll}"
+                                AutomationProperties.HelpText="{x:Bind ViewModel.OneDriveFolder.FolderPath}"
+                                IsChecked="{x:Bind ViewModel.IsOneDriveChosen, Mode=TwoWay}">
+                                <StackPanel Spacing="4">
+                                    <Grid ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{l:Loc Key=Setup_OneDriveCameraRoll}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                        <Border
+                                            Grid.Column="1"
+                                            Padding="8,2"
+                                            CornerRadius="10"
+                                            VerticalAlignment="Top"
+                                            Background="{ThemeResource PillStayBackground}">
+                                            <TextBlock
+                                                Text="{l:Loc Key=Setup_FoundOnThisPc}"
+                                                Style="{StaticResource CaptionTextBlockStyle}"
+                                                Foreground="{ThemeResource PillStayForeground}" />
+                                        </Border>
+                                    </Grid>
+                                    <TextBlock
+                                        Text="{x:Bind ViewModel.OneDriveFolder.FolderPath}"
+                                        Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                                        TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Text="{x:Bind ViewModel.OneDriveFolder.FolderValidationText, Mode=OneWay}"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        TextWrapping="Wrap"
+                                        Foreground="{x:Bind views:XamlFunctions.ValidationResultBrush(ViewModel.OneDriveFolder.IsFolderValid, ViewModel.OneDriveFolder.IsCheckingFolder), Mode=OneWay}" />
+                                </StackPanel>
+                            </RadioButton>
+                        </Border>
+
+                        <Border
+                            CornerRadius="8"
+                            BorderThickness="1"
+                            BorderBrush="{x:Bind views:XamlFunctions.ChoiceCardBorder(ViewModel.IsAnotherFolderChosen), Mode=OneWay}"
+                            Background="{x:Bind views:XamlFunctions.ChoiceCardBackground(ViewModel.IsAnotherFolderChosen), Mode=OneWay}">
+                            <StackPanel>
+                                <RadioButton
+                                    GroupName="BackupFolder"
+                                    Style="{StaticResource ChoiceCardRadioButtonStyle}"
+                                    AutomationProperties.Name="{l:Loc Key=Setup_AnotherFolder}"
+                                    AutomationProperties.HelpText="{l:Loc Key=Setup_AnotherFolderExplained}"
+                                    Click="OnAnotherFolderClick"
+                                    IsChecked="{x:Bind ViewModel.IsAnotherFolderChosen, Mode=TwoWay}">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="{l:Loc Key=Setup_AnotherFolder}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                        <TextBlock
+                                            Text="{l:Loc Key=Setup_AnotherFolderExplained}"
+                                            Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                                            TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </RadioButton>
+                                <!-- Beside the radio button, not in it: a button can't be pressed inside another. -->
+                                <Grid
+                                    Margin="40,0,16,14"
+                                    ColumnSpacing="12"
+                                    Visibility="{x:Bind ViewModel.IsAnotherFolderChosen, Mode=OneWay}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Spacing="4" VerticalAlignment="Center" Visibility="{x:Bind ViewModel.HasAnotherFolder, Mode=OneWay}">
+                                        <TextBlock
+                                            Text="{x:Bind ViewModel.AnotherFolder.FolderPath, Mode=OneWay}"
+                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                            TextWrapping="Wrap" />
+                                        <TextBlock
+                                            Text="{x:Bind ViewModel.AnotherFolder.FolderValidationText, Mode=OneWay}"
+                                            Style="{StaticResource CaptionTextBlockStyle}"
+                                            TextWrapping="Wrap"
+                                            Foreground="{x:Bind views:XamlFunctions.ValidationResultBrush(ViewModel.AnotherFolder.IsFolderValid, ViewModel.AnotherFolder.IsCheckingFolder), Mode=OneWay}" />
+                                    </StackPanel>
+                                    <Button
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Content="{l:Loc Key=Common_Browse}"
+                                        Command="{x:Bind ViewModel.AnotherFolder.BrowseFolderCommand}" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 2: Google Photos, optional -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <Grid Padding="20,16" ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource SetupStepBadgeStyle}">
+                            <TextBlock Text="2" Style="{StaticResource SetupStepNumberStyle}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                            <TextBlock
+                                Text="Google Photos"
+                                Style="{StaticResource BodyStrongTextBlockStyle}"
+                                AutomationProperties.HeadingLevel="Level2" />
+                            <TextBlock
+                                Text="{l:Loc Key=Setup_GooglePhotosExplained}"
+                                Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                Text="{x:Bind ViewModel.GooglePhotos.StatusText, Mode=OneWay}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                TextWrapping="Wrap"
+                                Visibility="{x:Bind ViewModel.GooglePhotos.IsWaitingForBrowser, Mode=OneWay}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button
+                                Content="{l:Loc Key=Settings_SignIn}"
+                                Command="{x:Bind ViewModel.GooglePhotos.SignInCommand}"
+                                Visibility="{x:Bind ViewModel.GooglePhotos.CanSignIn, Mode=OneWay}" />
+                            <Button
+                                Content="{l:Loc Key=Common_Cancel}"
+                                Command="{x:Bind ViewModel.GooglePhotos.SignInCancelCommand}"
+                                Visibility="{x:Bind ViewModel.GooglePhotos.IsWaitingForBrowser, Mode=OneWay}" />
+                            <StackPanel
+                                Orientation="Horizontal"
+                                Spacing="6"
+                                Visibility="{x:Bind ViewModel.GooglePhotos.IsSignedIn, Mode=OneWay}">
+                                <FontIcon Glyph="&#xE73E;" FontSize="14" Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+                                <TextBlock Text="{l:Loc Key=Settings_SignedInTitle}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                    <InfoBar
+                        Margin="20,0,20,16"
+                        Severity="Error"
+                        Visibility="{x:Bind views:XamlFunctions.VisibleWhenNotEmpty(ViewModel.GooglePhotos.SignInError), Mode=OneWay}"
+                        IsOpen="{x:Bind views:XamlFunctions.IsNotEmpty(ViewModel.GooglePhotos.SignInError), Mode=OneWay}"
+                        IsClosable="False"
+                        Message="{x:Bind ViewModel.GooglePhotos.SignInError, Mode=OneWay}" />
+                    <Border
+                        Style="{StaticResource SettingRowDividerStyle}"
+                        Padding="20,12"
+                        Visibility="{x:Bind ViewModel.GooglePhotos.Credentials.IsNeeded}">
+                        <views:DeveloperCredentialsRow Credentials="{x:Bind ViewModel.GooglePhotos.Credentials}" />
                     </Border>
                 </StackPanel>
             </Border>
 
-            <Button
-                HorizontalAlignment="Right"
-                Style="{StaticResource AccentButtonStyle}"
-                Content="{l:Loc Key=Setup_Finish}"
-                Command="{x:Bind ViewModel.FinishSetupCommand}"
-                IsEnabled="{x:Bind ViewModel.CanFinishSetup, Mode=OneWay}" />
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock
+                    Text="{l:Loc Key=Setup_MoreInSettings}"
+                    Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                    TextWrapping="Wrap"
+                    VerticalAlignment="Center" />
+                <Button
+                    Grid.Column="1"
+                    Style="{StaticResource AccentButtonStyle}"
+                    Content="{l:Loc Key=Setup_Finish}"
+                    Command="{x:Bind ViewModel.FinishSetupCommand}"
+                    IsEnabled="{x:Bind ViewModel.CanFinishSetup, Mode=OneWay}" />
+            </Grid>
         </StackPanel>
     </ScrollViewer>
 </Page>

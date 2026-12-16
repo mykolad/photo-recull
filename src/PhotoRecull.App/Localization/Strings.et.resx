@@ -69,29 +69,17 @@
   <data name="Setup_Title" xml:space="preserve">
     <value>PhotoRecull'i häälestamine</value>
   </data>
-  <data name="App_Tagline" xml:space="preserve">
-    <value>Korrake Google Photoses tehtud sorteerimist oma teistel koopiatel.</value>
-  </data>
   <data name="Setup_GooglePhotosExplained" xml:space="preserve">
-    <value>PhotoRecull ainult loeb Google'ist. Alles jäetud fotod valite Google'i fotovalijas.</value>
-  </data>
-  <data name="Setup_CredentialsFile" xml:space="preserve">
-    <value>OAuthi mandaadifail (arendaja järk)</value>
+    <value>PhotoRecull ainult loeb Google'ist. Valite allesjäetud fotod Google'i fotovalijas ja logite sisse siis, kui teete seda esimest korda.</value>
   </data>
   <data name="Common_Browse" xml:space="preserve">
     <value>Sirvi…</value>
-  </data>
-  <data name="Setup_CredentialsFileHint" xml:space="preserve">
-    <value>credentials.json teie Google Cloudi projektist.</value>
   </data>
   <data name="Setup_SetupGuide" xml:space="preserve">
     <value>Häälestusjuhend</value>
   </data>
   <data name="Common_SignInBrowser" xml:space="preserve">
-    <value>Sisselogimise brauser</value>
-  </data>
-  <data name="Common_SignInBrowserHint" xml:space="preserve">
-    <value>Kus avanevad Google'i sisselogimine ja fotovalija.</value>
+    <value>Brauser sisselogimiseks ja fotovalija jaoks</value>
   </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Loobu</value>
@@ -100,10 +88,10 @@
     <value>Sulge</value>
   </data>
   <data name="Setup_FirstTarget" xml:space="preserve">
-    <value>Varukoopiakaust</value>
+    <value>Kuhu teie iPhone'i fotod veel varundatakse?</value>
   </data>
   <data name="Setup_FirstTargetExplained" xml:space="preserve">
-    <value>Kuhu veel teie iPhone'i fotode varukoopiad lähevad: OneDrive, NAS (nt Synology) või mis tahes kaust. Rohkem saate lisada sätetes.</value>
+    <value>PhotoRecull eemaldab fotod sellest kaustast. Kaustu saate hiljem seadetes juurde lisada.</value>
   </data>
   <data name="Setup_Finish" xml:space="preserve">
     <value>Lõpeta häälestus</value>
@@ -111,17 +99,11 @@
   <data name="Settings_Title" xml:space="preserve">
     <value>Sätted</value>
   </data>
-  <data name="Settings_Source" xml:space="preserve">
-    <value>Allikas</value>
-  </data>
-  <data name="Settings_SourceExplained" xml:space="preserve">
-    <value>Kus valite alles jäetud fotod.</value>
-  </data>
   <data name="Settings_SignOut" xml:space="preserve">
     <value>Logi välja</value>
   </data>
   <data name="Settings_SignIn" xml:space="preserve">
-    <value>Logi sisse</value>
+    <value>Logi kohe sisse</value>
   </data>
   <data name="Settings_Targets" xml:space="preserve">
     <value>Varukoopiakaustad</value>
@@ -133,19 +115,7 @@
     <value>Eemalda</value>
   </data>
   <data name="Settings_AddFolder" xml:space="preserve">
-    <value>Lisa kaust</value>
-  </data>
-  <data name="Settings_StoreCopy" xml:space="preserve">
-    <value>Teie Microsoft Store'ist saadud koopia.</value>
-  </data>
-  <data name="Settings_AppVersion" xml:space="preserve">
-    <value>PhotoRecull {0}</value>
-  </data>
-  <data name="Settings_StoreBuild" xml:space="preserve">
-    <value>Microsoft Store'ist</value>
-  </data>
-  <data name="Settings_OpenSourceBuild" xml:space="preserve">
-    <value>Avatud lähtekoodiga versioon</value>
+    <value>Lisa kaust (NAS, Synology või mis tahes kaust)</value>
   </data>
   <data name="Settings_ReportProblem" xml:space="preserve">
     <value>Teata probleemist</value>
@@ -166,7 +136,7 @@
     <value>Puhastatavad fotod</value>
   </data>
   <data name="Target_PhotosIphone" xml:space="preserve">
-    <value>iPhone'i fotod (soovitatav)</value>
+    <value>Ainult iPhone'i fotod (soovitatav)</value>
   </data>
   <data name="Target_PhotosPhones" xml:space="preserve">
     <value>iPhone'i ja Androidi fotod</value>
@@ -252,23 +222,11 @@
   <data name="SignIn_FinishInBrowser" xml:space="preserve">
     <value>Lõpetage Google'isse sisselogimine. Brauser: {0}.</value>
   </data>
-  <data name="Setup_ConnectedToGoogle" xml:space="preserve">
-    <value>Google'iga ühendatud.</value>
-  </data>
-  <data name="Setup_SignInToOpenPicker" xml:space="preserve">
-    <value>Logige Google'isse sisse, et PhotoRecull saaks fotovalija avada.</value>
-  </data>
   <data name="SignIn_WaitingForGoogle" xml:space="preserve">
     <value>Ootan Google'it…</value>
   </data>
-  <data name="SignIn_WithGoogle" xml:space="preserve">
-    <value>Logi sisse Google'iga</value>
-  </data>
   <data name="Setup_NotAnOAuthClientFile" xml:space="preserve">
     <value>See pole OAuthi kliendifail. Laadige Google Cloud Console'ist alla Desktop app kliendi JSON.</value>
-  </data>
-  <data name="Setup_ChooseCredentialsFile" xml:space="preserve">
-    <value>Valige allalaaditud credentials.json.</value>
   </data>
   <data name="Setup_CredentialsFileNotFound" xml:space="preserve">
     <value>Faili ei leitud. Valige allalaaditud credentials.json.</value>
@@ -283,13 +241,13 @@
     <value>PhotoRecull ei saa praegu Google'isse sisse logida. Põhjus pole teie kontos: palun teatage probleemist, et seda saaks parandada.</value>
   </data>
   <data name="Toast_SetupComplete" xml:space="preserve">
-    <value>Häälestus on valmis. Alustage esimest puhastust.</value>
+    <value>Kõik on valmis. Alustage esimest puhastust, millal soovite.</value>
   </data>
   <data name="Settings_SignedIn" xml:space="preserve">
-    <value>Sisse logitud. Teise Google'i konto fotode valimiseks logige välja.</value>
+    <value>Logige välja, et valida fotosid mõnelt teiselt Google'i kontolt.</value>
   </data>
   <data name="Settings_NotSignedIn" xml:space="preserve">
-    <value>Pole sisse logitud. Logige siin sisse või teilt küsitakse seda järgmisel fotode valimisel.</value>
+    <value>See on korras: logite sisse järgmisel korral, kui fotosid valite.</value>
   </data>
   <data name="Settings_TargetOverlaps" xml:space="preserve">
     <value>Ei salvestatud: see kaust kattub sihtkoha {0} kaustaga, nii et selle fotod skannitaks kaks korda.</value>
@@ -301,7 +259,7 @@
     <value>Kasutatakse endiselt kausta {0}, kuni uus kaust leitakse.</value>
   </data>
   <data name="Settings_TargetSavedLast" xml:space="preserve">
-    <value>Salvestatud. Puhastus vajab sihtkohta, nii et see jääb alles, kuni lisate teise.</value>
+    <value>Salvestatud. Puhastuseks on vaja varukoopiakausta, seega jääb see alles, kuni lisate uue.</value>
   </data>
   <data name="Settings_TargetSaved" xml:space="preserve">
     <value>Salvestatud. Uued puhastused saavad seda kasutada.</value>
@@ -343,19 +301,16 @@
     <value>faile: {0:N0}, kaustu: {1:N0}</value>
   </data>
   <data name="License_Purchased" xml:space="preserve">
-    <value>Ostetud</value>
-  </data>
-  <data name="License_FreeTrial" xml:space="preserve">
-    <value>Tasuta prooviversioon</value>
+    <value>PhotoRecull on teie oma</value>
   </data>
   <data name="License_PurchasedExplained" xml:space="preserve">
-    <value>Aitäh, et ostsite PhotoRecull'i. Iga puhastus saab kõrvale panna ja kustutada.</value>
+    <value>Iga puhastus igas arvutis, kuhu logite sisse oma Microsofti kontoga. Aitäh!</value>
   </data>
   <data name="License_FreeCleanupIs" xml:space="preserve">
-    <value>Teie tasuta puhastus on {0}. Ostke PhotoRecull, et panna kõrvale ja kustutada igas puhastuses; valimine, skannimine ja ülevaatus jäävad tasuta.</value>
+    <value>Teie tasuta puhastus on {0}. Ostke üks kord, et teisaldada ja kustutada igal puhastusel.</value>
   </data>
   <data name="License_TrialExplained" xml:space="preserve">
-    <value>Valimine, skannimine ja ülevaatus on tasuta. Kõrvalepanek ja kustutamine on tasuta ühes puhastuses: esimeses, kus kõrvale panete või kustutate.</value>
+    <value>Valimine, skannimine ja ülevaatus on alati tasuta. Teisaldamine ja kustutamine on tasuta esimesel puhastusel.</value>
   </data>
   <data name="SignIn_SystemDefaultNamed" xml:space="preserve">
     <value>Süsteemi vaikesäte ({0})</value>
@@ -459,15 +414,6 @@
   <data name="Toast_StageFolderGone" xml:space="preserve">
     <value>Kõrvalepaneku kausta pole enam olemas.</value>
   </data>
-  <data name="Shell_SourceSignedIn" xml:space="preserve">
-    <value>Allikas · Sisse logitud</value>
-  </data>
-  <data name="Shell_SourceNotSignedIn" xml:space="preserve">
-    <value>Allikas · Pole sisse logitud</value>
-  </data>
-  <data name="Shell_TargetPath" xml:space="preserve">
-    <value>Varukoopiakaust · {0}</value>
-  </data>
   <data name="NewCleanup_StartAfterLast" xml:space="preserve">
     <value>Teie viimane puhastus lõpeb {0}. Alustage fotovalijas alates {1}.</value>
   </data>
@@ -479,12 +425,6 @@
   </data>
   <data name="History_RemoveText" xml:space="preserve">
     <value>{0}, {1}. PhotoRecull unustab selle kirje; faile ei teisaldata tagasi ega kustutata.</value>
-  </data>
-  <data name="Common_Connected" xml:space="preserve">
-    <value>Ühendatud</value>
-  </data>
-  <data name="Common_NotConnected" xml:space="preserve">
-    <value>Pole ühendatud</value>
   </data>
   <data name="Flow_UseSavedPick" xml:space="preserve">
     <value>Kasuta salvestatud valikut</value>
@@ -1552,10 +1492,10 @@
     <value>Ava ülevaatuskaust</value>
   </data>
   <data name="Settings_ThumbnailCache" xml:space="preserve">
-    <value>Kaanepiltide pisipildid</value>
+    <value>Pisipildid</value>
   </data>
   <data name="Settings_ThumbnailCacheSize" xml:space="preserve">
-    <value>Teek hoiab iga puhastuse mõnest fotost väikseid koopiaid ka pärast nende kustutamist. Kasutusel {0}.</value>
+    <value>Väikesed koopiad iga puhastuse mõnest fotost kogu ja ajaloo jaoks; need jäävad alles ka pärast fotode kustutamist. Maht: {0}.</value>
   </data>
   <data name="Settings_ClearCache" xml:space="preserve">
     <value>Tühjenda vahemälu</value>
@@ -1694,5 +1634,77 @@
   </data>
   <data name="Done_YearSoFar" xml:space="preserve">
     <value>{0} seni</value>
+  </data>
+  <data name="Setup_Subtitle" xml:space="preserve">
+    <value>Fotod, mille kustutate Google Photosist, eemaldatakse ka teie muudest varukoopiatest.</value>
+  </data>
+  <data name="Setup_OneDriveCameraRoll" xml:space="preserve">
+    <value>OneDrive'i kaamerarull</value>
+  </data>
+  <data name="Setup_FoundOnThisPc" xml:space="preserve">
+    <value>Leitud sellest arvutist</value>
+  </data>
+  <data name="Setup_AnotherFolder" xml:space="preserve">
+    <value>Mõni muu kaust</value>
+  </data>
+  <data name="Setup_AnotherFolderExplained" xml:space="preserve">
+    <value>NAS, näiteks Synology, või mis tahes kaust, mille File Explorer saab avada</value>
+  </data>
+  <data name="Setup_DeveloperBuild" xml:space="preserve">
+    <value>Arendajaversioon</value>
+  </data>
+  <data name="Setup_CredentialsSummary" xml:space="preserve">
+    <value>OAuthi mandaadid: {0}</value>
+  </data>
+  <data name="Setup_NoCredentials" xml:space="preserve">
+    <value>valimata</value>
+  </data>
+  <data name="Setup_ChangeCredentials" xml:space="preserve">
+    <value>Muuda…</value>
+  </data>
+  <data name="Setup_MoreInSettings" xml:space="preserve">
+    <value>Puhastatavad kaamerad ja lisakaustad leiate seadetest.</value>
+  </data>
+  <data name="Settings_SignedInTitle" xml:space="preserve">
+    <value>Sisse logitud</value>
+  </data>
+  <data name="Settings_NotSignedInTitle" xml:space="preserve">
+    <value>Pole sisse logitud</value>
+  </data>
+  <data name="Settings_Edit" xml:space="preserve">
+    <value>Muuda</value>
+  </data>
+  <data name="Settings_DoneEditing" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="Settings_FolderWithSubfolders" xml:space="preserve">
+    <value>{0} · koos alamkaustadega</value>
+  </data>
+  <data name="Settings_OtherCameras" xml:space="preserve">
+    <value>Teiste kaamerate fotod</value>
+  </data>
+  <data name="Settings_PhotosDiffer" xml:space="preserve">
+    <value>Igal kaustal erinev</value>
+  </data>
+  <data name="Settings_VersionOpenSource" xml:space="preserve">
+    <value>Versioon {0} · avatud lähtekood</value>
+  </data>
+  <data name="Settings_VersionStore" xml:space="preserve">
+    <value>Versioon {0} · Microsoft Store'ist</value>
+  </data>
+  <data name="License_FreeAvailable" xml:space="preserve">
+    <value>Tasuta puhastus on saadaval</value>
+  </data>
+  <data name="License_FreeUsed" xml:space="preserve">
+    <value>Tasuta puhastus on kasutatud</value>
+  </data>
+  <data name="License_FreeCleanupWas" xml:space="preserve">
+    <value>Teie tasuta puhastus oli {0} ({1} vabastatud). Ostke üks kord, et teisaldada ja kustutada igal puhastusel.</value>
+  </data>
+  <data name="Shell_SignInWhenPicking" xml:space="preserve">
+    <value>Logite sisse fotosid valides</value>
+  </data>
+  <data name="Shell_NotReachable" xml:space="preserve">
+    <value>Pole kättesaadav</value>
   </data>
 </root>

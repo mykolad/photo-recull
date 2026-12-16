@@ -796,8 +796,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     {
         // Each retry is a run of its own in History, with its own photos.
         if (action == CleanupAction.Deleted)
-            await KeptThumbnails.KeepAsync(photos.GroupBy(p => p.Target)
-                .SelectMany(g => g.Take(KeptThumbnails.KeptPerTarget)).Select(p => p.Photo.Path));
+            await ThumbnailCache.KeepSomeAsync(photos, p => p.Target, p => p.Photo.Path);
         var ranAt = DateTimeOffset.Now;
         var ownerWindow = App.MainWindow.Handle;
         var photoOfCopy = ActPhotosByPath(photos);

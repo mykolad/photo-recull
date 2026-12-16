@@ -69,29 +69,17 @@
   <data name="Setup_Title" xml:space="preserve">
     <value>PhotoRecull einrichten</value>
   </data>
-  <data name="App_Tagline" xml:space="preserve">
-    <value>Übertragen Sie Ihr Aussortieren in Google Fotos auf Ihre anderen Kopien.</value>
-  </data>
   <data name="Setup_GooglePhotosExplained" xml:space="preserve">
-    <value>PhotoRecull liest nur bei Google. Die behaltenen Fotos wählen Sie in der Fotoauswahl von Google aus.</value>
-  </data>
-  <data name="Setup_CredentialsFile" xml:space="preserve">
-    <value>OAuth-Anmeldedatei (Entwickler-Build)</value>
+    <value>PhotoRecull liest nur von Google. Sie wählen die behaltenen Fotos in der Fotoauswahl von Google aus und melden sich beim ersten Mal an.</value>
   </data>
   <data name="Common_Browse" xml:space="preserve">
     <value>Durchsuchen…</value>
-  </data>
-  <data name="Setup_CredentialsFileHint" xml:space="preserve">
-    <value>credentials.json aus Ihrem Google Cloud-Projekt.</value>
   </data>
   <data name="Setup_SetupGuide" xml:space="preserve">
     <value>Einrichtungsanleitung</value>
   </data>
   <data name="Common_SignInBrowser" xml:space="preserve">
-    <value>Anmeldebrowser</value>
-  </data>
-  <data name="Common_SignInBrowserHint" xml:space="preserve">
-    <value>Wo die Google-Anmeldung und die Fotoauswahl geöffnet werden.</value>
+    <value>Browser für die Anmeldung und die Fotoauswahl</value>
   </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Abbrechen</value>
@@ -100,10 +88,10 @@
     <value>Schließen</value>
   </data>
   <data name="Setup_FirstTarget" xml:space="preserve">
-    <value>Sicherungsordner</value>
+    <value>Wo werden Ihre iPhone-Fotos noch gesichert?</value>
   </data>
   <data name="Setup_FirstTargetExplained" xml:space="preserve">
-    <value>Wo Ihre iPhone-Fotos noch gesichert werden: OneDrive, ein NAS wie Synology oder ein beliebiger Ordner. Weitere können Sie in den Einstellungen hinzufügen.</value>
+    <value>PhotoRecull entfernt Fotos aus diesem Ordner. Weitere Ordner können Sie später in den Einstellungen hinzufügen.</value>
   </data>
   <data name="Setup_Finish" xml:space="preserve">
     <value>Einrichtung abschließen</value>
@@ -111,17 +99,11 @@
   <data name="Settings_Title" xml:space="preserve">
     <value>Einstellungen</value>
   </data>
-  <data name="Settings_Source" xml:space="preserve">
-    <value>Quelle</value>
-  </data>
-  <data name="Settings_SourceExplained" xml:space="preserve">
-    <value>Wo Sie die behaltenen Fotos auswählen.</value>
-  </data>
   <data name="Settings_SignOut" xml:space="preserve">
     <value>Abmelden</value>
   </data>
   <data name="Settings_SignIn" xml:space="preserve">
-    <value>Anmelden</value>
+    <value>Jetzt anmelden</value>
   </data>
   <data name="Settings_Targets" xml:space="preserve">
     <value>Sicherungsordner</value>
@@ -133,19 +115,7 @@
     <value>Entfernen</value>
   </data>
   <data name="Settings_AddFolder" xml:space="preserve">
-    <value>Ordner hinzufügen</value>
-  </data>
-  <data name="Settings_StoreCopy" xml:space="preserve">
-    <value>Ihr Exemplar aus dem Microsoft Store.</value>
-  </data>
-  <data name="Settings_AppVersion" xml:space="preserve">
-    <value>PhotoRecull {0}</value>
-  </data>
-  <data name="Settings_StoreBuild" xml:space="preserve">
-    <value>Aus dem Microsoft Store</value>
-  </data>
-  <data name="Settings_OpenSourceBuild" xml:space="preserve">
-    <value>Open-Source-Build</value>
+    <value>Ordner hinzufügen (NAS, Synology, beliebiger Ordner)</value>
   </data>
   <data name="Settings_ReportProblem" xml:space="preserve">
     <value>Problem melden</value>
@@ -166,7 +136,7 @@
     <value>Zu bereinigende Fotos</value>
   </data>
   <data name="Target_PhotosIphone" xml:space="preserve">
-    <value>iPhone-Fotos (empfohlen)</value>
+    <value>Nur iPhone-Fotos (empfohlen)</value>
   </data>
   <data name="Target_PhotosPhones" xml:space="preserve">
     <value>iPhone- und Android-Fotos</value>
@@ -252,23 +222,11 @@
   <data name="SignIn_FinishInBrowser" xml:space="preserve">
     <value>Schließen Sie die Google-Anmeldung in {0} ab.</value>
   </data>
-  <data name="Setup_ConnectedToGoogle" xml:space="preserve">
-    <value>Mit Google verbunden.</value>
-  </data>
-  <data name="Setup_SignInToOpenPicker" xml:space="preserve">
-    <value>Melden Sie sich bei Google an, damit PhotoRecull die Fotoauswahl öffnen kann.</value>
-  </data>
   <data name="SignIn_WaitingForGoogle" xml:space="preserve">
     <value>Warten auf Google…</value>
   </data>
-  <data name="SignIn_WithGoogle" xml:space="preserve">
-    <value>Über Google anmelden</value>
-  </data>
   <data name="Setup_NotAnOAuthClientFile" xml:space="preserve">
     <value>Das ist keine OAuth-Clientdatei. Laden Sie die JSON-Datei des Desktop-App-Clients in der Google Cloud Console herunter.</value>
-  </data>
-  <data name="Setup_ChooseCredentialsFile" xml:space="preserve">
-    <value>Wählen Sie die heruntergeladene credentials.json aus.</value>
   </data>
   <data name="Setup_CredentialsFileNotFound" xml:space="preserve">
     <value>Datei nicht gefunden. Wählen Sie die heruntergeladene credentials.json aus.</value>
@@ -283,13 +241,13 @@
     <value>PhotoRecull kann sich gerade nicht bei Google anmelden. Das liegt nicht an Ihrem Konto: Bitte melden Sie das Problem, damit es behoben werden kann.</value>
   </data>
   <data name="Toast_SetupComplete" xml:space="preserve">
-    <value>Einrichtung abgeschlossen. Starten Sie Ihre erste Bereinigung.</value>
+    <value>Alles bereit. Starten Sie Ihre erste Bereinigung, wann immer Sie möchten.</value>
   </data>
   <data name="Settings_SignedIn" xml:space="preserve">
-    <value>Angemeldet. Melden Sie sich ab, um Fotos aus einem anderen Google-Konto auszuwählen.</value>
+    <value>Melden Sie sich ab, um Fotos aus einem anderen Google-Konto auszuwählen.</value>
   </data>
   <data name="Settings_NotSignedIn" xml:space="preserve">
-    <value>Nicht angemeldet. Melden Sie sich hier an, oder Sie werden beim nächsten Auswählen gefragt.</value>
+    <value>Das ist in Ordnung: Sie melden sich bei der nächsten Fotoauswahl an.</value>
   </data>
   <data name="Settings_TargetOverlaps" xml:space="preserve">
     <value>Nicht gespeichert: Dieser Ordner überschneidet sich mit dem von {0}, daher würden seine Fotos doppelt gescannt.</value>
@@ -301,7 +259,7 @@
     <value>{0} wird weiter verwendet, bis der neue Ordner gefunden ist.</value>
   </data>
   <data name="Settings_TargetSavedLast" xml:space="preserve">
-    <value>Gespeichert. Eine Bereinigung braucht ein Ziel, daher bleibt dieses, bis Sie ein weiteres hinzufügen.</value>
+    <value>Gespeichert. Eine Bereinigung braucht einen Sicherungsordner, daher bleibt dieser, bis Sie einen weiteren hinzufügen.</value>
   </data>
   <data name="Settings_TargetSaved" xml:space="preserve">
     <value>Gespeichert. Neue Bereinigungen können es verwenden.</value>
@@ -343,19 +301,16 @@
     <value>Dateien: {0:N0}, Ordner: {1:N0}</value>
   </data>
   <data name="License_Purchased" xml:space="preserve">
-    <value>Gekauft</value>
-  </data>
-  <data name="License_FreeTrial" xml:space="preserve">
-    <value>Kostenlose Testversion</value>
+    <value>PhotoRecull gehört Ihnen</value>
   </data>
   <data name="License_PurchasedExplained" xml:space="preserve">
-    <value>Danke, dass Sie PhotoRecull gekauft haben. Jede Bereinigung kann auslagern und löschen.</value>
+    <value>Jede Bereinigung, auf jedem PC, auf dem Sie sich mit Ihrem Microsoft-Konto anmelden. Vielen Dank!</value>
   </data>
   <data name="License_FreeCleanupIs" xml:space="preserve">
-    <value>Ihre kostenlose Bereinigung ist {0}. Kaufen Sie PhotoRecull, um in jeder Bereinigung auszulagern und zu löschen; Auswählen, Scannen und Überprüfen bleiben kostenlos.</value>
+    <value>Ihre kostenlose Bereinigung ist {0}. Einmal kaufen, um in jeder Bereinigung zu verschieben und zu löschen.</value>
   </data>
   <data name="License_TrialExplained" xml:space="preserve">
-    <value>Auswählen, Scannen und Überprüfen sind kostenlos. Auslagern und Löschen sind in einer Bereinigung kostenlos: in der ersten, in der Sie auslagern oder löschen.</value>
+    <value>Auswählen, Scannen und Überprüfen sind immer kostenlos. Verschieben und Löschen sind bei Ihrer ersten Bereinigung kostenlos.</value>
   </data>
   <data name="SignIn_SystemDefaultNamed" xml:space="preserve">
     <value>Systemstandard ({0})</value>
@@ -459,15 +414,6 @@
   <data name="Toast_StageFolderGone" xml:space="preserve">
     <value>Der Auslagerungsordner ist nicht mehr vorhanden.</value>
   </data>
-  <data name="Shell_SourceSignedIn" xml:space="preserve">
-    <value>Quelle · Angemeldet</value>
-  </data>
-  <data name="Shell_SourceNotSignedIn" xml:space="preserve">
-    <value>Quelle · Nicht angemeldet</value>
-  </data>
-  <data name="Shell_TargetPath" xml:space="preserve">
-    <value>Sicherungsordner · {0}</value>
-  </data>
   <data name="NewCleanup_StartAfterLast" xml:space="preserve">
     <value>Ihre letzte Bereinigung endet am {0}. Beginnen Sie in der Fotoauswahl ab dem {1}.</value>
   </data>
@@ -479,12 +425,6 @@
   </data>
   <data name="History_RemoveText" xml:space="preserve">
     <value>{0}, {1}. PhotoRecull vergisst diesen Eintrag; es werden keine Dateien zurückverschoben oder gelöscht.</value>
-  </data>
-  <data name="Common_Connected" xml:space="preserve">
-    <value>Verbunden</value>
-  </data>
-  <data name="Common_NotConnected" xml:space="preserve">
-    <value>Nicht verbunden</value>
   </data>
   <data name="Flow_UseSavedPick" xml:space="preserve">
     <value>Gespeicherte Auswahl verwenden</value>
@@ -1552,10 +1492,10 @@
     <value>Prüfordner öffnen</value>
   </data>
   <data name="Settings_ThumbnailCache" xml:space="preserve">
-    <value>Titelbild-Miniaturen</value>
+    <value>Miniaturansichten</value>
   </data>
   <data name="Settings_ThumbnailCacheSize" xml:space="preserve">
-    <value>Die Bibliothek behält kleine Kopien einiger Fotos je Bereinigung, auch nachdem sie gelöscht wurden. Belegt: {0}.</value>
+    <value>Kleine Kopien einiger Fotos pro Bereinigung für Bibliothek und Verlauf, die auch nach dem Löschen der Fotos bleiben. Belegt {0}.</value>
   </data>
   <data name="Settings_ClearCache" xml:space="preserve">
     <value>Cache leeren</value>
@@ -1694,5 +1634,77 @@
   </data>
   <data name="Done_YearSoFar" xml:space="preserve">
     <value>{0} bisher</value>
+  </data>
+  <data name="Setup_Subtitle" xml:space="preserve">
+    <value>Fotos, die Sie in Google Fotos löschen, auch aus Ihren anderen Sicherungen entfernt.</value>
+  </data>
+  <data name="Setup_OneDriveCameraRoll" xml:space="preserve">
+    <value>OneDrive – Eigene Aufnahmen</value>
+  </data>
+  <data name="Setup_FoundOnThisPc" xml:space="preserve">
+    <value>Auf diesem PC gefunden</value>
+  </data>
+  <data name="Setup_AnotherFolder" xml:space="preserve">
+    <value>Ein anderer Ordner</value>
+  </data>
+  <data name="Setup_AnotherFolderExplained" xml:space="preserve">
+    <value>Ein NAS wie Synology oder jeder Ordner, den der Explorer öffnen kann</value>
+  </data>
+  <data name="Setup_DeveloperBuild" xml:space="preserve">
+    <value>Entwicklerversion</value>
+  </data>
+  <data name="Setup_CredentialsSummary" xml:space="preserve">
+    <value>OAuth-Anmeldedaten: {0}</value>
+  </data>
+  <data name="Setup_NoCredentials" xml:space="preserve">
+    <value>nicht ausgewählt</value>
+  </data>
+  <data name="Setup_ChangeCredentials" xml:space="preserve">
+    <value>Ändern…</value>
+  </data>
+  <data name="Setup_MoreInSettings" xml:space="preserve">
+    <value>Welche Kameras bereinigt werden und weitere Ordner finden Sie in den Einstellungen.</value>
+  </data>
+  <data name="Settings_SignedInTitle" xml:space="preserve">
+    <value>Angemeldet</value>
+  </data>
+  <data name="Settings_NotSignedInTitle" xml:space="preserve">
+    <value>Nicht angemeldet</value>
+  </data>
+  <data name="Settings_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Settings_DoneEditing" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="Settings_FolderWithSubfolders" xml:space="preserve">
+    <value>{0} · einschließlich Unterordnern</value>
+  </data>
+  <data name="Settings_OtherCameras" xml:space="preserve">
+    <value>Fotos von anderen Kameras</value>
+  </data>
+  <data name="Settings_PhotosDiffer" xml:space="preserve">
+    <value>Je nach Ordner unterschiedlich</value>
+  </data>
+  <data name="Settings_VersionOpenSource" xml:space="preserve">
+    <value>Version {0} · Open Source</value>
+  </data>
+  <data name="Settings_VersionStore" xml:space="preserve">
+    <value>Version {0} · aus dem Microsoft Store</value>
+  </data>
+  <data name="License_FreeAvailable" xml:space="preserve">
+    <value>Kostenlose Bereinigung verfügbar</value>
+  </data>
+  <data name="License_FreeUsed" xml:space="preserve">
+    <value>Kostenlose Bereinigung verwendet</value>
+  </data>
+  <data name="License_FreeCleanupWas" xml:space="preserve">
+    <value>Ihre kostenlose Bereinigung war {0} ({1} freigegeben). Einmal kaufen, um in jeder Bereinigung zu verschieben und zu löschen.</value>
+  </data>
+  <data name="Shell_SignInWhenPicking" xml:space="preserve">
+    <value>Anmeldung bei der Auswahl</value>
+  </data>
+  <data name="Shell_NotReachable" xml:space="preserve">
+    <value>Nicht erreichbar</value>
   </data>
 </root>

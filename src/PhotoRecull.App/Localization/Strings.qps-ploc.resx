@@ -69,29 +69,17 @@
   <data name="Setup_Title" xml:space="preserve">
     <value>[Šéţ ûþ ÞĥöţöŔéçûļļ ~~~~~~~~~~]</value>
   </data>
-  <data name="App_Tagline" xml:space="preserve">
-    <value>[Ŕéþéåţ ýöûŕ Ĝööĝļé Þĥöţöš çûļļš öñ ýöûŕ öţĥéŕ çöþîéš. ~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Setup_GooglePhotosExplained" xml:space="preserve">
-    <value>[ÞĥöţöŔéçûļļ öñļý ŕéåđš ƒŕöɱ Ĝööĝļé. Ýöû þîçķ ţĥé þĥöţöš ýöû ķéþţ îñ Ĝööĝļé'š Þĥöţöš Þîçķéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Setup_CredentialsFile" xml:space="preserve">
-    <value>[ÖÅûţĥ çŕéđéñţîåļš ƒîļé (đéṽéļöþéŕ ƀûîļđ) ~~~~~~~~~~~~~~~~]</value>
+    <value>[ÞĥöţöŔéçûļļ öñļý ŕéåđš ƒŕöɱ Ĝööĝļé. Ýöû šéļéçţ ţĥé þĥöţöš ýöû ķéþţ îñ Ĝööĝļé'š Þĥöţöš Þîçķéŕ, åñđ šîĝñ îñ ţĥé ƒîŕšţ ţîɱé ýöû đö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Common_Browse" xml:space="preserve">
     <value>[Ɓŕöŵšé… ~~~~~~~]</value>
-  </data>
-  <data name="Setup_CredentialsFileHint" xml:space="preserve">
-    <value>[çŕéđéñţîåļš.ĵšöñ ƒŕöɱ ýöûŕ Ĝööĝļé Çļöûđ þŕöĵéçţ. ~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Setup_SetupGuide" xml:space="preserve">
     <value>[Šéţûþ ĝûîđé ~~~~~~]</value>
   </data>
   <data name="Common_SignInBrowser" xml:space="preserve">
-    <value>[Šîĝñ-îñ ƀŕöŵšéŕ ~~~~~~~~~]</value>
-  </data>
-  <data name="Common_SignInBrowserHint" xml:space="preserve">
-    <value>[Ŵĥéŕé Ĝööĝļé šîĝñ-îñ åñđ ţĥé Þĥöţöš Þîçķéŕ öþéñ. ~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ɓŕöŵšéŕ ƒöŕ šîĝñ-îñ åñđ ţĥé Þĥöţöš Þîçķéŕ ~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>[Çåñçéļ ~~~~~~]</value>
@@ -100,10 +88,10 @@
     <value>[Çļöšé ~~~~~]</value>
   </data>
   <data name="Setup_FirstTarget" xml:space="preserve">
-    <value>[Ɓåçķûþ ƒöļđéŕ ~~~~~~~]</value>
+    <value>[Ŵĥéŕé éļšé åŕé ýöûŕ îÞĥöñé þĥöţöš ƀåçķéđ ûþ? ~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Setup_FirstTargetExplained" xml:space="preserve">
-    <value>[Ŵĥéŕé éļšé ýöûŕ îÞĥöñé þĥöţöš åŕé ƀåçķéđ ûþ: ÖñéĐŕîṽé, å ÑÅŠ šûçĥ åš Šýñöļöĝý, öŕ åñý ƒöļđéŕ. Ýöû çåñ åđđ ɱöŕé îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[ÞĥöţöŔéçûļļ ŕéɱöṽéš þĥöţöš ƒŕöɱ ţĥîš ƒöļđéŕ. Ýöû çåñ åđđ ɱöŕé ƒöļđéŕš ļåţéŕ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Setup_Finish" xml:space="preserve">
     <value>[Ƒîñîšĥ šéţûþ ~~~~~~~]</value>
@@ -111,17 +99,11 @@
   <data name="Settings_Title" xml:space="preserve">
     <value>[Šéţţîñĝš ~~~~~~~~]</value>
   </data>
-  <data name="Settings_Source" xml:space="preserve">
-    <value>[Šöûŕçé ~~~~~~]</value>
-  </data>
-  <data name="Settings_SourceExplained" xml:space="preserve">
-    <value>[Ŵĥéŕé ýöû þîçķ ţĥé þĥöţöš ýöû ķéþţ. ~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Settings_SignOut" xml:space="preserve">
     <value>[Šîĝñ öûţ ~~~~~~~~]</value>
   </data>
   <data name="Settings_SignIn" xml:space="preserve">
-    <value>[Šîĝñ îñ ~~~~~~~]</value>
+    <value>[Šîĝñ îñ ñöŵ ~~~~~~]</value>
   </data>
   <data name="Settings_Targets" xml:space="preserve">
     <value>[Ɓåçķûþ ƒöļđéŕš ~~~~~~~~]</value>
@@ -133,19 +115,7 @@
     <value>[Ŕéɱöṽé ~~~~~~]</value>
   </data>
   <data name="Settings_AddFolder" xml:space="preserve">
-    <value>[Åđđ ƒöļđéŕ ~~~~~~~~~~]</value>
-  </data>
-  <data name="Settings_StoreCopy" xml:space="preserve">
-    <value>[Ýöûŕ çöþý ƒŕöɱ ţĥé Ṁîçŕöšöƒţ Šţöŕé. ~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Settings_AppVersion" xml:space="preserve">
-    <value>[ÞĥöţöŔéçûļļ {0} ~~~~~~~]</value>
-  </data>
-  <data name="Settings_StoreBuild" xml:space="preserve">
-    <value>[Ƒŕöɱ ţĥé Ṁîçŕöšöƒţ Šţöŕé ~~~~~~~~~]</value>
-  </data>
-  <data name="Settings_OpenSourceBuild" xml:space="preserve">
-    <value>[Öþéñ-šöûŕçé ƀûîļđ ~~~~~~~~~~]</value>
+    <value>[Åđđ å ƒöļđéŕ (ÑÅŠ, Šýñöļöĝý, åñý ƒöļđéŕ) ~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Settings_ReportProblem" xml:space="preserve">
     <value>[Ŕéþöŕţ å þŕöƀļéɱ ~~~~~~~~~]</value>
@@ -166,7 +136,7 @@
     <value>[Þĥöţöš ţö çļéåñ ûþ ~~~~~~~~~~]</value>
   </data>
   <data name="Target_PhotosIphone" xml:space="preserve">
-    <value>[îÞĥöñé þĥöţöš (ŕéçöɱɱéñđéđ) ~~~~~~~~~~]</value>
+    <value>[îÞĥöñé þĥöţöš öñļý (ŕéçöɱɱéñđéđ) ~~~~~~~~~~~~]</value>
   </data>
   <data name="Target_PhotosPhones" xml:space="preserve">
     <value>[îÞĥöñé åñđ Åñđŕöîđ þĥöţöš ~~~~~~~~~~]</value>
@@ -252,23 +222,11 @@
   <data name="SignIn_FinishInBrowser" xml:space="preserve">
     <value>[Ƒîñîšĥ šîĝñîñĝ îñ ţö Ĝööĝļé îñ {0}. ~~~~~~~~~~~~]</value>
   </data>
-  <data name="Setup_ConnectedToGoogle" xml:space="preserve">
-    <value>[Çöññéçţéđ ţö Ĝööĝļé. ~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Setup_SignInToOpenPicker" xml:space="preserve">
-    <value>[Šîĝñ îñ ţö Ĝööĝļé ţö åļļöŵ ÞĥöţöŔéçûļļ ţö öþéñ ţĥé Þĥöţöš Þîçķéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="SignIn_WaitingForGoogle" xml:space="preserve">
     <value>[Ŵåîţîñĝ ƒöŕ Ĝööĝļé… ~~~~~~~~~~~]</value>
   </data>
-  <data name="SignIn_WithGoogle" xml:space="preserve">
-    <value>[Šîĝñ îñ ŵîţĥ Ĝööĝļé ~~~~~~~~~~~]</value>
-  </data>
   <data name="Setup_NotAnOAuthClientFile" xml:space="preserve">
     <value>[Ţĥîš îšñ'ţ åñ ÖÅûţĥ çļîéñţ ƒîļé. Đöŵñļöåđ ţĥé Đéšķţöþ åþþ çļîéñţ'š ĴŠÖÑ ƒŕöɱ Ĝööĝļé Çļöûđ Çöñšöļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Setup_ChooseCredentialsFile" xml:space="preserve">
-    <value>[Çĥööšé ţĥé çŕéđéñţîåļš.ĵšöñ ýöû đöŵñļöåđéđ. ~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Setup_CredentialsFileNotFound" xml:space="preserve">
     <value>[Ƒîļé ñöţ ƒöûñđ. Çĥööšé ţĥé çŕéđéñţîåļš.ĵšöñ ýöû đöŵñļöåđéđ. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
@@ -283,13 +241,13 @@
     <value>[ÞĥöţöŔéçûļļ çåñ'ţ šîĝñ îñ ţö Ĝööĝļé ŕîĝĥţ ñöŵ. Îţ îšñ'ţ ýöûŕ åççöûñţ: þļéåšé ŕéþöŕţ ţĥé þŕöƀļéɱ šö îţ çåñ ƀé ƒîẋéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Toast_SetupComplete" xml:space="preserve">
-    <value>[Šéţûþ çöɱþļéţé. Šţåŕţ ýöûŕ ƒîŕšţ çļéåñûþ. ~~~~~~~~~~~~~~~~]</value>
+    <value>[Åļļ šéţ. Šţåŕţ ýöûŕ ƒîŕšţ çļéåñûþ ŵĥéñéṽéŕ ýöû ļîķé. ~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Settings_SignedIn" xml:space="preserve">
-    <value>[Šîĝñéđ îñ. Šîĝñ öûţ ţö þîçķ þĥöţöš ƒŕöɱ åñöţĥéŕ Ĝööĝļé åççöûñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Šîĝñ öûţ ţö þîçķ þĥöţöš ƒŕöɱ åñöţĥéŕ Ĝööĝļé åççöûñţ. ~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Settings_NotSignedIn" xml:space="preserve">
-    <value>[Ñöţ šîĝñéđ îñ. Šîĝñ îñ ĥéŕé, öŕ ýöû'ļļ ƀé åšķéđ ţĥé ñéẋţ ţîɱé ýöû þîçķ þĥöţöš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ţĥåţ'š ƒîñé: ýöû'ļļ šîĝñ îñ ţĥé ñéẋţ ţîɱé ýöû þîçķ þĥöţöš. ~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Settings_TargetOverlaps" xml:space="preserve">
     <value>[Ñöţ šåṽéđ: ţĥîš ƒöļđéŕ öṽéŕļåþš {0}'š, šö îţš þĥöţöš ŵöûļđ ƀé šçåññéđ ţŵîçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
@@ -301,7 +259,7 @@
     <value>[Šţîļļ ûšîñĝ {0} ûñţîļ ţĥé ñéŵ ƒöļđéŕ îš ƒöûñđ. ~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Settings_TargetSavedLast" xml:space="preserve">
-    <value>[Šåṽéđ. Å çļéåñûþ ñééđš å ţåŕĝéţ, šö ţĥîš öñé šţåýš ûñţîļ ýöû åđđ åñöţĥéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Šåṽéđ. Å çļéåñûþ ñééđš å ƀåçķûþ ƒöļđéŕ, šö ţĥîš öñé šţåýš ûñţîļ ýöû åđđ åñöţĥéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Settings_TargetSaved" xml:space="preserve">
     <value>[Šåṽéđ. Ñéŵ çļéåñûþš çåñ ûšé îţ. ~~~~~~~~~~~~]</value>
@@ -343,19 +301,16 @@
     <value>[ƒîļéš: {0:N0}, ƒöļđéŕš: {1:N0} ~~~~~~~~~~]</value>
   </data>
   <data name="License_Purchased" xml:space="preserve">
-    <value>[Þûŕçĥåšéđ ~~~~~~~~~]</value>
-  </data>
-  <data name="License_FreeTrial" xml:space="preserve">
-    <value>[Ƒŕéé ţŕîåļ ~~~~~~~~~~]</value>
+    <value>[ÞĥöţöŔéçûļļ îš ýöûŕš ~~~~~~~~~~~~]</value>
   </data>
   <data name="License_PurchasedExplained" xml:space="preserve">
-    <value>[Ţĥåñķ ýöû ƒöŕ ƀûýîñĝ ÞĥöţöŔéçûļļ. Éṽéŕý çļéåñûþ çåñ šţåĝé åñđ đéļéţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Éṽéŕý çļéåñûþ, öñ éṽéŕý ÞÇ ýöû šîĝñ îñ ţö ŵîţĥ ýöûŕ Ṁîçŕöšöƒţ åççöûñţ. Ţĥåñķ ýöû! ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="License_FreeCleanupIs" xml:space="preserve">
-    <value>[Ýöûŕ ƒŕéé çļéåñûþ îš {0}. Ɓûý ÞĥöţöŔéçûļļ ţö šţåĝé åñđ đéļéţé îñ éṽéŕý çļéåñûþ; þîçķîñĝ, šçåññîñĝ åñđ ŕéṽîéŵ šţåý ƒŕéé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ýöûŕ ƒŕéé çļéåñûþ îš {0}. Ɓûý öñçé ţö ɱöṽé åñđ đéļéţé îñ éṽéŕý çļéåñûþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="License_TrialExplained" xml:space="preserve">
-    <value>[Þîçķîñĝ, šçåññîñĝ åñđ ŕéṽîéŵ åŕé ƒŕéé. Šţåĝîñĝ åñđ đéļéţîñĝ åŕé ƒŕéé îñ öñé çļéåñûþ: ţĥé ƒîŕšţ öñé ýöû šţåĝé öŕ đéļéţé îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Þîçķîñĝ, šçåññîñĝ åñđ ŕéṽîéŵ åŕé åļŵåýš ƒŕéé. Ṁöṽîñĝ åñđ đéļéţîñĝ åŕé ƒŕéé îñ ýöûŕ ƒîŕšţ çļéåñûþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="SignIn_SystemDefaultNamed" xml:space="preserve">
     <value>[Šýšţéɱ đéƒåûļţ ({0}) ~~~~~~~~~~]</value>
@@ -459,15 +414,6 @@
   <data name="Toast_StageFolderGone" xml:space="preserve">
     <value>[Ţĥé šţåĝé ƒöļđéŕ îšñ'ţ ţĥéŕé åñý ɱöŕé. ~~~~~~~~~~~~~~~]</value>
   </data>
-  <data name="Shell_SourceSignedIn" xml:space="preserve">
-    <value>[Šöûŕçé · Šîĝñéđ îñ ~~~~~~~~~~]</value>
-  </data>
-  <data name="Shell_SourceNotSignedIn" xml:space="preserve">
-    <value>[Šöûŕçé · Ñöţ šîĝñéđ îñ ~~~~~~~~]</value>
-  </data>
-  <data name="Shell_TargetPath" xml:space="preserve">
-    <value>[Ɓåçķûþ ƒöļđéŕ · {0} ~~~~~~~~~]</value>
-  </data>
   <data name="NewCleanup_StartAfterLast" xml:space="preserve">
     <value>[Ýöûŕ ļåšţ çļéåñûþ éñđš öñ {0}. Îñ ţĥé þîçķéŕ, šţåŕţ ƒŕöɱ {1}. ~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
@@ -479,12 +425,6 @@
   </data>
   <data name="History_RemoveText" xml:space="preserve">
     <value>[{0}, {1}. ÞĥöţöŔéçûļļ ƒöŕĝéţš ţĥîš éñţŕý; ñö ƒîļéš åŕé ɱöṽéđ ƀåçķ öŕ đéļéţéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Common_Connected" xml:space="preserve">
-    <value>[Çöññéçţéđ ~~~~~~~~~]</value>
-  </data>
-  <data name="Common_NotConnected" xml:space="preserve">
-    <value>[Ñöţ çöññéçţéđ ~~~~~~~]</value>
   </data>
   <data name="Flow_UseSavedPick" xml:space="preserve">
     <value>[Ûšé šåṽéđ þîçķ ~~~~~~~~]</value>
@@ -1552,10 +1492,10 @@
     <value>[Öþéñ ŕéṽîéŵ ƒöļđéŕ ~~~~~~~~~~]</value>
   </data>
   <data name="Settings_ThumbnailCache" xml:space="preserve">
-    <value>[Çöṽéŕ ţĥûɱƀñåîļš ~~~~~~~~~]</value>
+    <value>[Ţĥûɱƀñåîļš ~~~~~~~~~~]</value>
   </data>
   <data name="Settings_ThumbnailCacheSize" xml:space="preserve">
-    <value>[Ļîƀŕåŕý ķééþš šɱåļļ çöþîéš öƒ å ƒéŵ þĥöţöš þéŕ çļéåñûþ, éṽéñ åƒţéŕ ţĥéý'ŕé đéļéţéđ. Ûšîñĝ {0}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Šɱåļļ çöþîéš öƒ å ƒéŵ þĥöţöš þéŕ çļéåñûþ, ƒöŕ Ļîƀŕåŕý åñđ Ĥîšţöŕý, ķéþţ éṽéñ åƒţéŕ ţĥé þĥöţöš åŕé đéļéţéđ. Ûšîñĝ {0}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Settings_ClearCache" xml:space="preserve">
     <value>[Çļéåŕ çåçĥé ~~~~~~]</value>
@@ -1694,5 +1634,77 @@
   </data>
   <data name="Done_YearSoFar" xml:space="preserve">
     <value>[{0} šö ƒåŕ ~~~~~~~]</value>
+  </data>
+  <data name="Setup_Subtitle" xml:space="preserve">
+    <value>[Þĥöţöš ýöû đéļéţé îñ Ĝööĝļé Þĥöţöš, ŕéɱöṽéđ ƒŕöɱ ýöûŕ öţĥéŕ ƀåçķûþš ţöö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_OneDriveCameraRoll" xml:space="preserve">
+    <value>[ÖñéĐŕîṽé Çåɱéŕå Ŕöļļ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_FoundOnThisPc" xml:space="preserve">
+    <value>[Ƒöûñđ öñ ţĥîš ÞÇ ~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_AnotherFolder" xml:space="preserve">
+    <value>[Åñöţĥéŕ ƒöļđéŕ ~~~~~~~~]</value>
+  </data>
+  <data name="Setup_AnotherFolderExplained" xml:space="preserve">
+    <value>[Å ÑÅŠ šûçĥ åš Šýñöļöĝý, öŕ åñý ƒöļđéŕ Ƒîļé Éẋþļöŕéŕ çåñ öþéñ ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_DeveloperBuild" xml:space="preserve">
+    <value>[Đéṽéļöþéŕ ƀûîļđ ~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_CredentialsSummary" xml:space="preserve">
+    <value>[ÖÅûţĥ çŕéđéñţîåļš: {0} ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_NoCredentials" xml:space="preserve">
+    <value>[ñöñé çĥöšéñ ~~~~~~]</value>
+  </data>
+  <data name="Setup_ChangeCredentials" xml:space="preserve">
+    <value>[Çĥåñĝé… ~~~~~~~]</value>
+  </data>
+  <data name="Setup_MoreInSettings" xml:space="preserve">
+    <value>[Ŵĥîçĥ çåɱéŕåš ţö çļéåñ ûþ, åñđ ɱöŕé ƒöļđéŕš, åŕé îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Settings_SignedInTitle" xml:space="preserve">
+    <value>[Šîĝñéđ îñ ~~~~~~~~~]</value>
+  </data>
+  <data name="Settings_NotSignedInTitle" xml:space="preserve">
+    <value>[Ñöţ šîĝñéđ îñ ~~~~~~~]</value>
+  </data>
+  <data name="Settings_Edit" xml:space="preserve">
+    <value>[Éđîţ ~~~~]</value>
+  </data>
+  <data name="Settings_DoneEditing" xml:space="preserve">
+    <value>[Đöñé ~~~~]</value>
+  </data>
+  <data name="Settings_FolderWithSubfolders" xml:space="preserve">
+    <value>[{0} · šûƀƒöļđéŕš îñçļûđéđ ~~~~~~~~]</value>
+  </data>
+  <data name="Settings_OtherCameras" xml:space="preserve">
+    <value>[Þĥöţöš ƒŕöɱ öţĥéŕ çåɱéŕåš ~~~~~~~~~~]</value>
+  </data>
+  <data name="Settings_PhotosDiffer" xml:space="preserve">
+    <value>[Đîƒƒéŕéñţ ƒöŕ éåçĥ ƒöļđéŕ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Settings_VersionOpenSource" xml:space="preserve">
+    <value>[Ṽéŕšîöñ {0} · öþéñ šöûŕçé ~~~~~~~~]</value>
+  </data>
+  <data name="Settings_VersionStore" xml:space="preserve">
+    <value>[Ṽéŕšîöñ {0} · ƒŕöɱ ţĥé Ṁîçŕöšöƒţ Šţöŕé ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="License_FreeAvailable" xml:space="preserve">
+    <value>[Ƒŕéé çļéåñûþ åṽåîļåƀļé ~~~~~~~~]</value>
+  </data>
+  <data name="License_FreeUsed" xml:space="preserve">
+    <value>[Ƒŕéé çļéåñûþ ûšéđ ~~~~~~~~~~]</value>
+  </data>
+  <data name="License_FreeCleanupWas" xml:space="preserve">
+    <value>[Ýöûŕ ƒŕéé çļéåñûþ ŵåš {0} ({1} ƒŕééđ). Ɓûý öñçé ţö ɱöṽé åñđ đéļéţé îñ éṽéŕý çļéåñûþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Shell_SignInWhenPicking" xml:space="preserve">
+    <value>[Ýöû šîĝñ îñ ŵĥéñ ýöû þîçķ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Shell_NotReachable" xml:space="preserve">
+    <value>[Ñöţ ŕéåçĥåƀļé ~~~~~~~]</value>
   </data>
 </root>

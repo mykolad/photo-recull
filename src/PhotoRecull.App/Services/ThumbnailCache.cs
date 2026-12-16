@@ -4,8 +4,8 @@ using Microsoft.UI.Xaml.Media;
 
 namespace PhotoRecull.App.Services;
 
-// Library's cover photos, kept on disk: a card shows without reading its photo again,
-// and still shows once the photo is gone. Settings can clear them.
+// Library's cover photos and History's, kept on disk: they show without reading the
+// photo again, and still show once the photo is gone. Settings can clear them.
 internal static class ThumbnailCache
 {
     private const int CoverPixels = 360;
@@ -25,19 +25,37 @@ internal static class ThumbnailCache
     // keeps every one of them from being saved.
     public static int Generation => Volatile.Read(ref _generation);
 
-    public static async Task<ImageSource?> LoadAsync(string photoPath, int generation)
+    // Off the UI thread: a network drive that's gone can take a while to say so.
+    public static async Task<ImageSource?> LoadAsync(string photoPath, int generation) =>
+        await Task.Run(() => FindOrDrawAsync(photoPath, generation)) is { } encoded
+            ? await Thumbnails.ToImageAsync(encoded)
+            : null;
+
+    // More than History shows of a run, in case the first photos fail to delete.
+    private const int KeptPerTarget = 5;
+
+    // Before a delete takes the photos away: a few of each backup's, for History.
+    public static Task KeepSomeAsync<T>(IEnumerable<T> photos, Func<T, object> targetOf, Func<T, string> pathOf)
     {
-        // All off the UI thread: a network drive that's gone can take a while to say so.
-        var (encoded, saveAs) = await Task.Run(() => Find(photoPath));
+        var paths = photos.GroupBy(targetOf).SelectMany(g => g.Take(KeptPerTarget)).Select(pathOf).ToList();
+        int generation = Generation;
+        return Task.Run(async () =>
+        {
+            foreach (var path in paths)
+                await FindOrDrawAsync(path, generation);
+        });
+    }
+
+    private static async Task<byte[]?> FindOrDrawAsync(string photoPath, int generation)
+    {
+        var (encoded, saveAs) = Find(photoPath);
         if (encoded is null && saveAs is not null)
         {
-            var drawn = await Task.Run(() => Thumbnails.EncodeAsync(photoPath, CoverPixels));
-            if (drawn is null)
-                return null;
-            await Task.Run(() => Save(photoPath, saveAs, drawn, generation));
-            encoded = drawn;
+            encoded = await Thumbnails.EncodeAsync(photoPath, CoverPixels);
+            if (encoded is not null)
+                Save(photoPath, saveAs, encoded, generation);
         }
-        return encoded is null ? null : await Thumbnails.ToImageAsync(encoded);
+        return encoded;
     }
 
     // A cover is saved under the photo's path and version (time written, size), so a
@@ -93,7 +111,7 @@ internal static class ThumbnailCache
         }
     }
 
-    // Cards draw them again from the photos that are still there.
+    // They're drawn again from the photos that are still there.
     public static void Clear()
     {
         lock (WriteLock)
