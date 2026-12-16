@@ -142,6 +142,24 @@ public sealed class AppStateDatabase
 
     // ------------------------------------------------------------------ picks
 
+    // The picked photos taken on the cleanup's days, as the scan matches them: a pick can
+    // reach past them (a whole Takeout, or a range narrowed since). Counted from the capture
+    // times: the saved first and last days are in the time zone of when they were picked.
+    public int CountPickedInRange(Cleanup cleanup, TimeZoneInfo captureDayTimeZone)
+    {
+        using var connection = Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT SUM(captured_at_utc_ticks >= $from AND captured_at_utc_ticks < $until)
+            FROM picked_photos WHERE cleanup_id = $cleanupId
+            """;
+        command.Parameters.AddWithValue("$cleanupId", cleanup.Id.ToString());
+        command.Parameters.AddWithValue("$from", DateRangeFilter.StartOfDay(cleanup.From, captureDayTimeZone).UtcTicks);
+        command.Parameters.AddWithValue("$until", DateRangeFilter.StartOfDay(cleanup.To.AddDays(1), captureDayTimeZone).UtcTicks);
+        // No pick saved: its count is all there is.
+        return command.ExecuteScalar() is long inRange ? (int)inRange : cleanup.PickedCount;
+    }
+
     public PickCacheData? LoadPick(Guid cleanupId)
     {
         using var connection = Open();

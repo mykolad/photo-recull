@@ -770,9 +770,6 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         {
             if (!continuesLastRun)
                 StartDone(Review!.PhotosToActOn);
-            // While the review is locked, so the photos can't change meanwhile.
-            if (action == CleanupAction.Deleted && !continuesLastRun)
-                await ThumbnailCache.KeepSomeAsync(photos, p => p.Target, p => p.Photo.Path);
             await ActAndShowResultAsync(action, stageFolders, photos);
             // Only when every failure is a busy file: any other failure leaves the
             // cleanup to retry by hand, and the busy ones with it.
@@ -797,6 +794,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         CleanupAction action, IReadOnlyDictionary<TargetSettings, string> stageFolders,
         List<(TargetSettings Target, PhotoFile Photo)> photos)
     {
+        // Each retry is a run of its own in History, with its own photos.
+        if (action == CleanupAction.Deleted)
+            await ThumbnailCache.KeepSomeAsync(photos, p => p.Target, p => p.Photo.Path);
         var ranAt = DateTimeOffset.Now;
         var ownerWindow = App.MainWindow.Handle;
         var photoOfCopy = ActPhotosByPath(photos);
@@ -1021,12 +1021,12 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     public partial string FreedOnText { get; set; } = "";
 
     // One per photo, as Review tiles them: a photo on two backups is acted on twice.
-    private void StartDone(IReadOnlyList<IReadOnlyList<PhotoFile>> photos)
+    private void StartDone(IReadOnlyList<PhotoToActOn> photos)
     {
         _resultSoFar = [];
         DonePhotos.Clear();
-        foreach (var copies in photos)
-            DonePhotos.Add(new DonePhotoViewModel(copies));
+        foreach (var photo in photos)
+            DonePhotos.Add(new DonePhotoViewModel(photo));
     }
 
     private void ShowResult(CleanupAction action, List<(TargetSettings Target, FileActionResult Result)> perTarget)
