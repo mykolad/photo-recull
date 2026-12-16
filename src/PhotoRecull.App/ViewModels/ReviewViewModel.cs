@@ -362,9 +362,10 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     public IReadOnlyList<ReviewCopy> CandidatesToActOn =>
         _candidates.Where(t => !t.IsKept).SelectMany(t => t.CandidateCopies).ToList();
 
-    // The same files by photo, as tiled here, for Done to show each photo once.
+    // The same files by photo, for Done to show each photo once. Newest first, as Review
+    // lists them: Done only has the pictures Review loaded, and its top is seen first.
     public IReadOnlyList<IReadOnlyList<PhotoFile>> PhotosToActOn =>
-        _candidates.Where(t => !t.IsKept).Select(t => (IReadOnlyList<PhotoFile>)t.CandidateCopies.Select(c => c.Photo).ToList()).ToList();
+        _candidates.Where(t => !t.IsKept).Reverse().Select(t => (IReadOnlyList<PhotoFile>)t.CandidateCopies.Select(c => c.Photo).ToList()).ToList();
 
     public int KeptByUserCount => _candidates.Count(t => t.IsKept);
 
