@@ -49,6 +49,12 @@ public sealed partial class ShellPage : Page
         Current = this;
         Navigation.SelectedItem = LibraryItem;
         RefreshConnectedServices();
+        // Windows names its own Settings item, in Windows' language rather than the app's.
+        Navigation.Loaded += (_, _) =>
+        {
+            if (Navigation.SettingsItem is NavigationViewItem settingsItem)
+                settingsItem.Content = AppText.Strings.Get("Settings_Title");
+        };
     }
 
     public static ShellPage? Current { get; private set; }
