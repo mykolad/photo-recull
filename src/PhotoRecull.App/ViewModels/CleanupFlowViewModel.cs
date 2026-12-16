@@ -1105,7 +1105,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         var today = DateOnly.FromDateTime(DateTime.Now);
         ThisCleanupsBar = YearSoFar?.Bars.FirstOrDefault(b => b.IsMonth
             ? b.From <= today && today <= b.To
-            : b.From <= _cleanup!.From && _cleanup.From <= b.To);
+            : b.CleanupId == _cleanup!.Id);
         OnPropertyChanged(nameof(YearSoFarEyebrow));
         OnPropertyChanged(nameof(YearSoFarTotal));
         OnPropertyChanged(nameof(YearSoFarLine));

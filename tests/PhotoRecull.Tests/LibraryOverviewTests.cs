@@ -106,6 +106,7 @@ public class LibraryOverviewTests
             [october, september], 2026, TimeZoneInfo.Utc);
 
         Assert.Equal([20L, 35L], freed.Bars.Select(b => b.Bytes));
+        Assert.Equal([september.Id, october.Id], freed.Bars.Select(b => b.CleanupId!.Value));
     }
 
     [Fact]
