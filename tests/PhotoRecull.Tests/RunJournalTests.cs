@@ -1,4 +1,5 @@
 using Microsoft.Data.Sqlite;
+using PhotoRecull.Core;
 using PhotoRecull.Core.Library;
 using PhotoRecull.Core.Settings;
 using PhotoRecull.Core.Storage;
@@ -216,5 +217,27 @@ public class RunJournalTests : IDisposable
         ]);
         Assert.Equal(new Dictionary<long, int> { [1] = 1, [2] = 1 }, perRun);
         Assert.Null(PhotosCompleted.PerRun([(1, null, true)]));
+    }
+
+    // As when deleting from the review folder, where each backup's copy is listed on its own.
+    [Fact]
+    public void CopiesOnTwoBackups_AreNumberedAsOnePhoto()
+    {
+        var nas = new TargetSettings("NAS", @"\\nas\photos");
+        var oneDrive = new TargetSettings("OneDrive", @"C:\Camera Roll");
+        var taken = new DateTimeOffset(2026, 10, 29, 12, 0, 0, 208, TimeSpan.Zero);
+        static PhotoFile Photo(string path, DateTimeOffset? at) => new(path, Path.GetFileName(path), at, IsIphone: true, TimestampSource: null);
+
+        var photoOfPath = PhotosCompleted.NumberCopies(
+        [
+            (oneDrive, Photo(@"C:\staged\a.heic", taken)),
+            (oneDrive, Photo(@"C:\staged\b.heic", taken.AddMinutes(1))),
+            (nas, Photo(@"\\nas\staged\a.heic", taken)),
+            (nas, Photo(@"\\nas\staged\unread.heic", null)),
+        ]);
+
+        Assert.Equal(photoOfPath[@"C:\staged\a.heic"], photoOfPath[@"\\nas\staged\a.heic"]);
+        Assert.Equal([2, 1, 2, 1], new[] { @"C:\staged\a.heic", @"C:\staged\b.heic", @"\\nas\staged\a.heic", @"\\nas\staged\unread.heic" }.Select(p => photoOfPath[p].Copies));
+        Assert.Equal(3, photoOfPath.Values.Select(p => p.Number).Distinct().Count());
     }
 }
