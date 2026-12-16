@@ -362,10 +362,11 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     public IReadOnlyList<ReviewCopy> CandidatesToActOn =>
         _candidates.Where(t => !t.IsKept).SelectMany(t => t.CandidateCopies).ToList();
 
-    // The same files by photo, for Done to show each photo once. Newest first, as Review
-    // lists them: Done only has the pictures Review loaded, and its top is seen first.
-    public IReadOnlyList<IReadOnlyList<PhotoFile>> PhotosToActOn =>
-        _candidates.Where(t => !t.IsKept).Reverse().Select(t => (IReadOnlyList<PhotoFile>)t.CandidateCopies.Select(c => c.Photo).ToList()).ToList();
+    // The same files by photo, for Done to show each photo once, with the picture Review
+    // showed: that copy may be one that stays. Newest first, as Review lists them: Done only
+    // has the pictures Review loaded, and its top is seen first.
+    public IReadOnlyList<PhotoToActOn> PhotosToActOn =>
+        _candidates.Where(t => !t.IsKept).Reverse().Select(t => new PhotoToActOn(t.Photo.Path, t.CandidateCopies.Select(c => c.Photo).ToList())).ToList();
 
     public int KeptByUserCount => _candidates.Count(t => t.IsKept);
 
@@ -470,3 +471,5 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     // A frame in your pick is hidden under To remove.
     protected override void ShowEveryPhoto() => ShowFilter(ReviewFilter.All);
 }
+
+public sealed record PhotoToActOn(string ThumbnailPath, IReadOnlyList<PhotoFile> Copies);

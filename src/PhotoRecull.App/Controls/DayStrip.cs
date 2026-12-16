@@ -103,8 +103,12 @@ public sealed class DayStrip : UserControl
         ToolTipService.SetToolTip(bars, tooltip);
         bars.PointerMoved += (_, e) =>
         {
-            if (DayAt(row, bars, e) is { } day)
-                tooltip.Content = Tooltip(day);
+            var day = DayAt(row, bars, e);
+            tooltip.Content = day is null ? null : Tooltip(day);
+            // No day there, as on 29 February outside a leap year: no tooltip, not an empty one.
+            tooltip.IsEnabled = day is not null;
+            if (day is null)
+                tooltip.IsOpen = false;
         };
         bars.Tapped += (_, e) =>
         {

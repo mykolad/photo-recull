@@ -30,11 +30,13 @@ public sealed class HistoryViewModel
         var freedOn = cleanups.Where(c => c.FreedBytes > 0).SelectMany(c => c.Targets ?? []).Select(t => t.Name).Distinct();
         FreedSubtext = AppText.Strings.Format("History_FreedPerCleanup", Freed.Year, string.Join(", ", freedOn));
 
-        // Kept: the photos picked in Google Photos; removed: the ones deleted for them.
-        var finished = cleanups.Where(c => c.State is CleanupState.Done or CleanupState.KeptEverything && c.PickedCount + c.RemovedCount > 0)
+        // Kept: the photos of those days picked in Google Photos; removed: the ones deleted for them.
+        var finished = cleanups.Where(c => c.State is CleanupState.Done or CleanupState.KeptEverything)
+            .Select(c => (c.From, c.To, Kept: AppServices.Database.CountPickedInRange(c, TimeZoneInfo.Local), Removed: c.RemovedCount))
+            .Where(c => c.Kept + c.Removed > 0)
             .OrderBy(c => c.From).ToList();
-        KeptRows = finished.TakeLast(MostKeptRows).Select(c => new KeptRowViewModel(DateRangeLabel.Format(c.From, c.To), c.PickedCount, c.RemovedCount)).ToList();
-        int kept = finished.Sum(c => c.PickedCount), all = finished.Sum(c => c.PickedCount + c.RemovedCount);
+        KeptRows = finished.TakeLast(MostKeptRows).Select(c => new KeptRowViewModel(DateRangeLabel.Format(c.From, c.To), c.Kept, c.Removed)).ToList();
+        int kept = finished.Sum(c => c.Kept), all = finished.Sum(c => c.Kept + c.Removed);
         KeptOverall = all == 0 ? "" : AppText.Strings.Format("History_KeptShare", ((double)kept / all).ToString("P0", CultureInfo.CurrentCulture));
     }
 

@@ -62,18 +62,18 @@ public sealed partial class StagedReviewViewModel : PhotoPreviewViewModel
 
     // Read with the inventory, in the background, as the scan reads them: the photos
     // are grouped by the day they were taken, like Review's.
-    private readonly Dictionary<string, CaptureTime> _takenAt = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, PhotoFile?> _readPhotos = new(StringComparer.OrdinalIgnoreCase);
 
     private StagedInventory LoadWithCaptureTimes(Guid cleanupId)
     {
         var inventory = StagedPhotos.Load(AppServices.Database, cleanupId);
         List<string> unread;
-        lock (_takenAt)
-            unread = inventory.Photos.Select(p => p.StagedPath).Where(p => !_takenAt.ContainsKey(p)).ToList();
+        lock (_readPhotos)
+            unread = inventory.Photos.Select(p => p.StagedPath).Where(p => !_readPhotos.ContainsKey(p)).ToList();
         var read = ReadCaptureTimes(unread);
-        lock (_takenAt)
+        lock (_readPhotos)
             foreach (var path in unread)
-                _takenAt[path] = read.GetValueOrDefault(path) ?? new(null, null);
+                _readPhotos[path] = read.GetValueOrDefault(path);
         return inventory;
     }
 
@@ -81,13 +81,13 @@ public sealed partial class StagedReviewViewModel : PhotoPreviewViewModel
     // and a time it can't read (a NAS gone meanwhile) is left unknown. Videos are read
     // apart from stills: a Live Photo's video staged on its own is a tile of its own,
     // which the scanner would otherwise join to its still and not read.
-    private static Dictionary<string, CaptureTime> ReadCaptureTimes(List<string> paths)
+    private static Dictionary<string, PhotoFile> ReadCaptureTimes(List<string> paths)
     {
         try
         {
             var local = paths.Where(p => !PhotoScanner.IsOnlineOnly(p)).ToLookup(PhotoScanner.IsVideo);
             return PhotoScanner.ReadPhotos(local[false].ToList()).Concat(PhotoScanner.ReadPhotos(local[true].ToList()))
-                .ToDictionary(p => p.Path, p => new CaptureTime(p.Timestamp, p.TimestampSource), StringComparer.OrdinalIgnoreCase);
+                .ToDictionary(p => p.Path, StringComparer.OrdinalIgnoreCase);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -181,11 +181,11 @@ public sealed partial class StagedReviewViewModel : PhotoPreviewViewModel
     {
         Photos.Clear();
         Days.Clear();
-        Dictionary<string, CaptureTime> takenAt;
-        lock (_takenAt)
-            takenAt = new(_takenAt, StringComparer.OrdinalIgnoreCase);
+        Dictionary<string, PhotoFile?> readPhotos;
+        lock (_readPhotos)
+            readPhotos = new(_readPhotos, StringComparer.OrdinalIgnoreCase);
         foreach (var photo in inventory.Photos)
-            Photos.Add(new StagedTileViewModel(photo, takenAt.GetValueOrDefault(photo.StagedPath), _showTimesInUtc, Layout, MoveBack, ShowPreview));
+            Photos.Add(new StagedTileViewModel(photo, readPhotos.GetValueOrDefault(photo.StagedPath), _showTimesInUtc, Layout, MoveBack, ShowPreview));
         // Newest first, as in Review; photos with no capture time last.
         foreach (var day in Photos
             .GroupBy(t => t.TakenAt is { } at ? DateRangeFilter.CaptureDay(at, _showTimesInUtc ? TimeZoneInfo.Utc : TimeZoneInfo.Local) : (DateOnly?)null)
@@ -278,6 +278,8 @@ public sealed partial class StagedReviewViewModel : PhotoPreviewViewModel
                 await ThumbnailCache.KeepSomeAsync(photos, p => p.Target, p => p.StagedPath);
             var ranAt = DateTimeOffset.Now;
             var ownerWindow = App.MainWindow.Handle;
+            var photoOfCopy = action == CleanupAction.Deleted ? ActPhotosByPath(photos) : [];
+            var recorded = new List<(long RunId, ActPhoto? Photo, bool Succeeded)>();
             var runs = await Task.Run(() => photos
                 .GroupBy(p => p.Target)
                 .Select(g =>
@@ -294,9 +296,14 @@ public sealed partial class StagedReviewViewModel : PhotoPreviewViewModel
                     // running the cleanup again won't offer it, even if this is cut off.
                     var stillOfVideo = targetPhotos.Where(p => p.OriginalStillPath is not null)
                         .ToDictionary(p => p.StagedPath, p => p.OriginalStillPath!, StringComparer.OrdinalIgnoreCase);
-                    void Record(RunFile file) => AppServices.Database.RecordRunFile(runId, file,
-                        keptFor: action == CleanupAction.MovedBack ? _cleanup.Id : null,
-                        alsoKept: stillOfVideo.GetValueOrDefault(file.Path));
+                    void Record(RunFile file)
+                    {
+                        var withPhoto = file with { Photo = photoOfCopy.TryGetValue(file.Path, out var photo) ? photo : null };
+                        AppServices.Database.RecordRunFile(runId, withPhoto,
+                            keptFor: action == CleanupAction.MovedBack ? _cleanup.Id : null,
+                            alsoKept: stillOfVideo.GetValueOrDefault(file.Path));
+                        recorded.Add((runId, withPhoto.Photo, withPhoto.Succeeded));
+                    }
                     var result = action == CleanupAction.MovedBack
                         ? FileActions.MoveBack(targetPhotos, Record)
                         : Delete(targetPhotos, toRecycleBin, Record, ownerWindow);
@@ -310,13 +317,15 @@ public sealed partial class StagedReviewViewModel : PhotoPreviewViewModel
                 })
                 .ToList());
 
+            if (PhotosCompleted.PerRun(recorded) is { } photosCompletedPerRun)
+                runs = runs.Select(r => r with { PhotosCompleted = photosCompletedPerRun.GetValueOrDefault(r.Id) }).ToList();
             var remaining = await Task.Run(() => LoadWithCaptureTimes(_cleanup.Id));
             int succeeded = runs.Sum(r => r.SucceededCount), failed = runs.Sum(r => r.FailedCount);
             _cleanup = _cleanup with
             {
                 State = CleanupState.Staged,
                 StagedCount = remaining.Photos.Count,
-                RemovedCount = _cleanup.RemovedCount + (action == CleanupAction.Deleted ? succeeded : 0),
+                RemovedCount = _cleanup.RemovedCount + (action == CleanupAction.Deleted ? runs.Sum(r => r.PhotosCompleted ?? r.SucceededCount) : 0),
                 KeptByUserCount = _cleanup.KeptByUserCount + (action == CleanupAction.MovedBack ? succeeded : 0),
                 FreedBytes = _cleanup.FreedBytes + runs.Sum(r => r.FreedBytes),
                 LastActivityAt = ranAt,
@@ -346,13 +355,24 @@ public sealed partial class StagedReviewViewModel : PhotoPreviewViewModel
         }
     }
 
+    // The staged files are listed one by one, but a photo on two backups is one photo removed.
+    private Dictionary<string, ActPhoto> ActPhotosByPath(List<StagedPhoto> photos)
+    {
+        lock (_readPhotos)
+            return PhotosCompleted.NumberCopies(photos
+                .Select(p => (p.Target, _readPhotos.GetValueOrDefault(p.StagedPath) ?? AsPhotoFile(p))).ToList());
+    }
+
+    private static PhotoFile AsPhotoFile(StagedPhoto photo) =>
+        new(photo.StagedPath, photo.FileName, null, IsIphone: true, TimestampSource: null)
+        {
+            LivePhotoVideoPath = photo.StagedVideoPath,
+        };
+
     private static FileActionResult Delete(
         List<StagedPhoto> photos, bool toRecycleBin, Action<RunFile> onPhotoDone, IntPtr ownerWindow)
     {
-        var files = photos.Select(p => new PhotoFile(p.StagedPath, p.FileName, null, IsIphone: true, TimestampSource: null)
-        {
-            LivePhotoVideoPath = p.StagedVideoPath,
-        }).ToList();
+        var files = photos.Select(AsPhotoFile).ToList();
         return toRecycleBin
             ? FileActions.MoveToRecycleBin(files, onPhotoDone, ownerWindow)
             : FileActions.DeletePermanently(files, onPhotoDone);
@@ -368,19 +388,16 @@ public sealed class StagedDayViewModel(string dayLabel, List<StagedTileViewModel
     public string AutomationName => $"{DayLabel}, {CountsText}";
 }
 
-// When a photo was taken, and where that was read from (PhotoFile.TimestampSource).
-public sealed record CaptureTime(DateTimeOffset? At, string? Source);
-
 public sealed partial class StagedTileViewModel(
-    StagedPhoto photo, CaptureTime? taken, bool showTimeInUtc, ReviewTileLayout layout,
+    StagedPhoto photo, PhotoFile? read, bool showTimeInUtc, ReviewTileLayout layout,
     Action<StagedTileViewModel> moveBack, Action<StagedTileViewModel> openPreview) : PreviewedPhoto
 {
     private bool _thumbnailRequested;
     private ImageSource? _thumbnail;
 
     public StagedPhoto Photo { get; } = photo;
-    public override DateTimeOffset? TakenAt => taken?.At;
-    public override string? TakenAtSource => taken?.Source;
+    public override DateTimeOffset? TakenAt => read?.Timestamp;
+    public override string? TakenAtSource => read?.TimestampSource;
     public ReviewTileLayout Layout { get; } = layout;
     public override string FileName => Photo.FileName;
     public override string FullPath => Photo.StagedPath;

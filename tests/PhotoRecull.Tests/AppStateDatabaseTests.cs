@@ -38,6 +38,26 @@ public class AppStateDatabaseTests : IDisposable
         Assert.False(database.HasGoogleToken());
     }
 
+    // Days in the time zone given: the last pick is 1 Nov in UTC+3, though 31 Oct in UTC,
+    // where its saved days put it.
+    [Fact]
+    public void PickedInRange_LeavesOutPicksFromOtherDays()
+    {
+        var database = new AppStateDatabase(DatabasePath);
+        var zone = TimeZoneInfo.CreateCustomTimeZone("UTC+3", TimeSpan.FromHours(3), null, null);
+        var cleanup = CleanupFor(new(2026, 10, 1), new(2026, 10, 31)) with { EarliestPickedDay = new(2026, 10, 1), LatestPickedDay = new(2026, 10, 31) };
+        database.SavePickWithCleanup(cleanup,
+        [
+            new(2026, 9, 30, 20, 59, 59, TimeSpan.Zero),
+            new(2026, 9, 30, 21, 0, 0, TimeSpan.Zero),
+            new(2026, 10, 31, 20, 59, 59, TimeSpan.Zero),
+            new(2026, 10, 31, 21, 0, 0, TimeSpan.Zero),
+        ]);
+
+        Assert.Equal(2, database.CountPickedInRange(cleanup, zone));
+        Assert.Equal(3, database.CountPickedInRange(CleanupFor(cleanup.From, cleanup.To), zone));
+    }
+
     [Fact]
     public void CoverPaths_AreReplacedByTheNextScan_AndGoWithTheCleanup()
     {
