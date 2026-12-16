@@ -34,7 +34,7 @@
     <value>Jätka</value>
   </data>
   <data name="Toast_RunInterrupted" xml:space="preserve">
-    <value>Eelmisel korral katkes kõrvalepanek või kustutamine. Ajalugu näitab, mis tehti; ülejäänu lõpetamiseks avage see puhastus.</value>
+    <value>Eelmisel korral katkes ülevaatuskausta teisaldamine või kustutamine. Ajalugu näitab, mis tehti; ülejäänu lõpetamiseks avage see puhastus.</value>
   </data>
   <data name="Purchase_Title" xml:space="preserve">
     <value>Ostke PhotoRecull, et see puhastus lõpetada</value>
@@ -61,7 +61,7 @@
     <value>Microsoft Store ei saanud ostu lõpule viia. Proovige uuesti või ostke PhotoRecull selle Store'i lehelt.</value>
   </data>
   <data name="Toast_Purchased" xml:space="preserve">
-    <value>Aitäh, et ostsite PhotoRecull'i. Iga puhastus saab nüüd kõrvale panna ja kustutada.</value>
+    <value>Aitäh, et ostsite PhotoRecull'i. Iga puhastus saab nüüd fotosid teisaldada ja kustutada.</value>
   </data>
   <data name="Toast_PurchaseFailed" xml:space="preserve">
     <value>Ost ei õnnestunud.</value>
@@ -184,7 +184,7 @@
     <value>Ajalugu</value>
   </data>
   <data name="History_Empty" xml:space="preserve">
-    <value>Ühtegi fotot pole veel kõrvale pandud ega kustutatud.</value>
+    <value>Ühtegi fotot pole veel teisaldatud ega kustutatud.</value>
   </data>
   <data name="History_InterruptedTooltip" xml:space="preserve">
     <value>Katkes poole pealt. Ülejäänu lõpetamiseks avage see puhastus kogus.</value>
@@ -331,13 +331,13 @@
     <value>Veel puhastamata: {0}</value>
   </data>
   <data name="Toast_CleanupNowDone" xml:space="preserve">
-    <value>{0} on nüüd olekus „Valmis”: kõrvale pandud fotosid ei jäänud.</value>
+    <value>{0} on nüüd olekus „Valmis”: ülevaatuskausta ei jäänud ühtegi fotot.</value>
   </data>
   <data name="Toast_CleanupsNowDone_one" xml:space="preserve">
-    <value>{0} puhastus on nüüd olekus „Valmis”: kõrvale pandud fotosid ei jäänud.</value>
+    <value>{0} puhastus on nüüd olekus „Valmis”: ülevaatuskausta ei jäänud ühtegi fotot.</value>
   </data>
   <data name="Toast_CleanupsNowDone_other" xml:space="preserve">
-    <value>{0} puhastust on nüüd olekus „Valmis”: kõrvale pandud fotosid ei jäänud.</value>
+    <value>{0} puhastust on nüüd olekus „Valmis”: nende ülevaatuskaustadesse ei jäänud ühtegi fotot.</value>
   </data>
   <data name="Toast_Discarded" xml:space="preserve">
     <value>{0} hüljatud. Faile ei teisaldatud ega kustutatud.</value>
@@ -370,10 +370,10 @@
     <value>Hülga {0}</value>
   </data>
   <data name="History_CheckingStaged" xml:space="preserve">
-    <value>Kontrollin, kas fotod on veel kõrvale pandud…</value>
+    <value>Kontrollin, kas fotod on veel ülevaatuskaustas…</value>
   </data>
   <data name="History_StillStaged" xml:space="preserve">
-    <value>Fotod on veel kõrvale pandud või nende kaust pole kättesaadav. Vaadake need esmalt kogu kaudu üle.</value>
+    <value>Fotod on veel ülevaatuskaustas või pole see kaust kättesaadav. Vaadake need esmalt kogu kaudu üle.</value>
   </data>
   <data name="Pattern_HistoryWhen" xml:space="preserve">
     <value>ddd, d. MMM yyyy, HH:mm</value>
@@ -412,7 +412,7 @@
     <value>kustutati NAS-is, selle prügikasti, kui see on sisse lülitatud</value>
   </data>
   <data name="Toast_StageFolderGone" xml:space="preserve">
-    <value>Kõrvalepaneku kausta pole enam olemas.</value>
+    <value>Ülevaatuskausta pole enam olemas.</value>
   </data>
   <data name="NewCleanup_StartAfterLast" xml:space="preserve">
     <value>Teie viimane puhastus lõpeb {0}. Alustage fotovalijas alates {1}.</value>
@@ -547,7 +547,7 @@
     <value>Näita kaustas (F)</value>
   </data>
   <data name="Staged_Checking" xml:space="preserve">
-    <value>Kontrollin kõrvalepaneku kaustu</value>
+    <value>Kontrollin ülevaatuskaustu</value>
   </data>
   <data name="Staged_Explained" xml:space="preserve">
     <value>Need fotod pole enam kaamerarullis, kuid pole ka kustutatud. Teisaldage tagasi, mida soovite alles jätta, ja kustutage ülejäänud.</value>
@@ -706,10 +706,10 @@
     <value>CSV-fail</value>
   </data>
   <data name="Toast_Exported_one" xml:space="preserve">
-    <value>{0:N0} kandidaat eksporditi faili {1}.</value>
+    <value>{0:N0} foto loend eksporditi faili {1}.</value>
   </data>
   <data name="Toast_Exported_other" xml:space="preserve">
-    <value>{0:N0} kandidaati eksporditi faili {1}.</value>
+    <value>{0:N0} foto loend eksporditi faili {1}.</value>
   </data>
   <data name="Toast_ExportFailed" xml:space="preserve">
     <value>Loendit ei saanud eksportida: {0}</value>
@@ -757,13 +757,13 @@
     <value>{0:N0} fotot</value>
   </data>
   <data name="Staged_NoneLeft" xml:space="preserve">
-    <value>Kõrvale pandud fotosid ei jäänud.</value>
+    <value>Ülevaatuskausta ei jäänud ühtegi fotot.</value>
   </data>
   <data name="Staged_CantReach" xml:space="preserve">
-    <value>{0} pole kättesaadav. Sinna kõrvale pandud fotod ilmuvad siia, kui see on taas saadaval.</value>
+    <value>{0} pole kättesaadav. Sealsed fotod ilmuvad siia, kui see on taas saadaval.</value>
   </data>
   <data name="Staged_NoneLeftDone" xml:space="preserve">
-    <value>Kõrvale pandud fotosid ei jäänud, nii et see puhastus on nüüd märgitud olekuga „Valmis”.</value>
+    <value>Ülevaatuskausta ei jäänud ühtegi fotot, nii et see puhastus on nüüd märgitud olekuga „Valmis”.</value>
   </data>
   <data name="Staged_MovedBack_one" xml:space="preserve">
     <value>{0:N0} foto tagasi teisaldatud.</value>
@@ -790,25 +790,25 @@
     <value>Asukohast {0} · {1}</value>
   </data>
   <data name="Stage_Title_one" xml:space="preserve">
-    <value>Kas panna {0:N0} foto kõrvale?</value>
+    <value>Kas teisaldada {0:N0} foto ülevaatuskausta?</value>
   </data>
   <data name="Stage_Title_other" xml:space="preserve">
-    <value>Kas panna {0:N0} fotot kõrvale?</value>
+    <value>Kas teisaldada {0:N0} fotot ülevaatuskausta?</value>
   </data>
   <data name="Stage_Button_one" xml:space="preserve">
-    <value>Pane {0:N0} fail kõrvale</value>
+    <value>Teisalda {0:N0} foto</value>
   </data>
   <data name="Stage_Button_other" xml:space="preserve">
-    <value>Pane {0:N0} faili kõrvale</value>
+    <value>Teisalda {0:N0} fotot</value>
   </data>
   <data name="Stage_Explained" xml:space="preserve">
-    <value>Kandidaadid teisaldatakse iga sihtkoha fotodest väljapoole ülevaatuskausta, et neid uuesti ei skannitaks ega kuvataks. Midagi ei kustutata. Kontrollige kausta, teisaldage vajalik tagasi ja kustutage see siis.</value>
+    <value>Ülevaatuskaust asub väljaspool teie varukoopia fotosid, nii et puhastus ei leia neid uuesti. Midagi veel ei kustutata: vaadake fotod üle, teisaldage tagasi need, mida soovite alles jätta, ja kustutage siis ülejäänud.</value>
   </data>
   <data name="Stage_Folder" xml:space="preserve">
-    <value>Kõrvalepaneku kaust</value>
+    <value>Ülevaatuskaust</value>
   </data>
   <data name="Stage_FolderPlaceholder" xml:space="preserve">
-    <value>Kaust väljaspool sihtkohta {0}, et kõrvale pandud fotod sinna tagasi ei ilmuks</value>
+    <value>Kaust väljaspool sihtkohta {0}, et fotod sinna tagasi ei ilmuks</value>
   </data>
   <data name="Stage_InsideOtherTarget" xml:space="preserve">
     <value>See on sihtkoha {0} kaustas, nii et selle järgmine skannimine leiaks need fotod.</value>

@@ -41,8 +41,8 @@
     <comment>Button: keeps the window open so the stage or delete finishes. The default button.</comment>
   </data>
   <data name="Toast_RunInterrupted" xml:space="preserve">
-    <value>A stage or delete was interrupted last time. History shows what was done; open its cleanup to finish the rest.</value>
-    <comment>Notification at start-up after the app was closed or crashed during a stage or delete. 'History' is the page's name.</comment>
+    <value>A move to the review folder or a delete was interrupted last time. History shows what was done; open its cleanup to finish the rest.</value>
+    <comment>Notification at start-up after the app was closed or crashed while moving photos to the review folder or deleting them. 'History' is the page's name.</comment>
   </data>
   <data name="Purchase_Title" xml:space="preserve">
     <value>Buy PhotoRecull to finish this cleanup</value>
@@ -77,8 +77,8 @@
     <comment>Error after Buy when the Microsoft Store was reached but the purchase didn't go through. "Store page": PhotoRecull's page in the Microsoft Store app.</comment>
   </data>
   <data name="Toast_Purchased" xml:space="preserve">
-    <value>Thank you for buying PhotoRecull. Every cleanup can now stage and delete.</value>
-    <comment>Notification after a successful purchase.</comment>
+    <value>Thank you for buying PhotoRecull. Every cleanup can now move and delete photos.</value>
+    <comment>Notification after a successful purchase. 'Move' is to the review folder.</comment>
   </data>
   <data name="Toast_PurchaseFailed" xml:space="preserve">
     <value>The purchase didn't go through.</value>
@@ -241,8 +241,8 @@
     <comment>Heading of the History page. Same as the navigation item.</comment>
   </data>
   <data name="History_Empty" xml:space="preserve">
-    <value>No photos have been staged or deleted yet.</value>
-    <comment>Shown in History before anything was staged or deleted.</comment>
+    <value>No photos have been moved or deleted yet.</value>
+    <comment>Shown in History before anything was moved to the review folder or deleted.</comment>
   </data>
   <data name="History_InterruptedTooltip" xml:space="preserve">
     <value>Stopped partway. Open its cleanup in Library to finish the rest.</value>
@@ -437,15 +437,15 @@
     <comment>Next to the Coverage strip. {0}: date ranges no cleanup covers, separated by commas.</comment>
   </data>
   <data name="Toast_CleanupNowDone" xml:space="preserve">
-    <value>{0} is now Done: no staged photos are left.</value>
-    <comment>Notification when every staged photo of a cleanup was deleted or moved by hand. {0}: the cleanup's dates. 'Done' is the status's name (Status_Done).</comment>
+    <value>{0} is now Done: no photos are left in the review folder.</value>
+    <comment>Notification when every photo of a cleanup in the review folder was deleted or moved by hand. {0}: the cleanup's dates. 'Done' is the status's name (Status_Done).</comment>
   </data>
   <data name="Toast_CleanupsNowDone_one" xml:space="preserve">
-    <value>{0} cleanup is now Done: no staged photos are left.</value>
+    <value>{0} cleanup is now Done: no photos are left in the review folder.</value>
     <comment>Same, for several cleanups. {0}: how many.</comment>
   </data>
   <data name="Toast_CleanupsNowDone_other" xml:space="preserve">
-    <value>{0} cleanups are now Done: no staged photos are left.</value>
+    <value>{0} cleanups are now Done: no photos are left in their review folders.</value>
     <comment>Same, for several cleanups. {0}: how many.</comment>
   </data>
   <data name="Toast_Discarded" xml:space="preserve">
@@ -489,12 +489,12 @@
     <comment>Screen-reader name of a Library card's Discard link. {0}: the cleanup's dates.</comment>
   </data>
   <data name="History_CheckingStaged" xml:space="preserve">
-    <value>Checking whether its photos are still staged…</value>
-    <comment>Tooltip of a staged History entry's remove button, while checking.</comment>
+    <value>Checking whether its photos are still in the review folder…</value>
+    <comment>Tooltip of the remove button of a History entry that moved photos to the review folder, while checking.</comment>
   </data>
   <data name="History_StillStaged" xml:space="preserve">
-    <value>Its photos are still staged, or their folder can't be reached. Review them from Library first.</value>
-    <comment>Tooltip of a staged History entry's disabled remove button. 'Library' is the page's name.</comment>
+    <value>Its photos are still in the review folder, or the folder can't be reached. Review them from Library first.</value>
+    <comment>Tooltip of the disabled remove button of a History entry that moved photos to the review folder. 'Library' is the page's name.</comment>
   </data>
   <data name="Pattern_HistoryWhen" xml:space="preserve">
     <value>ddd d MMM yyyy, HH:mm</value>
@@ -545,7 +545,7 @@
     <comment>History entry details, for a delete on a network folder.</comment>
   </data>
   <data name="Toast_StageFolderGone" xml:space="preserve">
-    <value>The stage folder isn't there any more.</value>
+    <value>The review folder isn't there any more.</value>
     <comment>Notification when 'Open folder' is pressed on a History entry whose review folder was deleted.</comment>
   </data>
   <data name="NewCleanup_StartAfterLast" xml:space="preserve">
@@ -725,7 +725,7 @@
     <comment>Button in the preview: opens the photo's folder in File Explorer with the photo selected, with its keyboard key.</comment>
   </data>
   <data name="Staged_Checking" xml:space="preserve">
-    <value>Checking the stage folders</value>
+    <value>Checking the review folders</value>
     <comment>Tooltip of the progress bar while the review folders are checked.</comment>
   </data>
   <data name="Staged_Explained" xml:space="preserve">
@@ -937,12 +937,12 @@
     <comment>File type name in the Save dialog for the exported list.</comment>
   </data>
   <data name="Toast_Exported_one" xml:space="preserve">
-    <value>Exported {0:N0} candidate to {1}.</value>
-    <comment>Notification after exporting the list. {0}: how many photos to remove, {1}: the file's name.</comment>
+    <value>Exported a list of {0:N0} photo to {1}.</value>
+    <comment>Notification after exporting the list of photos to remove. {0}: how many, {1}: the file's name.</comment>
   </data>
   <data name="Toast_Exported_other" xml:space="preserve">
-    <value>Exported {0:N0} candidates to {1}.</value>
-    <comment>Notification after exporting the list. {0}: how many photos to remove, {1}: the file's name.</comment>
+    <value>Exported a list of {0:N0} photos to {1}.</value>
+    <comment>Notification after exporting the list of photos to remove. {0}: how many, {1}: the file's name.</comment>
   </data>
   <data name="Toast_ExportFailed" xml:space="preserve">
     <value>Couldn't export the list: {0}</value>
@@ -1005,16 +1005,16 @@
     <comment>After a day's heading in the Skipped tab: how many photos.</comment>
   </data>
   <data name="Staged_NoneLeft" xml:space="preserve">
-    <value>No staged photos are left.</value>
-    <comment>Staged photos page, when empty.</comment>
+    <value>No photos are left in the review folder.</value>
+    <comment>Review folder page, when empty.</comment>
   </data>
   <data name="Staged_CantReach" xml:space="preserve">
-    <value>Can't reach {0}. Its staged photos show here once it's back.</value>
-    <comment>Staged photos page, when a review folder is offline. {0}: the folders, separated by commas.</comment>
+    <value>Can't reach {0}. Its photos show here once it's back.</value>
+    <comment>Review folder page, when a review folder is offline. {0}: the folders, separated by commas.</comment>
   </data>
   <data name="Staged_NoneLeftDone" xml:space="preserve">
-    <value>No staged photos are left, so this cleanup is now marked Done.</value>
-    <comment>Staged photos page, after the last one was handled.</comment>
+    <value>No photos are left in the review folder, so this cleanup is now marked Done.</value>
+    <comment>Review folder page, after the last photo was handled.</comment>
   </data>
   <data name="Staged_MovedBack_one" xml:space="preserve">
     <value>Moved back {0:N0} photo.</value>
@@ -1049,32 +1049,32 @@
     <comment>Same, from a subfolder. {0}: the backup's name, {1}: the subfolder.</comment>
   </data>
   <data name="Stage_Title_one" xml:space="preserve">
-    <value>Stage {0:N0} photo?</value>
-    <comment>Title of the Stage dialog. 'Stage' means move to a review folder, from where photos can be moved back. {0}: how many.</comment>
+    <value>Move {0:N0} photo to the review folder?</value>
+    <comment>Title of the dialog that moves photos to a review folder, from where they can be moved back. {0}: how many.</comment>
   </data>
   <data name="Stage_Title_other" xml:space="preserve">
-    <value>Stage {0:N0} photos?</value>
-    <comment>Title of the Stage dialog. 'Stage' means move to a review folder, from where photos can be moved back. {0}: how many.</comment>
+    <value>Move {0:N0} photos to the review folder?</value>
+    <comment>Title of the dialog that moves photos to a review folder, from where they can be moved back. {0}: how many.</comment>
   </data>
   <data name="Stage_Button_one" xml:space="preserve">
-    <value>Stage {0:N0} file</value>
-    <comment>Stage dialog's button. {0}: how many files (a Live Photo is two).</comment>
+    <value>Move {0:N0} photo</value>
+    <comment>Button of the dialog that moves photos to the review folder. {0}: how many photos.</comment>
   </data>
   <data name="Stage_Button_other" xml:space="preserve">
-    <value>Stage {0:N0} files</value>
-    <comment>Stage dialog's button. {0}: how many files (a Live Photo is two).</comment>
+    <value>Move {0:N0} photos</value>
+    <comment>Button of the dialog that moves photos to the review folder. {0}: how many photos.</comment>
   </data>
   <data name="Stage_Explained" xml:space="preserve">
-    <value>Candidates move to a review folder outside each target's photos, so they aren't scanned or shown again. Nothing is deleted. Check the folder, move back anything you need, then delete it.</value>
-    <comment>Stage dialog's explanation. 'Candidates' are the photos marked to remove; 'targets' the backup folders.</comment>
+    <value>The review folder is outside your backup's photos, so a cleanup doesn't find them again. Nothing is deleted yet: check the photos, move back any you want to keep, then delete the rest.</value>
+    <comment>Explanation in the dialog that moves photos to the review folder.</comment>
   </data>
   <data name="Stage_Folder" xml:space="preserve">
-    <value>Stage folder</value>
-    <comment>Label of the review folder's path in the Stage dialog.</comment>
+    <value>Review folder</value>
+    <comment>Label of the review folder's path in the dialog that moves photos there.</comment>
   </data>
   <data name="Stage_FolderPlaceholder" xml:space="preserve">
-    <value>A folder outside {0}, so staged photos don't show up there again</value>
-    <comment>Shown in the empty stage folder field. {0}: the backup's name.</comment>
+    <value>A folder outside {0}, so the photos don't show up there again</value>
+    <comment>Shown in the empty review folder field. {0}: the backup's name.</comment>
   </data>
   <data name="Stage_InsideOtherTarget" xml:space="preserve">
     <value>This is inside {0}'s folder, so its next scan would find these photos.</value>

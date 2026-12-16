@@ -34,7 +34,7 @@
     <value>Продовжити</value>
   </data>
   <data name="Toast_RunInterrupted" xml:space="preserve">
-    <value>Минулого разу відкладення або видалення було перервано. В Історії видно, що зроблено; відкрийте це очищення, щоб завершити решту.</value>
+    <value>Минулого разу переміщення в папку для перегляду або видалення було перервано. В Історії видно, що зроблено; відкрийте це очищення, щоб завершити решту.</value>
   </data>
   <data name="Purchase_Title" xml:space="preserve">
     <value>Придбайте PhotoRecull, щоб завершити це очищення</value>
@@ -61,7 +61,7 @@
     <value>Microsoft Store не зміг завершити покупку. Спробуйте ще раз або купіть PhotoRecull на його сторінці в Store.</value>
   </data>
   <data name="Toast_Purchased" xml:space="preserve">
-    <value>Дякуємо за придбання PhotoRecull. Тепер кожне очищення може відкладати й видаляти.</value>
+    <value>Дякуємо за придбання PhotoRecull. Тепер кожне очищення може переміщувати й видаляти фото.</value>
   </data>
   <data name="Toast_PurchaseFailed" xml:space="preserve">
     <value>Придбання не відбулося.</value>
@@ -184,7 +184,7 @@
     <value>Історія</value>
   </data>
   <data name="History_Empty" xml:space="preserve">
-    <value>Ще жодне фото не було відкладено чи видалено.</value>
+    <value>Ще жодне фото не було переміщено чи видалено.</value>
   </data>
   <data name="History_InterruptedTooltip" xml:space="preserve">
     <value>Перервано на півдорозі. Відкрийте це очищення в Бібліотеці, щоб завершити решту.</value>
@@ -331,19 +331,19 @@
     <value>Ще не очищено: {0}</value>
   </data>
   <data name="Toast_CleanupNowDone" xml:space="preserve">
-    <value>{0} тепер має стан «Готово»: відкладених фото не лишилося.</value>
+    <value>{0} тепер має стан «Готово»: у папці для перегляду не лишилося фото.</value>
   </data>
   <data name="Toast_CleanupsNowDone_one" xml:space="preserve">
-    <value>{0} очищення тепер має стан «Готово»: відкладених фото не лишилося.</value>
+    <value>{0} очищення тепер має стан «Готово»: у папках для перегляду не лишилося фото.</value>
   </data>
   <data name="Toast_CleanupsNowDone_few" xml:space="preserve">
-    <value>{0} очищення тепер мають стан «Готово»: відкладених фото не лишилося.</value>
+    <value>{0} очищення тепер мають стан «Готово»: у папках для перегляду не лишилося фото.</value>
   </data>
   <data name="Toast_CleanupsNowDone_many" xml:space="preserve">
-    <value>{0} очищень тепер мають стан «Готово»: відкладених фото не лишилося.</value>
+    <value>{0} очищень тепер мають стан «Готово»: у папках для перегляду не лишилося фото.</value>
   </data>
   <data name="Toast_CleanupsNowDone_other" xml:space="preserve">
-    <value>{0} очищення тепер мають стан «Готово»: відкладених фото не лишилося.</value>
+    <value>{0} очищення тепер мають стан «Готово»: у папках для перегляду не лишилося фото.</value>
   </data>
   <data name="Toast_Discarded" xml:space="preserve">
     <value>{0} відкинуто. Жодні файли не переміщено й не видалено.</value>
@@ -382,10 +382,10 @@
     <value>Відкинути {0}</value>
   </data>
   <data name="History_CheckingStaged" xml:space="preserve">
-    <value>Перевірка, чи фото ще відкладені…</value>
+    <value>Перевірка, чи фото ще в папці для перегляду…</value>
   </data>
   <data name="History_StillStaged" xml:space="preserve">
-    <value>Фото ще відкладені, або їхня папка недоступна. Спершу перегляньте їх через Бібліотеку.</value>
+    <value>Фото ще в папці для перегляду, або ця папка недоступна. Спершу перегляньте їх через Бібліотеку.</value>
   </data>
   <data name="Pattern_HistoryWhen" xml:space="preserve">
     <value>ddd, d MMM yyyy, HH:mm</value>
@@ -442,7 +442,7 @@
     <value>видалено на NAS, до його кошика, якщо його ввімкнено</value>
   </data>
   <data name="Toast_StageFolderGone" xml:space="preserve">
-    <value>Папки відкладених уже немає.</value>
+    <value>Папки для перегляду вже немає.</value>
   </data>
   <data name="NewCleanup_StartAfterLast" xml:space="preserve">
     <value>Ваше останнє очищення закінчується {0}. У вікні вибору починайте з {1}.</value>
@@ -577,7 +577,7 @@
     <value>Показати в папці (F)</value>
   </data>
   <data name="Staged_Checking" xml:space="preserve">
-    <value>Перевірка папок відкладених</value>
+    <value>Перевірка папок для перегляду</value>
   </data>
   <data name="Staged_Explained" xml:space="preserve">
     <value>Ці фото вже не в «Альбомі камери», але ще не видалені. Поверніть те, що хочете залишити, а решту видаліть.</value>
@@ -766,16 +766,16 @@
     <value>Файл CSV</value>
   </data>
   <data name="Toast_Exported_one" xml:space="preserve">
-    <value>Експортовано {0:N0} кандидата в {1}.</value>
+    <value>Список із {0:N0} фото експортовано в {1}.</value>
   </data>
   <data name="Toast_Exported_few" xml:space="preserve">
-    <value>Експортовано {0:N0} кандидати в {1}.</value>
+    <value>Список із {0:N0} фото експортовано в {1}.</value>
   </data>
   <data name="Toast_Exported_many" xml:space="preserve">
-    <value>Експортовано {0:N0} кандидатів у {1}.</value>
+    <value>Список із {0:N0} фото експортовано в {1}.</value>
   </data>
   <data name="Toast_Exported_other" xml:space="preserve">
-    <value>Експортовано {0:N0} кандидата в {1}.</value>
+    <value>Список із {0:N0} фото експортовано в {1}.</value>
   </data>
   <data name="Toast_ExportFailed" xml:space="preserve">
     <value>Не вдалося експортувати список: {0}</value>
@@ -829,13 +829,13 @@
     <value>{0:N0} фото</value>
   </data>
   <data name="Staged_NoneLeft" xml:space="preserve">
-    <value>Відкладених фото не лишилося.</value>
+    <value>У папці для перегляду не лишилося фото.</value>
   </data>
   <data name="Staged_CantReach" xml:space="preserve">
-    <value>Немає доступу до {0}. Відкладені там фото з’являться тут, щойно доступ відновиться.</value>
+    <value>Немає доступу до {0}. Фото звідти з’являться тут, щойно доступ відновиться.</value>
   </data>
   <data name="Staged_NoneLeftDone" xml:space="preserve">
-    <value>Відкладених фото не лишилося, тож це очищення тепер має стан «Готово».</value>
+    <value>У папці для перегляду не лишилося фото, тож це очищення тепер має стан «Готово».</value>
   </data>
   <data name="Staged_MovedBack_one" xml:space="preserve">
     <value>Повернуто {0:N0} фото.</value>
@@ -880,37 +880,37 @@
     <value>З {0} · {1}</value>
   </data>
   <data name="Stage_Title_one" xml:space="preserve">
-    <value>Відкласти {0:N0} фото?</value>
+    <value>Перемістити {0:N0} фото в папку для перегляду?</value>
   </data>
   <data name="Stage_Title_few" xml:space="preserve">
-    <value>Відкласти {0:N0} фото?</value>
+    <value>Перемістити {0:N0} фото в папку для перегляду?</value>
   </data>
   <data name="Stage_Title_many" xml:space="preserve">
-    <value>Відкласти {0:N0} фото?</value>
+    <value>Перемістити {0:N0} фото в папку для перегляду?</value>
   </data>
   <data name="Stage_Title_other" xml:space="preserve">
-    <value>Відкласти {0:N0} фото?</value>
+    <value>Перемістити {0:N0} фото в папку для перегляду?</value>
   </data>
   <data name="Stage_Button_one" xml:space="preserve">
-    <value>Відкласти {0:N0} файл</value>
+    <value>Перемістити {0:N0} фото</value>
   </data>
   <data name="Stage_Button_few" xml:space="preserve">
-    <value>Відкласти {0:N0} файли</value>
+    <value>Перемістити {0:N0} фото</value>
   </data>
   <data name="Stage_Button_many" xml:space="preserve">
-    <value>Відкласти {0:N0} файлів</value>
+    <value>Перемістити {0:N0} фото</value>
   </data>
   <data name="Stage_Button_other" xml:space="preserve">
-    <value>Відкласти {0:N0} файла</value>
+    <value>Перемістити {0:N0} фото</value>
   </data>
   <data name="Stage_Explained" xml:space="preserve">
-    <value>Кандидати переміщуються в папку для перегляду поза фото кожної цілі, щоб їх не сканувати й не показувати знову. Нічого не видаляється. Перевірте папку, поверніть потрібне, а тоді видаліть її.</value>
+    <value>Папка для перегляду лежить поза фото вашої резервної копії, тож очищення не знайде їх знову. Поки що нічого не видаляється: перегляньте фото, поверніть ті, що хочете залишити, а решту видаліть.</value>
   </data>
   <data name="Stage_Folder" xml:space="preserve">
-    <value>Папка відкладених</value>
+    <value>Папка для перегляду</value>
   </data>
   <data name="Stage_FolderPlaceholder" xml:space="preserve">
-    <value>Папка поза {0}, щоб відкладені фото знову там не з’являлися</value>
+    <value>Папка поза {0}, щоб фото знову там не з’являлися</value>
   </data>
   <data name="Stage_InsideOtherTarget" xml:space="preserve">
     <value>Ця папка всередині папки «{0}», тож її наступне сканування знайде ці фото.</value>
