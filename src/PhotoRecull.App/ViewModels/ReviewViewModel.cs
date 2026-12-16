@@ -366,7 +366,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     // showed: that copy may be one that stays. Newest first, as Review lists them: Done only
     // has the pictures Review loaded, and its top is seen first.
     public IReadOnlyList<PhotoToActOn> PhotosToActOn =>
-        _candidates.Where(t => !t.IsKept).Reverse().Select(t => new PhotoToActOn(t.Photo.Path, t.CandidateCopies.Select(c => c.Photo).ToList())).ToList();
+        _candidates.Where(t => !t.IsKept).OrderByDescending(t => t.Photo.Timestamp).Select(t => new PhotoToActOn(t.Photo.Path, t.CandidateCopies.Select(c => c.Photo).ToList())).ToList();
 
     public int KeptByUserCount => _candidates.Count(t => t.IsKept);
 

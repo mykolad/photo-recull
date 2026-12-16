@@ -96,7 +96,8 @@ public static class StagedPhotos
 
     private static bool WasEveryPhotoMovedBack(AppStateDatabase database, Guid cleanupId)
     {
-        // Each file still away, by its place in the review folder, with the photo it's from.
+        // Each file still away, by its place in the review folder, with where it's from. A Live
+        // Photo's video counts on its own: it can be deleted by hand and only its photo go back.
         var away = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         bool anyStaged = false;
         foreach (var run in database.LoadRunsNewestFirst().Where(r => r.CleanupId == cleanupId).OrderBy(r => r.RanAt).ThenBy(r => r.Id))
@@ -107,11 +108,11 @@ public static class StagedPhotos
             {
                 if (run.Action == CleanupAction.Staged)
                 {
-                    foreach (var staged in (string?[])[file.Destination, file.VideoDestination])
+                    foreach (var (staged, original) in new[] { (file.Destination, file.Path), (file.VideoDestination, file.VideoPath) })
                     {
-                        if (staged is null)
+                        if (staged is null || original is null)
                             continue;
-                        away[staged] = file.Path;
+                        away[staged] = original;
                         anyStaged = true;
                     }
                 }
@@ -123,7 +124,7 @@ public static class StagedPhotos
                 }
             }
         }
-        // The entry of a move back can be removed from History; the photo stays kept.
+        // The entry of a move back can be removed from History; its files stay kept.
         var kept = away.Count == 0 ? [] : database.LoadKeptPhotoPaths(cleanupId);
         return anyStaged && away.Values.All(kept.Contains);
     }

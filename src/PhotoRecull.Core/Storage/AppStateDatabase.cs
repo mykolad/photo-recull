@@ -453,8 +453,9 @@ public sealed class AppStateDatabase
 
     // Each photo is saved as soon as it's done, so a crash loses at most the one
     // being moved at that moment. keptFor marks a photo that went back (to where
-    // file.Destination says) as kept in that cleanup, in the same transaction, with
-    // alsoKept: the still a Live Photo's video belongs to, when only the video went back.
+    // file.Destination says) as kept in that cleanup, in the same transaction, with its
+    // video when that went back too, and alsoKept: the still a Live Photo's video belongs
+    // to, when only the video went back.
     public void RecordRunFile(long runId, RunFile file, Guid? keptFor = null, string? alsoKept = null)
     {
         using var connection = Open();
@@ -481,7 +482,7 @@ public sealed class AppStateDatabase
         }
         if (keptFor is { } cleanupId && file.Succeeded && file.Destination is { } keptPath)
         {
-            foreach (var path in alsoKept is null ? [keptPath] : new[] { keptPath, alsoKept })
+            foreach (var path in new[] { keptPath, file.VideoDestination, alsoKept }.OfType<string>())
             {
                 using var keep = connection.CreateCommand();
                 keep.Transaction = transaction;
@@ -491,6 +492,16 @@ public sealed class AppStateDatabase
                 keep.Parameters.AddWithValue("$path", path);
                 keep.ExecuteNonQuery();
             }
+        }
+        // Moved to the review folder again: that its video went back before says nothing now.
+        if (keptFor is null && file.VideoDestination is not null && file.VideoPath is { } videoPath)
+        {
+            using var unkeep = connection.CreateCommand();
+            unkeep.Transaction = transaction;
+            unkeep.CommandText = "DELETE FROM kept_photos WHERE path_key = $key AND cleanup_id = (SELECT cleanup_id FROM runs WHERE id = $runId)";
+            unkeep.Parameters.AddWithValue("$key", videoPath.ToUpperInvariant());
+            unkeep.Parameters.AddWithValue("$runId", runId);
+            unkeep.ExecuteNonQuery();
         }
         transaction.Commit();
     }

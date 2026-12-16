@@ -63,11 +63,11 @@ public class SettleStagedCleanupsTests : IDisposable
         Assert.Equal((CleanupState.Done, 0), (saved.State, saved.StagedCount));
     }
 
-    private void MoveBackAll(Cleanup cleanup)
+    private void MoveBackAll(Cleanup cleanup, int day = 1)
     {
         var photos = StagedPhotos.Load(_database, cleanup.Id).Photos;
         Directory.CreateDirectory(Target);
-        var run = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch.AddDays(1), CleanupAction.MovedBack, new TargetSettings("OneDrive", Target),
+        var run = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch.AddDays(day), CleanupAction.MovedBack, new TargetSettings("OneDrive", Target),
             Target, 0, 0, 0);
         long id = _database.StartRun(run);
         FileActions.MoveBack(photos, file => _database.RecordRunFile(id, file, keptFor: cleanup.Id));
@@ -96,6 +96,70 @@ public class SettleStagedCleanupsTests : IDisposable
         _database.RemoveRun(_database.LoadRunsNewestFirst().First(r => r.Action == CleanupAction.MovedBack).Id);
 
         Assert.Equal(CleanupState.KeptEverything, StagedPhotos.StateOnceEmpty(_database, cleanup));
+    }
+
+    private Cleanup StagedLivePhoto(string stageFolder)
+    {
+        var cleanup = StagedCleanup(stageFolder, StagedFile(stageFolder));
+        _database.RemoveRun(Assert.Single(_database.LoadRunsNewestFirst()).Id);
+        StageLivePhoto(cleanup, stageFolder, day: 0);
+        return cleanup;
+    }
+
+    private void StageLivePhoto(Cleanup cleanup, string stageFolder, int day)
+    {
+        var video = Path.Combine(stageFolder, "IMG_1.MOV");
+        File.WriteAllText(video, "video");
+        var run = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch.AddDays(day), CleanupAction.Staged, new TargetSettings("OneDrive", Target), stageFolder, 0, 0, 0);
+        long id = _database.StartRun(run);
+        _database.RecordRunFile(id, new RunFile(Path.Combine(Target, "IMG_1.HEIC"), StagedFile(stageFolder),
+            Path.Combine(Target, "IMG_1.MOV"), video, Succeeded: true, null, 10));
+    }
+
+    private void RemoveMoveBacksFromHistory()
+    {
+        _database.FinishInterruptedRuns();
+        foreach (var run in _database.LoadRunsNewestFirst().Where(r => r.Action == CleanupAction.MovedBack))
+            _database.RemoveRun(run.Id);
+    }
+
+    [Fact]
+    public void ALivePhotoThatWentBackWhole_KeptEverything_AlsoOnceRemovedFromHistory()
+    {
+        var cleanup = StagedLivePhoto(Path.Combine(_folder, "_staged"));
+        MoveBackAll(cleanup);
+        Assert.Equal(CleanupState.KeptEverything, StagedPhotos.StateOnceEmpty(_database, cleanup));
+
+        RemoveMoveBacksFromHistory();
+
+        Assert.Equal(CleanupState.KeptEverything, StagedPhotos.StateOnceEmpty(_database, cleanup));
+    }
+
+    [Fact]
+    public void ALivePhotoWhoseVideoWasDeletedByHand_IsDone_ThoughItsPhotoWentBack()
+    {
+        var stageFolder = Path.Combine(_folder, "_staged");
+        var cleanup = StagedLivePhoto(stageFolder);
+        File.Delete(Path.Combine(stageFolder, "IMG_1.MOV"));
+        MoveBackAll(cleanup);
+
+        Assert.Equal(CleanupState.Done, StagedPhotos.StateOnceEmpty(_database, cleanup));
+    }
+
+    // Back whole once, then moved to the review folder again, where its video is deleted.
+    [Fact]
+    public void ALivePhotoStagedAgain_WhoseVideoWasThenDeletedByHand_IsDone()
+    {
+        var stageFolder = Path.Combine(_folder, "_staged");
+        var cleanup = StagedLivePhoto(stageFolder);
+        MoveBackAll(cleanup);
+        File.Delete(Path.Combine(Target, "IMG_1.HEIC"));
+        File.Delete(Path.Combine(Target, "IMG_1.MOV"));
+        StageLivePhoto(cleanup, stageFolder, day: 2);
+        File.Delete(Path.Combine(stageFolder, "IMG_1.MOV"));
+        MoveBackAll(cleanup, day: 3);
+
+        Assert.Equal(CleanupState.Done, StagedPhotos.StateOnceEmpty(_database, cleanup));
     }
 
     [Fact]
