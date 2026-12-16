@@ -63,14 +63,16 @@ public class SettleStagedCleanupsTests : IDisposable
         Assert.Equal((CleanupState.Done, 0), (saved.State, saved.StagedCount));
     }
 
-    private void MoveBackAll(Cleanup cleanup, int day = 1)
+    private void MoveBackAll(Cleanup cleanup, int day = 1, Action? beforeMoving = null)
     {
         var photos = StagedPhotos.Load(_database, cleanup.Id).Photos;
+        beforeMoving?.Invoke();
         Directory.CreateDirectory(Target);
         var run = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch.AddDays(day), CleanupAction.MovedBack, new TargetSettings("OneDrive", Target),
             Target, 0, 0, 0);
         long id = _database.StartRun(run);
-        FileActions.MoveBack(photos, file => _database.RecordRunFile(id, file, keptFor: cleanup.Id));
+        FileActions.MoveBack(photos, file => _database.RecordRunFile(id, file, keptFor: cleanup.Id,
+            alsoKept: photos.First(p => p.StagedPath == file.Path).OriginalStillPath));
     }
 
     // As after a crash that cut off Move all back once its last photo was back.
@@ -135,14 +137,23 @@ public class SettleStagedCleanupsTests : IDisposable
         Assert.Equal(CleanupState.KeptEverything, StagedPhotos.StateOnceEmpty(_database, cleanup));
     }
 
-    [Fact]
-    public void ALivePhotoWhoseVideoWasDeletedByHand_IsDone_ThoughItsPhotoWentBack()
+    // Either file, before the review folder is opened or while it's shown.
+    [Theory]
+    [InlineData("IMG_1.MOV", false)]
+    [InlineData("IMG_1.MOV", true)]
+    [InlineData("IMG_1.HEIC", false)]
+    public void ALivePhotoWithOneFileDeletedByHand_IsDone_ThoughTheOtherWentBack(string deleted, bool whileShown)
     {
         var stageFolder = Path.Combine(_folder, "_staged");
         var cleanup = StagedLivePhoto(stageFolder);
-        File.Delete(Path.Combine(stageFolder, "IMG_1.MOV"));
-        MoveBackAll(cleanup);
+        void Delete() => File.Delete(Path.Combine(stageFolder, deleted));
+        if (!whileShown)
+            Delete();
+        MoveBackAll(cleanup, beforeMoving: whileShown ? Delete : null);
 
+        Assert.Empty(StagedPhotos.Load(_database, cleanup.Id).Photos);
+        Assert.Equal(CleanupState.Done, StagedPhotos.StateOnceEmpty(_database, cleanup));
+        RemoveMoveBacksFromHistory();
         Assert.Equal(CleanupState.Done, StagedPhotos.StateOnceEmpty(_database, cleanup));
     }
 

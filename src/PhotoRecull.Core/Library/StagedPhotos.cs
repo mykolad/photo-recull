@@ -116,17 +116,19 @@ public static class StagedPhotos
                         anyStaged = true;
                     }
                 }
-                else if (run.Action == CleanupAction.MovedBack && file.Succeeded)
+                // No destination: the file was already gone, so it didn't go back.
+                else if (run.Action == CleanupAction.MovedBack)
                 {
-                    away.Remove(file.Path);
-                    if (file.VideoPath is { } video)
+                    if (file.Destination is not null)
+                        away.Remove(file.Path);
+                    if (file.VideoDestination is not null && file.VideoPath is { } video)
                         away.Remove(video);
                 }
             }
         }
-        // The entry of a move back can be removed from History; its files stay kept.
-        var kept = away.Count == 0 ? [] : database.LoadKeptPhotoPaths(cleanupId);
-        return anyStaged && away.Values.All(kept.Contains);
+        // A move back's entry can be removed from History; which files went back is kept.
+        var returned = away.Count == 0 ? [] : database.LoadReturnedFiles(cleanupId);
+        return anyStaged && away.Values.All(returned.Contains);
     }
 
     // Settles every Staged cleanup that has nothing left in its stage folders, as Library

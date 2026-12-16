@@ -453,9 +453,8 @@ public sealed class AppStateDatabase
 
     // Each photo is saved as soon as it's done, so a crash loses at most the one
     // being moved at that moment. keptFor marks a photo that went back (to where
-    // file.Destination says) as kept in that cleanup, in the same transaction, with its
-    // video when that went back too, and alsoKept: the still a Live Photo's video belongs
-    // to, when only the video went back.
+    // file.Destination says) as kept in that cleanup, in the same transaction, with
+    // alsoKept: the still a Live Photo's video belongs to, when only the video went back.
     public void RecordRunFile(long runId, RunFile file, Guid? keptFor = null, string? alsoKept = null)
     {
         using var connection = Open();
@@ -482,7 +481,7 @@ public sealed class AppStateDatabase
         }
         if (keptFor is { } cleanupId && file.Succeeded && file.Destination is { } keptPath)
         {
-            foreach (var path in new[] { keptPath, file.VideoDestination, alsoKept }.OfType<string>())
+            foreach (var path in alsoKept is null ? [keptPath] : new[] { keptPath, alsoKept })
             {
                 using var keep = connection.CreateCommand();
                 keep.Transaction = transaction;
@@ -493,17 +492,46 @@ public sealed class AppStateDatabase
                 keep.ExecuteNonQuery();
             }
         }
-        // Moved to the review folder again: that its video went back before says nothing now.
-        if (keptFor is null && file.VideoDestination is not null && file.VideoPath is { } videoPath)
-        {
-            using var unkeep = connection.CreateCommand();
-            unkeep.Transaction = transaction;
-            unkeep.CommandText = "DELETE FROM kept_photos WHERE path_key = $key AND cleanup_id = (SELECT cleanup_id FROM runs WHERE id = $runId)";
-            unkeep.Parameters.AddWithValue("$key", videoPath.ToUpperInvariant());
-            unkeep.Parameters.AddWithValue("$runId", runId);
-            unkeep.ExecuteNonQuery();
-        }
+        SaveWhichFilesWentBack(transaction, runId, file);
         transaction.Commit();
+    }
+
+    // Outlives the run's History entry. Apart from what's kept, which is per photo: of a
+    // Live Photo's two files, only one may have gone back. Moved to the review folder
+    // again, a file isn't back any more.
+    private static void SaveWhichFilesWentBack(SqliteTransaction transaction, long runId, RunFile file)
+    {
+        void Execute(string sql, string originalPath)
+        {
+            using var command = transaction.Connection!.CreateCommand();
+            command.Transaction = transaction;
+            command.CommandText = sql;
+            command.Parameters.AddWithValue("$runId", runId);
+            command.Parameters.AddWithValue("$key", originalPath.ToUpperInvariant());
+            command.ExecuteNonQuery();
+        }
+
+        foreach (var (from, to) in new[] { (file.Path, file.Destination), (file.VideoPath, file.VideoDestination) })
+        {
+            if (from is null || to is null)
+                continue;
+            Execute("INSERT OR IGNORE INTO returned_files (cleanup_id, path_key) SELECT cleanup_id, $key FROM runs WHERE id = $runId AND action = 'MovedBack'", to);
+            Execute("DELETE FROM returned_files WHERE path_key = $key AND cleanup_id = (SELECT cleanup_id FROM runs WHERE id = $runId AND action = 'Staged')", from);
+        }
+    }
+
+    // Where the files moved back from the review folder are now, in upper case.
+    public HashSet<string> LoadReturnedFiles(Guid cleanupId)
+    {
+        using var connection = Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT path_key FROM returned_files WHERE cleanup_id = $cleanupId";
+        command.Parameters.AddWithValue("$cleanupId", cleanupId.ToString());
+        using var reader = command.ExecuteReader();
+        var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        while (reader.Read())
+            paths.Add(reader.GetString(0));
+        return paths;
     }
 
     public List<RunFile> LoadRunFiles(long runId) => LoadRunFiles(runId, onlySucceeded: false, limit: -1);
@@ -916,6 +944,13 @@ public sealed class AppStateDatabase
         """
         -- The size of the photos a scan found to remove, for the Library card.
         ALTER TABLE cleanups ADD COLUMN to_remove_bytes INTEGER;
+        """,
+        """
+        -- Each file moved back from the review folder, a Live Photo's video on its own.
+        CREATE TABLE returned_files (
+            cleanup_id TEXT NOT NULL REFERENCES cleanups(id) ON DELETE CASCADE,
+            path_key   TEXT NOT NULL,
+            PRIMARY KEY (cleanup_id, path_key));
         """,
     ];
 
