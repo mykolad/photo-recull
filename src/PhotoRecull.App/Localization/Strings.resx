@@ -937,12 +937,12 @@
     <comment>File type name in the Save dialog for the exported list.</comment>
   </data>
   <data name="Toast_Exported_one" xml:space="preserve">
-    <value>Exported a list of {0:N0} photo to {1}.</value>
-    <comment>Notification after exporting the list of photos to remove. {0}: how many, {1}: the file's name.</comment>
+    <value>Exported a list of {0:N0} file to {1}.</value>
+    <comment>Notification after exporting the list of files to remove. {0}: how many files, {1}: the file's name.</comment>
   </data>
   <data name="Toast_Exported_other" xml:space="preserve">
-    <value>Exported a list of {0:N0} photos to {1}.</value>
-    <comment>Notification after exporting the list of photos to remove. {0}: how many, {1}: the file's name.</comment>
+    <value>Exported a list of {0:N0} files to {1}.</value>
+    <comment>Notification after exporting the list of files to remove. {0}: how many files, {1}: the file's name.</comment>
   </data>
   <data name="Toast_ExportFailed" xml:space="preserve">
     <value>Couldn't export the list: {0}</value>

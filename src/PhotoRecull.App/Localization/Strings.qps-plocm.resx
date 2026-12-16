@@ -706,10 +706,10 @@
     <value>[ÇŠṼ ƒîļé ~~~~~~~~]</value>
   </data>
   <data name="Toast_Exported_one" xml:space="preserve">
-    <value>[Éẋþöŕţéđ å ļîšţ öƒ {0:N0} þĥöţö ţö {1}. ~~~~~~~~~~~~]</value>
+    <value>[Éẋþöŕţéđ å ļîšţ öƒ {0:N0} ƒîļé ţö {1}. ~~~~~~~~~~~]</value>
   </data>
   <data name="Toast_Exported_other" xml:space="preserve">
-    <value>[Éẋþöŕţéđ å ļîšţ öƒ {0:N0} þĥöţöš ţö {1}. ~~~~~~~~~~~~]</value>
+    <value>[Éẋþöŕţéđ å ļîšţ öƒ {0:N0} ƒîļéš ţö {1}. ~~~~~~~~~~~~]</value>
   </data>
   <data name="Toast_ExportFailed" xml:space="preserve">
     <value>[Çöûļđñ'ţ éẋþöŕţ ţĥé ļîšţ: {0} ~~~~~~~~~~]</value>

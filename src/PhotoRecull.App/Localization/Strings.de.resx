@@ -706,10 +706,10 @@
     <value>CSV-Datei</value>
   </data>
   <data name="Toast_Exported_one" xml:space="preserve">
-    <value>Liste mit {0:N0} Foto nach {1} exportiert.</value>
+    <value>Liste mit {0:N0} Datei nach {1} exportiert.</value>
   </data>
   <data name="Toast_Exported_other" xml:space="preserve">
-    <value>Liste mit {0:N0} Fotos nach {1} exportiert.</value>
+    <value>Liste mit {0:N0} Dateien nach {1} exportiert.</value>
   </data>
   <data name="Toast_ExportFailed" xml:space="preserve">
     <value>Die Liste konnte nicht exportiert werden: {0}</value>

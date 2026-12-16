@@ -706,10 +706,10 @@
     <value>CSV-fail</value>
   </data>
   <data name="Toast_Exported_one" xml:space="preserve">
-    <value>{0:N0} foto loend eksporditi faili {1}.</value>
+    <value>{0:N0} faili loend eksporditi faili {1}.</value>
   </data>
   <data name="Toast_Exported_other" xml:space="preserve">
-    <value>{0:N0} foto loend eksporditi faili {1}.</value>
+    <value>{0:N0} faili loend eksporditi faili {1}.</value>
   </data>
   <data name="Toast_ExportFailed" xml:space="preserve">
     <value>Loendit ei saanud eksportida: {0}</value>

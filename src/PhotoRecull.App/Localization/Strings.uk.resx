@@ -766,16 +766,16 @@
     <value>Файл CSV</value>
   </data>
   <data name="Toast_Exported_one" xml:space="preserve">
-    <value>Список із {0:N0} фото експортовано в {1}.</value>
+    <value>Список із {0:N0} файлу експортовано в {1}.</value>
   </data>
   <data name="Toast_Exported_few" xml:space="preserve">
-    <value>Список із {0:N0} фото експортовано в {1}.</value>
+    <value>Список із {0:N0} файлів експортовано в {1}.</value>
   </data>
   <data name="Toast_Exported_many" xml:space="preserve">
-    <value>Список із {0:N0} фото експортовано в {1}.</value>
+    <value>Список із {0:N0} файлів експортовано в {1}.</value>
   </data>
   <data name="Toast_Exported_other" xml:space="preserve">
-    <value>Список із {0:N0} фото експортовано в {1}.</value>
+    <value>Список із {0:N0} файла експортовано в {1}.</value>
   </data>
   <data name="Toast_ExportFailed" xml:space="preserve">
     <value>Не вдалося експортувати список: {0}</value>
