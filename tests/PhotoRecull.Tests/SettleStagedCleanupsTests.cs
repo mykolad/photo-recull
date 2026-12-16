@@ -173,6 +173,56 @@ public class SettleStagedCleanupsTests : IDisposable
         Assert.Equal(CleanupState.Done, StagedPhotos.StateOnceEmpty(_database, cleanup));
     }
 
+    // Two moves to the review folder; the first one's photo is deleted there by hand and its
+    // History entry removed, then the second one's goes back.
+    [Fact]
+    public void APhotoDeletedByHand_IsStillKnown_OnceItsMoveIsRemovedFromHistory()
+    {
+        var stageFolder = Path.Combine(_folder, "_staged");
+        var first = StagedFile(stageFolder);
+        var cleanup = StagedCleanup(stageFolder, first);
+        File.Delete(first);
+        _database.RemoveRun(Assert.Single(_database.LoadRunsNewestFirst()).Id);
+        var second = Path.Combine(stageFolder, "IMG_2.HEIC");
+        File.WriteAllText(second, "photo");
+        long id = _database.StartRun(new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch.AddDays(1), CleanupAction.Staged,
+            new TargetSettings("OneDrive", Target), stageFolder, 0, 0, 0));
+        _database.RecordRunFile(id, new RunFile(Path.Combine(Target, "IMG_2.HEIC"), second, null, null, Succeeded: true, null, 10));
+        MoveBackAll(cleanup, day: 2);
+
+        Assert.Equal(CleanupState.Done, StagedPhotos.StateOnceEmpty(_database, cleanup));
+    }
+
+    // Moved back, or moved back and then to the review folder again, by the version before
+    // the review folder's files were listed on their own.
+    [Theory]
+    [InlineData(false, CleanupState.KeptEverything)]
+    [InlineData(true, CleanupState.Done)]
+    public void WhatAnEarlierVersionMovedBack_IsKnownAfterUpgrading(bool stagedAgain, CleanupState expected)
+    {
+        var stageFolder = Path.Combine(_folder, "_staged");
+        var cleanup = StagedLivePhoto(stageFolder);
+        MoveBackAll(cleanup);
+        if (stagedAgain)
+            StageLivePhoto(cleanup, stageFolder, day: 2);
+        using (var connection = new SqliteConnection($"Data Source={_database.DatabasePath};Pooling=False"))
+        {
+            connection.Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = "PRAGMA user_version";
+            long version = (long)command.ExecuteScalar()!;
+            command.CommandText = $"DROP TABLE review_folder_files; PRAGMA user_version = {version - 1}";
+            command.ExecuteNonQuery();
+        }
+
+        var upgraded = new AppStateDatabase(_database.DatabasePath);
+        upgraded.FinishInterruptedRuns();
+        foreach (var run in upgraded.LoadRunsNewestFirst())
+            upgraded.RemoveRun(run.Id);
+
+        Assert.Equal(expected, StagedPhotos.StateOnceEmpty(upgraded, cleanup));
+    }
+
     [Fact]
     public void ACleanupThatAlsoDeletedPhotos_IsDoneOnceTheRestWentBack()
     {

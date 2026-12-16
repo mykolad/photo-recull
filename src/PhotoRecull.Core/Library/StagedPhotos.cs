@@ -90,46 +90,9 @@ public static class StagedPhotos
     // nothing and every photo moved there was moved back, else Done. A photo gone some
     // other way (deleted in File Explorer) wasn't kept.
     public static CleanupState StateOnceEmpty(AppStateDatabase database, Cleanup cleanup) =>
-        cleanup.RemovedCount == 0 && cleanup.FreedBytes == 0 && WasEveryPhotoMovedBack(database, cleanup.Id)
+        cleanup.RemovedCount == 0 && cleanup.FreedBytes == 0 && database.WentEveryFileBack(cleanup.Id)
             ? CleanupState.KeptEverything
             : CleanupState.Done;
-
-    private static bool WasEveryPhotoMovedBack(AppStateDatabase database, Guid cleanupId)
-    {
-        // Each file still away, by its place in the review folder, with where it's from. A Live
-        // Photo's video counts on its own: it can be deleted by hand and only its photo go back.
-        var away = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        bool anyStaged = false;
-        foreach (var run in database.LoadRunsNewestFirst().Where(r => r.CleanupId == cleanupId).OrderBy(r => r.RanAt).ThenBy(r => r.Id))
-        {
-            if (run.Action == CleanupAction.Staged && !run.PhotosRecorded)
-                return false;
-            foreach (var file in database.LoadRunFiles(run.Id))
-            {
-                if (run.Action == CleanupAction.Staged)
-                {
-                    foreach (var (staged, original) in new[] { (file.Destination, file.Path), (file.VideoDestination, file.VideoPath) })
-                    {
-                        if (staged is null || original is null)
-                            continue;
-                        away[staged] = original;
-                        anyStaged = true;
-                    }
-                }
-                // No destination: the file was already gone, so it didn't go back.
-                else if (run.Action == CleanupAction.MovedBack)
-                {
-                    if (file.Destination is not null)
-                        away.Remove(file.Path);
-                    if (file.VideoDestination is not null && file.VideoPath is { } video)
-                        away.Remove(video);
-                }
-            }
-        }
-        // A move back's entry can be removed from History; which files went back is kept.
-        var returned = away.Count == 0 ? [] : database.LoadReturnedFiles(cleanupId);
-        return anyStaged && away.Values.All(returned.Contains);
-    }
 
     // Settles every Staged cleanup that has nothing left in its stage folders, as Library
     // does each time it opens, away from the UI thread. Returns the cleanups that are now

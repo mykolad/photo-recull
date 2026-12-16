@@ -492,47 +492,36 @@ public sealed class AppStateDatabase
                 keep.ExecuteNonQuery();
             }
         }
-        SaveWhichFilesWentBack(transaction, runId, file);
+        SaveWhatIsInTheReviewFolder(transaction, runId, file);
         transaction.Commit();
     }
 
-    // Outlives the run's History entry. Apart from what's kept, which is per photo: of a
-    // Live Photo's two files, only one may have gone back. Moved to the review folder
-    // again, a file isn't back any more.
-    private static void SaveWhichFilesWentBack(SqliteTransaction transaction, long runId, RunFile file)
+    // Outlives the runs' History entries. Per file, unlike what's kept: of a Live Photo's
+    // two files, only one may go back.
+    private static void SaveWhatIsInTheReviewFolder(SqliteTransaction transaction, long runId, RunFile file)
     {
-        void Execute(string sql, string originalPath)
-        {
-            using var command = transaction.Connection!.CreateCommand();
-            command.Transaction = transaction;
-            command.CommandText = sql;
-            command.Parameters.AddWithValue("$runId", runId);
-            command.Parameters.AddWithValue("$key", originalPath.ToUpperInvariant());
-            command.ExecuteNonQuery();
-        }
-
         foreach (var (from, to) in new[] { (file.Path, file.Destination), (file.VideoPath, file.VideoDestination) })
         {
             if (from is null || to is null)
                 continue;
-            Execute("INSERT OR IGNORE INTO returned_files (cleanup_id, path_key) SELECT cleanup_id, $key FROM runs WHERE id = $runId AND action = 'MovedBack'", to);
-            Execute("DELETE FROM returned_files WHERE path_key = $key AND cleanup_id = (SELECT cleanup_id FROM runs WHERE id = $runId AND action = 'Staged')", from);
+            using var command = transaction.Connection!.CreateCommand();
+            command.Transaction = transaction;
+            command.CommandText = """
+                INSERT OR REPLACE INTO review_folder_files (cleanup_id, path, went_back)
+                    SELECT cleanup_id, $to, 0 FROM runs WHERE id = $runId AND action = 'Staged';
+                UPDATE review_folder_files SET went_back = 1
+                    WHERE path = $from AND cleanup_id = (SELECT cleanup_id FROM runs WHERE id = $runId AND action = 'MovedBack');
+                """;
+            command.Parameters.AddWithValue("$runId", runId);
+            command.Parameters.AddWithValue("$from", from);
+            command.Parameters.AddWithValue("$to", to);
+            command.ExecuteNonQuery();
         }
     }
 
-    // Where the files moved back from the review folder are now, in upper case.
-    public HashSet<string> LoadReturnedFiles(Guid cleanupId)
-    {
-        using var connection = Open();
-        using var command = connection.CreateCommand();
-        command.CommandText = "SELECT path_key FROM returned_files WHERE cleanup_id = $cleanupId";
-        command.Parameters.AddWithValue("$cleanupId", cleanupId.ToString());
-        using var reader = command.ExecuteReader();
-        var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        while (reader.Read())
-            paths.Add(reader.GetString(0));
-        return paths;
-    }
+    // Whether the app moved every file it ever put in the cleanup's review folder back.
+    public bool WentEveryFileBack(Guid cleanupId) =>
+        ScalarOrNull("SELECT MIN(went_back) FROM review_folder_files WHERE cleanup_id = $id", ("$id", cleanupId.ToString())) == "1";
 
     public List<RunFile> LoadRunFiles(long runId) => LoadRunFiles(runId, onlySucceeded: false, limit: -1);
 
@@ -946,11 +935,30 @@ public sealed class AppStateDatabase
         ALTER TABLE cleanups ADD COLUMN to_remove_bytes INTEGER;
         """,
         """
-        -- Each file moved back from the review folder, a Live Photo's video on its own.
-        CREATE TABLE returned_files (
+        -- Each file ever moved to a cleanup's review folder, by its path there, and whether
+        -- it was moved back. Filled from the runs so far, in the order things happened.
+        CREATE TABLE review_folder_files (
             cleanup_id TEXT NOT NULL REFERENCES cleanups(id) ON DELETE CASCADE,
-            path_key   TEXT NOT NULL,
-            PRIMARY KEY (cleanup_id, path_key));
+            path       TEXT NOT NULL COLLATE NOCASE,
+            went_back  INTEGER NOT NULL,
+            PRIMARY KEY (cleanup_id, path));
+        INSERT OR REPLACE INTO review_folder_files (cleanup_id, path, went_back)
+            SELECT cleanup_id, path, went_back FROM (
+                SELECT r.cleanup_id, f.rowid AS happened, f.destination AS path, 0 AS went_back
+                    FROM run_files f JOIN runs r ON r.id = f.run_id WHERE r.action = 'Staged' AND f.destination IS NOT NULL
+                UNION ALL
+                SELECT r.cleanup_id, f.rowid, f.video_destination, 0
+                    FROM run_files f JOIN runs r ON r.id = f.run_id WHERE r.action = 'Staged' AND f.video_destination IS NOT NULL
+                UNION ALL
+                SELECT r.cleanup_id, f.rowid, f.path, 1
+                    FROM run_files f JOIN runs r ON r.id = f.run_id WHERE r.action = 'MovedBack' AND f.destination IS NOT NULL
+                UNION ALL
+                SELECT r.cleanup_id, f.rowid, f.video_path, 1
+                    FROM run_files f JOIN runs r ON r.id = f.run_id WHERE r.action = 'MovedBack' AND f.video_destination IS NOT NULL)
+            ORDER BY happened;
+        -- Runs from before files were recorded: what they moved isn't known, so never all back.
+        INSERT OR IGNORE INTO review_folder_files (cleanup_id, path, went_back)
+            SELECT cleanup_id, COALESCE(destination, ''), 0 FROM runs WHERE action = 'Staged' AND photos_recorded = 0;
         """,
     ];
 
