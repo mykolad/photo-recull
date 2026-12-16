@@ -84,6 +84,8 @@ public sealed partial class CleanupFlowPage : Page
             if (ViewModel.IsDoneStep)
                 PopDoneBadge();
         }
+        if (e.PropertyName == nameof(CleanupFlowViewModel.ShowsYearSoFar) && ViewModel.YearSoFar is { } yearSoFar)
+            YearSoFarChart.Show(yearSoFar.Bars, ViewModel.ThisCleanupsBar);
         if (e.PropertyName == nameof(CleanupFlowViewModel.FreedBytes))
         {
             CountFreedUpTo(ViewModel.FreedBytes);

@@ -12,6 +12,10 @@
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
                     <SolidColorBrush x:Key="CleanupDoneBrush" Color="#0F7B0F" />
+                    <!-- History: the newest bar; Done: the cleanup just finished. -->
+                    <SolidColorBrush x:Key="FreedBarHighlightBrush" Color="#0A5A0A" />
+                    <SolidColorBrush x:Key="KeptBarBrush" Color="#7FB27F" />
+                    <SolidColorBrush x:Key="RemovedBarBrush" Color="#C42B1C" Opacity="0.75" />
                     <SolidColorBrush x:Key="CleanupStagedBrush" Color="#C19C00" />
                     <SolidColorBrush x:Key="CleanupReadyToActBrush" Color="{ThemeResource SystemAccentColor}" />
                     <SolidColorBrush x:Key="DayStripUncoveredBrush" Color="#C3C8CE" />
@@ -76,6 +80,9 @@
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="CleanupDoneBrush" Color="#6CCB5F" />
+                    <SolidColorBrush x:Key="FreedBarHighlightBrush" Color="#B4EBAC" />
+                    <SolidColorBrush x:Key="KeptBarBrush" Color="#5E9E5E" />
+                    <SolidColorBrush x:Key="RemovedBarBrush" Color="#FF99A4" Opacity="0.75" />
                     <SolidColorBrush x:Key="CleanupStagedBrush" Color="#FCE100" />
                     <SolidColorBrush x:Key="CleanupReadyToActBrush" Color="{ThemeResource SystemAccentColorLight2}" />
                     <SolidColorBrush x:Key="DayStripUncoveredBrush" Color="#5C6268" />
@@ -141,6 +148,9 @@
                 <!-- Contrast themes: states are told apart by their labels, so use the system's contrast colors. -->
                 <ResourceDictionary x:Key="HighContrast">
                     <SolidColorBrush x:Key="CleanupDoneBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="FreedBarHighlightBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="KeptBarBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="RemovedBarBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
                     <SolidColorBrush x:Key="CleanupStagedBrush" Color="{ThemeResource SystemColorGrayTextColor}" />
                     <SolidColorBrush x:Key="CleanupReadyToActBrush" Color="{ThemeResource SystemColorHighlightColor}" />
                     <SolidColorBrush x:Key="DayStripUncoveredBrush" Color="{ThemeResource SystemColorGrayTextColor}" />

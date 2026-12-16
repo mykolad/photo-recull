@@ -142,6 +142,24 @@ public sealed class AppStateDatabase
 
     // ------------------------------------------------------------------ picks
 
+    // The picked photos taken on the cleanup's days, as the scan matches them: a pick can
+    // reach past them (a whole Takeout, or a range narrowed since). Counted from the capture
+    // times: the saved first and last days are in the time zone of when they were picked.
+    public int CountPickedInRange(Cleanup cleanup, TimeZoneInfo captureDayTimeZone)
+    {
+        using var connection = Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT SUM(captured_at_utc_ticks >= $from AND captured_at_utc_ticks < $until)
+            FROM picked_photos WHERE cleanup_id = $cleanupId
+            """;
+        command.Parameters.AddWithValue("$cleanupId", cleanup.Id.ToString());
+        command.Parameters.AddWithValue("$from", DateRangeFilter.StartOfDay(cleanup.From, captureDayTimeZone).UtcTicks);
+        command.Parameters.AddWithValue("$until", DateRangeFilter.StartOfDay(cleanup.To.AddDays(1), captureDayTimeZone).UtcTicks);
+        // No pick saved: its count is all there is.
+        return command.ExecuteScalar() is long inRange ? (int)inRange : cleanup.PickedCount;
+    }
+
     public PickCacheData? LoadPick(Guid cleanupId)
     {
         using var connection = Open();
@@ -476,15 +494,21 @@ public sealed class AppStateDatabase
         transaction.Commit();
     }
 
-    public List<RunFile> LoadRunFiles(long runId)
+    public List<RunFile> LoadRunFiles(long runId) => LoadRunFiles(runId, onlySucceeded: false, limit: -1);
+
+    // A few of the files the run did act on, e.g. for History's thumbnails.
+    public List<RunFile> LoadSucceededRunFiles(long runId, int limit) => LoadRunFiles(runId, onlySucceeded: true, limit);
+
+    private List<RunFile> LoadRunFiles(long runId, bool onlySucceeded, int limit)
     {
         using var connection = Open();
         using var command = connection.CreateCommand();
-        command.CommandText = """
+        command.CommandText = $"""
             SELECT path, destination, video_path, video_destination, succeeded, failure_reason, bytes
-            FROM run_files WHERE run_id = $runId ORDER BY rowid
+            FROM run_files WHERE run_id = $runId {(onlySucceeded ? "AND succeeded = 1" : "")} ORDER BY rowid LIMIT $limit
             """;
         command.Parameters.AddWithValue("$runId", runId);
+        command.Parameters.AddWithValue("$limit", limit);
         using var reader = command.ExecuteReader();
         var files = new List<RunFile>();
         while (reader.Read())

@@ -213,9 +213,6 @@
   <data name="History_Title" xml:space="preserve">
     <value>Ajalugu</value>
   </data>
-  <data name="History_Explained" xml:space="preserve">
-    <value>Iga kõrvalepanek ja kustutamine, uusim eespool. Kirje eemaldamine ainult unustab selle; faile ei puudutata.</value>
-  </data>
   <data name="History_Empty" xml:space="preserve">
     <value>Ühtegi fotot pole veel kõrvale pandud ega kustutatud.</value>
   </data>
@@ -226,10 +223,7 @@
     <value>Katkestatud</value>
   </data>
   <data name="History_OpenFolder" xml:space="preserve">
-    <value>Ava kaust</value>
-  </data>
-  <data name="History_Remove" xml:space="preserve">
-    <value>Eemalda ajaloost</value>
+    <value>Ava ülevaatuskaust</value>
   </data>
   <data name="NewCleanup_Start" xml:space="preserve">
     <value>Alusta</value>
@@ -420,9 +414,6 @@
   <data name="Library_DiscardRange" xml:space="preserve">
     <value>Hülga {0}</value>
   </data>
-  <data name="History_RemoveTooltip" xml:space="preserve">
-    <value>Eemalda ajaloost. Faile ei puudutata.</value>
-  </data>
   <data name="History_CheckingStaged" xml:space="preserve">
     <value>Kontrollin, kas fotod on veel kõrvale pandud…</value>
   </data>
@@ -433,16 +424,16 @@
     <value>ddd, d. MMM yyyy, HH:mm</value>
   </data>
   <data name="History_StagedPhotos_one" xml:space="preserve">
-    <value>{0:N0} foto kõrvale pandud</value>
+    <value>{0:N0} foto teisaldati ülevaatuskausta</value>
   </data>
   <data name="History_StagedPhotos_other" xml:space="preserve">
-    <value>{0:N0} fotot kõrvale pandud</value>
+    <value>{0:N0} fotot teisaldati ülevaatuskausta</value>
   </data>
   <data name="History_MovedBackPhotos_one" xml:space="preserve">
-    <value>{0:N0} foto tagasi teisaldatud</value>
+    <value>{0:N0} foto teisaldati tagasi</value>
   </data>
   <data name="History_MovedBackPhotos_other" xml:space="preserve">
-    <value>{0:N0} fotot tagasi teisaldatud</value>
+    <value>{0:N0} fotot teisaldati tagasi</value>
   </data>
   <data name="History_DeletedPhotos_one" xml:space="preserve">
     <value>{0:N0} foto kustutatud</value>
@@ -451,7 +442,7 @@
     <value>{0:N0} fotot kustutatud</value>
   </data>
   <data name="History_Freed" xml:space="preserve">
-    <value>Vabastatud: {0}</value>
+    <value>{0} vabastatud</value>
   </data>
   <data name="History_CleanupRange" xml:space="preserve">
     <value>Puhastus {0}</value>
@@ -459,17 +450,11 @@
   <data name="History_Failed" xml:space="preserve">
     <value>Nurjus: {0:N0}</value>
   </data>
-  <data name="History_MovedTo" xml:space="preserve">
-    <value>Teisaldatud: {0}</value>
-  </data>
-  <data name="History_MovedBackTo" xml:space="preserve">
-    <value>Tagasi: {0}, alles jäetud</value>
-  </data>
   <data name="History_ToRecycleBin" xml:space="preserve">
-    <value>Teisaldatud prügikasti</value>
+    <value>viidi prügikasti</value>
   </data>
   <data name="History_DeletedOnNas" xml:space="preserve">
-    <value>Kustutatud NAS-is (selle prügikasti, kui see oli sees)</value>
+    <value>kustutati NAS-is, selle prügikasti, kui see on sisse lülitatud</value>
   </data>
   <data name="Toast_StageFolderGone" xml:space="preserve">
     <value>Kõrvalepaneku kausta pole enam olemas.</value>
@@ -487,10 +472,10 @@
     <value>Teie viimane puhastus lõpeb {0}. Alustage fotovalijas alates {1}.</value>
   </data>
   <data name="History_RemoveTitle" xml:space="preserve">
-    <value>Kas eemaldada ajaloost?</value>
+    <value>Kas unustada see kirje?</value>
   </data>
   <data name="History_RemoveButton" xml:space="preserve">
-    <value>Eemalda</value>
+    <value>Unusta</value>
   </data>
   <data name="History_RemoveText" xml:space="preserve">
     <value>{0}, {1}. PhotoRecull unustab selle kirje; faile ei teisaldata tagasi ega kustutata.</value>
@@ -1664,5 +1649,50 @@
   </data>
   <data name="Done_TrialNoPrice" xml:space="preserve">
     <value>Teisaldamine ja kustutamine vahemikus {0} on tasuta. Järgmiste puhastuste jaoks ostke PhotoRecull ühe korra, ilma tellimuseta.</value>
+  </data>
+  <data name="History_Kept" xml:space="preserve">
+    <value>alles jäetud</value>
+  </data>
+  <data name="History_RecycleBin" xml:space="preserve">
+    <value>Prügikast</value>
+  </data>
+  <data name="History_Forget" xml:space="preserve">
+    <value>Unusta</value>
+  </data>
+  <data name="History_ForgetTooltip" xml:space="preserve">
+    <value>Unusta see kirje. Faile ei puudutata.</value>
+  </data>
+  <data name="History_ForgetNote" xml:space="preserve">
+    <value>Kirje unustamine eemaldab selle ainult sellest loendist. Faile ei puudutata.</value>
+  </data>
+  <data name="History_SpaceFreed" xml:space="preserve">
+    <value>Vabastatud ruum</value>
+  </data>
+  <data name="History_FreedPerCleanup" xml:space="preserve">
+    <value>Iga puhastuse kohta aastal {0}, asukohas {1}</value>
+  </data>
+  <data name="History_NothingFreed" xml:space="preserve">
+    <value>Sel aastal pole veel midagi vabastatud.</value>
+  </data>
+  <data name="History_KeptAndRemoved" xml:space="preserve">
+    <value>Alles jäetud ja eemaldatud</value>
+  </data>
+  <data name="History_KeptExplained" xml:space="preserve">
+    <value>Google Photosis alles jäetud fotode osakaal puhastuse kohta</value>
+  </data>
+  <data name="History_KeptShare" xml:space="preserve">
+    <value>{0} alles jäetud</value>
+  </data>
+  <data name="History_LegendKept" xml:space="preserve">
+    <value>Google Photosis alles jäetud</value>
+  </data>
+  <data name="History_LegendRemoved" xml:space="preserve">
+    <value>Eemaldatud</value>
+  </data>
+  <data name="History_Everything" xml:space="preserve">
+    <value>Kõik, mida PhotoRecull tegi</value>
+  </data>
+  <data name="Done_YearSoFar" xml:space="preserve">
+    <value>{0} seni</value>
   </data>
 </root>

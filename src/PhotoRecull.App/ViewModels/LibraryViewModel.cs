@@ -27,7 +27,6 @@ public sealed partial class LibraryViewModel : ObservableObject
 
         Next = LibraryOverview.NextCleanup(cleanups, _today);
         Freed = LibraryOverview.Freed(AppServices.Database.LoadFreedByDeletes(), cleanups, _today.Year);
-        FreedBars = FreedBarsOf(Freed);
 
         StripRows = PhotosByDay.Rows(cleanups, AppServices.Database.LoadDayCounts(), _today);
         // The backups the bars were counted on; before any scan, the ones the next scan will use.
@@ -167,7 +166,7 @@ public sealed partial class LibraryViewModel : ObservableObject
 
     private FreedInYear Freed { get; }
 
-    public IReadOnlyList<FreedBarViewModel> FreedBars { get; }
+    public IReadOnlyList<FreedBar> FreedBars => Freed.Bars;
 
     public bool HasFreed => Freed.Bytes > 0;
     public bool HasNothingFreed => !HasFreed;
@@ -185,25 +184,6 @@ public sealed partial class LibraryViewModel : ObservableObject
     public string NothingFreedText => Freed.LastYearBytes > 0
         ? AppText.Strings.Format("Library_LastYearFreed", FileSizeText.Format(Freed.LastYearBytes))
         : AppText.Strings.Get("Library_FreedShowsHere");
-
-    private const double TallestBar = 56;
-    private const double ShortestBar = 3;
-
-    private static List<FreedBarViewModel> FreedBarsOf(FreedInYear freed)
-    {
-        long most = freed.Bars.Count == 0 ? 0 : freed.Bars.Max(b => b.Bytes);
-        return freed.Bars.Select(bar => new FreedBarViewModel(
-            Math.Max(ShortestBar, TallestBar * bar.Bytes / most),
-            bar.IsMonth ? MonthLabel(bar.From) : ShortRange(bar.From, bar.To),
-            $"{(bar.IsMonth ? MonthLabel(bar.From) : DateRangeLabel.Format(bar.From, bar.To))} · {FileSizeText.Format(bar.Bytes)}"))
-            .ToList();
-    }
-
-    private static string MonthLabel(DateOnly day) => day.ToString("MMM", Core.Localization.DisplayLanguage.Culture);
-
-    // "Oct", or "Jan–Feb" across months.
-    private static string ShortRange(DateOnly from, DateOnly to) =>
-        from.Year == to.Year && from.Month == to.Month ? MonthLabel(from) : $"{MonthLabel(from)}–{MonthLabel(to)}";
 
     public IReadOnlyList<StripYear> StripRows { get; }
 
