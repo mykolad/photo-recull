@@ -49,6 +49,12 @@ public sealed partial class ShellPage : Page
         Current = this;
         Navigation.SelectedItem = LibraryItem;
         RefreshConnectedServices();
+        // Windows names its own Settings item, in Windows' language rather than the app's.
+        Navigation.Loaded += (_, _) =>
+        {
+            if (Navigation.SettingsItem is NavigationViewItem settingsItem)
+                settingsItem.Content = AppText.Strings.Get("Settings_Title");
+        };
     }
 
     public static ShellPage? Current { get; private set; }
@@ -58,7 +64,7 @@ public sealed partial class ShellPage : Page
         if (e.Parameter is string toastMessage)
             ShowToast(toastMessage);
 #if DEBUG
-        if (DebugScreenshot.RequestedCleanupStep() is { Step: "staged" or "staged-moveback" } stagedRequest)
+        if (DebugScreenshot.RequestedCleanupStep() is { Step: "staged" or "staged-moveback" or "staged-preview" } stagedRequest)
             OpenStagedReview(stagedRequest.CleanupId);
         else if (DebugScreenshot.RequestedCleanupStep() is { } debugRequest)
             OpenCleanupFlow(new CleanupFlowRequest(debugRequest.CleanupId,

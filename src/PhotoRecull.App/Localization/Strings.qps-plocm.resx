@@ -34,7 +34,7 @@
     <value>[Ķééþ ĝöîñĝ ~~~~~~~~~~]</value>
   </data>
   <data name="Toast_RunInterrupted" xml:space="preserve">
-    <value>[Å šţåĝé öŕ đéļéţé ŵåš îñţéŕŕûþţéđ ļåšţ ţîɱé. Ĥîšţöŕý šĥöŵš ŵĥåţ ŵåš đöñé; öþéñ îţš çļéåñûþ ţö ƒîñîšĥ ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Å ɱöṽé ţö ţĥé ŕéṽîéŵ ƒöļđéŕ öŕ å đéļéţé ŵåš îñţéŕŕûþţéđ ļåšţ ţîɱé. Ĥîšţöŕý šĥöŵš ŵĥåţ ŵåš đöñé; öþéñ îţš çļéåñûþ ţö ƒîñîšĥ ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Purchase_Title" xml:space="preserve">
     <value>[Ɓûý ÞĥöţöŔéçûļļ ţö ƒîñîšĥ ţĥîš çļéåñûþ ~~~~~~~~~~~~~~~]</value>
@@ -61,7 +61,7 @@
     <value>[Ţĥé Ṁîçŕöšöƒţ Šţöŕé çöûļđñ'ţ çöɱþļéţé ţĥé þûŕçĥåšé. Ţŕý åĝåîñ, öŕ ƀûý ÞĥöţöŔéçûļļ öñ îţš Šţöŕé þåĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Toast_Purchased" xml:space="preserve">
-    <value>[Ţĥåñķ ýöû ƒöŕ ƀûýîñĝ ÞĥöţöŔéçûļļ. Éṽéŕý çļéåñûþ çåñ ñöŵ šţåĝé åñđ đéļéţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ţĥåñķ ýöû ƒöŕ ƀûýîñĝ ÞĥöţöŔéçûļļ. Éṽéŕý çļéåñûþ çåñ ñöŵ ɱöṽé åñđ đéļéţé þĥöţöš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Toast_PurchaseFailed" xml:space="preserve">
     <value>[Ţĥé þûŕçĥåšé đîđñ'ţ ĝö ţĥŕöûĝĥ. ~~~~~~~~~~~~]</value>
@@ -184,7 +184,7 @@
     <value>[Ĥîšţöŕý ~~~~~~~]</value>
   </data>
   <data name="History_Empty" xml:space="preserve">
-    <value>[Ñö þĥöţöš ĥåṽé ƀééñ šţåĝéđ öŕ đéļéţéđ ýéţ. ~~~~~~~~~~~~~~~~]</value>
+    <value>[Ñö þĥöţöš ĥåṽé ƀééñ ɱöṽéđ öŕ đéļéţéđ ýéţ. ~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="History_InterruptedTooltip" xml:space="preserve">
     <value>[Šţöþþéđ þåŕţŵåý. Öþéñ îţš çļéåñûþ îñ Ļîƀŕåŕý ţö ƒîñîšĥ ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
@@ -331,13 +331,13 @@
     <value>[Ñöţ çļéåñéđ ûþ ýéţ: {0} ~~~~~~~~~~~~]</value>
   </data>
   <data name="Toast_CleanupNowDone" xml:space="preserve">
-    <value>[{0} îš ñöŵ Đöñé: ñö šţåĝéđ þĥöţöš åŕé ļéƒţ. ~~~~~~~~~~~~~~~~]</value>
+    <value>[{0} îš ñöŵ Đöñé: ñö þĥöţöš åŕé ļéƒţ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ. ~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Toast_CleanupsNowDone_one" xml:space="preserve">
-    <value>[{0} çļéåñûþ îš ñöŵ Đöñé: ñö šţåĝéđ þĥöţöš åŕé ļéƒţ. ~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[{0} çļéåñûþ îš ñöŵ Đöñé: ñö þĥöţöš åŕé ļéƒţ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Toast_CleanupsNowDone_other" xml:space="preserve">
-    <value>[{0} çļéåñûþš åŕé ñöŵ Đöñé: ñö šţåĝéđ þĥöţöš åŕé ļéƒţ. ~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[{0} çļéåñûþš åŕé ñöŵ Đöñé: ñö þĥöţöš åŕé ļéƒţ îñ ţĥéîŕ ŕéṽîéŵ ƒöļđéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Toast_Discarded" xml:space="preserve">
     <value>[Đîšçåŕđéđ {0}. Ñö ƒîļéš ŵéŕé ɱöṽéđ öŕ đéļéţéđ. ~~~~~~~~~~~~~~~~~]</value>
@@ -370,10 +370,10 @@
     <value>[Đîšçåŕđ {0} ~~~~~~~~]</value>
   </data>
   <data name="History_CheckingStaged" xml:space="preserve">
-    <value>[Çĥéçķîñĝ ŵĥéţĥéŕ îţš þĥöţöš åŕé šţîļļ šţåĝéđ… ~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Çĥéçķîñĝ ŵĥéţĥéŕ îţš þĥöţöš åŕé šţîļļ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ… ~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="History_StillStaged" xml:space="preserve">
-    <value>[Îţš þĥöţöš åŕé šţîļļ šţåĝéđ, öŕ ţĥéîŕ ƒöļđéŕ çåñ'ţ ƀé ŕéåçĥéđ. Ŕéṽîéŵ ţĥéɱ ƒŕöɱ Ļîƀŕåŕý ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Îţš þĥöţöš åŕé šţîļļ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ, öŕ ţĥé ƒöļđéŕ çåñ'ţ ƀé ŕéåçĥéđ. Ŕéṽîéŵ ţĥéɱ ƒŕöɱ Ļîƀŕåŕý ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Pattern_HistoryWhen" xml:space="preserve">
     <value>ddd d MMM yyyy, HH:mm</value>
@@ -412,7 +412,7 @@
     <value>[đéļéţéđ öñ ţĥé ÑÅŠ, ţö îţš ŕéçýçļé ƀîñ îƒ ţĥåţ'š öñ ~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Toast_StageFolderGone" xml:space="preserve">
-    <value>[Ţĥé šţåĝé ƒöļđéŕ îšñ'ţ ţĥéŕé åñý ɱöŕé. ~~~~~~~~~~~~~~~]</value>
+    <value>[Ţĥé ŕéṽîéŵ ƒöļđéŕ îšñ'ţ ţĥéŕé åñý ɱöŕé. ~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="NewCleanup_StartAfterLast" xml:space="preserve">
     <value>[Ýöûŕ ļåšţ çļéåñûþ éñđš öñ {0}. Îñ ţĥé þîçķéŕ, šţåŕţ ƒŕöɱ {1}. ~~~~~~~~~~~~~~~~~~~~~~]</value>
@@ -547,7 +547,7 @@
     <value>[Šĥöŵ îñ ƒöļđéŕ (Ƒ) ~~~~~~~~~~]</value>
   </data>
   <data name="Staged_Checking" xml:space="preserve">
-    <value>[Çĥéçķîñĝ ţĥé šţåĝé ƒöļđéŕš ~~~~~~~~~~]</value>
+    <value>[Çĥéçķîñĝ ţĥé ŕéṽîéŵ ƒöļđéŕš ~~~~~~~~~~]</value>
   </data>
   <data name="Staged_Explained" xml:space="preserve">
     <value>[Ţĥéšé þĥöţöš åŕé öûţ öƒ ýöûŕ Çåɱéŕå Ŕöļļ ƀûţ ñöţ đéļéţéđ. Ṁöṽé ƀåçķ åñýţĥîñĝ ýöû ŵåñţ ţö ķééþ, ţĥéñ đéļéţé ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
@@ -660,18 +660,6 @@
   <data name="Scan_Failed" xml:space="preserve">
     <value>[Çöûļđñ'ţ šçåñ: {0} ~~~~~~~~~]</value>
   </data>
-  <data name="Result_StagedFiles_one" xml:space="preserve">
-    <value>[Šţåĝéđ {0:N0} ƒîļé. ~~~~~~~]</value>
-  </data>
-  <data name="Result_StagedFiles_other" xml:space="preserve">
-    <value>[Šţåĝéđ {0:N0} ƒîļéš. ~~~~~~~~]</value>
-  </data>
-  <data name="Result_DeletedFiles_one" xml:space="preserve">
-    <value>[Đéļéţéđ {0:N0} ƒîļé. ~~~~~~~~]</value>
-  </data>
-  <data name="Result_DeletedFiles_other" xml:space="preserve">
-    <value>[Đéļéţéđ {0:N0} ƒîļéš. ~~~~~~~~~]</value>
-  </data>
   <data name="Result_SomeFailed_one" xml:space="preserve">
     <value>[{0:N0} ƒîļé ƒåîļéđ. {1} šţåýš Ŕéåđý ţö çļéåñ ûþ îñ Ļîƀŕåŕý, šö ýöû çåñ ŕéţŕý îţ ñöŵ öŕ ļåţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
@@ -718,10 +706,10 @@
     <value>[ÇŠṼ ƒîļé ~~~~~~~~]</value>
   </data>
   <data name="Toast_Exported_one" xml:space="preserve">
-    <value>[Éẋþöŕţéđ {0:N0} çåñđîđåţé ţö {1}. ~~~~~~~~~]</value>
+    <value>[Éẋþöŕţéđ å ļîšţ öƒ {0:N0} ƒîļé ţö {1}. ~~~~~~~~~~~]</value>
   </data>
   <data name="Toast_Exported_other" xml:space="preserve">
-    <value>[Éẋþöŕţéđ {0:N0} çåñđîđåţéš ţö {1}. ~~~~~~~~~~]</value>
+    <value>[Éẋþöŕţéđ å ļîšţ öƒ {0:N0} ƒîļéš ţö {1}. ~~~~~~~~~~~~]</value>
   </data>
   <data name="Toast_ExportFailed" xml:space="preserve">
     <value>[Çöûļđñ'ţ éẋþöŕţ ţĥé ļîšţ: {0} ~~~~~~~~~~]</value>
@@ -769,13 +757,13 @@
     <value>[{0:N0} þĥöţöš ~~~~~~~]</value>
   </data>
   <data name="Staged_NoneLeft" xml:space="preserve">
-    <value>[Ñö šţåĝéđ þĥöţöš åŕé ļéƒţ. ~~~~~~~~~~]</value>
+    <value>[Ñö þĥöţöš åŕé ļéƒţ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ. ~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Staged_CantReach" xml:space="preserve">
-    <value>[Çåñ'ţ ŕéåçĥ {0}. Îţš šţåĝéđ þĥöţöš šĥöŵ ĥéŕé öñçé îţ'š ƀåçķ. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Çåñ'ţ ŕéåçĥ {0}. Îţš þĥöţöš šĥöŵ ĥéŕé öñçé îţ'š ƀåçķ. ~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Staged_NoneLeftDone" xml:space="preserve">
-    <value>[Ñö šţåĝéđ þĥöţöš åŕé ļéƒţ, šö ţĥîš çļéåñûþ îš ñöŵ ɱåŕķéđ Đöñé. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ñö þĥöţöš åŕé ļéƒţ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ, šö ţĥîš çļéåñûþ îš ñöŵ ɱåŕķéđ Đöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Staged_MovedBack_one" xml:space="preserve">
     <value>[Ṁöṽéđ ƀåçķ {0:N0} þĥöţö. ~~~~~~~~~~]</value>
@@ -802,25 +790,25 @@
     <value>[Ƒŕöɱ {0} · {1} ~~~~~~~~]</value>
   </data>
   <data name="Stage_Title_one" xml:space="preserve">
-    <value>[Šţåĝé {0:N0} þĥöţö? ~~~~~~~]</value>
+    <value>[Ṁöṽé {0:N0} þĥöţö ţö ţĥé ŕéṽîéŵ ƒöļđéŕ? ~~~~~~~~~~~~~]</value>
   </data>
   <data name="Stage_Title_other" xml:space="preserve">
-    <value>[Šţåĝé {0:N0} þĥöţöš? ~~~~~~~~]</value>
+    <value>[Ṁöṽé {0:N0} þĥöţöš ţö ţĥé ŕéṽîéŵ ƒöļđéŕ? ~~~~~~~~~~~~~]</value>
   </data>
   <data name="Stage_Button_one" xml:space="preserve">
-    <value>[Šţåĝé {0:N0} ƒîļé ~~~~~~]</value>
+    <value>[Ṁöṽé {0:N0} þĥöţö ~~~~~~]</value>
   </data>
   <data name="Stage_Button_other" xml:space="preserve">
-    <value>[Šţåĝé {0:N0} ƒîļéš ~~~~~~~]</value>
+    <value>[Ṁöṽé {0:N0} þĥöţöš ~~~~~~~]</value>
   </data>
   <data name="Stage_Explained" xml:space="preserve">
-    <value>[Çåñđîđåţéš ɱöṽé ţö å ŕéṽîéŵ ƒöļđéŕ öûţšîđé éåçĥ ţåŕĝéţ'š þĥöţöš, šö ţĥéý åŕéñ'ţ šçåññéđ öŕ šĥöŵñ åĝåîñ. Ñöţĥîñĝ îš đéļéţéđ. Çĥéçķ ţĥé ƒöļđéŕ, ɱöṽé ƀåçķ åñýţĥîñĝ ýöû ñééđ, ţĥéñ đéļéţé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ţĥé ŕéṽîéŵ ƒöļđéŕ îš öûţšîđé ýöûŕ ƀåçķûþ'š þĥöţöš, šö å çļéåñûþ đöéšñ'ţ ƒîñđ ţĥéɱ åĝåîñ. Ñöţĥîñĝ îš đéļéţéđ ýéţ: çĥéçķ ţĥé þĥöţöš, ɱöṽé ƀåçķ åñý ýöû ŵåñţ ţö ķééþ, ţĥéñ đéļéţé ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Stage_Folder" xml:space="preserve">
-    <value>[Šţåĝé ƒöļđéŕ ~~~~~~~]</value>
+    <value>[Ŕéṽîéŵ ƒöļđéŕ ~~~~~~~]</value>
   </data>
   <data name="Stage_FolderPlaceholder" xml:space="preserve">
-    <value>[Å ƒöļđéŕ öûţšîđé {0}, šö šţåĝéđ þĥöţöš đöñ'ţ šĥöŵ ûþ ţĥéŕé åĝåîñ ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Å ƒöļđéŕ öûţšîđé {0}, šö ţĥé þĥöţöš đöñ'ţ šĥöŵ ûþ ţĥéŕé åĝåîñ ~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Stage_InsideOtherTarget" xml:space="preserve">
     <value>[Ţĥîš îš îñšîđé {0}'š ƒöļđéŕ, šö îţš ñéẋţ šçåñ ŵöûļđ ƒîñđ ţĥéšé þĥöţöš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
@@ -842,12 +830,6 @@
   </data>
   <data name="Delete_ToRecycleBinShort" xml:space="preserve">
     <value>[Ĝöéš ţö ţĥé Ŕéçýçļé Ɓîñ ~~~~~~~~~]</value>
-  </data>
-  <data name="Delete_KeptUntouched_one" xml:space="preserve">
-    <value>[{0:N0} þĥöţö ýöû ɱåŕķéđ Ķééþ šţåýš ûñţöûçĥéđ. Ĝööĝļé Þĥöţöš îš ñöţ çĥåñĝéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Delete_KeptUntouched_other" xml:space="preserve">
-    <value>[{0:N0} þĥöţöš ýöû ɱåŕķéđ Ķééþ šţåý ûñţöûçĥéđ. Ĝööĝļé Þĥöţöš îš ñöţ çĥåñĝéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Delete_GooglePhotosUnchanged" xml:space="preserve">
     <value>[Ĝööĝļé Þĥöţöš îš ñöţ çĥåñĝéđ. ~~~~~~~~~~~]</value>
@@ -881,15 +863,6 @@
   </data>
   <data name="Hold_KeepHolding" xml:space="preserve">
     <value>[Ķééþ ĥöļđîñĝ… {0:0.0} š ~~~~~~~~~]</value>
-  </data>
-  <data name="Bars_YourPick" xml:space="preserve">
-    <value>[Ýöûŕ þîçķ ~~~~~~~~~]</value>
-  </data>
-  <data name="Bars_CleanUp" xml:space="preserve">
-    <value>[Çļéåñ ûþ ~~~~~~~~]</value>
-  </data>
-  <data name="Bars_NoValidRange" xml:space="preserve">
-    <value>[Ñö ṽåļîđ ŕåñĝé ~~~~~~~~]</value>
   </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
     <value>[Ûñđö ķééþ (Ķ) ~~~~~~~]</value>
@@ -1706,5 +1679,38 @@
   </data>
   <data name="Shell_NotReachable" xml:space="preserve">
     <value>[Ñöţ ŕéåçĥåƀļé ~~~~~~~]</value>
+  </data>
+  <data name="Status_KeptEverything" xml:space="preserve">
+    <value>[Ķéþţ éṽéŕýţĥîñĝ ~~~~~~~~~]</value>
+  </data>
+  <data name="Library_Nothing" xml:space="preserve">
+    <value>[Ñöţĥîñĝ ~~~~~~~]</value>
+  </data>
+  <data name="Library_UnitRemoved" xml:space="preserve">
+    <value>[ŕéɱöṽéđ ~~~~~~~]</value>
+  </data>
+  <data name="Library_MovedAllBack" xml:space="preserve">
+    <value>[Ýöû ɱöṽéđ åļļ þĥöţöš ƀåçķ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Library_InSync" xml:space="preserve">
+    <value>[Îñ šýñç ~~~~~~~]</value>
+  </data>
+  <data name="Toast_CleanupKeptEverything" xml:space="preserve">
+    <value>[{0} îš ñöŵ Ķéþţ éṽéŕýţĥîñĝ: åļļ îţš þĥöţöš ŵéŕé ɱöṽéđ ƀåçķ. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Result_NowKeptEverything" xml:space="preserve">
+    <value>[{0} îš ñöŵ ɱåŕķéđ Ķéþţ éṽéŕýţĥîñĝ îñ Ļîƀŕåŕý. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Staged_NoneLeftKept" xml:space="preserve">
+    <value>[Åļļ þĥöţöš ŵéŕé ɱöṽéđ ƀåçķ, šö ţĥîš çļéåñûþ îš ñöŵ ɱåŕķéđ Ķéþţ éṽéŕýţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_WhyInReviewFolder" xml:space="preserve">
+    <value>[Ṁöṽéđ ĥéŕé öñ {0} ƀéçåûšé ñö þĥöţö ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš ɱåţçĥéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_WhyInReviewFolderNoDate" xml:space="preserve">
+    <value>[Ṁöṽéđ ĥéŕé ƀéçåûšé ñö þĥöţö ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš ɱåţçĥéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Preview_MoveBack" xml:space="preserve">
+    <value>[Ṁöṽé ƀåçķ ţö Çåɱéŕå Ŕöļļ ~~~~~~~~~]</value>
   </data>
 </root>

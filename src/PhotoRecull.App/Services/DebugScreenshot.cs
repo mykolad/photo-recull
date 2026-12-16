@@ -40,13 +40,17 @@ internal static partial class DebugScreenshot
         };
     }
 
+    // PHOTORECULL_DEBUG_THEME=light|dark, whatever the Windows setting.
+    public static ApplicationTheme? RequestedTheme() =>
+        Enum.TryParse<ApplicationTheme>(Environment.GetEnvironmentVariable("PHOTORECULL_DEBUG_THEME"), ignoreCase: true, out var theme) ? theme : null;
+
     // PHOTORECULL_DEBUG_OPEN_PAGE=settings|history opens that page instead of Library.
     // PHOTORECULL_DEBUG_OPEN_PAGE=settings | settings:<target index> | history
     public static string? RequestedPage() => Environment.GetEnvironmentVariable("PHOTORECULL_DEBUG_OPEN_PAGE");
 
     // PHOTORECULL_DEBUG_OPEN_CLEANUP=<step>:<cleanup id> opens that cleanup's flow
     // and drives it to the step (waiting | scan | review | review-staying | review-all | review-touch |
-    // preview | preview-burst | preview-deciding | preview-stays | preview-kept | done-staged | done-busy | done-deleted | delete-dialog | change-range | purchase | stage | staged | staged-moveback) using its saved pick, without signing in to Google, so each
+    // preview | preview-burst | preview-deciding | preview-stays | preview-kept | done-staged | done-busy | done-deleted | delete-dialog | change-range | purchase | stage | staged | staged-moveback | staged-preview) using its saved pick, without signing in to Google, so each
     // step can be captured.
     public static (string Step, Guid CleanupId)? RequestedCleanupStep()
     {

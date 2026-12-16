@@ -14,6 +14,7 @@ public sealed partial class StagedReviewPage : Page
     {
         InitializeComponent();
         DangerAccent.ApplyTo(DeleteAllButton.Resources);
+        KeyDown += (_, e) => PreviewOverlay.HandleKey(e);
     }
 
     public StagedReviewViewModel ViewModel { get; private set; } = null!;
@@ -24,7 +25,7 @@ public sealed partial class StagedReviewPage : Page
         ViewModel.AllHandled += (_, _) =>
         {
             ShellPage.Current?.ShowLibrary();
-            ShellPage.Current?.ShowToast($"{AppText.Strings.Format("Result_NowDone", ViewModel.Title)} {ViewModel.ResultMessage}");
+            ShellPage.Current?.ShowToast($"{NowFinishedMessage()} {ViewModel.ResultMessage}");
         };
         ViewModel.PropertyChanged += (_, args) =>
         {
@@ -36,7 +37,20 @@ public sealed partial class StagedReviewPage : Page
 #if DEBUG
         if (Services.DebugScreenshot.RequestedCleanupStep() is { Step: "staged-moveback" })
             await ViewModel.MoveAllBackCommand.ExecuteAsync(null);
+        if (Services.DebugScreenshot.RequestedCleanupStep() is { Step: "staged-preview" })
+            ViewModel.Days.FirstOrDefault()?.Tiles.FirstOrDefault()?.OpenPreviewCommand.Execute(null);
 #endif
+    }
+
+    private string NowFinishedMessage() => ViewModel.KeptEverything
+        ? AppText.Strings.Format("Result_NowKeptEverything", ViewModel.Title)
+        : AppText.Strings.Format("Result_NowDone", ViewModel.Title);
+
+    // The photo Preview was opened from was moved back, or is drawn again.
+    private void OnPreviewFocusLost(object? sender, object? openedFrom)
+    {
+        if (!MoveAllBackButton.Focus(FocusState.Programmatic))
+            (FocusManager.FindFirstFocusableElement(this) as Control)?.Focus(FocusState.Programmatic);
     }
 
     protected override void OnNavigatedFrom(NavigationEventArgs e) => ViewModel.Close();

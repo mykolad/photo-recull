@@ -12,7 +12,7 @@ using PhotoRecull.Core.Settings;
 
 namespace PhotoRecull.App.ViewModels;
 
-public sealed partial class ReviewViewModel : ObservableObject
+public sealed partial class ReviewViewModel : PhotoPreviewViewModel
 {
     private readonly Cleanup _cleanup;
     private readonly HashSet<string> _keptPaths;
@@ -42,7 +42,7 @@ public sealed partial class ReviewViewModel : ObservableObject
         List<ReviewTileViewModel> Tiles(IEnumerable<ReviewCopy> copies) =>
             TargetCopies.Group(copies.OrderBy(c => targets.ToList().IndexOf(c.Target)).ToList(), c => c.Photo, c => c.Target)
                 .Select(group => new ReviewTileViewModel(
-                    group, KeepEveryCopyIfOneIsKept(group), Layout, ToggleKeep, OpenPreview, () => IsActionRunning))
+                    group, KeepEveryCopyIfOneIsKept(group), Layout, ToggleKeep, ShowPreview, () => IsActionRunning))
                 .ToList();
 
         _timeline = Tiles([.. Copies(ReviewTileKind.Candidate, m => m.Unmatched), .. Copies(ReviewTileKind.Match, m => m.Matched)]);
@@ -362,10 +362,11 @@ public sealed partial class ReviewViewModel : ObservableObject
     public IReadOnlyList<ReviewCopy> CandidatesToActOn =>
         _candidates.Where(t => !t.IsKept).SelectMany(t => t.CandidateCopies).ToList();
 
-    // The same files by photo, as tiled here, for Done to show each photo once, with
-    // the picture Review showed: that copy may be one that stays.
+    // The same files by photo, for Done to show each photo once, with the picture Review
+    // showed: that copy may be one that stays. Newest first, as Review lists them: Done only
+    // has the pictures Review loaded, and its top is seen first.
     public IReadOnlyList<PhotoToActOn> PhotosToActOn =>
-        _candidates.Where(t => !t.IsKept).Select(t => new PhotoToActOn(t.Photo.Path, t.CandidateCopies.Select(c => c.Photo).ToList())).ToList();
+        _candidates.Where(t => !t.IsKept).OrderByDescending(t => t.Photo.Timestamp).Select(t => new PhotoToActOn(t.Photo.Path, t.CandidateCopies.Select(c => c.Photo).ToList())).ToList();
 
     public int KeptByUserCount => _candidates.Count(t => t.IsKept);
 
@@ -397,13 +398,13 @@ public sealed partial class ReviewViewModel : ObservableObject
     public bool HasNothingToActOn => !HasCandidatesToActOn;
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(ToggleKeepInPreviewCommand))]
     public partial bool IsActionRunning { get; set; }
 
     partial void OnIsActionRunningChanged(bool value)
     {
         foreach (var tile in _candidates)
             tile.ToggleKeepCommand.NotifyCanExecuteChanged();
+        ActInPreviewCommand.NotifyCanExecuteChanged();
     }
 
     // Keeping a photo doesn't re-apply the filter, so it stays where it is
@@ -456,86 +457,19 @@ public sealed partial class ReviewViewModel : ObservableObject
         }
     }
 
-    // ---------------------------------------------------------------- preview (lightbox)
+    // ---------------------------------------------------------------- preview
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsPreviewOpen))]
-    public partial ReviewTileViewModel? PreviewTile { get; set; }
+    // What the timeline shows, frames of collapsed bursts included, in timeline order.
+    protected override IReadOnlyList<PreviewedPhoto> PhotosInOrder => _shownInOrder;
 
-    public bool IsPreviewOpen => PreviewTile is not null;
+    public override bool ActsWithKeepKey => true;
 
-    [ObservableProperty]
-    public partial Microsoft.UI.Xaml.Media.ImageSource? PreviewImage { get; set; }
+    protected override bool CanActInPreview() => !IsActionRunning;
 
-    public string PreviewWhyHeading { get; } = AppText.Strings.Get("Preview_Why").ToUpper(DisplayLanguage.Culture);
+    protected override void ActOn(PreviewedPhoto photo) => ToggleKeep((ReviewTileViewModel)photo);
 
-    // Under the photo; K only does something for a photo that can be kept.
-    public string PreviewKeysHint => PreviewTile?.CanBeKept == true
-        ? AppText.Strings.Get("Preview_KeysHint")
-        : AppText.Strings.Get("Preview_KeysHintNoKeep");
-
-    // The arrows walk through what the timeline shows, frames of collapsed
-    // bursts included, in timeline order.
-    public string PreviewPositionText => PreviewTile is null ? "" : AppText.Strings.Format("Preview_Position", _shownInOrder.IndexOf(PreviewTile) + 1, _shownInOrder.Count);
-
-    private void OpenPreview(ReviewTileViewModel tile) => ShowPreview(tile);
-
-    [RelayCommand]
-    private void ClosePreview() => PreviewTile = null;
-
-    [RelayCommand]
-    private void ShowNextPreview() => MovePreview(+1);
-
-    [RelayCommand]
-    private void ShowPreviousPreview() => MovePreview(-1);
-
-    [RelayCommand(CanExecute = nameof(CanToggleKeepInPreview))]
-    private void ToggleKeepInPreview()
-    {
-        if (PreviewTile is { CanBeKept: true } tile)
-        {
-            ToggleKeep(tile);
-        }
-    }
-
-    private bool CanToggleKeepInPreview() => !IsActionRunning;
-
-    [RelayCommand]
-    private void OpenOriginalInPreview() => PreviewTile?.OpenOriginalCommand.Execute(null);
-
-    [RelayCommand]
-    private void ShowInFolderInPreview() => PreviewTile?.ShowInFolderCommand.Execute(null);
-
-    // The photo that decided this one, to compare. It may be hidden by the filter
-    // (a frame in your pick, under To remove), so All shows it.
-    [RelayCommand]
-    private void ShowDecidingPhoto()
-    {
-        if (PreviewTile?.DecidingPhoto is not { } deciding)
-            return;
-        if (!_shownInOrder.Contains(deciding))
-            ShowFilter(ReviewFilter.All);
-        ShowPreview(deciding);
-    }
-
-    private void MovePreview(int step)
-    {
-        if (PreviewTile is null || _shownInOrder.Count == 0)
-            return;
-        int index = Math.Clamp(_shownInOrder.IndexOf(PreviewTile) + step, 0, _shownInOrder.Count - 1);
-        ShowPreview(_shownInOrder[index]);
-    }
-
-    private async void ShowPreview(ReviewTileViewModel tile)
-    {
-        PreviewTile = tile;
-        PreviewImage = tile.Thumbnail;
-        OnPropertyChanged(nameof(PreviewPositionText));
-        OnPropertyChanged(nameof(PreviewKeysHint));
-        var fullSize = await Thumbnails.LoadAsync(tile.FullPath, ReviewTileViewModel.PreviewPixels);
-        if (PreviewTile == tile && fullSize is not null)
-            PreviewImage = fullSize;
-    }
+    // A frame in your pick is hidden under To remove.
+    protected override void ShowEveryPhoto() => ShowFilter(ReviewFilter.All);
 }
 
 public sealed record PhotoToActOn(string ThumbnailPath, IReadOnlyList<PhotoFile> Copies);

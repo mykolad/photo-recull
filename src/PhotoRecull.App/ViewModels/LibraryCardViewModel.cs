@@ -16,6 +16,7 @@ public enum LibraryCardStatus
     ReadyToAct,
     Staged,
     Done,
+    KeptEverything,
 }
 
 // A cleanup's card: a collage of photos that stayed, its range and state, a big
@@ -44,6 +45,15 @@ public sealed partial class LibraryCardViewModel : ObservableObject
             // Shown as the size it frees once the review folder is measured.
             CleanupState.Staged => (cleanup.StagedCount.ToString("N0", culture), AppText.Strings.Plural("Library_UnitPhotosWaiting", cleanup.StagedCount),
                 AppText.Strings.Plural("Library_InReviewFolder", cleanup.StagedCount), AppText.Strings.Get("Library_ReviewStaged")),
+            CleanupState.KeptEverything => (AppText.Strings.Get("Library_Nothing"), AppText.Strings.Get("Library_UnitRemoved"),
+                $"{AppText.Strings.Get("Library_MovedAllBack")} · {AppText.Strings.Plural("Library_PickedCount", cleanup.PickedCount)}",
+                AppText.Strings.Get("Library_RunAgain")),
+            // Marked as done without a run: every photo matched, or the rest were kept by hand.
+            CleanupState.Done when cleanup is { RemovedCount: 0, FreedBytes: 0, KeptByUserCount: 0, HasEverRun: false } => (AppText.Strings.Get("Library_InSync"), "",
+                $"{AppText.Strings.Get("Result_NothingToRemove")} · {AppText.Strings.Plural("Library_PickedCount", cleanup.PickedCount)}",
+                AppText.Strings.Get("Library_RunAgain")),
+            CleanupState.Done when cleanup is { RemovedCount: 0, FreedBytes: 0 } => (AppText.Strings.Get("Library_Nothing"), AppText.Strings.Get("Library_UnitRemoved"),
+                PickedLine(cleanup), AppText.Strings.Get("Library_RunAgain")),
             _ => (FileSizeText.Format(cleanup.FreedBytes), AppText.Strings.Get("Library_UnitFreed"),
                 AppText.Strings.Plural("Library_RemovedAndPicked", cleanup.RemovedCount, cleanup.PickedCount), AppText.Strings.Get("Library_RunAgain")),
         };
@@ -65,7 +75,7 @@ public sealed partial class LibraryCardViewModel : ObservableObject
 
     public string ActionText { get; }
     public IRelayCommand ActionCommand { get; }
-    public bool IsDone => Status == LibraryCardStatus.Done;
+    public bool HasFreedSpace => Cleanup.FreedBytes > 0 && Status == LibraryCardStatus.Done;
     public bool CanBeDiscarded => Cleanup.CanBeDiscarded;
 
     public ImageSource? Cover0 => CoverAt(0);
@@ -111,6 +121,7 @@ public sealed partial class LibraryCardViewModel : ObservableObject
         LibraryCardStatus.Picked => AppText.Strings.Get("Status_Picked"),
         LibraryCardStatus.ReadyToAct => AppText.Strings.Get("Status_ReadyToAct"),
         LibraryCardStatus.Staged => AppText.Strings.Get("Status_Staged"),
+        LibraryCardStatus.KeptEverything => AppText.Strings.Get("Status_KeptEverything"),
         _ => AppText.Strings.Get("Status_Done"),
     };
 
@@ -119,6 +130,7 @@ public sealed partial class LibraryCardViewModel : ObservableObject
         CleanupState.Picked => LibraryCardStatus.Picked,
         CleanupState.ReadyToAct => LibraryCardStatus.ReadyToAct,
         CleanupState.Staged => LibraryCardStatus.Staged,
+        CleanupState.KeptEverything => LibraryCardStatus.KeptEverything,
         _ => LibraryCardStatus.Done,
     };
 }

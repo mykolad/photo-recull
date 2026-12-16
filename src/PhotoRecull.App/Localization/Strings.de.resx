@@ -34,7 +34,7 @@
     <value>Weitermachen</value>
   </data>
   <data name="Toast_RunInterrupted" xml:space="preserve">
-    <value>Ein Auslagern oder Löschen wurde beim letzten Mal unterbrochen. Der Verlauf zeigt, was erledigt wurde; öffnen Sie die Bereinigung, um den Rest abzuschließen.</value>
+    <value>Beim letzten Mal wurde ein Verschieben in den Prüfordner oder ein Löschen unterbrochen. Der Verlauf zeigt, was erledigt wurde; öffnen Sie die Bereinigung, um den Rest abzuschließen.</value>
   </data>
   <data name="Purchase_Title" xml:space="preserve">
     <value>PhotoRecull kaufen, um diese Bereinigung abzuschließen</value>
@@ -61,7 +61,7 @@
     <value>Der Microsoft Store konnte den Kauf nicht abschließen. Versuchen Sie es erneut, oder kaufen Sie PhotoRecull auf seiner Seite im Store.</value>
   </data>
   <data name="Toast_Purchased" xml:space="preserve">
-    <value>Danke, dass Sie PhotoRecull gekauft haben. Jede Bereinigung kann jetzt auslagern und löschen.</value>
+    <value>Danke, dass Sie PhotoRecull gekauft haben. Jede Bereinigung kann jetzt Fotos verschieben und löschen.</value>
   </data>
   <data name="Toast_PurchaseFailed" xml:space="preserve">
     <value>Der Kauf wurde nicht abgeschlossen.</value>
@@ -184,7 +184,7 @@
     <value>Verlauf</value>
   </data>
   <data name="History_Empty" xml:space="preserve">
-    <value>Es wurden noch keine Fotos ausgelagert oder gelöscht.</value>
+    <value>Es wurden noch keine Fotos verschoben oder gelöscht.</value>
   </data>
   <data name="History_InterruptedTooltip" xml:space="preserve">
     <value>Mittendrin abgebrochen. Öffnen Sie die Bereinigung in der Bibliothek, um den Rest abzuschließen.</value>
@@ -331,13 +331,13 @@
     <value>Noch nicht bereinigt: {0}</value>
   </data>
   <data name="Toast_CleanupNowDone" xml:space="preserve">
-    <value>{0} ist jetzt erledigt: Es sind keine ausgelagerten Fotos mehr übrig.</value>
+    <value>{0} ist jetzt erledigt: Im Prüfordner sind keine Fotos mehr.</value>
   </data>
   <data name="Toast_CleanupsNowDone_one" xml:space="preserve">
-    <value>{0} Bereinigung ist jetzt erledigt: Es sind keine ausgelagerten Fotos mehr übrig.</value>
+    <value>{0} Bereinigung ist jetzt erledigt: Im Prüfordner sind keine Fotos mehr.</value>
   </data>
   <data name="Toast_CleanupsNowDone_other" xml:space="preserve">
-    <value>{0} Bereinigungen sind jetzt erledigt: Es sind keine ausgelagerten Fotos mehr übrig.</value>
+    <value>{0} Bereinigungen sind jetzt erledigt: In ihren Prüfordnern sind keine Fotos mehr.</value>
   </data>
   <data name="Toast_Discarded" xml:space="preserve">
     <value>{0} verworfen. Es wurden keine Dateien verschoben oder gelöscht.</value>
@@ -370,10 +370,10 @@
     <value>{0} verwerfen</value>
   </data>
   <data name="History_CheckingStaged" xml:space="preserve">
-    <value>Es wird geprüft, ob die Fotos noch ausgelagert sind…</value>
+    <value>Es wird geprüft, ob die Fotos noch im Prüfordner sind…</value>
   </data>
   <data name="History_StillStaged" xml:space="preserve">
-    <value>Die Fotos sind noch ausgelagert, oder ihr Ordner ist nicht erreichbar. Prüfen Sie sie zuerst über die Bibliothek.</value>
+    <value>Die Fotos sind noch im Prüfordner, oder der Ordner ist nicht erreichbar. Prüfen Sie sie zuerst über die Bibliothek.</value>
   </data>
   <data name="Pattern_HistoryWhen" xml:space="preserve">
     <value>ddd, d. MMM yyyy, HH:mm</value>
@@ -412,7 +412,7 @@
     <value>auf dem NAS gelöscht, in dessen Papierkorb, falls aktiviert</value>
   </data>
   <data name="Toast_StageFolderGone" xml:space="preserve">
-    <value>Der Auslagerungsordner ist nicht mehr vorhanden.</value>
+    <value>Der Prüfordner ist nicht mehr vorhanden.</value>
   </data>
   <data name="NewCleanup_StartAfterLast" xml:space="preserve">
     <value>Ihre letzte Bereinigung endet am {0}. Beginnen Sie in der Fotoauswahl ab dem {1}.</value>
@@ -547,7 +547,7 @@
     <value>Im Ordner anzeigen (F)</value>
   </data>
   <data name="Staged_Checking" xml:space="preserve">
-    <value>Auslagerungsordner werden geprüft</value>
+    <value>Prüfordner werden überprüft</value>
   </data>
   <data name="Staged_Explained" xml:space="preserve">
     <value>Diese Fotos sind nicht mehr in „Eigene Aufnahmen“, aber noch nicht gelöscht. Verschieben Sie zurück, was Sie behalten möchten, und löschen Sie dann den Rest.</value>
@@ -660,18 +660,6 @@
   <data name="Scan_Failed" xml:space="preserve">
     <value>Scannen fehlgeschlagen: {0}</value>
   </data>
-  <data name="Result_StagedFiles_one" xml:space="preserve">
-    <value>{0:N0} Datei ausgelagert.</value>
-  </data>
-  <data name="Result_StagedFiles_other" xml:space="preserve">
-    <value>{0:N0} Dateien ausgelagert.</value>
-  </data>
-  <data name="Result_DeletedFiles_one" xml:space="preserve">
-    <value>{0:N0} Datei gelöscht.</value>
-  </data>
-  <data name="Result_DeletedFiles_other" xml:space="preserve">
-    <value>{0:N0} Dateien gelöscht.</value>
-  </data>
   <data name="Result_SomeFailed_one" xml:space="preserve">
     <value>Bei {0:N0} Datei ist es fehlgeschlagen. {1} bleibt in der Bibliothek „Bereit zum Bereinigen“, sodass Sie es jetzt oder später erneut versuchen können.</value>
   </data>
@@ -718,10 +706,10 @@
     <value>CSV-Datei</value>
   </data>
   <data name="Toast_Exported_one" xml:space="preserve">
-    <value>{0:N0} Kandidat nach {1} exportiert.</value>
+    <value>Liste mit {0:N0} Datei nach {1} exportiert.</value>
   </data>
   <data name="Toast_Exported_other" xml:space="preserve">
-    <value>{0:N0} Kandidaten nach {1} exportiert.</value>
+    <value>Liste mit {0:N0} Dateien nach {1} exportiert.</value>
   </data>
   <data name="Toast_ExportFailed" xml:space="preserve">
     <value>Die Liste konnte nicht exportiert werden: {0}</value>
@@ -769,13 +757,13 @@
     <value>{0:N0} Fotos</value>
   </data>
   <data name="Staged_NoneLeft" xml:space="preserve">
-    <value>Es sind keine ausgelagerten Fotos mehr übrig.</value>
+    <value>Im Prüfordner sind keine Fotos mehr.</value>
   </data>
   <data name="Staged_CantReach" xml:space="preserve">
-    <value>{0} ist nicht erreichbar. Die dort ausgelagerten Fotos erscheinen hier, sobald es wieder verfügbar ist.</value>
+    <value>{0} ist nicht erreichbar. Die Fotos dort erscheinen hier, sobald es wieder verfügbar ist.</value>
   </data>
   <data name="Staged_NoneLeftDone" xml:space="preserve">
-    <value>Es sind keine ausgelagerten Fotos mehr übrig, daher ist diese Bereinigung jetzt als „Erledigt“ markiert.</value>
+    <value>Im Prüfordner sind keine Fotos mehr, daher ist diese Bereinigung jetzt als „Erledigt“ markiert.</value>
   </data>
   <data name="Staged_MovedBack_one" xml:space="preserve">
     <value>{0:N0} Foto zurückverschoben.</value>
@@ -802,25 +790,25 @@
     <value>Aus {0} · {1}</value>
   </data>
   <data name="Stage_Title_one" xml:space="preserve">
-    <value>{0:N0} Foto auslagern?</value>
+    <value>{0:N0} Foto in den Prüfordner verschieben?</value>
   </data>
   <data name="Stage_Title_other" xml:space="preserve">
-    <value>{0:N0} Fotos auslagern?</value>
+    <value>{0:N0} Fotos in den Prüfordner verschieben?</value>
   </data>
   <data name="Stage_Button_one" xml:space="preserve">
-    <value>{0:N0} Datei auslagern</value>
+    <value>{0:N0} Foto verschieben</value>
   </data>
   <data name="Stage_Button_other" xml:space="preserve">
-    <value>{0:N0} Dateien auslagern</value>
+    <value>{0:N0} Fotos verschieben</value>
   </data>
   <data name="Stage_Explained" xml:space="preserve">
-    <value>Die Kandidaten werden in einen Prüfordner außerhalb der Fotos jedes Ziels verschoben, damit sie nicht erneut gescannt oder angezeigt werden. Nichts wird gelöscht. Prüfen Sie den Ordner, verschieben Sie zurück, was Sie brauchen, und löschen Sie ihn dann.</value>
+    <value>Der Prüfordner liegt außerhalb der Fotos Ihres Backups, damit eine Bereinigung sie nicht erneut findet. Noch wird nichts gelöscht: Prüfen Sie die Fotos, verschieben Sie zurück, was Sie behalten möchten, und löschen Sie dann den Rest.</value>
   </data>
   <data name="Stage_Folder" xml:space="preserve">
-    <value>Auslagerungsordner</value>
+    <value>Prüfordner</value>
   </data>
   <data name="Stage_FolderPlaceholder" xml:space="preserve">
-    <value>Ein Ordner außerhalb von {0}, damit ausgelagerte Fotos dort nicht wieder auftauchen</value>
+    <value>Ein Ordner außerhalb von {0}, damit die Fotos dort nicht wieder auftauchen</value>
   </data>
   <data name="Stage_InsideOtherTarget" xml:space="preserve">
     <value>Dieser liegt im Ordner von {0}, daher würde dessen nächster Scan diese Fotos finden.</value>
@@ -842,12 +830,6 @@
   </data>
   <data name="Delete_ToRecycleBinShort" xml:space="preserve">
     <value>Kommt in den Papierkorb</value>
-  </data>
-  <data name="Delete_KeptUntouched_one" xml:space="preserve">
-    <value>{0:N0} Foto, das Sie auf „Behalten“ gesetzt haben, bleibt unberührt. Google Fotos wird nicht verändert.</value>
-  </data>
-  <data name="Delete_KeptUntouched_other" xml:space="preserve">
-    <value>{0:N0} Fotos, die Sie auf „Behalten“ gesetzt haben, bleiben unberührt. Google Fotos wird nicht verändert.</value>
   </data>
   <data name="Delete_GooglePhotosUnchanged" xml:space="preserve">
     <value>Google Fotos wird nicht verändert.</value>
@@ -881,15 +863,6 @@
   </data>
   <data name="Hold_KeepHolding" xml:space="preserve">
     <value>Weiter halten… {0:0.0} s</value>
-  </data>
-  <data name="Bars_YourPick" xml:space="preserve">
-    <value>Ihre Auswahl</value>
-  </data>
-  <data name="Bars_CleanUp" xml:space="preserve">
-    <value>Bereinigen</value>
-  </data>
-  <data name="Bars_NoValidRange" xml:space="preserve">
-    <value>Kein gültiger Zeitraum</value>
   </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
     <value>Behalten rückgängig (K)</value>
@@ -1706,5 +1679,38 @@
   </data>
   <data name="Shell_NotReachable" xml:space="preserve">
     <value>Nicht erreichbar</value>
+  </data>
+  <data name="Status_KeptEverything" xml:space="preserve">
+    <value>Alles behalten</value>
+  </data>
+  <data name="Library_Nothing" xml:space="preserve">
+    <value>Nichts</value>
+  </data>
+  <data name="Library_UnitRemoved" xml:space="preserve">
+    <value>entfernt</value>
+  </data>
+  <data name="Library_MovedAllBack" xml:space="preserve">
+    <value>Sie haben alle Fotos zurückverschoben</value>
+  </data>
+  <data name="Library_InSync" xml:space="preserve">
+    <value>Synchron</value>
+  </data>
+  <data name="Toast_CleanupKeptEverything" xml:space="preserve">
+    <value>{0} hat jetzt den Status „Alles behalten“: Alle Fotos wurden zurückverschoben.</value>
+  </data>
+  <data name="Result_NowKeptEverything" xml:space="preserve">
+    <value>{0} ist in der Bibliothek jetzt als „Alles behalten“ markiert.</value>
+  </data>
+  <data name="Staged_NoneLeftKept" xml:space="preserve">
+    <value>Alle Fotos wurden zurückverschoben, daher ist diese Bereinigung jetzt als „Alles behalten“ markiert.</value>
+  </data>
+  <data name="Preview_WhyInReviewFolder" xml:space="preserve">
+    <value>Am {0} hierher verschoben, weil kein Foto, das Sie in Google Fotos behalten haben, dazu passt.</value>
+  </data>
+  <data name="Preview_WhyInReviewFolderNoDate" xml:space="preserve">
+    <value>Hierher verschoben, weil kein Foto, das Sie in Google Fotos behalten haben, dazu passt.</value>
+  </data>
+  <data name="Preview_MoveBack" xml:space="preserve">
+    <value>Zurück in „Eigene Aufnahmen“ verschieben</value>
   </data>
 </root>

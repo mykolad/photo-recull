@@ -37,6 +37,8 @@
                     <SolidColorBrush x:Key="PillStagedBackground" Color="#FFF4CE" />
                     <SolidColorBrush x:Key="PillDoneForeground" Color="#0E6B0E" />
                     <SolidColorBrush x:Key="PillDoneBackground" Color="#DFF6DD" />
+                    <SolidColorBrush x:Key="PillKeptEverythingForeground" Color="#3D3D3D" />
+                    <SolidColorBrush x:Key="PillKeptEverythingBackground" Color="#0F000000" />
 
                     <SolidColorBrush x:Key="TintedTileBorderBrush" Color="Transparent" />
 
@@ -59,6 +61,7 @@
                     <SolidColorBrush x:Key="PillStayBackground" Color="#DFF6DD" />
                     <SolidColorBrush x:Key="PillStayForeground" Color="#0E6B0E" />
                     <SolidColorBrush x:Key="WhyStayBackground" Color="#F1FAF1" />
+                    <SolidColorBrush x:Key="WhyStagedBackground" Color="#FFFBEF" />
                     <SolidColorBrush x:Key="PillNeutralBackground" Color="#0F000000" />
                     <SolidColorBrush x:Key="PillNeutralForeground" Color="#5C5C5C" />
                     <SolidColorBrush x:Key="WhyNeutralBackground" Color="#08000000" />
@@ -105,6 +108,8 @@
                     <SolidColorBrush x:Key="PillStagedBackground" Color="#433519" />
                     <SolidColorBrush x:Key="PillDoneForeground" Color="#6CCB5F" />
                     <SolidColorBrush x:Key="PillDoneBackground" Color="#393D1B" />
+                    <SolidColorBrush x:Key="PillKeptEverythingForeground" Color="#C5C5C5" />
+                    <SolidColorBrush x:Key="PillKeptEverythingBackground" Color="#14FFFFFF" />
 
                     <SolidColorBrush x:Key="TintedTileBorderBrush" Color="Transparent" />
 
@@ -127,6 +132,7 @@
                     <SolidColorBrush x:Key="PillStayBackground" Color="#233A23" />
                     <SolidColorBrush x:Key="PillStayForeground" Color="#6CCB5F" />
                     <SolidColorBrush x:Key="WhyStayBackground" Color="#1F2A1F" />
+                    <SolidColorBrush x:Key="WhyStagedBackground" Color="#2E2716" />
                     <SolidColorBrush x:Key="PillNeutralBackground" Color="#14FFFFFF" />
                     <SolidColorBrush x:Key="PillNeutralForeground" Color="#C5C5C5" />
                     <SolidColorBrush x:Key="WhyNeutralBackground" Color="#0AFFFFFF" />
@@ -174,6 +180,8 @@
                     <SolidColorBrush x:Key="PillStagedBackground" Color="{ThemeResource SystemColorWindowColor}" />
                     <SolidColorBrush x:Key="PillDoneForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
                     <SolidColorBrush x:Key="PillDoneBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="PillKeptEverythingForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="PillKeptEverythingBackground" Color="{ThemeResource SystemColorWindowColor}" />
 
                     <!-- Tints don't show in a contrast theme, so a tinted tile gets an outline instead. -->
                     <SolidColorBrush x:Key="TintedTileBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
@@ -197,6 +205,7 @@
                     <SolidColorBrush x:Key="PillStayBackground" Color="{ThemeResource SystemColorWindowColor}" />
                     <SolidColorBrush x:Key="PillStayForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
                     <SolidColorBrush x:Key="WhyStayBackground" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="WhyStagedBackground" Color="{ThemeResource SystemColorWindowColor}" />
                     <SolidColorBrush x:Key="PillNeutralBackground" Color="{ThemeResource SystemColorWindowColor}" />
                     <SolidColorBrush x:Key="PillNeutralForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
                     <SolidColorBrush x:Key="WhyNeutralBackground" Color="{ThemeResource SystemColorWindowColor}" />

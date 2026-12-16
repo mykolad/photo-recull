@@ -22,7 +22,11 @@ public sealed record NextCleanupFacts(DateOnly? LastCoveredDay, int UncoveredDay
 
 // What one bar of the Freed card stands for: one cleanup's deletes in the year, or
 // a month's once there are too many cleanups for a bar each.
-public sealed record FreedBar(DateOnly From, DateOnly To, long Bytes, bool IsMonth);
+public sealed record FreedBar(DateOnly From, DateOnly To, long Bytes, bool IsMonth)
+{
+    // Null for a month. Two cleanups can share days, so the dates don't tell whose bar it is.
+    public Guid? CleanupId { get; init; }
+}
 
 public sealed record FreedByDelete(Guid CleanupId, DateTimeOffset RanAt, int PhotosRemoved, long FreedBytes);
 
@@ -63,11 +67,11 @@ public static class LibraryOverview
         var perCleanup = thisYear
             .Where(r => r.FreedBytes > 0)
             .GroupBy(r => r.CleanupId)
-            .Select(g => (Runs: g.ToList(), Range: rangeOf.GetValueOrDefault(g.Key)))
+            .Select(g => (Id: g.Key, Runs: g.ToList(), Range: rangeOf.GetValueOrDefault(g.Key)))
             .OrderBy(c => c.Runs.Min(r => r.RanAt))
             .ToList();
         var bars = perCleanup.Count <= MostBarsPerCleanup
-            ? perCleanup.Select(c => new FreedBar(c.Range.From, c.Range.To, c.Runs.Sum(r => r.FreedBytes), IsMonth: false)).ToList()
+            ? perCleanup.Select(c => new FreedBar(c.Range.From, c.Range.To, c.Runs.Sum(r => r.FreedBytes), IsMonth: false) { CleanupId = c.Id }).ToList()
             : thisYear
                 .Where(r => r.FreedBytes > 0)
                 .GroupBy(r => r.RanAt.Month)
