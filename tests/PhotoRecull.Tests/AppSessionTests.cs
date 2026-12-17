@@ -12,7 +12,7 @@ public class AppSessionTests : IDisposable
     public void Dispose() => Directory.Delete(_folder, recursive: true);
 
     private CrashedSession? Start(DateTimeOffset now, DateTimeOffset? windowsStarted = null) =>
-        new AppSession(_folder).Start(now, processId: 42, "1.0.0", windowsStarted ?? WindowsStarted);
+        new AppSession(_folder).Start(now, "1.0.0", windowsStarted ?? WindowsStarted);
 
     private static Exception Thrown()
     {
@@ -40,7 +40,7 @@ public class AppSessionTests : IDisposable
     {
         Start(FirstStart);
 
-        Assert.Equal(new CrashedSession(FirstStart, 42, "1.0.0", ""), Start(FirstStart.AddHours(1)));
+        Assert.Equal(new CrashedSession(FirstStart, "1.0.0", ""), Start(FirstStart.AddHours(1)));
         new AppSession(_folder).End();
         Assert.Null(Start(FirstStart.AddHours(2)));
     }

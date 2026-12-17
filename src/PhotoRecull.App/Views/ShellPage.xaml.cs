@@ -1,5 +1,4 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using PhotoRecull.App.Localization;
@@ -64,7 +63,6 @@ public sealed partial class ShellPage : Page
     {
         if (e.Parameter is string toastMessage)
             ShowToast(toastMessage);
-        _ = ShowCrashNoticeAsync();
 #if DEBUG
         if (DebugScreenshot.RequestedCleanupStep() is { Step: "staged" or "staged-moveback" or "staged-preview" } stagedRequest)
             OpenStagedReview(stagedRequest.CleanupId);
@@ -78,15 +76,6 @@ public sealed partial class ShellPage : Page
         else if (DebugScreenshot.RequestedPage() == "history")
             Navigation.Loaded += (_, _) => ShowHistory();
 #endif
-    }
-
-    private async Task ShowCrashNoticeAsync() =>
-        CrashInfoBar.IsOpen = await CrashNotice.LastCrash is not null;
-
-    private async void OnReportCrashClick(object sender, RoutedEventArgs e)
-    {
-        CrashInfoBar.IsOpen = false;
-        await ReportProblemDialog.ShowAsync(XamlRoot);
     }
 
     public async void ShowToast(string message, InfoBarSeverity severity = InfoBarSeverity.Success)

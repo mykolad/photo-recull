@@ -91,25 +91,9 @@
         </NavigationView.PaneFooter>
 
         <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-            <InfoBar
-                x:Name="CrashInfoBar"
-                Margin="24,12,24,0"
-                Severity="Warning"
-                IsOpen="False"
-                Title="{l:Loc Key=Crash_Title}"
-                Message="{l:Loc Key=Crash_Message}">
-                <InfoBar.ActionButton>
-                    <Button Content="{l:Loc Key=Settings_ReportProblem}" Click="OnReportCrashClick" />
-                </InfoBar.ActionButton>
-            </InfoBar>
-            <Frame x:Name="ContentFrame" Grid.Row="1" Navigated="OnContentFrameNavigated" />
+            <Frame x:Name="ContentFrame" Navigated="OnContentFrameNavigated" />
             <InfoBar
                 x:Name="Toast"
-                Grid.Row="1"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Bottom"
                 Margin="24"

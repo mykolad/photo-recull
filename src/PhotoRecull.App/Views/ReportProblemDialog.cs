@@ -14,10 +14,27 @@ namespace PhotoRecull.App.Views;
 /// </summary>
 internal static class ReportProblemDialog
 {
+    private static bool _isOpen;
+
     public static async Task ShowAsync(XamlRoot xamlRoot)
     {
+        // A second click while the report is put together: WinUI allows one open dialog.
+        if (_isOpen)
+            return;
+        _isOpen = true;
+        try
+        {
+            await ShowReportAsync(xamlRoot, await AppInfo.CreateProblemReportAsync());
+        }
+        finally
+        {
+            _isOpen = false;
+        }
+    }
+
+    private static async Task ShowReportAsync(XamlRoot xamlRoot, ProblemReport report)
+    {
         var text = AppText.Strings;
-        var report = AppInfo.CreateProblemReport();
         var dialog = ConfirmDialogContent.Create(xamlRoot, text.Get("Report_Title"));
         dialog.PrimaryButtonText = text.Get("Report_OnGitHub");
         dialog.SecondaryButtonText = text.Get("Report_ByEmail");

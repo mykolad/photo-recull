@@ -1,7 +1,7 @@
+using System.Diagnostics;
 using System.Diagnostics.Eventing.Reader;
 using System.Globalization;
 using System.Runtime.InteropServices;
-using System.Xml.Linq;
 using PhotoRecull.Core;
 
 namespace PhotoRecull.App.Services;
@@ -19,7 +19,8 @@ internal static partial class CrashNotice
     public static void StartSession()
     {
         var windowsStartedAt = DateTimeOffset.Now - TimeSpan.FromMilliseconds(Environment.TickCount64);
-        var crashed = Session.Start(DateTimeOffset.Now, Environment.ProcessId, AppInfo.Version, windowsStartedAt);
+        using var process = Process.GetCurrentProcess();
+        var crashed = Session.Start(process.StartTime, AppInfo.Version, windowsStartedAt);
         if (crashed is not null)
             LastCrash = Task.Run<string?>(() => Describe(crashed));
         // Windows opens the app again after a crash, if it had run for a minute: not after a
@@ -63,23 +64,25 @@ internal static partial class CrashNotice
         return string.Create(CultureInfo.InvariantCulture, $"{crashed.AppVersion}, {crashed.StartedAt:yyyy-MM-dd}: {what}");
     }
 
-    // Windows notes every crash there: "Microsoft.UI.Xaml.dll 3.3.0.0, 0xc000027b at 0x3d1a49".
     private static string? FaultFromEventLog(CrashedSession crashed)
     {
         try
         {
+            var appName = Path.GetFileName(Environment.ProcessPath)!;
             var query = new EventLogQuery("Application", PathType.LogName, string.Create(CultureInfo.InvariantCulture,
-                $"*[System[Provider[@Name='Application Error'] and TimeCreated[@SystemTime>='{crashed.StartedAt.UtcDateTime:O}']] and EventData[Data[@Name='ProcessId']='0x{crashed.ProcessId:x}']]"));
+                $"*[System[Provider[@Name='Application Error'] and TimeCreated[@SystemTime>='{crashed.StartedAt.UtcDateTime:O}']]]"));
             using var reader = new EventLogReader(query);
-            using var record = reader.ReadEvent();
-            if (record is null)
-                return null;
-            var data = XElement.Parse(record.ToXml()).Descendants()
-                .Where(e => e.Name.LocalName == "Data" && e.Attribute("Name") is not null)
-                .ToDictionary(e => e.Attribute("Name")!.Value, e => e.Value);
-            return $"{data["ModuleName"]} {data["ModuleVersion"]}, 0x{data["ExceptionCode"]} at 0x{data["FaultingOffset"].TrimStart('0')}";
+            while (reader.ReadEvent() is { } record)
+            {
+                using (record)
+                {
+                    if (CrashEvent.FaultOf(record.ToXml(), appName, crashed.StartedAt) is { } fault)
+                        return fault;
+                }
+            }
+            return null;
         }
-        catch (Exception ex) when (ex is EventLogException or UnauthorizedAccessException or KeyNotFoundException or System.Xml.XmlException)
+        catch (Exception ex) when (ex is EventLogException or UnauthorizedAccessException or System.Xml.XmlException)
         {
             return null;
         }

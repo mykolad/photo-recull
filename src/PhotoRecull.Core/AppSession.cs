@@ -5,7 +5,7 @@ using System.Text;
 namespace PhotoRecull.Core;
 
 /// <summary>A run of the app that ended by itself. ExceptionText is empty when nothing caught it.</summary>
-public sealed record CrashedSession(DateTimeOffset StartedAt, int ProcessId, string AppVersion, string ExceptionText);
+public sealed record CrashedSession(DateTimeOffset StartedAt, string AppVersion, string ExceptionText);
 
 /// <summary>
 /// Tells, the next time the app starts, that it crashed: a file is there from its start to its
@@ -19,14 +19,14 @@ public sealed class AppSession(string dataFolder)
 
     private readonly string _file = Path.Combine(dataFolder, "session.txt");
 
-    /// <summary>Notes the start, and gives the run before it when that one crashed.</summary>
-    public CrashedSession? Start(DateTimeOffset now, int processId, string appVersion, DateTimeOffset windowsStartedAt)
+    /// <summary>Notes when this process started, and gives the run before it when that one crashed.</summary>
+    public CrashedSession? Start(DateTimeOffset startedAt, string appVersion, DateTimeOffset windowsStartedAt)
     {
         try
         {
             var crashed = ReadIfCrashed(windowsStartedAt);
             Directory.CreateDirectory(dataFolder);
-            File.WriteAllLines(_file, [now.ToString("O", CultureInfo.InvariantCulture), processId.ToString(CultureInfo.InvariantCulture), appVersion]);
+            File.WriteAllLines(_file, [startedAt.ToString("O", CultureInfo.InvariantCulture), appVersion]);
             return crashed;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -65,15 +65,14 @@ public sealed class AppSession(string dataFolder)
         if (!File.Exists(_file))
             return null;
         var lines = File.ReadAllLines(_file);
-        if (lines.Length < 3
-            || !DateTimeOffset.TryParseExact(lines[0], "O", CultureInfo.InvariantCulture, DateTimeStyles.None, out var startedAt)
-            || !int.TryParse(lines[1], NumberStyles.None, CultureInfo.InvariantCulture, out int processId))
+        if (lines.Length < 2
+            || !DateTimeOffset.TryParseExact(lines[0], "O", CultureInfo.InvariantCulture, DateTimeStyles.None, out var startedAt))
             return null;
-        var exceptionText = string.Join("\n", lines[3..]).Trim();
+        var exceptionText = string.Join("\n", lines[2..]).Trim();
         // Windows started again since: more likely a power cut than a crash.
         if (exceptionText.Length == 0 && startedAt < windowsStartedAt)
             return null;
-        return new CrashedSession(startedAt, processId, lines[2], exceptionText);
+        return new CrashedSession(startedAt, lines[1], exceptionText);
     }
 
     /// <summary>
