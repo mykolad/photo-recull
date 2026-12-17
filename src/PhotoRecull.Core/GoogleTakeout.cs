@@ -130,8 +130,9 @@ public sealed class GoogleTakeout
     {
         var sidecars = _sources.SelectMany(s => s.Contents?.Sidecars ?? []).ToList();
         var linked = sidecars.Where(s => s.LinksToGooglePhotos).ToList();
-        // Moved out of its place, as with Google Photos' folder renamed "Takeout": its albums
-        // would pass for products, and one album's damaged files for another product's.
+        // Moved out of its place, so its name tells nothing about the other files. Renamed
+        // "Takeout", its albums would even pass for products, and one album's damaged files
+        // for another product's.
         if (linked.Exists(s => !s.IsWhereTakeoutPutsPhotos))
             return _ => true;
         var folders = linked.Select(s => s.ProductFolder).ToList();
@@ -152,9 +153,10 @@ public sealed class GoogleTakeout
     private static (string Folder, bool IsWhereTakeoutPutsPhotos) ProductFolderOf(string path)
     {
         var parts = path.Split('/', '\\');
-        int takeout = Array.FindLastIndex(parts, parts.Length - 2, p => p.Equals("Takeout", StringComparison.OrdinalIgnoreCase));
+        var folders = parts[..^1];
+        int takeout = Array.FindLastIndex(folders, p => p.Equals("Takeout", StringComparison.OrdinalIgnoreCase));
         if (takeout < 0)
-            return (UnknownProduct, true);
+            return (UnknownProduct, false);
         int levelsBelow = parts.Length - 1 - takeout;
         return (levelsBelow >= 2 ? parts[takeout + 1] : RightInTakeout, levelsBelow == 3);
     }

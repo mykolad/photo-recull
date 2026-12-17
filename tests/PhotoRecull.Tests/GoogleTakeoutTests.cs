@@ -190,6 +190,29 @@ public class GoogleTakeoutTests : IDisposable
     }
 
     [Fact]
+    public void DamagedGooglePhotosJson_IsAProblem_BesidePhotosMovedOutOfTakeoutsFolder()
+    {
+        Write("moved/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken));
+        var damaged = Zip("takeout-002.zip", ("Takeout/Google Photos/Photos from 2025/IMG_2.HEIC.json", "{"));
+
+        var read = new GoogleTakeout([Path.Combine(_folder, "moved"), damaged]).Read();
+
+        Assert.Contains("IMG_2.HEIC.json", Assert.Single(read.Problems).Name);
+    }
+
+    [Fact]
+    public void AZipWithFilesOutsideAnyFolder_IsRead()
+    {
+        var zip = Zip("photos.zip", ("README", "x"), ("IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken)));
+
+        var read = new GoogleTakeout([zip]).Read();
+
+        Assert.Empty(read.Problems);
+        Assert.Equal([Taken], read.Timestamps);
+        Assert.Equal(2, read.FilesAnalyzed);
+    }
+
+    [Fact]
     public void ACancelledRead_StopsBeforeTheNextSource()
     {
         using var cancelled = new CancellationTokenSource();
