@@ -169,6 +169,60 @@ public class GoogleTakeoutTests : IDisposable
     }
 
     [Fact]
+    public void WhenEveryGooglePhotosJsonIsDamaged_MapsPhotosDontHideIt()
+    {
+        Write("Takeout/Maps/Photos and videos/2026-10-25.jpg.json", Sidecar("2026-10-25.jpg", Taken, url: ""));
+        Write("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", "{");
+
+        Assert.Contains("IMG_1.HEIC.json", Assert.Single(new GoogleTakeout([_folder]).Read().Problems).Name);
+    }
+
+    [Theory]
+    [InlineData("Takeout/Photos from 2026", "Takeout/Photos from 2025")] // Google Photos' folder, renamed
+    [InlineData("Takeout/Google Photos/Photos from 2026", "Takeout/Google Photos/Takeout")] // an album of that name
+    [InlineData("Takeout/one/Takeout/Google Photos/Photos from 2026", "Takeout/two/Takeout/Google Photos/Photos from 2025")]
+    public void DamagedGooglePhotosJson_IsAProblem_WhateverFoldersAreNamedTakeout(string goodFolder, string damagedFolder)
+    {
+        Write($"{goodFolder}/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken));
+        Write($"{damagedFolder}/IMG_2.HEIC.json", "{");
+
+        Assert.Contains("IMG_2.HEIC.json", Assert.Single(new GoogleTakeout([_folder]).Read().Problems).Name);
+    }
+
+    [Fact]
+    public void DamagedGooglePhotosJson_IsAProblem_BesidePhotosMovedOutOfTakeoutsFolder()
+    {
+        Write("moved/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken));
+        var damaged = Zip("takeout-002.zip", ("Takeout/Google Photos/Photos from 2025/IMG_2.HEIC.json", "{"));
+
+        var read = new GoogleTakeout([Path.Combine(_folder, "moved"), damaged]).Read();
+
+        Assert.Contains("IMG_2.HEIC.json", Assert.Single(read.Problems).Name);
+    }
+
+    [Fact]
+    public void AZipWithFilesOutsideAnyFolder_IsRead()
+    {
+        var zip = Zip("photos.zip", ("README", "x"), ("IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken)));
+
+        var read = new GoogleTakeout([zip]).Read();
+
+        Assert.Empty(read.Problems);
+        Assert.Equal([Taken], read.Timestamps);
+        Assert.Equal(2, read.FilesAnalyzed);
+    }
+
+    [Fact]
+    public void ACancelledRead_StopsBeforeTheNextSource()
+    {
+        using var cancelled = new CancellationTokenSource();
+        cancelled.Cancel();
+
+        Assert.Throws<OperationCanceledException>(() =>
+            new GoogleTakeout([Path.Combine(_folder, "gone.zip")]).Read(cancelled.Token));
+    }
+
+    [Fact]
     public void UnreadableJson_WhoseProductCantBeTold_IsAProblem()
     {
         // Google Photos' folder moved out of Takeout's.
@@ -284,7 +338,7 @@ public class GoogleTakeoutTests : IDisposable
     {
         var tgz = Write("takeout-001.tgz", "");
 
-        var error = Assert.Throws<FileNotFoundException>(() => new GoogleTakeout([tgz]));
+        var error = Assert.Throws<FileNotFoundException>(() => new GoogleTakeout([tgz]).Read());
         Assert.Contains(".tgz", error.Message);
     }
 

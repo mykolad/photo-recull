@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml.Media;
+using PhotoRecull.Core;
 
 namespace PhotoRecull.App.Services;
 
@@ -13,47 +14,53 @@ internal sealed class TileThumbnail(string path, Action loaded)
 
     // More than fit in a window with the rows laid out just outside it.
     private const int MaxHeld = 300;
-    private static readonly LinkedList<TileThumbnail> HeldNewestFirst = [];
 
-    private readonly Action _loaded = loaded;
-    private LinkedListNode<TileThumbnail>? _held;
-    private ImageSource? _image;
-    private bool _isLoading;
+    // The pictures alone: holding the tiles would keep a closed review, and its page, alive.
+    private static readonly LinkedList<HeldPicture> HeldNewestFirst = [];
+
+    private sealed class HeldPicture(ImageSource image)
+    {
+        // Null once let go.
+        public ImageSource? Image { get; set; } = image;
+    }
+
+    private LinkedListNode<HeldPicture>? _held;
+    private DroppableWork? _loading;
 
     public ImageSource? Image
     {
         get
         {
-            if (_held is not null)
+            if (_held?.Value.Image is { } image)
             {
                 HeldNewestFirst.Remove(_held);
                 HeldNewestFirst.AddFirst(_held);
+                return image;
             }
-            else if (!_isLoading)
-            {
+            if (_loading is null)
                 _ = LoadAsync();
-            }
-            return _image;
+            else
+                Thumbnails.LoadNext(_loading);
+            return null;
         }
     }
 
-    // Null when it can't be decoded, or when so many newer tiles were shown meanwhile that
-    // it was dropped: either way the next time the tile is laid out tries again.
+    // No picture when it can't be decoded, or when so many newer tiles were shown meanwhile
+    // that it was dropped: either way the next time the tile is laid out tries again.
     private async Task LoadAsync()
     {
-        _isLoading = true;
-        _image = await Thumbnails.LoadForTileAsync(path, LongestSidePixels);
-        _isLoading = false;
-        if (_image is null)
+        _loading = new DroppableWork();
+        var image = await Thumbnails.LoadForTileAsync(path, LongestSidePixels, _loading);
+        _loading = null;
+        if (image is null)
             return;
-        _held = HeldNewestFirst.AddFirst(this);
-        _loaded();
+        _held = HeldNewestFirst.AddFirst(new HeldPicture(image));
+        loaded();
         // A tile still on screen keeps showing its picture: only this reference goes.
         while (HeldNewestFirst.Count > MaxHeld && HeldNewestFirst.Last is { } oldest)
         {
             HeldNewestFirst.RemoveLast();
-            oldest.Value._held = null;
-            oldest.Value._image = null;
+            oldest.Value.Image = null;
         }
     }
 }
