@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml.Media;
+using PhotoRecull.Core;
 
 namespace PhotoRecull.App.Services;
 
@@ -24,7 +25,7 @@ internal sealed class TileThumbnail(string path, Action loaded)
     }
 
     private LinkedListNode<HeldPicture>? _held;
-    private bool _isLoading;
+    private DroppableWork? _loading;
 
     public ImageSource? Image
     {
@@ -36,8 +37,10 @@ internal sealed class TileThumbnail(string path, Action loaded)
                 HeldNewestFirst.AddFirst(_held);
                 return image;
             }
-            if (!_isLoading)
+            if (_loading is null)
                 _ = LoadAsync();
+            else
+                Thumbnails.LoadNext(_loading);
             return null;
         }
     }
@@ -46,9 +49,9 @@ internal sealed class TileThumbnail(string path, Action loaded)
     // that it was dropped: either way the next time the tile is laid out tries again.
     private async Task LoadAsync()
     {
-        _isLoading = true;
-        var image = await Thumbnails.LoadForTileAsync(path, LongestSidePixels);
-        _isLoading = false;
+        _loading = new DroppableWork();
+        var image = await Thumbnails.LoadForTileAsync(path, LongestSidePixels, _loading);
+        _loading = null;
         if (image is null)
             return;
         _held = HeldNewestFirst.AddFirst(new HeldPicture(image));

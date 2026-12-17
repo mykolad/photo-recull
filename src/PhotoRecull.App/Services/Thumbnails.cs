@@ -36,15 +36,18 @@ internal static class Thumbnails
 
     // For a tile in a long timeline: null when it waited so long that many newer tiles were
     // shown, so it was most likely scrolled past.
-    public static async Task<ImageSource?> LoadForTileAsync(string path, int longestSidePixels) =>
-        await EncodeAsync(path, longestSidePixels, canBeDropped: true) is { } encoded ? await ToImageAsync(encoded) : null;
+    public static async Task<ImageSource?> LoadForTileAsync(string path, int longestSidePixels, DroppableWork request) =>
+        await EncodeAsync(path, longestSidePixels, request) is { } encoded ? await ToImageAsync(encoded) : null;
+
+    // The tile is laid out again while its picture still waits.
+    public static void LoadNext(DroppableWork request) => DecodeQueue.MoveToFront(request);
 
     // The thumbnail as JPEG (or the shell's format for a video), or null.
-    public static async Task<byte[]?> EncodeAsync(string path, int longestSidePixels, bool canBeDropped = false)
+    public static async Task<byte[]?> EncodeAsync(string path, int longestSidePixels, DroppableWork? droppable = null)
     {
         try
         {
-            return await LoadEncodedAsync(path, longestSidePixels, canBeDropped);
+            return await LoadEncodedAsync(path, longestSidePixels, droppable);
         }
         catch (Exception)
         {
@@ -71,7 +74,7 @@ internal static class Thumbnails
         }
     }
 
-    private static async Task<byte[]?> LoadEncodedAsync(string path, int longestSidePixels, bool canBeDropped)
+    private static async Task<byte[]?> LoadEncodedAsync(string path, int longestSidePixels, DroppableWork? droppable)
     {
         // Off the UI thread: a network drive that's gone can take a while to say so.
         var (found, cacheKey) = await Task.Run(() => FindInCache(path, longestSidePixels));
@@ -80,7 +83,7 @@ internal static class Thumbnails
 
         var encoded = await DecodeQueue.RunAsync(
             () => IsVideo(path) ? LoadVideoThumbnailAsync(path, longestSidePixels) : DecodePhotoThumbnailAsync(path, longestSidePixels),
-            canBeDropped);
+            droppable);
         if (encoded is null)
             return null;
         lock (EncodedCache)
