@@ -68,12 +68,20 @@ public sealed class GoogleTakeout
     {
         // Chosen by mistake, such as a .tgz: no retry would help. One that isn't there at all
         // can be a network drive that's gone for a moment, so that's a problem to retry.
-        if (_sources.Find(s => !IsZip(s.Path) && File.Exists(s.Path)) is { Path: var path })
-            throw new FileNotFoundException(CoreText.Strings.Format("Takeout_NotAnExport", path), path);
+        foreach (var path in _sources.Select(s => s.Path))
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (!IsZip(path) && File.Exists(path))
+                throw new FileNotFoundException(CoreText.Strings.Format("Takeout_NotAnExport", path), path);
+        }
 
-        var photosFolders = PhotosFolders();
-        foreach (var source in _sources.Where(s => s.Contents is null || s.Contents.ProblemsIn(photosFolders).Any()).ToList())
+        var isPhotosFolder = PhotosFolders();
+        foreach (var source in _sources.Where(s => s.Contents is null || s.Contents.ProblemsIn(isPhotosFolder).Any()).ToList())
+        {
+            // Here too: one on a drive that's gone fails before its first file, each slowly.
+            cancellationToken.ThrowIfCancellationRequested();
             source.Contents = ReadSource(source.Path, cancellationToken);
+        }
         return Combine();
     }
 
@@ -82,8 +90,8 @@ public sealed class GoogleTakeout
         var seen = new HashSet<string>(StringComparer.Ordinal);
         var timestamps = new List<DateTimeOffset>();
         var contents = _sources.Select(s => s.Contents!).ToList();
-        var photosFolders = PhotosFolders();
-        var sidecars = contents.SelectMany(c => c.Sidecars).Where(s => photosFolders.Contains(s.ProductFolder)).ToList();
+        var isPhotosFolder = PhotosFolders();
+        var sidecars = contents.SelectMany(c => c.Sidecars).Where(s => s.ProductFolder == RightInTakeout || isPhotosFolder(s.ProductFolder)).ToList();
         // An album's folder can hold its own copy of a photo and its sidecar: the same item,
         // with the same Google Photos link, counts once. Without a link every sidecar counts,
         // which can only keep more.
@@ -94,7 +102,7 @@ public sealed class GoogleTakeout
         }
 
         var types = contents.SelectMany(c => c.FileCounts)
-            .Where(c => photosFolders.Contains(c.Key.ProductFolder))
+            .Where(c => isPhotosFolder(c.Key.ProductFolder))
             .GroupBy(c => c.Key.Extension, c => c.Value, StringComparer.OrdinalIgnoreCase)
             .Select(g => (Extension: g.Key, Count: g.Sum()))
             .OrderByDescending(t => t.Count).ThenBy(t => t.Extension, StringComparer.Ordinal)
@@ -107,8 +115,8 @@ public sealed class GoogleTakeout
             PhotosAndVideos = [.. types.Where(t => PhotoScanner.IsPhotoOrVideo(t.Extension)).Select(Named)],
             JsonFiles = types.Where(t => IsJson(t.Extension)).Sum(t => t.Count),
             SkippedTypes = [.. types.Where(t => !PhotoScanner.IsPhotoOrVideo(t.Extension) && !IsJson(t.Extension)).Select(Named)],
-            OtherProductsFiles = contents.SelectMany(c => c.FileCounts).Where(c => !photosFolders.Contains(c.Key.ProductFolder)).Sum(c => c.Value),
-            Problems = [.. contents.SelectMany(c => c.ProblemsIn(photosFolders))],
+            OtherProductsFiles = contents.SelectMany(c => c.FileCounts).Where(c => !isPhotosFolder(c.Key.ProductFolder)).Sum(c => c.Value),
+            Problems = [.. contents.SelectMany(c => c.ProblemsIn(isPhotosFolder))],
         };
     }
 
@@ -118,26 +126,37 @@ public sealed class GoogleTakeout
     // could be it, or with .json files that can't be read: all of its sidecars may be
     // damaged. One .zip can hold only the damaged ones, so the whole export tells. A file
     // whose product can't be told could be Google Photos'.
-    private HashSet<string> PhotosFolders()
+    private Predicate<string> PhotosFolders()
     {
         var sidecars = _sources.SelectMany(s => s.Contents?.Sidecars ?? []).ToList();
-        var folders = sidecars.Where(s => s.LinksToGooglePhotos).Select(s => s.ProductFolder).ToList();
+        var linked = sidecars.Where(s => s.LinksToGooglePhotos).ToList();
+        // Moved out of its place, as with Google Photos' folder renamed "Takeout": its albums
+        // would pass for products, and one album's damaged files for another product's.
+        if (linked.Exists(s => !s.IsWhereTakeoutPutsPhotos))
+            return _ => true;
+        var folders = linked.Select(s => s.ProductFolder).ToList();
         if (folders.Count == 0)
             folders = [.. sidecars.Select(s => s.ProductFolder),
                 .. _sources.SelectMany(s => s.Contents?.Problems ?? []).Select(p => p.ProductFolder)];
-        return new(folders.Append(UnknownProduct), StringComparer.OrdinalIgnoreCase);
+        return new HashSet<string>(folders.Append(UnknownProduct), StringComparer.OrdinalIgnoreCase).Contains;
     }
 
     private const string UnknownProduct = "";
 
-    // "Google Photos" of Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json. The first
-    // "Takeout" counts: with another above it, more files are taken for Google Photos', which
-    // can only ask about more of them.
-    private static string ProductFolderOf(string path)
+    // Takeout's own files, such as its index page; but a .json there can be in an album named
+    // "Takeout", so that one counts as a photo's.
+    private const string RightInTakeout = "/";
+
+    // "Google Photos" of Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json. The last
+    // "Takeout" counts, as an export can be extracted below a folder named so too.
+    private static (string Folder, bool IsWhereTakeoutPutsPhotos) ProductFolderOf(string path)
     {
         var parts = path.Split('/', '\\');
-        int takeout = Array.FindIndex(parts, p => p.Equals("Takeout", StringComparison.OrdinalIgnoreCase));
-        return takeout >= 0 && takeout + 1 < parts.Length ? parts[takeout + 1] : UnknownProduct;
+        int takeout = Array.FindLastIndex(parts, parts.Length - 2, p => p.Equals("Takeout", StringComparison.OrdinalIgnoreCase));
+        if (takeout < 0)
+            return (UnknownProduct, true);
+        int levelsBelow = parts.Length - 1 - takeout;
+        return (levelsBelow >= 2 ? parts[takeout + 1] : RightInTakeout, levelsBelow == 3);
     }
 
     private sealed class Source(string path)
@@ -152,8 +171,8 @@ public sealed class GoogleTakeout
         public Dictionary<(string ProductFolder, string Extension), int> FileCounts { get; } = [];
         public List<(string ProductFolder, TakeoutProblem Problem)> Problems { get; } = [];
 
-        public IEnumerable<TakeoutProblem> ProblemsIn(HashSet<string> productFolders) =>
-            Problems.Where(p => productFolders.Contains(p.ProductFolder)).Select(p => p.Problem);
+        public IEnumerable<TakeoutProblem> ProblemsIn(Predicate<string> isPhotosFolder) =>
+            Problems.Where(p => p.ProductFolder == RightInTakeout || isPhotosFolder(p.ProductFolder)).Select(p => p.Problem);
 
         public static SourceContents Unavailable(string path, string reason) =>
             new() { Problems = { (UnknownProduct, new TakeoutProblem(path, reason, IsWholeSource: true)) } };
@@ -204,7 +223,7 @@ public sealed class GoogleTakeout
 
     private static void AddFile(SourceContents contents, string path, string name, Func<Stream> open, Func<bool> isIOErrorForThisFileOnly)
     {
-        var productFolder = ProductFolderOf(path);
+        var (productFolder, isWhereTakeoutPutsPhotos) = ProductFolderOf(path);
         var extension = Path.GetExtension(path).ToLowerInvariant();
         var type = (productFolder, extension);
         contents.FileCounts[type] = contents.FileCounts.GetValueOrDefault(type) + 1;
@@ -213,7 +232,7 @@ public sealed class GoogleTakeout
         try
         {
             using var json = open();
-            if (ReadSidecar(json, productFolder) is { } sidecar)
+            if (ReadSidecar(json, productFolder, isWhereTakeoutPutsPhotos) is { } sidecar)
                 contents.Sidecars.Add(sidecar);
         }
         catch (Exception ex) when (ex is InvalidDataException or UnauthorizedAccessException || (ex is IOException && isIOErrorForThisFileOnly()))
@@ -226,7 +245,7 @@ public sealed class GoogleTakeout
 
     private static bool IsJson(string extension) => extension.Equals(".json", StringComparison.OrdinalIgnoreCase);
 
-    private sealed record Sidecar(string ProductFolder, DateTimeOffset TakenAt, string? Url, bool IsTrashed)
+    private sealed record Sidecar(string ProductFolder, bool IsWhereTakeoutPutsPhotos, DateTimeOffset TakenAt, string? Url, bool IsTrashed)
     {
         public bool LinksToGooglePhotos { get; } =
             Uri.TryCreate(Url, UriKind.Absolute, out var link) && link.Host.Equals("photos.google.com", StringComparison.OrdinalIgnoreCase);
@@ -236,7 +255,7 @@ public sealed class GoogleTakeout
     // album's metadata.json or Takeout's own files. JSON that can't be read, or a
     // photoTakenTime that can't, throws: that photo would otherwise be left out, and its
     // copies in the backups would look deleted.
-    private static Sidecar? ReadSidecar(Stream json, string productFolder)
+    private static Sidecar? ReadSidecar(Stream json, string productFolder, bool isWhereTakeoutPutsPhotos)
     {
         JsonDocument document;
         try
@@ -261,7 +280,7 @@ public sealed class GoogleTakeout
                 return null;
             string? url = root.TryGetProperty("url", out var u) && u.ValueKind == JsonValueKind.String && u.GetString() is { Length: > 0 } link ? link : null;
             bool isTrashed = root.TryGetProperty("trashed", out var trashed) && trashed.ValueKind == JsonValueKind.True;
-            return new Sidecar(productFolder, DateTimeOffset.FromUnixTimeSeconds(seconds), url, isTrashed);
+            return new Sidecar(productFolder, isWhereTakeoutPutsPhotos, DateTimeOffset.FromUnixTimeSeconds(seconds), url, isTrashed);
         }
     }
 

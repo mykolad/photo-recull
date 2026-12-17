@@ -177,6 +177,28 @@ public class GoogleTakeoutTests : IDisposable
         Assert.Contains("IMG_1.HEIC.json", Assert.Single(new GoogleTakeout([_folder]).Read().Problems).Name);
     }
 
+    [Theory]
+    [InlineData("Takeout/Photos from 2026", "Takeout/Photos from 2025")] // Google Photos' folder, renamed
+    [InlineData("Takeout/Google Photos/Photos from 2026", "Takeout/Google Photos/Takeout")] // an album of that name
+    [InlineData("Takeout/one/Takeout/Google Photos/Photos from 2026", "Takeout/two/Takeout/Google Photos/Photos from 2025")]
+    public void DamagedGooglePhotosJson_IsAProblem_WhateverFoldersAreNamedTakeout(string goodFolder, string damagedFolder)
+    {
+        Write($"{goodFolder}/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken));
+        Write($"{damagedFolder}/IMG_2.HEIC.json", "{");
+
+        Assert.Contains("IMG_2.HEIC.json", Assert.Single(new GoogleTakeout([_folder]).Read().Problems).Name);
+    }
+
+    [Fact]
+    public void ACancelledRead_StopsBeforeTheNextSource()
+    {
+        using var cancelled = new CancellationTokenSource();
+        cancelled.Cancel();
+
+        Assert.Throws<OperationCanceledException>(() =>
+            new GoogleTakeout([Path.Combine(_folder, "gone.zip")]).Read(cancelled.Token));
+    }
+
     [Fact]
     public void UnreadableJson_WhoseProductCantBeTold_IsAProblem()
     {
