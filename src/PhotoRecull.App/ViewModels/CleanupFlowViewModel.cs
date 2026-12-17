@@ -426,15 +426,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             }
             return;
         }
-        try
-        {
-            _takeout = new GoogleTakeout(paths);
-        }
-        catch (FileNotFoundException ex)
-        {
-            PickError = AppText.Strings.Format("Flow_CantReadTakeout", ex.Message);
-            return;
-        }
+        _takeout = new GoogleTakeout(paths);
         await ReadTakeoutAsync(_takeout, cancellation);
     }
 
@@ -457,6 +449,11 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
         {
+        }
+        catch (FileNotFoundException ex)
+        {
+            if (!cancellation.IsCancellationRequested)
+                PickError = AppText.Strings.Format("Flow_CantReadTakeout", ex.Message);
         }
         finally
         {

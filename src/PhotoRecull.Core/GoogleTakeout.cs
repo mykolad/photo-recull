@@ -56,22 +56,21 @@ public sealed class GoogleTakeout
     private readonly List<Source> _sources;
 
     /// <summary>Every .zip file and folder of the export; a folder is read with its subfolders.</summary>
-    public GoogleTakeout(IEnumerable<string> paths)
-    {
-        _sources = [.. paths.Select(path => new Source(path))];
-        // Chosen by mistake, such as a .tgz: no retry would help. One that isn't there at all
-        // can be a network drive that's gone for a moment, so that's a problem to retry.
-        if (_sources.Find(s => File.Exists(s.Path) && !IsZip(s.Path)) is { Path: var path })
-            throw new FileNotFoundException(CoreText.Strings.Format("Takeout_NotAnExport", path), path);
-    }
+    public GoogleTakeout(IEnumerable<string> paths) => _sources = [.. paths.Select(path => new Source(path))];
 
     /// <summary>
     /// Reads what hasn't been read yet: the whole export the first time, then only the .zip
     /// files and folders that had a problem. Each of those is read again from its start, so
     /// one that broke off part-way never counts twice, or by half.
     /// </summary>
+    /// <exception cref="FileNotFoundException">A file that's no .zip was chosen.</exception>
     public TakeoutRead Read(CancellationToken cancellationToken = default)
     {
+        // Chosen by mistake, such as a .tgz: no retry would help. One that isn't there at all
+        // can be a network drive that's gone for a moment, so that's a problem to retry.
+        if (_sources.Find(s => !IsZip(s.Path) && File.Exists(s.Path)) is { Path: var path })
+            throw new FileNotFoundException(CoreText.Strings.Format("Takeout_NotAnExport", path), path);
+
         var photosFolders = PhotosFolders();
         foreach (var source in _sources.Where(s => s.Contents is null || s.Contents.ProblemsIn(photosFolders).Any()).ToList())
             source.Contents = ReadSource(source.Path, cancellationToken);
@@ -116,14 +115,17 @@ public sealed class GoogleTakeout
     // Google Photos' folder is named in the export's language ("Google Фото"), so it's told
     // by what's in it: sidecars linking to Google Photos. Maps' folder has sidecars too, of
     // the photos added to places, without a link. Where none links, any folder with sidecars
-    // could be it. One .zip can hold only its damaged files, so the whole export tells. A
-    // file whose product can't be told could be Google Photos'.
+    // could be it, or with .json files that can't be read: all of its sidecars may be
+    // damaged. One .zip can hold only the damaged ones, so the whole export tells. A file
+    // whose product can't be told could be Google Photos'.
     private HashSet<string> PhotosFolders()
     {
         var sidecars = _sources.SelectMany(s => s.Contents?.Sidecars ?? []).ToList();
-        var linked = sidecars.Where(s => s.LinksToGooglePhotos).ToList();
-        return new((linked.Count > 0 ? linked : sidecars).Select(s => s.ProductFolder).Append(UnknownProduct),
-            StringComparer.OrdinalIgnoreCase);
+        var folders = sidecars.Where(s => s.LinksToGooglePhotos).Select(s => s.ProductFolder).ToList();
+        if (folders.Count == 0)
+            folders = [.. sidecars.Select(s => s.ProductFolder),
+                .. _sources.SelectMany(s => s.Contents?.Problems ?? []).Select(p => p.ProductFolder)];
+        return new(folders.Append(UnknownProduct), StringComparer.OrdinalIgnoreCase);
     }
 
     private const string UnknownProduct = "";

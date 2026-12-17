@@ -169,6 +169,15 @@ public class GoogleTakeoutTests : IDisposable
     }
 
     [Fact]
+    public void WhenEveryGooglePhotosJsonIsDamaged_MapsPhotosDontHideIt()
+    {
+        Write("Takeout/Maps/Photos and videos/2026-10-25.jpg.json", Sidecar("2026-10-25.jpg", Taken, url: ""));
+        Write("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", "{");
+
+        Assert.Contains("IMG_1.HEIC.json", Assert.Single(new GoogleTakeout([_folder]).Read().Problems).Name);
+    }
+
+    [Fact]
     public void UnreadableJson_WhoseProductCantBeTold_IsAProblem()
     {
         // Google Photos' folder moved out of Takeout's.
@@ -284,7 +293,7 @@ public class GoogleTakeoutTests : IDisposable
     {
         var tgz = Write("takeout-001.tgz", "");
 
-        var error = Assert.Throws<FileNotFoundException>(() => new GoogleTakeout([tgz]));
+        var error = Assert.Throws<FileNotFoundException>(() => new GoogleTakeout([tgz]).Read());
         Assert.Contains(".tgz", error.Message);
     }
 
