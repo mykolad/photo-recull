@@ -14,25 +14,7 @@ namespace PhotoRecull.App.Views;
 /// </summary>
 internal static class ReportProblemDialog
 {
-    private static bool _isOpen;
-
     public static async Task ShowAsync(XamlRoot xamlRoot)
-    {
-        // A second click while the report is put together: WinUI allows one open dialog.
-        if (_isOpen)
-            return;
-        _isOpen = true;
-        try
-        {
-            await ShowReportAsync(xamlRoot, await AppInfo.CreateProblemReportAsync());
-        }
-        finally
-        {
-            _isOpen = false;
-        }
-    }
-
-    private static async Task ShowReportAsync(XamlRoot xamlRoot, ProblemReport report)
     {
         var text = AppText.Strings;
         var dialog = ConfirmDialogContent.Create(xamlRoot, text.Get("Report_Title"));
@@ -40,6 +22,7 @@ internal static class ReportProblemDialog
         dialog.SecondaryButtonText = text.Get("Report_ByEmail");
         dialog.CloseButtonText = text.Get("Common_Cancel");
         dialog.DefaultButton = ContentDialogButton.Primary;
+        dialog.IsPrimaryButtonEnabled = dialog.IsSecondaryButtonEnabled = false;
 
         var caption = (Style)Application.Current.Resources["SecondaryCaptionTextBlockStyle"];
         var content = new StackPanel { Spacing = 12, Width = 520 };
@@ -51,16 +34,15 @@ internal static class ReportProblemDialog
         topics.Items.Add(text.Get("Report_TopicIdea"));
         content.Children.Add(topics);
 
-        content.Children.Add(new TextBox
+        var details = new TextBox
         {
             Header = text.Get("Report_Details"),
-            // Before Text: a single-line box cuts it at the first line break.
             AcceptsReturn = true,
-            Text = report.Details,
             IsReadOnly = true,
             TextWrapping = TextWrapping.Wrap,
             FontFamily = new FontFamily("Consolas"),
-        });
+        };
+        content.Children.Add(details);
         content.Children.Add(new TextBlock { Text = text.Get("Report_NothingPersonal"), Style = caption, TextWrapping = TextWrapping.Wrap });
         content.Children.Add(new TextBlock
         {
@@ -71,7 +53,14 @@ internal static class ReportProblemDialog
         });
         dialog.Content = content;
 
-        var result = await dialog.ShowAsync();
+        // Shown before its details are ready (how the app last crashed can take a moment to
+        // look up): WinUI allows one open dialog, and another could open in the meantime.
+        var showing = dialog.ShowAsync();
+        var report = await AppInfo.CreateProblemReportAsync();
+        details.Text = report.Details;
+        dialog.IsPrimaryButtonEnabled = dialog.IsSecondaryButtonEnabled = true;
+
+        var result = await showing;
         var topic = (ReportTopic)Math.Max(0, topics.SelectedIndex);
         switch (result)
         {
