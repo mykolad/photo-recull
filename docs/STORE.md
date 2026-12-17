@@ -212,17 +212,25 @@ smaller can be a follow-up issue.
 
 **A cleanup with a Google Takeout export** (see #63 for checking the export itself)
 - [ ] New cleanup › *Use a Google Takeout export*: no browser opens; **Choose export** ›
-      *.zip files* reads every chosen `.zip`, and the toast gives the number of photos.
+      *.zip files* reads every chosen `.zip`, then says how many files of which type it
+      analyzed and skipped. **Continue** saves the pick, and the toast gives the number of
+      photos.
 - [ ] The same with *the folder it was extracted to*.
 - [ ] While it reads, **Cancel** stops it and goes back (or to the saved pick).
-- [ ] A broken export (a `.zip` that isn't Takeout's, a damaged `.json`) shows an error and
-      saves nothing; *Select in Google Photos instead* opens the picker.
+- [ ] With a `.zip` on a network drive that's disconnected, or a damaged photo `.json`, it
+      lists what couldn't be read and saves nothing. **Try again** reads only those once the
+      drive is back; **Skip and continue** goes on and the toast says how many were skipped;
+      **Cancel** goes back.
+- [ ] An export with other Google products (Maps, Fit) reads without a problem.
+- [ ] An export without Google Photos shows an error and saves nothing; *Select in Google
+      Photos instead* opens the picker.
 - [ ] From the browser's picker screen, *Or use a Google Takeout export* stops waiting for
       the browser and reads the export.
 - [ ] A saved pick's screen offers **Use a Google Takeout export** too.
 - [ ] The range: a first cleanup suggests the whole library; a later one starts after the
       last cleanup. A range of a year or more scans and reviews at a usable speed (note how
-      long, and the number of photos).
+      long, and the number of photos). Scrolling *All* from top to bottom, with photos and
+      videos, never ends the app, and Task Manager shows it well under 1 GB afterwards.
 - [ ] For a month you know, the candidates match those of a pick of the same month.
 
 **Stage, delete, history**

@@ -30,13 +30,25 @@ public class GoogleTakeoutTests : IDisposable
         return path;
     }
 
+    private string Zip(string name, params (string Entry, string Content)[] files)
+    {
+        var path = Path.Combine(_folder, name);
+        using var zip = ZipFile.Open(path, ZipArchiveMode.Create);
+        foreach (var (entry, content) in files)
+        {
+            using var writer = new StreamWriter(zip.CreateEntry(entry).Open());
+            writer.Write(content);
+        }
+        return path;
+    }
+
     [Fact]
     public void Folder_ReadsEveryPhotosTakenTime_AsUtc()
     {
         Write("Takeout/Google Photos/Photos from 2026/IMG_4821.HEIC.json", Sidecar("IMG_4821.HEIC", Taken));
         Write("Takeout/Google Photos/Photos from 2026/IMG_4822.MOV.supplemental-metadata.json", Sidecar("IMG_4822.MOV", Taken.AddMinutes(5)));
 
-        var read = GoogleTakeout.ReadCaptureTimes([_folder]);
+        var read = new GoogleTakeout([_folder]).Read();
 
         Assert.Equal([Taken, Taken.AddMinutes(5)], read.Timestamps.Order());
         Assert.Equal(2, read.SidecarsRead);
@@ -51,7 +63,7 @@ public class GoogleTakeoutTests : IDisposable
         Write("Takeout/Google Photos/Holiday/IMG_4821.HEIC.json", Sidecar("IMG_4821.HEIC", Taken, url: link));
         Write("Takeout/Google Photos/Photos from 2026/IMG_4823.HEIC.json", Sidecar("IMG_4823.HEIC", Taken));
 
-        var read = GoogleTakeout.ReadCaptureTimes([_folder]);
+        var read = new GoogleTakeout([_folder]).Read();
 
         Assert.Equal([Taken, Taken], read.Timestamps);
     }
@@ -64,7 +76,7 @@ public class GoogleTakeoutTests : IDisposable
         Write("Takeout/Google Photos/Photos from 2026/IMG_0001.JPG.json", Sidecar("IMG_0001.JPG", Taken));
         Write("Takeout/Google Photos/Photos from 2026/IMG_0001(1).JPG.json", Sidecar("IMG_0001.JPG", Taken));
 
-        Assert.Equal([Taken, Taken], GoogleTakeout.ReadCaptureTimes([_folder]).Timestamps);
+        Assert.Equal([Taken, Taken], new GoogleTakeout([_folder]).Read().Timestamps);
     }
 
     [Fact]
@@ -73,7 +85,7 @@ public class GoogleTakeoutTests : IDisposable
         Write("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken, url: ""));
         Write("Takeout/Google Photos/Holiday/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken, url: ""));
 
-        Assert.Equal([Taken, Taken], GoogleTakeout.ReadCaptureTimes([_folder]).Timestamps);
+        Assert.Equal([Taken, Taken], new GoogleTakeout([_folder]).Read().Timestamps);
     }
 
     [Fact]
@@ -82,26 +94,156 @@ public class GoogleTakeoutTests : IDisposable
         var old = new DateTimeOffset(1965, 7, 4, 15, 30, 0, TimeSpan.Zero);
         Write("Takeout/Google Photos/Photos from 1965/scan.jpg.json", Sidecar("scan.jpg", old));
 
-        Assert.Equal([old], GoogleTakeout.ReadCaptureTimes([_folder]).Timestamps);
+        Assert.Equal([old], new GoogleTakeout([_folder]).Read().Timestamps);
     }
 
     [Fact]
-    public void UnreadableJson_StopsTheRead_NamingTheFile()
+    public void UnreadableJson_IsAProblem_NamingTheFile_AndRetryReadsItOnceItIsRight()
     {
         Write("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken));
         Write("Takeout/Google Photos/Photos from 2026/IMG_2.HEIC.json", "{ \"title\": \"IMG_2.HEIC\", \"photoTak");
+        var takeout = new GoogleTakeout([_folder]);
 
+        var read = takeout.Read();
+
+        Assert.Equal([Taken], read.Timestamps);
+        var problem = Assert.Single(read.Problems);
         // The file name, not the whole path: Windows lists it with \ where the test wrote /.
-        var error = Assert.Throws<InvalidDataException>(() => GoogleTakeout.ReadCaptureTimes([_folder]));
-        Assert.Contains("IMG_2.HEIC.json", error.Message);
+        Assert.Contains("IMG_2.HEIC.json", problem.Name);
+        Assert.False(problem.IsWholeSource);
+
+        Write("Takeout/Google Photos/Photos from 2026/IMG_2.HEIC.json", Sidecar("IMG_2.HEIC", Taken.AddHours(1)));
+        var retried = takeout.Read();
+
+        Assert.Empty(retried.Problems);
+        Assert.Equal([Taken, Taken.AddHours(1)], retried.Timestamps.Order());
     }
 
     [Fact]
-    public void AnUnreadableCaptureTime_StopsTheRead()
+    public void AnUnreadableCaptureTime_IsAProblem()
     {
         Write("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", """{ "title": "IMG_1.HEIC", "photoTakenTime": { "timestamp": "soon" } }""");
+        Write("Takeout/Google Photos/Photos from 2026/IMG_2.HEIC.json", Sidecar("IMG_2.HEIC", Taken));
 
-        Assert.Throws<InvalidDataException>(() => GoogleTakeout.ReadCaptureTimes([_folder]));
+        Assert.Contains("IMG_1.HEIC.json", Assert.Single(new GoogleTakeout([_folder]).Read().Problems).Name);
+    }
+
+    [Fact]
+    public void OtherGoogleProductsUnreadableJson_IsNoProblem_WhicheverZipComesFirst()
+    {
+        // Takeout writes an empty .json for a Maps list with nothing in it.
+        var maps = Zip("takeout-001.zip", ("Takeout/Maps/Requests.json", "\n"), ("Takeout/Fit/Walk.tcx", "<x/>"));
+        var photos = Zip("takeout-002.zip", ("Takeout/Google Фото/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken)));
+
+        var read = new GoogleTakeout([maps, photos]).Read();
+
+        Assert.Empty(read.Problems);
+        Assert.Equal([Taken], read.Timestamps);
+        Assert.Equal(2, read.OtherProductsFiles);
+        Assert.Equal(1, read.FilesAnalyzed);
+    }
+
+    [Fact]
+    public void PhotosAddedToMaps_ArentGooglePhotos()
+    {
+        // Maps exports them with the same sidecars, but without a Google Photos link.
+        Write("Takeout/Maps/Photos and videos/2026-10-25.jpg.json", Sidecar("2026-10-25.jpg", Taken, url: ""));
+        Write("Takeout/Maps/Requests.json", "\n");
+        Write("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken.AddHours(1)));
+
+        var read = new GoogleTakeout([_folder]).Read();
+
+        Assert.Empty(read.Problems);
+        Assert.Equal([Taken.AddHours(1)], read.Timestamps);
+        Assert.Equal(1, read.SidecarsRead);
+        Assert.Equal(2, read.OtherProductsFiles);
+    }
+
+    [Fact]
+    public void DamagedGooglePhotosJson_InAZipWithNoOtherPhotos_IsStillAProblem()
+    {
+        var damaged = Zip("takeout-001.zip", ("Takeout/Google Фото/Holiday/IMG_2.HEIC.json", "{"));
+        var photos = Zip("takeout-002.zip", ("Takeout/Google Фото/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken)));
+
+        Assert.Contains("takeout-001.zip", Assert.Single(new GoogleTakeout([damaged, photos]).Read().Problems).Name);
+    }
+
+    [Fact]
+    public void UnreadableJson_WhoseProductCantBeTold_IsAProblem()
+    {
+        // Google Photos' folder moved out of Takeout's.
+        Write("Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken));
+        Write("Photos from 2026/IMG_2.HEIC.json", "{");
+
+        Assert.Single(new GoogleTakeout([_folder]).Read().Problems);
+    }
+
+    [Fact]
+    public void AZipThatIsNotAvailable_IsAProblem_AndRetryAddsItsPhotosOnce()
+    {
+        var first = Zip("takeout-001.zip", ("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken)));
+        var second = Zip("takeout-002.zip", ("Takeout/Google Photos/Photos from 2026/IMG_2.HEIC.json", Sidecar("IMG_2.HEIC", Taken.AddHours(1))));
+        File.Move(second, second + ".gone");
+        var takeout = new GoogleTakeout([first, second]);
+
+        var read = takeout.Read();
+
+        var problem = Assert.Single(read.Problems);
+        Assert.Equal(second, problem.Name);
+        Assert.True(problem.IsWholeSource);
+        Assert.Equal([Taken], read.Timestamps);
+
+        File.Move(second + ".gone", second);
+        read = takeout.Read();
+
+        Assert.Empty(read.Problems);
+        Assert.Equal([Taken, Taken.AddHours(1)], read.Timestamps.Order());
+    }
+
+    [Fact]
+    public void AZipThatCantBeOpened_IsAProblem_AndReadingAgainNeverCountsItTwice()
+    {
+        // Photos without a link, which nothing else would keep from counting twice.
+        var zip = Zip("takeout-001.zip",
+            ("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken, url: "")),
+            ("Takeout/Google Photos/Photos from 2026/IMG_2.HEIC.json", Sidecar("IMG_2.HEIC", Taken.AddHours(1), url: "")));
+        using var locked = new FileStream(zip, FileMode.Open, FileAccess.Read, FileShare.None);
+        var takeout = new GoogleTakeout([zip]);
+
+        Assert.True(Assert.Single(takeout.Read().Problems).IsWholeSource);
+        locked.Dispose();
+
+        Assert.Equal(2, takeout.Read().Timestamps.Count);
+        Assert.Equal(2, takeout.Read().Timestamps.Count);
+    }
+
+    [Fact]
+    public void ADamagedZip_IsAProblem()
+    {
+        var damaged = Write("takeout-001.zip", "not a zip");
+
+        Assert.True(Assert.Single(new GoogleTakeout([damaged]).Read().Problems).IsWholeSource);
+    }
+
+    [Fact]
+    public void FilesAreCountedByType_InGooglePhotosFolderOnly()
+    {
+        Write("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken));
+        Write("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC", "");
+        Write("Takeout/Google Photos/Photos from 2026/IMG_2.heic", "");
+        Write("Takeout/Google Photos/Photos from 2026/IMG_2.MOV", "");
+        Write("Takeout/Google Photos/Holiday/notes.html", "");
+        Write("Takeout/Google Photos/Holiday/README", "");
+        Write("Takeout/Drive/report.docx", "");
+        Write("Takeout/archive_browser.html", "");
+
+        var read = new GoogleTakeout([_folder]).Read();
+
+        Assert.Equal([new("HEIC", 2), new("MOV", 1)], read.PhotosAndVideos);
+        Assert.Equal(1, read.JsonFiles);
+        Assert.Equal([new("", 1), new("HTML", 1)], read.SkippedTypes);
+        Assert.Equal(2, read.OtherProductsFiles);
+        Assert.Equal(6, read.FilesAnalyzed);
     }
 
     [Fact]
@@ -112,7 +254,7 @@ public class GoogleTakeoutTests : IDisposable
         Write("Takeout/Google Photos/Holiday/metadata.json", """{ "title": "Holiday", "date": { "timestamp": "1700000000" } }""");
         Write("Takeout/Google Photos/Photos from 2026/IMG_3.HEIC.json", """{ "title": "IMG_3.HEIC", "photoTakenTime": { "timestamp": "0" } }""");
 
-        var read = GoogleTakeout.ReadCaptureTimes([_folder]);
+        var read = new GoogleTakeout([_folder]).Read();
 
         Assert.Equal([Taken], read.Timestamps);
         Assert.Equal(2, read.SidecarsRead);
@@ -132,7 +274,7 @@ public class GoogleTakeoutTests : IDisposable
         var extracted = Path.Combine(_folder, "extracted");
         Write("extracted/Takeout/Google Photos/Photos from 2026/IMG_2.HEIC.json", Sidecar("IMG_2.HEIC", Taken.AddDays(1)));
 
-        var read = GoogleTakeout.ReadCaptureTimes([zipPath, extracted]);
+        var read = new GoogleTakeout([zipPath, extracted]).Read();
 
         Assert.Equal([Taken, Taken.AddDays(1)], read.Timestamps.Order());
     }
@@ -142,7 +284,7 @@ public class GoogleTakeoutTests : IDisposable
     {
         var tgz = Write("takeout-001.tgz", "");
 
-        var error = Assert.Throws<FileNotFoundException>(() => GoogleTakeout.ReadCaptureTimes([tgz]));
+        var error = Assert.Throws<FileNotFoundException>(() => new GoogleTakeout([tgz]));
         Assert.Contains(".tgz", error.Message);
     }
 
@@ -155,7 +297,7 @@ public class GoogleTakeoutTests : IDisposable
         var kept = new PhotoFile("20261025_092323544_iOS.heic", "20261025_092323544_iOS.heic", Taken.AddMilliseconds(544), IsIphone: true, "filename");
         var deleted = new PhotoFile("20261025_092324102_iOS.heic", "20261025_092324102_iOS.heic", Taken.AddSeconds(1).AddMilliseconds(102), IsIphone: true, "filename");
 
-        var result = PhotoMatcher.Match(GoogleTakeout.ReadCaptureTimes([_folder]).Timestamps, [kept, deleted]);
+        var result = PhotoMatcher.Match(new GoogleTakeout([_folder]).Read().Timestamps, [kept, deleted]);
 
         Assert.Equal([kept], result.Matched);
         Assert.Equal([deleted], result.Unmatched);

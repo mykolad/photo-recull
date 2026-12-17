@@ -1713,4 +1713,58 @@
   <data name="Preview_MoveBack" xml:space="preserve">
     <value>[Ṁöṽé ƀåçķ ţö Çåɱéŕå Ŕöļļ ~~~~~~~~~]</value>
   </data>
+  <data name="Takeout_CouldntRead_one" xml:space="preserve">
+    <value>[{0:N0} ƒîļé öƒ ţĥé éẋþöŕţ çöûļđñ'ţ ƀé ŕéåđ ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_CouldntRead_other" xml:space="preserve">
+    <value>[{0:N0} ƒîļéš öƒ ţĥé éẋþöŕţ çöûļđñ'ţ ƀé ŕéåđ ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_PhotosFound_one" xml:space="preserve">
+    <value>[Ţĥé éẋþöŕţ ĥåš {0:N0} þĥöţö öŕ ṽîđéö ƒŕöɱ Ĝööĝļé Þĥöţöš ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_PhotosFound_other" xml:space="preserve">
+    <value>[Ţĥé éẋþöŕţ ĥåš {0:N0} þĥöţöš åñđ ṽîđéöš ƒŕöɱ Ĝööĝļé Þĥöţöš ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_MoreProblems_one" xml:space="preserve">
+    <value>[Åñđ {0:N0} ɱöŕé ~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_MoreProblems_other" xml:space="preserve">
+    <value>[Åñđ {0:N0} ɱöŕé ~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_SkipWarning" xml:space="preserve">
+    <value>[Îƒ å ñéţŵöŕķ đŕîṽé đŕöþþéđ öûţ ƒöŕ å ɱöɱéñţ, ţŕý åĝåîñ. Îƒ ýöû šķîþ ţĥéšé ƒîļéš, åñý þĥöţöš îñ ţĥéɱ ļööķ đéļéţéđ ƒŕöɱ Ĝööĝļé Þĥöţöš, šö ţĥéîŕ çöþîéš îñ ýöûŕ ƀåçķûþš çåñ ƀé ɱåŕķéđ ţö ŕéɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_Retry" xml:space="preserve">
+    <value>[Ţŕý åĝåîñ ~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_SkipAndContinue" xml:space="preserve">
+    <value>[Šķîþ åñđ çöñţîñûé ~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_FilesAnalyzed" xml:space="preserve">
+    <value>[Ƒîļéš åñåļýžéđ îñ ţĥé Ĝööĝļé Þĥöţöš ƒöļđéŕ ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_PhotosAndVideos" xml:space="preserve">
+    <value>[Þĥöţöš åñđ ṽîđéöš ~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_Details" xml:space="preserve">
+    <value>[.ĵšöñ ƒîļéš ŵîţĥ ţĥéîŕ đéţåîļš ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_SkippedTypes" xml:space="preserve">
+    <value>[Šķîþþéđ: ƒîļé ţýþéš ÞĥöţöŔéçûļļ đöéšñ'ţ ûšé ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_InTrash" xml:space="preserve">
+    <value>[Îñ Ĝööĝļé Þĥöţöš' ţŕåšĥ, šö ñöţ çöûñţéđ åš ķéþţ ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_OtherProducts" xml:space="preserve">
+    <value>[Ƒîļéš öƒ öţĥéŕ Ĝööĝļé þŕöđûçţš, ñöţ ûšéđ ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_NoExtension" xml:space="preserve">
+    <value>[ŵîţĥöûţ åñ éẋţéñšîöñ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_one" xml:space="preserve">
+    <value>[{0:N0} ƒîļé ţĥåţ çöûļđñ'ţ ƀé ŕéåđ ŵåš šķîþþéđ. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_other" xml:space="preserve">
+    <value>[{0:N0} ƒîļéš ţĥåţ çöûļđñ'ţ ƀé ŕéåđ ŵéŕé šķîþþéđ. ~~~~~~~~~~~~~~~~]</value>
+  </data>
 </root>

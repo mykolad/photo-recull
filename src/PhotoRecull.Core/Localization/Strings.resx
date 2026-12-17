@@ -165,12 +165,12 @@
     <comment>Error reading a Google Takeout export. {0}: the path chosen. Keep '.zip' and '.tgz' as they are.</comment>
   </data>
   <data name="Takeout_InvalidJson" xml:space="preserve">
-    <value>Can't read {0}: it isn't valid JSON. Export again, or remove it if it isn't Google Photos'.</value>
-    <comment>Error reading a Google Takeout export. {0}: the file's name.</comment>
+    <value>It isn't valid JSON.</value>
+    <comment>Why a photo's .json file in a Google Takeout export couldn't be read. Shown after the file's name.</comment>
   </data>
   <data name="Takeout_UnreadableCaptureTime" xml:space="preserve">
-    <value>Can't read the capture time in {0}.</value>
-    <comment>Error reading a Google Takeout export. {0}: the file's name.</comment>
+    <value>Its capture time can't be read.</value>
+    <comment>Why a photo's .json file in a Google Takeout export couldn't be read. Shown after the file's name.</comment>
   </data>
   <data name="Scan_FolderNotFound" xml:space="preserve">
     <value>Folder not found: {0}</value>

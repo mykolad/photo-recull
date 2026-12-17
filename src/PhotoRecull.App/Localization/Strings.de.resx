@@ -1713,4 +1713,58 @@
   <data name="Preview_MoveBack" xml:space="preserve">
     <value>Zurück in „Eigene Aufnahmen“ verschieben</value>
   </data>
+  <data name="Takeout_CouldntRead_one" xml:space="preserve">
+    <value>{0:N0} Datei des Exports konnte nicht gelesen werden</value>
+  </data>
+  <data name="Takeout_CouldntRead_other" xml:space="preserve">
+    <value>{0:N0} Dateien des Exports konnten nicht gelesen werden</value>
+  </data>
+  <data name="Takeout_PhotosFound_one" xml:space="preserve">
+    <value>Der Export enthält {0:N0} Foto oder Video aus Google Fotos</value>
+  </data>
+  <data name="Takeout_PhotosFound_other" xml:space="preserve">
+    <value>Der Export enthält {0:N0} Fotos und Videos aus Google Fotos</value>
+  </data>
+  <data name="Takeout_MoreProblems_one" xml:space="preserve">
+    <value>Und {0:N0} weitere</value>
+  </data>
+  <data name="Takeout_MoreProblems_other" xml:space="preserve">
+    <value>Und {0:N0} weitere</value>
+  </data>
+  <data name="Takeout_SkipWarning" xml:space="preserve">
+    <value>War ein Netzlaufwerk nur kurz nicht erreichbar, versuchen Sie es noch einmal. Wenn Sie diese Dateien überspringen, wirken Fotos darin wie in Google Fotos gelöscht, und ihre Kopien in Ihren Sicherungen können zum Entfernen markiert werden.</value>
+  </data>
+  <data name="Takeout_Retry" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="Takeout_SkipAndContinue" xml:space="preserve">
+    <value>Überspringen und fortfahren</value>
+  </data>
+  <data name="Takeout_FilesAnalyzed" xml:space="preserve">
+    <value>Analysierte Dateien im Google Fotos-Ordner</value>
+  </data>
+  <data name="Takeout_PhotosAndVideos" xml:space="preserve">
+    <value>Fotos und Videos</value>
+  </data>
+  <data name="Takeout_Details" xml:space="preserve">
+    <value>.json-Dateien mit ihren Details</value>
+  </data>
+  <data name="Takeout_SkippedTypes" xml:space="preserve">
+    <value>Übersprungen: Dateitypen, die PhotoRecull nicht verwendet</value>
+  </data>
+  <data name="Takeout_InTrash" xml:space="preserve">
+    <value>Im Papierkorb von Google Fotos, zählen nicht als behalten</value>
+  </data>
+  <data name="Takeout_OtherProducts" xml:space="preserve">
+    <value>Dateien anderer Google-Produkte, nicht verwendet</value>
+  </data>
+  <data name="Takeout_NoExtension" xml:space="preserve">
+    <value>ohne Dateiendung</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_one" xml:space="preserve">
+    <value>{0:N0} nicht lesbare Datei wurde übersprungen.</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_other" xml:space="preserve">
+    <value>{0:N0} nicht lesbare Dateien wurden übersprungen.</value>
+  </data>
 </root>

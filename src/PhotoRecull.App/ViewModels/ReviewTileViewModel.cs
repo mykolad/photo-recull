@@ -31,12 +31,10 @@ public sealed record ReviewCopy(PhotoFile Photo, TargetSettings Target, ReviewTi
 
 public sealed partial class ReviewTileViewModel : PreviewedPhoto
 {
-    public const int TileThumbnailPixels = 320;
-
     private readonly Action<ReviewTileViewModel> _toggleKeep;
     private readonly Action<ReviewTileViewModel> _openPreview;
     private readonly Func<bool> _isActionRunning;
-    private bool _thumbnailRequested;
+    private readonly TileThumbnail _thumbnail;
 
     public ReviewTileViewModel(
         IReadOnlyList<ReviewCopy> copies, bool isKept, ReviewTileLayout layout,
@@ -48,6 +46,7 @@ public sealed partial class ReviewTileViewModel : PreviewedPhoto
         _toggleKeep = toggleKeep;
         _openPreview = openPreview;
         _isActionRunning = isActionRunning;
+        _thumbnail = new TileThumbnail(Photo.Path, () => OnPropertyChanged(nameof(Thumbnail)));
     }
 
     public ReviewTileLayout Layout { get; }
@@ -214,18 +213,7 @@ public sealed partial class ReviewTileViewModel : PreviewedPhoto
         nameof(StatusPill), nameof(StatusPillText), nameof(WhyText), nameof(DecidingPhoto), nameof(HasDecidingPhoto), nameof(DecidingPhotoTitle), nameof(DecidingPhotoDetail))]
     public partial bool IsKept { get; set; }
 
-    // Read by the tile's Image binding when the tile is first laid out, which is
-    // exactly when decoding should start; tiles that are never shown never decode.
-    public override ImageSource? Thumbnail
-    {
-        get
-        {
-            LoadThumbnailOnce();
-            return _thumbnail;
-        }
-        protected set => SetProperty(ref _thumbnail, value);
-    }
-    private ImageSource? _thumbnail;
+    public override ImageSource? Thumbnail => _thumbnail.Image;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TimeLine), nameof(AutomationName), nameof(DecidingPhotoDetail))]
@@ -258,14 +246,6 @@ public sealed partial class ReviewTileViewModel : PreviewedPhoto
     public string ShortTimeText(bool inUtc) => Photo.Timestamp is { } time
         ? (inUtc ? time.UtcDateTime : time.ToLocalTime().DateTime).ToString("HH:mm:ss", CultureInfo.CurrentCulture) + (inUtc ? " UTC" : "")
         : "–";
-
-    private async void LoadThumbnailOnce()
-    {
-        if (_thumbnailRequested)
-            return;
-        _thumbnailRequested = true;
-        Thumbnail = await Thumbnails.LoadAsync(Photo.Path, TileThumbnailPixels);
-    }
 
     // Once a stage or delete has taken its list of photos, Keep can no longer
     // change what happens to them, so it's unavailable until the run finishes.

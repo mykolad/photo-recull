@@ -157,10 +157,10 @@
     <value>Це не папка Google Takeout і не файл .zip: {0}. Спершу розпакуйте експорт .tgz або виберіть .zip, коли створюєте його.</value>
   </data>
   <data name="Takeout_InvalidJson" xml:space="preserve">
-    <value>Не вдалося прочитати {0}: це некоректний JSON. Експортуйте ще раз або вилучіть файл, якщо він не з Google Фото.</value>
+    <value>Це не дійсний JSON.</value>
   </data>
   <data name="Takeout_UnreadableCaptureTime" xml:space="preserve">
-    <value>Не вдалося прочитати час зйомки в {0}.</value>
+    <value>Не вдається прочитати час зйомки.</value>
   </data>
   <data name="Scan_FolderNotFound" xml:space="preserve">
     <value>Папку не знайдено: {0}</value>

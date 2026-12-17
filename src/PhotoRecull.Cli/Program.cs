@@ -231,10 +231,27 @@ else if (useTakeout)
     Console.Write("Reading the Google Takeout export... ");
     try
     {
-        var takeout = GoogleTakeout.ReadCaptureTimes(takeoutPaths);
+        var export = new GoogleTakeout(takeoutPaths);
+        var takeout = export.Read();
+        while (takeout.Problems.Count > 0)
+        {
+            PrintTakeoutProblems(takeout.Problems);
+            Console.Write("Retry, skip them, or cancel? (retry/skip/cancel): ");
+            var answer = Console.ReadLine()?.Trim().ToLowerInvariant();
+            if (answer is "skip" or "s")
+                break;
+            if (answer is not ("retry" or "r"))
+            {
+                Console.Error.WriteLine("\nCancelled: the export wasn't read whole. Nothing was changed.");
+                return 1;
+            }
+            Console.Write("Reading those again... ");
+            takeout = export.Read();
+        }
         googleTimestamps = takeout.Timestamps;
         Console.WriteLine($"{googleTimestamps.Count} photos and videos in Google Photos"
             + (takeout.Trashed > 0 ? $" ({takeout.Trashed} in the trash left out)." : "."));
+        PrintTakeoutFiles(takeout);
         if (googleTimestamps.Count == 0)
         {
             Console.Error.WriteLine("ERROR: The export has no Google Photos items. Choose Google Photos when you create it, and give every .zip file of it.");
@@ -626,7 +643,8 @@ static void PrintHelp()
                                  .zip of the export. Replaces the Photos Picker:
                                  no sign-in, and no photos to select. Every photo
                                  in it counts as kept, so any date range can be
-                                 cleaned up from one export.
+                                 cleaned up from one export. Files that can't be
+                                 read are listed, to retry, skip or cancel.
                                  (takeout.google.com: choose Google Photos, .zip)
 
         LIBRARY FOLDER (instead of Google Photos — e.g. iCloud Photos):
@@ -657,6 +675,36 @@ static void PrintHelp()
           --output <file.csv>    Write candidates list to CSV
           --help                 Show this help
         """);
+}
+
+// What the export holds, by type, so a .zip left out or a type not read is noticed.
+static void PrintTakeoutFiles(TakeoutRead takeout)
+{
+    static string List(IEnumerable<TakeoutFileType> types) =>
+        string.Join(", ", types.Select(t => $"{t.Count} {(t.Name.Length > 0 ? t.Name : "without an extension")}"));
+
+    Console.WriteLine($"  Files analyzed in Google Photos' folder: {takeout.FilesAnalyzed}");
+    if (takeout.PhotosAndVideos.Count > 0)
+        Console.WriteLine($"    Photos and videos       : {List(takeout.PhotosAndVideos)}");
+    Console.WriteLine($"    Details (JSON)          : {takeout.JsonFiles}");
+    if (takeout.SkippedTypes.Count > 0)
+        Console.WriteLine($"    Skipped, not supported  : {List(takeout.SkippedTypes)}");
+    if (takeout.OtherProductsFiles > 0)
+        Console.WriteLine($"  Other Google products' files, not used: {takeout.OtherProductsFiles}");
+    if (takeout.Problems.Count > 0)
+        Console.WriteLine($"  WARNING: skipped {takeout.Problems.Count} that couldn't be read. Copies of photos in them may be listed for removal.");
+}
+
+static void PrintTakeoutProblems(IReadOnlyList<TakeoutProblem> problems)
+{
+    const int Shown = 10;
+    Console.WriteLine();
+    Console.WriteLine($"Couldn't read {problems.Count} of the export's files:");
+    foreach (var problem in problems.Take(Shown))
+        Console.WriteLine($"  {problem.Name}{Environment.NewLine}    {problem.Reason}");
+    if (problems.Count > Shown)
+        Console.WriteLine($"  ... and {problems.Count - Shown} more");
+    Console.WriteLine("If you skip them, the photos in them look deleted from Google Photos, so their copies may be listed for removal.");
 }
 
 static bool ConfirmYes()

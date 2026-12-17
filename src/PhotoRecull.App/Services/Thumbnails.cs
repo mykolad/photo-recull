@@ -1,7 +1,10 @@
+using System.Diagnostics;
 using System.Runtime.InteropServices.WindowsRuntime;
 using ImageMagick;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
+using PhotoRecull.Core;
 using Windows.Storage;
 using Windows.Storage.FileProperties;
 using Windows.Storage.Streams;
@@ -10,12 +13,14 @@ namespace PhotoRecull.App.Services;
 
 // iPhone photos are HEIC, which Windows can only decode with optional codecs
 // installed, so photos are decoded here with Magick.NET; videos use the shell's
-// thumbnails. Decoding is CPU-bound, so only a few run at once, and results (videos'
-// too) are cached for the session so scrolling back doesn't decode again.
+// thumbnails. A whole photo is in memory while it's decoded (100 MB for 24 megapixels),
+// so only a few run at once, and results (videos' too) are cached for the session so
+// scrolling back doesn't decode again.
 internal static class Thumbnails
 {
     private static readonly HashSet<string> VideoExtensions = new(StringComparer.OrdinalIgnoreCase) { ".mp4", ".mov" };
-    private static readonly SemaphoreSlim DecodeSlots = new(Math.Max(2, Environment.ProcessorCount / 2));
+    private static readonly NewestFirstQueue DecodeQueue = new(
+        atOnce: Math.Clamp(Environment.ProcessorCount / 4, 2, 4), maxDroppableWaiting: 200);
     // Keyed by the file's version too, so a photo replaced at the same path (and
     // scanned again) never shows the previous file's picture.
     private static readonly Dictionary<(string Path, DateTime LastWriteUtc, long Length, int Size), byte[]> EncodedCache = [];
@@ -29,12 +34,17 @@ internal static class Thumbnails
     public static async Task<ImageSource?> LoadAsync(string path, int longestSidePixels) =>
         await EncodeAsync(path, longestSidePixels) is { } encoded ? await ToImageAsync(encoded) : null;
 
+    // For a tile in a long timeline: null when it waited so long that many newer tiles were
+    // shown, so it was most likely scrolled past.
+    public static async Task<ImageSource?> LoadForTileAsync(string path, int longestSidePixels) =>
+        await EncodeAsync(path, longestSidePixels, canBeDropped: true) is { } encoded ? await ToImageAsync(encoded) : null;
+
     // The thumbnail as JPEG (or the shell's format for a video), or null.
-    public static async Task<byte[]?> EncodeAsync(string path, int longestSidePixels)
+    public static async Task<byte[]?> EncodeAsync(string path, int longestSidePixels, bool canBeDropped = false)
     {
         try
         {
-            return await LoadEncodedAsync(path, longestSidePixels);
+            return await LoadEncodedAsync(path, longestSidePixels, canBeDropped);
         }
         catch (Exception)
         {
@@ -61,58 +71,64 @@ internal static class Thumbnails
         }
     }
 
-    private static async Task<byte[]?> LoadEncodedAsync(string path, int longestSidePixels)
+    private static async Task<byte[]?> LoadEncodedAsync(string path, int longestSidePixels, bool canBeDropped)
     {
-        var file = new FileInfo(path);
-        // Moved or deleted since it was shown (Done shows what was just acted on): the
-        // picture already decoded for the version last shown, at the size closest to
-        // the one asked for.
-        if (!file.Exists)
-            return CachedForLastSeenVersion(path, longestSidePixels);
-        var cacheKey = (path, file.LastWriteTimeUtc, file.Length, longestSidePixels);
-        lock (EncodedCache)
-        {
-            LastSeenVersion[path] = (file.LastWriteTimeUtc, file.Length);
-            if (EncodedCache.TryGetValue(cacheKey, out var cached))
-                return cached;
-        }
+        // Off the UI thread: a network drive that's gone can take a while to say so.
+        var (found, cacheKey) = await Task.Run(() => FindInCache(path, longestSidePixels));
+        if (found is not null || cacheKey is not { } key)
+            return found;
 
-        var encoded = IsVideo(path)
-            ? await LoadVideoThumbnailAsync(path, longestSidePixels)
-            : await DecodePhotoThumbnailAsync(path, longestSidePixels);
+        var encoded = await DecodeQueue.RunAsync(
+            () => IsVideo(path) ? LoadVideoThumbnailAsync(path, longestSidePixels) : DecodePhotoThumbnailAsync(path, longestSidePixels),
+            canBeDropped);
         if (encoded is null)
             return null;
         lock (EncodedCache)
         {
             if (EncodedCache.Count >= MaxCachedThumbnails)
                 EncodedCache.Clear();
-            EncodedCache[cacheKey] = encoded;
+            EncodedCache[key] = encoded;
         }
         return encoded;
     }
 
-    private static async Task<byte[]> DecodePhotoThumbnailAsync(string path, int longestSidePixels)
+    // A null key: the file is gone, so there's nothing to decode.
+    private static (byte[]? Encoded, (string Path, DateTime LastWriteUtc, long Length, int Size)? Key) FindInCache(string path, int longestSidePixels)
     {
-        await DecodeSlots.WaitAsync();
-        try
+        var file = new FileInfo(path);
+        // Moved or deleted since it was shown (Done shows what was just acted on): the
+        // picture already decoded for the version last shown, at the size closest to
+        // the one asked for.
+        if (!file.Exists)
+            return (CachedForLastSeenVersion(path, longestSidePixels), null);
+        var key = (path, file.LastWriteTimeUtc, file.Length, longestSidePixels);
+        lock (EncodedCache)
         {
-            return await Task.Run(() =>
-            {
-                // Opened so that a thumbnail still being read never blocks moving or deleting
-                // the photo: Move back can be pressed while the large preview is loading.
-                using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
-                using var image = new MagickImage(file);
-                image.AutoOrient();
-                image.Thumbnail(new MagickGeometry((uint)longestSidePixels, (uint)longestSidePixels));
-                image.Format = MagickFormat.Jpeg;
-                image.Quality = 82;
-                return image.ToByteArray();
-            });
+            LastSeenVersion[path] = (file.LastWriteTimeUtc, file.Length);
+            return (EncodedCache.GetValueOrDefault(key), key);
         }
-        finally
-        {
-            DecodeSlots.Release();
-        }
+    }
+
+    private static Task<byte[]?> DecodePhotoThumbnailAsync(string path, int longestSidePixels)
+    {
+        // Opened so that a thumbnail still being read never blocks moving or deleting
+        // the photo: Move back can be pressed while the large preview is loading.
+        using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        // A JPEG can be decoded at a fraction of its size, down to this one at the least:
+        // far less memory and time. Twice the size asked for keeps the thumbnail sharp.
+        var settings = new MagickReadSettings();
+        settings.SetDefine(MagickFormat.Jpeg, "size", $"{longestSidePixels * 2}x{longestSidePixels * 2}");
+        using var image = new MagickImage(file, settings);
+        image.AutoOrient();
+        return Task.FromResult<byte[]?>(ShrinkAndEncode(image, longestSidePixels, MagickFormat.Jpeg));
+    }
+
+    private static byte[] ShrinkAndEncode(MagickImage image, int longestSidePixels, MagickFormat format)
+    {
+        image.Thumbnail(new MagickGeometry((uint)longestSidePixels, (uint)longestSidePixels));
+        image.Format = format;
+        image.Quality = 82;
+        return image.ToByteArray();
     }
 
     private static byte[]? CachedForLastSeenVersion(string path, int longestSidePixels)
@@ -130,8 +146,12 @@ internal static class Thumbnails
         }
     }
 
+    // Never on the UI thread (DecodeQueue sees to it): while it waits for the shell there,
+    // Windows runs the thread's other work, and WinUI ends the app when its own turns up in
+    // the middle of laying out a tile.
     private static async Task<byte[]?> LoadVideoThumbnailAsync(string path, int longestSidePixels)
     {
+        Debug.Assert(DispatcherQueue.GetForCurrentThread() is null);
         var file = await StorageFile.GetFileFromPathAsync(path);
         using var thumbnail = await file.GetThumbnailAsync(ThumbnailMode.SingleItem, (uint)longestSidePixels);
         if (thumbnail is null || thumbnail.Size == 0)
@@ -140,6 +160,9 @@ internal static class Thumbnails
         using var reader = new DataReader(thumbnail.GetInputStreamAt(0));
         await reader.LoadAsync((uint)thumbnail.Size);
         reader.ReadBytes(bytes);
-        return bytes;
+        // The shell gives it larger than asked for, and the icon it has for a video without a
+        // picture as a bitmap of almost 1 MB.
+        using var image = new MagickImage(bytes);
+        return ShrinkAndEncode(image, longestSidePixels, thumbnail.Type == ThumbnailType.Icon ? MagickFormat.Png : MagickFormat.Jpeg);
     }
 }

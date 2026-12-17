@@ -127,10 +127,10 @@
     <value>[Ñöţ å Ĝööĝļé Ţåķéöûţ ƒöļđéŕ öŕ .žîþ ƒîļé: {0}. Éẋţŕåçţ å .ţĝž éẋþöŕţ ƒîŕšţ, öŕ çĥööšé .žîþ ŵĥéñ ýöû çŕéåţé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Takeout_InvalidJson" xml:space="preserve">
-    <value>[Çåñ'ţ ŕéåđ {0}: îţ îšñ'ţ ṽåļîđ ĴŠÖÑ. Éẋþöŕţ åĝåîñ, öŕ ŕéɱöṽé îţ îƒ îţ îšñ'ţ Ĝööĝļé Þĥöţöš'. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Îţ îšñ'ţ ṽåļîđ ĴŠÖÑ. ~~~~~~~~~~~~]</value>
   </data>
   <data name="Takeout_UnreadableCaptureTime" xml:space="preserve">
-    <value>[Çåñ'ţ ŕéåđ ţĥé çåþţûŕé ţîɱé îñ {0}. ~~~~~~~~~~~~]</value>
+    <value>[Îţš çåþţûŕé ţîɱé çåñ'ţ ƀé ŕéåđ. ~~~~~~~~~~~~]</value>
   </data>
   <data name="Scan_FolderNotFound" xml:space="preserve">
     <value>[Ƒöļđéŕ ñöţ ƒöûñđ: {0} ~~~~~~~~~~]</value>

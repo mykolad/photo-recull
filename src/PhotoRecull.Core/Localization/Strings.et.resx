@@ -127,10 +127,10 @@
     <value>See pole Google Takeouti kaust ega .zip-fail: {0}. Pakkige .tgz-eksport esmalt lahti või valige selle loomisel .zip.</value>
   </data>
   <data name="Takeout_InvalidJson" xml:space="preserve">
-    <value>Faili {0} ei saa lugeda: see pole kehtiv JSON. Eksportige uuesti või eemaldage fail, kui see pole Google Photose oma.</value>
+    <value>See pole korrektne JSON.</value>
   </data>
   <data name="Takeout_UnreadableCaptureTime" xml:space="preserve">
-    <value>Failist {0} ei saa pildistamise aega lugeda.</value>
+    <value>Pildistamise aega ei saa lugeda.</value>
   </data>
   <data name="Scan_FolderNotFound" xml:space="preserve">
     <value>Kausta ei leitud: {0}</value>

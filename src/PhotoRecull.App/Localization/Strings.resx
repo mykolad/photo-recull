@@ -2280,4 +2280,76 @@
     <value>Move back to Camera Roll</value>
     <comment>Button in the preview of a photo in the review folder: puts the photo back where it was.</comment>
   </data>
+  <data name="Takeout_CouldntRead_one" xml:space="preserve">
+    <value>{0:N0} file of the export couldn't be read</value>
+    <comment>Heading when parts of a Google Takeout export couldn't be read; they're listed below. {0}: how many.</comment>
+  </data>
+  <data name="Takeout_CouldntRead_other" xml:space="preserve">
+    <value>{0:N0} files of the export couldn't be read</value>
+    <comment>Heading when parts of a Google Takeout export couldn't be read; they're listed below. {0}: how many.</comment>
+  </data>
+  <data name="Takeout_PhotosFound_one" xml:space="preserve">
+    <value>The export has {0:N0} photo or video from Google Photos</value>
+    <comment>Heading after a Google Takeout export was read whole. {0}: how many photos and videos it has.</comment>
+  </data>
+  <data name="Takeout_PhotosFound_other" xml:space="preserve">
+    <value>The export has {0:N0} photos and videos from Google Photos</value>
+    <comment>Heading after a Google Takeout export was read whole. {0}: how many photos and videos it has.</comment>
+  </data>
+  <data name="Takeout_MoreProblems_one" xml:space="preserve">
+    <value>And {0:N0} more</value>
+    <comment>Under a list of files that couldn't be read. {0}: how many more there are than the ones listed.</comment>
+  </data>
+  <data name="Takeout_MoreProblems_other" xml:space="preserve">
+    <value>And {0:N0} more</value>
+    <comment>Under a list of files that couldn't be read. {0}: how many more there are than the ones listed.</comment>
+  </data>
+  <data name="Takeout_SkipWarning" xml:space="preserve">
+    <value>If a network drive dropped out for a moment, try again. If you skip these files, any photos in them look deleted from Google Photos, so their copies in your backups can be marked to remove.</value>
+    <comment>Warning above the buttons 'Try again' and 'Skip and continue', when parts of a Google Takeout export couldn't be read.</comment>
+  </data>
+  <data name="Takeout_Retry" xml:space="preserve">
+    <value>Try again</value>
+    <comment>Button: read again the files of a Google Takeout export that couldn't be read.</comment>
+  </data>
+  <data name="Takeout_SkipAndContinue" xml:space="preserve">
+    <value>Skip and continue</value>
+    <comment>Button: go on without the files of a Google Takeout export that couldn't be read.</comment>
+  </data>
+  <data name="Takeout_FilesAnalyzed" xml:space="preserve">
+    <value>Files analyzed in the Google Photos folder</value>
+    <comment>Label in a summary of a Google Takeout export; a number follows below it.</comment>
+  </data>
+  <data name="Takeout_PhotosAndVideos" xml:space="preserve">
+    <value>Photos and videos</value>
+    <comment>Label in that summary; below it how many of each type, such as '5,012 HEIC · 830 MOV'.</comment>
+  </data>
+  <data name="Takeout_Details" xml:space="preserve">
+    <value>.json files with their details</value>
+    <comment>Label in that summary; a number follows below it. Takeout writes a .json file next to each photo.</comment>
+  </data>
+  <data name="Takeout_SkippedTypes" xml:space="preserve">
+    <value>Skipped: file types PhotoRecull doesn't use</value>
+    <comment>Label in that summary; below it how many of each type, such as '3 HTML · 1 PDF'.</comment>
+  </data>
+  <data name="Takeout_InTrash" xml:space="preserve">
+    <value>In Google Photos' trash, so not counted as kept</value>
+    <comment>Label in that summary; a number follows below it.</comment>
+  </data>
+  <data name="Takeout_OtherProducts" xml:space="preserve">
+    <value>Files of other Google products, not used</value>
+    <comment>Label in that summary; a number follows below it. An export can hold other Google products' data too, such as Maps.</comment>
+  </data>
+  <data name="Takeout_NoExtension" xml:space="preserve">
+    <value>without an extension</value>
+    <comment>After a number, in a list of file types: files whose name has no extension.</comment>
+  </data>
+  <data name="Toast_TakeoutSkipped_one" xml:space="preserve">
+    <value>{0:N0} file that couldn't be read was skipped.</value>
+    <comment>Added to the notification after reading a Takeout export. {0}: how many files were skipped because they couldn't be read.</comment>
+  </data>
+  <data name="Toast_TakeoutSkipped_other" xml:space="preserve">
+    <value>{0:N0} files that couldn't be read were skipped.</value>
+    <comment>Added to the notification after reading a Takeout export. {0}: how many files were skipped because they couldn't be read.</comment>
+  </data>
 </root>
