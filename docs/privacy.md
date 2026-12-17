@@ -114,7 +114,10 @@ To help find the problem, PhotoRecull fills in:
 - the app's version, and whether it's the Microsoft Store app or built from source;
 - the Windows version, and the app's display language;
 - for each backup folder, whether it's in OneDrive, on a network folder or on your computer,
-  and which photos it includes (iPhone, iPhone and Android, or all).
+  and which photos it includes (iPhone, iPhone and Android, or all);
+- if the app crashed the last time it ran: its version then, the date, and the error's type,
+  code and place in the program. After a crash, the app offers to report it when it next
+  starts. The full error stays on your computer, in the app's data folder.
 
 It never fills in folder paths, file names, photo metadata, your Google account, or anything
 from the app's database.

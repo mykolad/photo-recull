@@ -48,6 +48,18 @@ internal static partial class DebugScreenshot
     // PHOTORECULL_DEBUG_OPEN_PAGE=settings | settings:<target index> | history
     public static string? RequestedPage() => Environment.GetEnvironmentVariable("PHOTORECULL_DEBUG_OPEN_PAGE");
 
+    // PHOTORECULL_DEBUG_CRASH=<exception | native>:<seconds> ends the app that way after so
+    // long, to check what its next start says. Windows opens it again only after a minute.
+    public static async void CrashIfRequested()
+    {
+        if (Environment.GetEnvironmentVariable("PHOTORECULL_DEBUG_CRASH")?.Split(':') is not [var kind, var seconds])
+            return;
+        await Task.Delay(TimeSpan.FromSeconds(int.Parse(seconds, System.Globalization.CultureInfo.InvariantCulture)));
+        if (kind == "native")
+            Environment.FailFast(null);
+        throw new InvalidOperationException("Requested by PHOTORECULL_DEBUG_CRASH");
+    }
+
     // PHOTORECULL_DEBUG_OPEN_CLEANUP=<step>:<cleanup id> opens that cleanup's flow
     // and drives it to the step (waiting | takeout-read | takeout-problems | scan | review | review-staying | review-all | review-touch |
     // preview | preview-burst | preview-deciding | preview-stays | preview-kept | done-staged | done-busy | done-deleted | delete-dialog | change-range | purchase | stage | staged | staged-moveback | staged-preview) using its saved pick, without signing in to Google, so each

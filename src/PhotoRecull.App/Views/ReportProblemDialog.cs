@@ -37,9 +37,10 @@ internal static class ReportProblemDialog
         content.Children.Add(new TextBox
         {
             Header = text.Get("Report_Details"),
+            // Before Text: a single-line box cuts it at the first line break.
+            AcceptsReturn = true,
             Text = report.Details,
             IsReadOnly = true,
-            AcceptsReturn = true,
             TextWrapping = TextWrapping.Wrap,
             FontFamily = new FontFamily("Consolas"),
         });
@@ -79,9 +80,10 @@ internal static class ReportProblemDialog
         content.Children.Add(new TextBox
         {
             Header = text.Get("Report_Details"),
+            // Before Text: a single-line box cuts it at the first line break.
+            AcceptsReturn = true,
             Text = details,
             IsReadOnly = true,
-            AcceptsReturn = true,
             TextWrapping = TextWrapping.Wrap,
             FontFamily = new FontFamily("Consolas"),
         });

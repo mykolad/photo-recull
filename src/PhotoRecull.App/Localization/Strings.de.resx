@@ -1767,4 +1767,10 @@
   <data name="Toast_TakeoutSkipped_other" xml:space="preserve">
     <value>{0:N0} nicht lesbare Dateien wurden übersprungen.</value>
   </data>
+  <data name="Crash_Title" xml:space="preserve">
+    <value>PhotoRecull wurde beim letzten Mal unerwartet beendet</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>Ein Bericht hilft, den Fehler zu beheben. Sie sehen, was er enthält, und nichts wird gesendet, bevor Sie ihn senden.</value>
+  </data>
 </root>

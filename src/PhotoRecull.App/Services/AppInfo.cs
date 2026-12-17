@@ -28,7 +28,10 @@ internal static class AppInfo
             IsStoreBuild,
             ProblemReport.WindowsVersionText(Environment.OSVersion.Version),
             DisplayLanguage.Culture.Name,
-            targets);
+            targets)
+        {
+            LastCrash = CrashNotice.LastCrash is { IsCompletedSuccessfully: true, Result: var lastCrash } ? lastCrash : null,
+        };
     }
 
     private static TargetLocation Location(string folderPath) =>
