@@ -2352,4 +2352,12 @@
     <value>{0:N0} files that couldn't be read were skipped.</value>
     <comment>Added to the notification after reading a Takeout export. {0}: how many files were skipped because they couldn't be read.</comment>
   </data>
+  <data name="Crash_Title" xml:space="preserve">
+    <value>PhotoRecull closed unexpectedly last time</value>
+    <comment>Title of a message at the top of the window, when the app crashed the last time it ran.</comment>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>A report helps to fix it. You see what's in it, and nothing is sent until you send it.</value>
+    <comment>Under that title, next to the button 'Report a problem'.</comment>
+  </data>
 </root>

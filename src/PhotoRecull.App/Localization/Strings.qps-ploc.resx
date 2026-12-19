@@ -1767,4 +1767,10 @@
   <data name="Toast_TakeoutSkipped_other" xml:space="preserve">
     <value>[{0:N0} ƒîļéš ţĥåţ çöûļđñ'ţ ƀé ŕéåđ ŵéŕé šķîþþéđ. ~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Crash_Title" xml:space="preserve">
+    <value>[ÞĥöţöŔéçûļļ çļöšéđ ûñéẋþéçţéđļý ļåšţ ţîɱé ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>[Å ŕéþöŕţ ĥéļþš ţö ƒîẋ îţ. Ýöû šéé ŵĥåţ'š îñ îţ, åñđ ñöţĥîñĝ îš šéñţ ûñţîļ ýöû šéñđ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
 </root>

@@ -2175,4 +2175,10 @@
   <data name="Toast_TakeoutSkipped_other" xml:space="preserve">
     <value>Пропущено {0:N0} файлу, які не вдалося прочитати.</value>
   </data>
+  <data name="Crash_Title" xml:space="preserve">
+    <value>Минулого разу PhotoRecull несподівано закрився</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>Звіт допоможе це виправити. Ви побачите, що в ньому, і нічого не буде надіслано, доки ви самі його не надішлете.</value>
+  </data>
 </root>

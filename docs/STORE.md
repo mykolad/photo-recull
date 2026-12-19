@@ -210,6 +210,12 @@ smaller can be a follow-up issue.
       downloaded; others, and videos, stay online-only.
 - [ ] Continue and Run again reuse the saved pick; Pick again replaces it.
 
+**After a crash**
+- [ ] End PhotoRecull in Task Manager and start it: it says it closed unexpectedly, and
+      **Report a problem** shows the crash in the details. Closed normally, or after Windows
+      restarts or the app is updated, it says nothing.
+- [ ] After a crash more than a minute after its start, Windows opens the app again.
+
 **A cleanup with a Google Takeout export** (see #63 for checking the export itself)
 - [ ] New cleanup › *Use a Google Takeout export*: no browser opens; **Choose export** ›
       *.zip files* reads every chosen `.zip`, then says how many files of which type it
