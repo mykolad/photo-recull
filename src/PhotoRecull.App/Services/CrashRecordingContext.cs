@@ -12,6 +12,10 @@ internal sealed class CrashRecordingContext(SynchronizationContext inner) : Sync
 
     private static SendOrPostCallback Recording(SendOrPostCallback callback) => state =>
     {
+        // Work still running when the window closed, such as a scan telling its progress:
+        // there's nothing left to show it in, and WinUI would end the app for trying.
+        if (CrashNotice.HasEnded)
+            return;
         try
         {
             callback(state);

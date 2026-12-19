@@ -212,7 +212,8 @@ smaller can be a follow-up issue.
 
 **After a crash**
 - [ ] End PhotoRecull in Task Manager and start it: it says it closed unexpectedly, and
-      **Report a problem** shows the crash in the details. Closed normally, or after Windows
+      **Report a problem** shows the crash in the details. Closed normally (also during a
+      scan or while Review loads pictures), or after Windows
       restarts or the app is updated, it says nothing.
 - [ ] After a crash more than a minute after its start, Windows opens the app again.
 

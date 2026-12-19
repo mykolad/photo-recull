@@ -33,12 +33,19 @@ internal static partial class CrashNotice
         };
     }
 
-    public static void EndSession() => Session.End();
+    // The window closed, or Windows is closing the app: nothing after it is a crash to tell of.
+    public static bool HasEnded { get; private set; }
+
+    public static void EndSession()
+    {
+        HasEnded = true;
+        Session.End();
+    }
 
     // The same exception can pass both XAML's handler and .NET's.
     public static void Record(Exception exception)
     {
-        if (_isRecorded)
+        if (_isRecorded || HasEnded)
             return;
         _isRecorded = true;
         Session.RecordCrash(exception);

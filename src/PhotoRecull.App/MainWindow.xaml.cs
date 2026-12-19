@@ -26,6 +26,7 @@ public sealed partial class MainWindow : Window
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico"));
         SizeToDesignSize();
         AppWindow.Closing += OnClosing;
+        Closed += (_, _) => CrashNotice.EndSession();
         CrashNotice.WatchForEndOfWindowsSession(Handle);
         _ = ShowCrashNoticeAsync();
 

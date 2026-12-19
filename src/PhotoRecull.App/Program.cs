@@ -41,7 +41,6 @@ public static partial class Program
                 new CrashRecordingContext(new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread())));
             _ = new App();
         });
-        CrashNotice.EndSession();
         return 0;
     }
 
