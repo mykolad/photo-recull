@@ -22,7 +22,7 @@ public abstract partial class PreviewedPhoto : ObservableObject
     public abstract string? TakenAtSource { get; }
     public abstract long SizeBytes { get; }
     public abstract string? VideoOfLivePhoto { get; }
-    public abstract ImageSource? Thumbnail { get; protected set; }
+    public abstract ImageSource? Thumbnail { get; }
 
     public abstract ReviewPill StatusPill { get; }
     public abstract string WhyText { get; }

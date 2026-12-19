@@ -1713,4 +1713,64 @@
   <data name="Preview_MoveBack" xml:space="preserve">
     <value>Teisalda tagasi kaamerarulli</value>
   </data>
+  <data name="Takeout_CouldntRead_one" xml:space="preserve">
+    <value>{0:N0} ekspordi faili ei saanud lugeda</value>
+  </data>
+  <data name="Takeout_CouldntRead_other" xml:space="preserve">
+    <value>{0:N0} ekspordi faili ei saanud lugeda</value>
+  </data>
+  <data name="Takeout_PhotosFound_one" xml:space="preserve">
+    <value>Ekspordis on {0:N0} foto või video Google Photosist</value>
+  </data>
+  <data name="Takeout_PhotosFound_other" xml:space="preserve">
+    <value>Ekspordis on {0:N0} fotot ja videot Google Photosist</value>
+  </data>
+  <data name="Takeout_MoreProblems_one" xml:space="preserve">
+    <value>Ja veel {0:N0}</value>
+  </data>
+  <data name="Takeout_MoreProblems_other" xml:space="preserve">
+    <value>Ja veel {0:N0}</value>
+  </data>
+  <data name="Takeout_SkipWarning" xml:space="preserve">
+    <value>Kui võrguketas kadus vaid hetkeks, proovige uuesti. Kui jätate need failid vahele, paistavad neis olevad fotod Google Photosist kustutatuna ja nende koopiad teie varukoopiates võidakse märkida eemaldamiseks.</value>
+  </data>
+  <data name="Takeout_Retry" xml:space="preserve">
+    <value>Proovi uuesti</value>
+  </data>
+  <data name="Takeout_SkipAndContinue" xml:space="preserve">
+    <value>Jäta vahele ja jätka</value>
+  </data>
+  <data name="Takeout_FilesAnalyzed" xml:space="preserve">
+    <value>Google Photosi kaustas analüüsitud failid</value>
+  </data>
+  <data name="Takeout_PhotosAndVideos" xml:space="preserve">
+    <value>Fotod ja videod</value>
+  </data>
+  <data name="Takeout_Details" xml:space="preserve">
+    <value>.json-failid nende andmetega</value>
+  </data>
+  <data name="Takeout_SkippedTypes" xml:space="preserve">
+    <value>Vahele jäetud: failitüübid, mida PhotoRecull ei kasuta</value>
+  </data>
+  <data name="Takeout_InTrash" xml:space="preserve">
+    <value>Google Photosi prügikastis, seega ei loeta alles jäetuks</value>
+  </data>
+  <data name="Takeout_OtherProducts" xml:space="preserve">
+    <value>Teiste Google'i toodete failid, ei kasutata</value>
+  </data>
+  <data name="Takeout_NoExtension" xml:space="preserve">
+    <value>laiendita</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_one" xml:space="preserve">
+    <value>{0:N0} fail, mida ei saanud lugeda, jäeti vahele.</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_other" xml:space="preserve">
+    <value>{0:N0} faili, mida ei saanud lugeda, jäeti vahele.</value>
+  </data>
+  <data name="Crash_Title" xml:space="preserve">
+    <value>PhotoRecull sulgus eelmisel korral ootamatult</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>Teade aitab vea parandada. Näete, mida see sisaldab, ja midagi ei saadeta enne, kui selle ise saadate.</value>
+  </data>
 </root>

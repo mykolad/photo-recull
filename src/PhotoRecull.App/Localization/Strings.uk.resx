@@ -2097,4 +2097,88 @@
   <data name="Preview_MoveBack" xml:space="preserve">
     <value>Повернути в «Альбом камери»</value>
   </data>
+  <data name="Takeout_CouldntRead_one" xml:space="preserve">
+    <value>Не вдалося прочитати {0:N0} файл експорту</value>
+  </data>
+  <data name="Takeout_CouldntRead_few" xml:space="preserve">
+    <value>Не вдалося прочитати {0:N0} файли експорту</value>
+  </data>
+  <data name="Takeout_CouldntRead_many" xml:space="preserve">
+    <value>Не вдалося прочитати {0:N0} файлів експорту</value>
+  </data>
+  <data name="Takeout_CouldntRead_other" xml:space="preserve">
+    <value>Не вдалося прочитати {0:N0} файлу експорту</value>
+  </data>
+  <data name="Takeout_PhotosFound_one" xml:space="preserve">
+    <value>В експорті {0:N0} фото або відео з Google Фото</value>
+  </data>
+  <data name="Takeout_PhotosFound_few" xml:space="preserve">
+    <value>В експорті {0:N0} фото й відео з Google Фото</value>
+  </data>
+  <data name="Takeout_PhotosFound_many" xml:space="preserve">
+    <value>В експорті {0:N0} фото й відео з Google Фото</value>
+  </data>
+  <data name="Takeout_PhotosFound_other" xml:space="preserve">
+    <value>В експорті {0:N0} фото й відео з Google Фото</value>
+  </data>
+  <data name="Takeout_MoreProblems_one" xml:space="preserve">
+    <value>І ще {0:N0}</value>
+  </data>
+  <data name="Takeout_MoreProblems_few" xml:space="preserve">
+    <value>І ще {0:N0}</value>
+  </data>
+  <data name="Takeout_MoreProblems_many" xml:space="preserve">
+    <value>І ще {0:N0}</value>
+  </data>
+  <data name="Takeout_MoreProblems_other" xml:space="preserve">
+    <value>І ще {0:N0}</value>
+  </data>
+  <data name="Takeout_SkipWarning" xml:space="preserve">
+    <value>Якщо мережевий диск зник лише на мить, спробуйте ще раз. Якщо пропустити ці файли, фото в них виглядатимуть видаленими з Google Фото, і їхні копії у ваших резервних копіях може бути позначено для вилучення.</value>
+  </data>
+  <data name="Takeout_Retry" xml:space="preserve">
+    <value>Спробувати ще раз</value>
+  </data>
+  <data name="Takeout_SkipAndContinue" xml:space="preserve">
+    <value>Пропустити й продовжити</value>
+  </data>
+  <data name="Takeout_FilesAnalyzed" xml:space="preserve">
+    <value>Проаналізовано файлів у папці Google Фото</value>
+  </data>
+  <data name="Takeout_PhotosAndVideos" xml:space="preserve">
+    <value>Фото й відео</value>
+  </data>
+  <data name="Takeout_Details" xml:space="preserve">
+    <value>Файли .json з їхніми даними</value>
+  </data>
+  <data name="Takeout_SkippedTypes" xml:space="preserve">
+    <value>Пропущено: типи файлів, які PhotoRecull не використовує</value>
+  </data>
+  <data name="Takeout_InTrash" xml:space="preserve">
+    <value>У кошику Google Фото, тож не вважаються збереженими</value>
+  </data>
+  <data name="Takeout_OtherProducts" xml:space="preserve">
+    <value>Файли інших продуктів Google, не використано</value>
+  </data>
+  <data name="Takeout_NoExtension" xml:space="preserve">
+    <value>без розширення</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_one" xml:space="preserve">
+    <value>Пропущено {0:N0} файл, який не вдалося прочитати.</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_few" xml:space="preserve">
+    <value>Пропущено {0:N0} файли, які не вдалося прочитати.</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_many" xml:space="preserve">
+    <value>Пропущено {0:N0} файлів, які не вдалося прочитати.</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_other" xml:space="preserve">
+    <value>Пропущено {0:N0} файлу, які не вдалося прочитати.</value>
+  </data>
+  <data name="Crash_Title" xml:space="preserve">
+    <value>Минулого разу PhotoRecull несподівано закрився</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>Звіт допоможе це виправити. Ви побачите, що в ньому, і нічого не буде надіслано, доки ви самі його не надішлете.</value>
+  </data>
 </root>

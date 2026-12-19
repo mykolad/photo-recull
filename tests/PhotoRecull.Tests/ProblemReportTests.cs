@@ -31,6 +31,13 @@ public class ProblemReportTests
         Assert.EndsWith("Backup folders: none", report.Details, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void Details_end_with_the_last_crash()
+    {
+        var report = Report with { LastCrash = "1.0.0, 2026-12-17: Microsoft.UI.Xaml.dll 3.3.0.0, 0xc000027b at 0x3d1a49" };
+        Assert.EndsWith("\nLast crash: 1.0.0, 2026-12-17: Microsoft.UI.Xaml.dll 3.3.0.0, 0xc000027b at 0x3d1a49", report.Details, StringComparison.Ordinal);
+    }
+
     [Theory]
     [InlineData(ReportTopic.Bug, "bug.yml")]
     [InlineData(ReportTopic.Translation, "translation.yml")]

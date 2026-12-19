@@ -127,10 +127,10 @@
     <value>Kein Google Takeout-Ordner und keine .zip-Datei: {0}. Entpacken Sie einen .tgz-Export zuerst, oder wählen Sie beim Erstellen .zip.</value>
   </data>
   <data name="Takeout_InvalidJson" xml:space="preserve">
-    <value>{0} kann nicht gelesen werden: Das ist kein gültiges JSON. Exportieren Sie erneut, oder entfernen Sie die Datei, wenn sie nicht zu Google Fotos gehört.</value>
+    <value>Es ist kein gültiges JSON.</value>
   </data>
   <data name="Takeout_UnreadableCaptureTime" xml:space="preserve">
-    <value>Die Aufnahmezeit in {0} kann nicht gelesen werden.</value>
+    <value>Die Aufnahmezeit ist nicht lesbar.</value>
   </data>
   <data name="Scan_FolderNotFound" xml:space="preserve">
     <value>Ordner nicht gefunden: {0}</value>

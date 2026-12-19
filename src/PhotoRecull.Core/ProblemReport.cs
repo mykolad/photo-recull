@@ -25,7 +25,8 @@ public enum TargetLocation
 /// </summary>
 /// <remarks>
 /// Only what helps find a bug and can't identify anyone: the app's version and build, the
-/// Windows version, the display language, and each backup folder's kind and photo choice.
+/// Windows version, the display language, each backup folder's kind and photo choice, and how
+/// the app's last run crashed, if it did.
 /// Never a path, a file name, photo metadata, the Google account or anything from the
 /// database. The details stay in English whatever the app's language, for the maintainer.
 /// </remarks>
@@ -36,6 +37,9 @@ public sealed record ProblemReport(
     string Language,
     IReadOnlyList<(TargetLocation Location, PhotoFilter Photos)> Targets)
 {
+    /// <summary>How the app's last run crashed, if it did: codes and method names.</summary>
+    public string? LastCrash { get; init; }
+
     public const string SupportEmail = "photorecull-support@googlegroups.com";
 
     private const string NewIssueUrl = "https://github.com/mykolad/photo-recull/issues/new";
@@ -51,7 +55,8 @@ public sealed record ProblemReport(
                 $"PhotoRecull {AppVersion} ({(IsStoreBuild ? "Microsoft Store" : "open source")})",
                 WindowsVersion,
                 $"Language: {Language}",
-                $"Backup folders: {targets}");
+                $"Backup folders: {targets}")
+                + (LastCrash is null ? "" : $"\nLast crash: {LastCrash}");
         }
     }
 

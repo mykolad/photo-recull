@@ -15,7 +15,7 @@ public partial class App : Application
         if (DebugScreenshot.RequestedTheme() is { } theme)
             RequestedTheme = theme;
 #endif
-        UnhandledException += (_, e) => AppendToCrashLog(e.Exception);
+        UnhandledException += (_, e) => CrashNotice.Record(e.Exception);
     }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
@@ -27,22 +27,12 @@ public partial class App : Application
             ? AppText.Strings.Get("Toast_RunInterrupted")
             : null);
         MainWindow.Activate();
+#if DEBUG
+        DebugScreenshot.CrashIfRequested();
+#endif
     }
 
     // Called on a background thread when a second launch hands over to this one.
     public static void BringMainWindowToFront() =>
         MainWindow?.DispatcherQueue.TryEnqueue(() => MainWindow.BringToFront());
-
-    private static void AppendToCrashLog(Exception exception)
-    {
-        try
-        {
-            Directory.CreateDirectory(AppDataPaths.Root);
-            File.AppendAllText(Path.Combine(AppDataPaths.Root, "crash.log"),
-                $"{DateTimeOffset.Now:O}{Environment.NewLine}{exception}{Environment.NewLine}{Environment.NewLine}");
-        }
-        catch (IOException)
-        {
-        }
-    }
 }
