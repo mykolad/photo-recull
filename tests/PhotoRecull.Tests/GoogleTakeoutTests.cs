@@ -169,6 +169,19 @@ public class GoogleTakeoutTests : IDisposable
     }
 
     [Fact]
+    public void GooglePhotosItemsWithoutATime_StillTellItsFolderFromMaps()
+    {
+        Write("Takeout/Maps/Photos and videos/2026-10-25.jpg.json", Sidecar("2026-10-25.jpg", Taken, url: ""));
+        Write("Takeout/Google Photos/Photos from 1970/scan.jpg.json", Sidecar("scan.jpg", DateTimeOffset.UnixEpoch));
+
+        var read = new GoogleTakeout([_folder]).Read();
+
+        Assert.Empty(read.Timestamps);
+        Assert.Equal(1, read.JsonFiles);
+        Assert.Equal(1, read.OtherProductsFiles);
+    }
+
+    [Fact]
     public void WhenEveryGooglePhotosJsonIsDamaged_MapsPhotosDontHideIt()
     {
         Write("Takeout/Maps/Photos and videos/2026-10-25.jpg.json", Sidecar("2026-10-25.jpg", Taken, url: ""));

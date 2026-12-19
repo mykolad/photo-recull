@@ -91,14 +91,16 @@ public sealed class GoogleTakeout
         var timestamps = new List<DateTimeOffset>();
         var contents = _sources.Select(s => s.Contents!).ToList();
         var isPhotosFolder = PhotosFolders();
-        var sidecars = contents.SelectMany(c => c.Sidecars).Where(s => s.ProductFolder == RightInTakeout || isPhotosFolder(s.ProductFolder)).ToList();
+        var sidecars = contents.SelectMany(c => c.Sidecars)
+            .Where(s => s.TakenAt is not null && (s.ProductFolder == RightInTakeout || isPhotosFolder(s.ProductFolder)))
+            .ToList();
         // An album's folder can hold its own copy of a photo and its sidecar: the same item,
         // with the same Google Photos link, counts once. Without a link every sidecar counts,
         // which can only keep more.
         foreach (var sidecar in sidecars.Where(s => !s.IsTrashed))
         {
             if (sidecar.Url is null || seen.Add(sidecar.Url))
-                timestamps.Add(sidecar.TakenAt);
+                timestamps.Add(sidecar.TakenAt!.Value);
         }
 
         var types = contents.SelectMany(c => c.FileCounts)
@@ -247,7 +249,9 @@ public sealed class GoogleTakeout
 
     private static bool IsJson(string extension) => extension.Equals(".json", StringComparison.OrdinalIgnoreCase);
 
-    private sealed record Sidecar(string ProductFolder, bool IsWhereTakeoutPutsPhotos, DateTimeOffset TakenAt, string? Url, bool IsTrashed)
+    // TakenAt: null without a capture time. It has nothing to match by, but its link still
+    // tells which folder is Google Photos'.
+    private sealed record Sidecar(string ProductFolder, bool IsWhereTakeoutPutsPhotos, DateTimeOffset? TakenAt, string? Url, bool IsTrashed)
     {
         public bool LinksToGooglePhotos { get; } =
             Uri.TryCreate(Url, UriKind.Absolute, out var link) && link.Host.Equals("photos.google.com", StringComparison.OrdinalIgnoreCase);
@@ -277,12 +281,11 @@ public sealed class GoogleTakeout
                 || !taken.TryGetProperty("timestamp", out var timestamp)
                 || !TryReadSeconds(timestamp, out long seconds))
                 throw new InvalidDataException(CoreText.Strings.Get("Takeout_UnreadableCaptureTime"));
-            // Zero is Takeout's "no capture time": such an item has nothing to match by.
-            if (seconds == 0)
-                return null;
+            // Zero is Takeout's "no capture time".
+            DateTimeOffset? takenAt = seconds == 0 ? null : DateTimeOffset.FromUnixTimeSeconds(seconds);
             string? url = root.TryGetProperty("url", out var u) && u.ValueKind == JsonValueKind.String && u.GetString() is { Length: > 0 } link ? link : null;
             bool isTrashed = root.TryGetProperty("trashed", out var trashed) && trashed.ValueKind == JsonValueKind.True;
-            return new Sidecar(productFolder, isWhereTakeoutPutsPhotos, DateTimeOffset.FromUnixTimeSeconds(seconds), url, isTrashed);
+            return new Sidecar(productFolder, isWhereTakeoutPutsPhotos, takenAt, url, isTrashed);
         }
     }
 
