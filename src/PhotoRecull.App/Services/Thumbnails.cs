@@ -74,16 +74,20 @@ internal static class Thumbnails
         }
     }
 
-    private static async Task<byte[]?> LoadEncodedAsync(string path, int longestSidePixels, DroppableWork? droppable)
+    // All of it waits its turn, looking the file up too: on a network drive that's gone even
+    // that takes a while, and scrolling would pile up a lookup for every tile passed.
+    private static Task<byte[]?> LoadEncodedAsync(string path, int longestSidePixels, DroppableWork? droppable) =>
+        DecodeQueue.RunAsync(() => FindOrDecodeAsync(path, longestSidePixels), droppable);
+
+    private static async Task<byte[]?> FindOrDecodeAsync(string path, int longestSidePixels)
     {
-        // Off the UI thread: a network drive that's gone can take a while to say so.
-        var (found, cacheKey) = await Task.Run(() => FindInCache(path, longestSidePixels));
+        var (found, cacheKey) = FindInCache(path, longestSidePixels);
         if (found is not null || cacheKey is not { } key)
             return found;
 
-        var encoded = await DecodeQueue.RunAsync(
-            () => IsVideo(path) ? LoadVideoThumbnailAsync(path, longestSidePixels) : DecodePhotoThumbnailAsync(path, longestSidePixels),
-            droppable);
+        var encoded = IsVideo(path)
+            ? await LoadVideoThumbnailAsync(path, longestSidePixels)
+            : await DecodePhotoThumbnailAsync(path, longestSidePixels);
         if (encoded is null)
             return null;
         lock (EncodedCache)
