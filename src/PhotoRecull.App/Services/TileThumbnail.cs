@@ -26,6 +26,7 @@ internal sealed class TileThumbnail(string path, Action loaded)
 
     private LinkedListNode<HeldPicture>? _held;
     private DroppableWork? _loading;
+    private bool _isWantedAgain;
 
     public ImageSource? Image
     {
@@ -38,9 +39,14 @@ internal sealed class TileThumbnail(string path, Action loaded)
                 return image;
             }
             if (_loading is null)
+            {
                 _ = LoadAsync();
+            }
             else
+            {
+                _isWantedAgain = true;
                 Thumbnails.LoadNext(_loading);
+            }
             return null;
         }
     }
@@ -49,11 +55,17 @@ internal sealed class TileThumbnail(string path, Action loaded)
     // that it was dropped: either way the next time the tile is laid out tries again.
     private async Task LoadAsync()
     {
+        _isWantedAgain = false;
         _loading = new DroppableWork();
         var image = await Thumbnails.LoadForTileAsync(path, LongestSidePixels, _loading);
         _loading = null;
         if (image is null)
+        {
+            // Laid out again when it had just been dropped, but this didn't know yet.
+            if (_isWantedAgain)
+                _ = LoadAsync();
             return;
+        }
         _held = HeldNewestFirst.AddFirst(new HeldPicture(image));
         loaded();
         // A tile still on screen keeps showing its picture: only this reference goes.
