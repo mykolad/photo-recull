@@ -29,6 +29,8 @@ public sealed partial class NewCleanupDialog : ContentDialog, INotifyPropertyCha
     public NewCleanupDialog()
     {
         var settings = AppServices.Database.LoadSettings();
+        TakeoutFolder = settings.TakeoutFolder;
+        SourceIndex = TakeoutFolder is null ? 0 : 1;
         TargetChoices = settings.Targets
             .Select(t => new TargetChoice(t, () => OnPropertyChanged(nameof(HasSelectedTarget))))
             .ToList();
@@ -49,6 +51,19 @@ public sealed partial class NewCleanupDialog : ContentDialog, INotifyPropertyCha
     public int SourceIndex { get; set; }
 
     public bool UsesTakeout => SourceIndex == 1;
+
+    // Chosen in Setup: read as soon as the cleanup starts. Without one, the cleanup asks.
+    public string? TakeoutFolder { get; private set; }
+
+    // A newer export goes to a new folder, usually.
+    private async void OnChangeTakeoutFolderClick(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+    {
+        if (await Pickers.PickFolderAsync() is not { } folder)
+            return;
+        TakeoutFolder = folder;
+        AppServices.Database.SaveSettings(AppServices.Database.LoadSettings() with { TakeoutFolder = folder });
+        OnPropertyChanged(nameof(TakeoutFolder));
+    }
 
     private void OnPropertyChanged(string propertyName) =>
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

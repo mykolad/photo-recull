@@ -48,6 +48,21 @@ internal static partial class DebugScreenshot
     // PHOTORECULL_DEBUG_OPEN_PAGE=settings | settings:<target index> | history
     public static string? RequestedPage() => Environment.GetEnvironmentVariable("PHOTORECULL_DEBUG_OPEN_PAGE");
 
+    // PHOTORECULL_DEBUG_SETUP=<Takeout folder, or empty>*<backup folder>*<backup folder>... fills
+    // Setup in, without its folder dialogs.
+    public static void FillSetupIfRequested(ViewModels.SetupViewModel setup)
+    {
+        if (Environment.GetEnvironmentVariable("PHOTORECULL_DEBUG_SETUP")?.Split('*') is not [var takeoutFolder, .. var folders])
+            return;
+        if (takeoutFolder.Length > 0)
+        {
+            setup.IsTakeoutChosen = true;
+            _ = setup.UseTakeoutFolderAsync(takeoutFolder);
+        }
+        foreach (var folder in folders)
+            setup.AddFolder(folder);
+    }
+
     // PHOTORECULL_DEBUG_CRASH=<exception | native>:<seconds> ends the app that way after so
     // long, to check what its next start says. Windows opens it again only after a minute.
     public static async void CrashIfRequested()

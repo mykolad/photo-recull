@@ -38,6 +38,24 @@
                     </StackPanel>
                 </RadioButton>
             </RadioButtons>
+            <!-- Under the choices, not in one: a button can't be pressed inside a radio button. -->
+            <Grid ColumnSpacing="12" Margin="28,0,0,0" Visibility="{x:Bind views:XamlFunctions.VisibleWhenNotEmpty(TakeoutFolder), Mode=OneWay}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock
+                    Text="{x:Bind TakeoutFolder, Mode=OneWay}"
+                    Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                    VerticalAlignment="Center"
+                    TextWrapping="Wrap" />
+                <Button
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    Content="{l:Loc Key=Setup_ChangeCredentials}"
+                    AutomationProperties.Name="{l:Loc Key=NewCleanup_ChangeTakeoutFolder}"
+                    Click="OnChangeTakeoutFolderClick" />
+            </Grid>
         </StackPanel>
         <StackPanel Spacing="4">
             <TextBlock Text="{l:Loc Key=NewCleanup_Targets}" Style="{StaticResource BodyStrongTextBlockStyle}" />

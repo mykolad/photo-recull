@@ -42,7 +42,7 @@ public sealed record TakeoutRead(List<DateTimeOffset> Timestamps, int SidecarsRe
 /// place of picking the photos you kept in the Photos Picker. Takeout writes a JSON sidecar
 /// next to each photo and video; its <c>photoTakenTime</c> is the capture time in UTC, to the
 /// second, as the Picker gives it. An export is a set of .zip files (read without
-/// extracting) or the folder they were extracted to.
+/// extracting), a folder with those files, or the folder they were extracted to.
 ///
 /// Takeout is a snapshot: a photo deleted from Google Photos after the export still counts
 /// as kept. That only ever keeps a copy, never removes one. For the same reason, anything
@@ -53,10 +53,18 @@ public sealed record TakeoutRead(List<DateTimeOffset> Timestamps, int SidecarsRe
 /// </summary>
 public sealed class GoogleTakeout
 {
+    // Elsewhere than on Windows, part.zip and PART.zip can be two files.
+    private static readonly StringComparer PathComparer =
+        OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
+
     private readonly List<Source> _sources;
 
-    /// <summary>Every .zip file and folder of the export; a folder is read with its subfolders.</summary>
-    public GoogleTakeout(IEnumerable<string> paths) => _sources = [.. paths.Select(path => new Source(path))];
+    /// <summary>
+    /// Every .zip file and folder of the export; a folder is read with its subfolders, and
+    /// with the .zip files right in it.
+    /// </summary>
+    public GoogleTakeout(IEnumerable<string> paths) =>
+        _sources = [.. paths.Select(path => new Source(path)).DistinctBy(s => s.FullPath, PathComparer)];
 
     /// <summary>
     /// Reads what hasn't been read yet: the whole export the first time, then only the .zip
@@ -76,14 +84,26 @@ public sealed class GoogleTakeout
         }
 
         var isPhotosFolder = PhotosFolders();
-        foreach (var source in _sources.Where(s => s.Contents is null || s.Contents.ProblemsIn(isPhotosFolder).Any()).ToList())
+        var toRead = new Queue<Source>(_sources.Where(s => s.Contents is null || s.Contents.ProblemsIn(isPhotosFolder).Any()));
+        while (toRead.TryDequeue(out var source))
         {
             // Here too: one on a drive that's gone fails before its first file, each slowly.
             cancellationToken.ThrowIfCancellationRequested();
             source.Contents = ReadSource(source.Path, cancellationToken);
+            foreach (var zip in source.Contents.ZipsFound.Select(path => new Source(path)))
+            {
+                if (_sources.Exists(s => PathComparer.Equals(s.FullPath, zip.FullPath)))
+                    continue;
+                _sources.Add(zip);
+                toRead.Enqueue(zip);
+            }
         }
         return Combine();
     }
+
+    /// <summary>The .zip files right in a folder, by name.</summary>
+    public static IReadOnlyList<string> ZipsIn(string folder) =>
+        [.. Directory.EnumerateFiles(folder).Where(IsZip).Order(StringComparer.OrdinalIgnoreCase)];
 
     private TakeoutRead Combine()
     {
@@ -166,12 +186,19 @@ public sealed class GoogleTakeout
     private sealed class Source(string path)
     {
         public string Path { get; } = path;
+
+        // One file can be given by two spellings of its path; read twice, it would count twice.
+        public string FullPath { get; } = System.IO.Path.GetFullPath(path);
         public SourceContents? Contents { get; set; }
     }
 
     private sealed class SourceContents
     {
         public List<Sidecar> Sidecars { get; } = [];
+
+        // In a folder: the .zip files right in it, read as sources of their own. Further in,
+        // one can be a file kept in Google Drive.
+        public List<string> ZipsFound { get; } = [];
         public Dictionary<(string ProductFolder, string Extension), int> FileCounts { get; } = [];
         public List<(string ProductFolder, TakeoutProblem Problem)> Problems { get; } = [];
 
@@ -220,6 +247,12 @@ public sealed class GoogleTakeout
         foreach (var file in Directory.EnumerateFiles(path, "*", everyFile))
         {
             cancellationToken.ThrowIfCancellationRequested();
+            bool isReadAsZip = IsZip(file) && !Path.GetRelativePath(path, file).Contains(Path.DirectorySeparatorChar);
+            if (isReadAsZip)
+            {
+                contents.ZipsFound.Add(file);
+                continue;
+            }
             AddFile(contents, file, file, () => File.OpenRead(file), isIOErrorForThisFileOnly: () => Directory.Exists(path));
         }
         return contents;

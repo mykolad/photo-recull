@@ -48,6 +48,7 @@ public sealed class AppStateDatabase
             Targets = values.TryGetValue(nameof(AppSettings.Targets), out var targets)
                 ? JsonSerializer.Deserialize<List<TargetSettings>>(targets, JsonOptions) ?? []
                 : [],
+            TakeoutFolder = values.GetValueOrDefault(nameof(AppSettings.TakeoutFolder)),
             ShowCaptureTimesInUtc = values.GetValueOrDefault(nameof(AppSettings.ShowCaptureTimesInUtc)) == "true",
             ReviewFilter = Enum.TryParse<ReviewFilter>(values.GetValueOrDefault(nameof(AppSettings.ReviewFilter)), out var filter)
                 ? filter
@@ -65,6 +66,7 @@ public sealed class AppStateDatabase
         using var transaction = connection.BeginTransaction();
         SetOrRemoveSetting(transaction, nameof(AppSettings.SignInBrowser), settings.SignInBrowser);
         SetOrRemoveSetting(transaction, nameof(AppSettings.Targets), JsonSerializer.Serialize(settings.Targets, JsonOptions));
+        SetOrRemoveSetting(transaction, nameof(AppSettings.TakeoutFolder), settings.TakeoutFolder);
         SetOrRemoveSetting(transaction, nameof(AppSettings.ShowCaptureTimesInUtc), settings.ShowCaptureTimesInUtc ? "true" : "false");
         SetOrRemoveSetting(transaction, nameof(AppSettings.ReviewFilter), settings.ReviewFilter.ToString());
         SetOrRemoveSetting(transaction, nameof(AppSettings.DeveloperCredentialsPath), settings.DeveloperCredentialsPath);

@@ -188,7 +188,13 @@ account where a step stages or deletes. A failure here is a fix before publishin
 smaller can be a follow-up issue.
 
 **Setup and sign-in**
-- [ ] A fresh install starts at Setup; adding a target (OneDrive, a NAS folder) works.
+- [ ] A fresh install starts at Setup. The source comes first: Google Photos, where signing
+      in can wait, or a folder with a Google Takeout export (its `.zip` files, or extracted).
+- [ ] Then the backup folders: OneDrive's Camera Roll is offered when it's on this PC, and
+      several folders can be added and removed. **Finish setup** needs one at least, all of
+      them found, and none inside another.
+- [ ] With a Takeout folder chosen in Setup, New cleanup starts on *Use a Google Takeout
+      export* and reads that folder at once; **Change…** there chooses another.
 - [ ] Google sign-in shows PhotoRecull's verified name and logo, with no "unverified app"
       warning. Settings › Sign out, then signing in again, works.
 - [ ] Each entry under *Connected* in the sidebar opens Settings at that item, from Library
