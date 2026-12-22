@@ -229,7 +229,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         }
         if (IsSavedPickVisible)
             return;
-        if (_startWithTakeout)
+        if (_startWithTakeout && _settings.TakeoutFolder is { } folder)
+            _ = ChooseAndReadTakeoutAsync(() => Task.FromResult<IReadOnlyList<string>>([folder]));
+        else if (_startWithTakeout)
             IsChoosingTakeout = true;
         else
             _ = PickInBrowserAsync();

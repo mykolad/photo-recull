@@ -639,8 +639,8 @@ static void PrintHelp()
         GOOGLE TAKEOUT (instead of picking — your whole library at once):
           --takeout <path>       A Google Takeout export of Google Photos: one of
                                  its .zip files, read without extracting, or the
-                                 folder it was extracted to. Repeat for every
-                                 .zip of the export. Replaces the Photos Picker:
+                                 folder with them or it was extracted to. Repeat
+                                 for every .zip, or give their folder once. Replaces the Photos Picker:
                                  no sign-in, and no photos to select. Every photo
                                  in it counts as kept, so any date range can be
                                  cleaned up from one export. Files that can't be

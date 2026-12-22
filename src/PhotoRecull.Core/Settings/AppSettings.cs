@@ -28,6 +28,10 @@ public record AppSettings
 
     public List<TargetSettings> Targets { get; init; } = [];
 
+    // The folder with the Google Takeout export new cleanups read; null to select the photos
+    // kept in Google Photos.
+    public string? TakeoutFolder { get; init; }
+
     public bool ShowCaptureTimesInUtc { get; init; }
 
     public ReviewFilter ReviewFilter { get; init; }

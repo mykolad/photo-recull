@@ -42,7 +42,7 @@ public sealed record TakeoutRead(List<DateTimeOffset> Timestamps, int SidecarsRe
 /// place of picking the photos you kept in the Photos Picker. Takeout writes a JSON sidecar
 /// next to each photo and video; its <c>photoTakenTime</c> is the capture time in UTC, to the
 /// second, as the Picker gives it. An export is a set of .zip files (read without
-/// extracting) or the folder they were extracted to.
+/// extracting), a folder with those files, or the folder they were extracted to.
 ///
 /// Takeout is a snapshot: a photo deleted from Google Photos after the export still counts
 /// as kept. That only ever keeps a copy, never removes one. For the same reason, anything
@@ -55,7 +55,10 @@ public sealed class GoogleTakeout
 {
     private readonly List<Source> _sources;
 
-    /// <summary>Every .zip file and folder of the export; a folder is read with its subfolders.</summary>
+    /// <summary>
+    /// Every .zip file and folder of the export; a folder is read with its subfolders, and
+    /// with the .zip files right in it.
+    /// </summary>
     public GoogleTakeout(IEnumerable<string> paths) => _sources = [.. paths.Select(path => new Source(path))];
 
     /// <summary>
@@ -75,6 +78,7 @@ public sealed class GoogleTakeout
                 throw new FileNotFoundException(CoreText.Strings.Format("Takeout_NotAnExport", path), path);
         }
 
+        AddZipsInFolders(cancellationToken);
         var isPhotosFolder = PhotosFolders();
         foreach (var source in _sources.Where(s => s.Contents is null || s.Contents.ProblemsIn(isPhotosFolder).Any()).ToList())
         {
@@ -84,6 +88,33 @@ public sealed class GoogleTakeout
         }
         return Combine();
     }
+
+    // Only the ones right in a folder: further in, a .zip can be a file kept in Google Drive.
+    private void AddZipsInFolders(CancellationToken cancellationToken)
+    {
+        foreach (var folder in _sources.Where(s => !s.HasZipsAdded).ToList())
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            try
+            {
+                if (Directory.Exists(folder.Path))
+                    _sources.AddRange(ZipsIn(folder.Path)
+                        .Where(zip => !_sources.Exists(s => s.Path.Equals(zip, StringComparison.OrdinalIgnoreCase)))
+                        .Select(zip => new Source(zip)));
+                else if (!File.Exists(folder.Path))
+                    continue;
+                folder.HasZipsAdded = true;
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // Reading the folder tells what's wrong, and a retry looks for its .zip files again.
+            }
+        }
+    }
+
+    /// <summary>The .zip files right in a folder, by name.</summary>
+    public static IReadOnlyList<string> ZipsIn(string folder) =>
+        [.. Directory.EnumerateFiles(folder).Where(IsZip).Order(StringComparer.OrdinalIgnoreCase)];
 
     private TakeoutRead Combine()
     {
@@ -167,6 +198,7 @@ public sealed class GoogleTakeout
     {
         public string Path { get; } = path;
         public SourceContents? Contents { get; set; }
+        public bool HasZipsAdded { get; set; }
     }
 
     private sealed class SourceContents
@@ -220,6 +252,9 @@ public sealed class GoogleTakeout
         foreach (var file in Directory.EnumerateFiles(path, "*", everyFile))
         {
             cancellationToken.ThrowIfCancellationRequested();
+            bool isReadAsZip = IsZip(file) && !Path.GetRelativePath(path, file).Contains(Path.DirectorySeparatorChar);
+            if (isReadAsZip)
+                continue;
             AddFile(contents, file, file, () => File.OpenRead(file), isIOErrorForThisFileOnly: () => Directory.Exists(path));
         }
         return contents;

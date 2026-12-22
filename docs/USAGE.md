@@ -59,7 +59,7 @@ huge). Process one month at a time.
 
 | Flag | Description |
 |------|-------------|
-| `--takeout <path>` | A [Google Takeout](https://takeout.google.com) export of Google Photos: one of its `.zip` files, read without extracting, or the folder it was extracted to. Repeat it for every `.zip` of the export. |
+| `--takeout <path>` | A [Google Takeout](https://takeout.google.com) export of Google Photos: one of its `.zip` files, read without extracting, the folder with all of them, or the folder it was extracted to. Repeat it for every `.zip`, or give the folder once. |
 
 Picking the photos you kept is the slow part, and Takeout skips it: an export holds every
 photo and video in your Google Photos library, each with a JSON file of its capture time.

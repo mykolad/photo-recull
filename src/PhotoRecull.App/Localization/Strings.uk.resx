@@ -91,7 +91,7 @@
     <value>Де ще зберігаються резервні копії ваших фото з iPhone?</value>
   </data>
   <data name="Setup_FirstTargetExplained" xml:space="preserve">
-    <value>PhotoRecull видаляє фото з цієї папки. Інші папки можна додати пізніше в налаштуваннях.</value>
+    <value>PhotoRecull вилучає фото з цих папок. Додайте всі, які маєте; змінити їх можна пізніше в налаштуваннях.</value>
   </data>
   <data name="Setup_Finish" xml:space="preserve">
     <value>Завершити налаштування</value>
@@ -2001,12 +2001,6 @@
   <data name="Setup_FoundOnThisPc" xml:space="preserve">
     <value>Знайдено на цьому ПК</value>
   </data>
-  <data name="Setup_AnotherFolder" xml:space="preserve">
-    <value>Інша папка</value>
-  </data>
-  <data name="Setup_AnotherFolderExplained" xml:space="preserve">
-    <value>NAS, наприклад Synology, або будь-яка папка, яку відкриває Провідник</value>
-  </data>
   <data name="Setup_DeveloperBuild" xml:space="preserve">
     <value>Збірка розробника</value>
   </data>
@@ -2020,7 +2014,7 @@
     <value>Змінити…</value>
   </data>
   <data name="Setup_MoreInSettings" xml:space="preserve">
-    <value>Вибір камер для очищення та інші папки — у налаштуваннях.</value>
+    <value>Які камери очищати, можна вибрати в налаштуваннях.</value>
   </data>
   <data name="Settings_SignedInTitle" xml:space="preserve">
     <value>Вхід виконано</value>
@@ -2180,5 +2174,44 @@
   </data>
   <data name="Crash_Message" xml:space="preserve">
     <value>Звіт допоможе це виправити. Ви побачите, що в ньому, і нічого не буде надіслано, доки ви самі його не надішлете.</value>
+  </data>
+  <data name="Setup_Source" xml:space="preserve">
+    <value>Де фото, які ви залишили?</value>
+  </data>
+  <data name="Setup_SourceExplained" xml:space="preserve">
+    <value>З ними порівнюються ваші резервні копії. Те, що ви там видалили, можна прибрати й з копій.</value>
+  </data>
+  <data name="Setup_Takeout" xml:space="preserve">
+    <value>Експорт Google Takeout</value>
+  </data>
+  <data name="Setup_TakeoutExplained" xml:space="preserve">
+    <value>Папка з файлами .zip або та, куди ви їх розпакували. Нічого не треба вибирати, вхід не потрібен.</value>
+  </data>
+  <data name="Setup_TakeoutZips_one" xml:space="preserve">
+    <value>Папку знайдено · {0:N0} файл .zip</value>
+  </data>
+  <data name="Setup_TakeoutZips_few" xml:space="preserve">
+    <value>Папку знайдено · {0:N0} файли .zip</value>
+  </data>
+  <data name="Setup_TakeoutZips_many" xml:space="preserve">
+    <value>Папку знайдено · {0:N0} файлів .zip</value>
+  </data>
+  <data name="Setup_TakeoutZips_other" xml:space="preserve">
+    <value>Папку знайдено · {0:N0} файлу .zip</value>
+  </data>
+  <data name="Setup_TakeoutExtracted" xml:space="preserve">
+    <value>Папку знайдено. Її буде прочитано, коли ви почнете очищення.</value>
+  </data>
+  <data name="Setup_TakeoutNotFound" xml:space="preserve">
+    <value>У цій папці немає експорту Google Takeout. Виберіть ту, де файли .zip.</value>
+  </data>
+  <data name="Setup_FoldersOverlap" xml:space="preserve">
+    <value>{0} і {1} перетинаються, тож фото сканувалися б двічі. Вилучіть одну з цих папок.</value>
+  </data>
+  <data name="Shell_FromTakeout" xml:space="preserve">
+    <value>З експорту Google Takeout</value>
+  </data>
+  <data name="NewCleanup_ChangeTakeoutFolder" xml:space="preserve">
+    <value>Змінити папку Google Takeout</value>
   </data>
 </root>

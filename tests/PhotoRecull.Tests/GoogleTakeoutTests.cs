@@ -347,6 +347,34 @@ public class GoogleTakeoutTests : IDisposable
     }
 
     [Fact]
+    public void AFolderWithTheZipFiles_ReadsThem_AndLeavesZipsInItsSubfoldersAlone()
+    {
+        Zip("takeout-001.zip", ("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken)));
+        Zip("takeout-002.ZIP", ("Takeout/Google Photos/Photos from 2026/IMG_2.HEIC.json", Sidecar("IMG_2.HEIC", Taken.AddHours(1))));
+        Write("Takeout/Drive/archive.zip", "not a zip");
+
+        var read = new GoogleTakeout([_folder]).Read();
+
+        Assert.Empty(read.Problems);
+        Assert.Equal([Taken, Taken.AddHours(1)], read.Timestamps.Order());
+        Assert.Equal(2, read.FilesAnalyzed);
+    }
+
+    [Fact]
+    public void AFolderThatComesBack_IsReadWithItsZipFiles_OnRetry()
+    {
+        var folder = Path.Combine(_folder, "export");
+        var takeout = new GoogleTakeout([folder]);
+        Assert.True(Assert.Single(takeout.Read().Problems).IsWholeSource);
+
+        Directory.CreateDirectory(folder);
+        Zip("export/takeout-001.zip", ("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken, url: "")));
+
+        Assert.Equal([Taken], takeout.Read().Timestamps);
+        Assert.Equal([Taken], takeout.Read().Timestamps);
+    }
+
+    [Fact]
     public void APathThatIsNeitherAFolderNorAZip_Throws()
     {
         var tgz = Write("takeout-001.tgz", "");

@@ -12,14 +12,17 @@ public sealed partial class SetupPage : Page
         // The validation text brush is looked up for the current theme, so rerun
         // the bindings to pick up the new theme's brush.
         ActualThemeChanged += (_, _) => Bindings.Update();
+#if DEBUG
+        Services.DebugScreenshot.FillSetupIfRequested(ViewModel);
+#endif
     }
 
     public SetupViewModel ViewModel { get; } = new();
 
     // Choosing it asks for the folder at once; with one chosen, Browse changes it.
-    private void OnAnotherFolderClick(object sender, RoutedEventArgs e)
+    private void OnTakeoutClick(object sender, RoutedEventArgs e)
     {
-        if (!ViewModel.HasAnotherFolder)
-            ViewModel.AnotherFolder.BrowseFolderCommand.Execute(null);
+        if (!ViewModel.HasTakeoutFolder)
+            ViewModel.BrowseTakeoutFolderCommand.Execute(null);
     }
 }
