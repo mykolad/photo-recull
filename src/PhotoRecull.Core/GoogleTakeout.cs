@@ -53,6 +53,10 @@ public sealed record TakeoutRead(List<DateTimeOffset> Timestamps, int SidecarsRe
 /// </summary>
 public sealed class GoogleTakeout
 {
+    // Elsewhere than on Windows, part.zip and PART.zip can be two files.
+    private static readonly StringComparer PathComparer =
+        OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
+
     private readonly List<Source> _sources;
 
     /// <summary>
@@ -60,7 +64,7 @@ public sealed class GoogleTakeout
     /// with the .zip files right in it.
     /// </summary>
     public GoogleTakeout(IEnumerable<string> paths) =>
-        _sources = [.. paths.Select(path => new Source(path)).DistinctBy(s => s.FullPath, StringComparer.OrdinalIgnoreCase)];
+        _sources = [.. paths.Select(path => new Source(path)).DistinctBy(s => s.FullPath, PathComparer)];
 
     /// <summary>
     /// Reads what hasn't been read yet: the whole export the first time, then only the .zip
@@ -88,7 +92,7 @@ public sealed class GoogleTakeout
             source.Contents = ReadSource(source.Path, cancellationToken);
             foreach (var zip in source.Contents.ZipsFound.Select(path => new Source(path)))
             {
-                if (_sources.Exists(s => s.FullPath.Equals(zip.FullPath, StringComparison.OrdinalIgnoreCase)))
+                if (_sources.Exists(s => PathComparer.Equals(s.FullPath, zip.FullPath)))
                     continue;
                 _sources.Add(zip);
                 toRead.Enqueue(zip);

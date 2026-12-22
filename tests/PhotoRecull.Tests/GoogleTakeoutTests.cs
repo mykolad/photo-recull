@@ -364,7 +364,7 @@ public class GoogleTakeoutTests : IDisposable
     public void AZipGivenTwice_ByItsFolderAndOtherwiseSpelled_IsReadOnce()
     {
         var zip = Zip("takeout-001.zip", ("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken, url: "")));
-        var spelledOtherwise = Path.Combine(_folder, ".", "TAKEOUT-001.zip");
+        var spelledOtherwise = Path.Combine(_folder, ".", OperatingSystem.IsWindows() ? "TAKEOUT-001.zip" : "takeout-001.zip");
 
         var read = new GoogleTakeout([_folder, zip, spelledOtherwise]).Read();
 
