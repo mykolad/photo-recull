@@ -361,6 +361,18 @@ public class GoogleTakeoutTests : IDisposable
     }
 
     [Fact]
+    public void AZipGivenTwice_ByItsFolderAndOtherwiseSpelled_IsReadOnce()
+    {
+        var zip = Zip("takeout-001.zip", ("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken, url: "")));
+        var spelledOtherwise = Path.Combine(_folder, ".", "TAKEOUT-001.zip");
+
+        var read = new GoogleTakeout([_folder, zip, spelledOtherwise]).Read();
+
+        Assert.Equal([Taken], read.Timestamps);
+        Assert.Equal(1, read.FilesAnalyzed);
+    }
+
+    [Fact]
     public void AFolderThatComesBack_IsReadWithItsZipFiles_OnRetry()
     {
         var folder = Path.Combine(_folder, "export");

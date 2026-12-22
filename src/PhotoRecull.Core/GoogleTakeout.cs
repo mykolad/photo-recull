@@ -59,7 +59,8 @@ public sealed class GoogleTakeout
     /// Every .zip file and folder of the export; a folder is read with its subfolders, and
     /// with the .zip files right in it.
     /// </summary>
-    public GoogleTakeout(IEnumerable<string> paths) => _sources = [.. paths.Select(path => new Source(path))];
+    public GoogleTakeout(IEnumerable<string> paths) =>
+        _sources = [.. paths.Select(path => new Source(path)).DistinctBy(s => s.FullPath, StringComparer.OrdinalIgnoreCase)];
 
     /// <summary>
     /// Reads what hasn't been read yet: the whole export the first time, then only the .zip
@@ -78,38 +79,22 @@ public sealed class GoogleTakeout
                 throw new FileNotFoundException(CoreText.Strings.Format("Takeout_NotAnExport", path), path);
         }
 
-        AddZipsInFolders(cancellationToken);
         var isPhotosFolder = PhotosFolders();
-        foreach (var source in _sources.Where(s => s.Contents is null || s.Contents.ProblemsIn(isPhotosFolder).Any()).ToList())
+        var toRead = new Queue<Source>(_sources.Where(s => s.Contents is null || s.Contents.ProblemsIn(isPhotosFolder).Any()));
+        while (toRead.TryDequeue(out var source))
         {
             // Here too: one on a drive that's gone fails before its first file, each slowly.
             cancellationToken.ThrowIfCancellationRequested();
             source.Contents = ReadSource(source.Path, cancellationToken);
+            foreach (var zip in source.Contents.ZipsFound.Select(path => new Source(path)))
+            {
+                if (_sources.Exists(s => s.FullPath.Equals(zip.FullPath, StringComparison.OrdinalIgnoreCase)))
+                    continue;
+                _sources.Add(zip);
+                toRead.Enqueue(zip);
+            }
         }
         return Combine();
-    }
-
-    // Only the ones right in a folder: further in, a .zip can be a file kept in Google Drive.
-    private void AddZipsInFolders(CancellationToken cancellationToken)
-    {
-        foreach (var folder in _sources.Where(s => !s.HasZipsAdded).ToList())
-        {
-            cancellationToken.ThrowIfCancellationRequested();
-            try
-            {
-                if (Directory.Exists(folder.Path))
-                    _sources.AddRange(ZipsIn(folder.Path)
-                        .Where(zip => !_sources.Exists(s => s.Path.Equals(zip, StringComparison.OrdinalIgnoreCase)))
-                        .Select(zip => new Source(zip)));
-                else if (!File.Exists(folder.Path))
-                    continue;
-                folder.HasZipsAdded = true;
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                // Reading the folder tells what's wrong, and a retry looks for its .zip files again.
-            }
-        }
     }
 
     /// <summary>The .zip files right in a folder, by name.</summary>
@@ -197,13 +182,19 @@ public sealed class GoogleTakeout
     private sealed class Source(string path)
     {
         public string Path { get; } = path;
+
+        // One file can be given by two spellings of its path; read twice, it would count twice.
+        public string FullPath { get; } = System.IO.Path.GetFullPath(path);
         public SourceContents? Contents { get; set; }
-        public bool HasZipsAdded { get; set; }
     }
 
     private sealed class SourceContents
     {
         public List<Sidecar> Sidecars { get; } = [];
+
+        // In a folder: the .zip files right in it, read as sources of their own. Further in,
+        // one can be a file kept in Google Drive.
+        public List<string> ZipsFound { get; } = [];
         public Dictionary<(string ProductFolder, string Extension), int> FileCounts { get; } = [];
         public List<(string ProductFolder, TakeoutProblem Problem)> Problems { get; } = [];
 
@@ -254,7 +245,10 @@ public sealed class GoogleTakeout
             cancellationToken.ThrowIfCancellationRequested();
             bool isReadAsZip = IsZip(file) && !Path.GetRelativePath(path, file).Contains(Path.DirectorySeparatorChar);
             if (isReadAsZip)
+            {
+                contents.ZipsFound.Add(file);
                 continue;
+            }
             AddFile(contents, file, file, () => File.OpenRead(file), isIOErrorForThisFileOnly: () => Directory.Exists(path));
         }
         return contents;
