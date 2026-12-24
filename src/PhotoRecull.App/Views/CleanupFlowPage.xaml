@@ -322,67 +322,107 @@
                     </Border>
                 </StackPanel>
 
-                <!-- Result -->
-                <StackPanel MaxWidth="780" HorizontalAlignment="Left" Spacing="12" Visibility="{x:Bind ViewModel.IsDoneStep, Mode=OneWay}">
-                    <InfoBar
-                        IsOpen="True"
-                        IsClosable="False"
-                        Severity="{x:Bind views:XamlFunctions.ResultSeverity(ViewModel.ResultHasFailures), Mode=OneWay}"
-                        Title="{x:Bind ViewModel.ResultTitle, Mode=OneWay}"
-                        Message="{x:Bind ViewModel.ResultMessage, Mode=OneWay}" />
-                    <ItemsRepeater ItemsSource="{x:Bind ViewModel.ResultTargets}">
+                <!-- Done -->
+                <StackPanel
+                    MaxWidth="800"
+                    Padding="0,24,0,32"
+                    HorizontalAlignment="Center"
+                    Spacing="16"
+                    Visibility="{x:Bind ViewModel.IsDoneStep, Mode=OneWay}">
+                    <Grid
+                        x:Name="DoneBadge"
+                        Width="64"
+                        Height="64"
+                        HorizontalAlignment="Center"
+                        RenderTransformOrigin="0.5,0.5">
+                        <Grid.RenderTransform>
+                            <ScaleTransform x:Name="DoneBadgeScale" />
+                        </Grid.RenderTransform>
+                        <Ellipse
+                            Fill="{x:Bind views:XamlFunctions.DoneBadgeBackground(ViewModel.IsStagedResult), Mode=OneWay}"
+                            Stroke="{ThemeResource PreviewPillBorder}" />
+                        <FontIcon
+                            FontSize="26"
+                            Glyph="{x:Bind views:XamlFunctions.DoneBadgeGlyph(ViewModel.IsStagedResult), Mode=OneWay}"
+                            Foreground="{x:Bind views:XamlFunctions.DoneBadgeForeground(ViewModel.IsStagedResult), Mode=OneWay}" />
+                    </Grid>
+                    <StackPanel Visibility="{x:Bind ViewModel.IsDeletedResult, Mode=OneWay}">
+                        <TextBlock
+                            x:Name="FreedCountText"
+                            HorizontalAlignment="Center"
+                            FontSize="60"
+                            FontWeight="SemiBold"
+                            LineHeight="68"
+                            Foreground="{ThemeResource PillStayForeground}" />
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            FontSize="18"
+                            FontWeight="SemiBold"
+                            Text="{x:Bind ViewModel.FreedOnText, Mode=OneWay}" />
+                    </StackPanel>
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap"
+                        FontSize="26"
+                        LineHeight="34"
+                        FontWeight="SemiBold"
+                        Text="{x:Bind ViewModel.ResultTitle, Mode=OneWay}"
+                        Visibility="{x:Bind ViewModel.HasResultTitle, Mode=OneWay}" />
+                    <TextBlock
+                        MaxWidth="560"
+                        HorizontalAlignment="Center"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="{x:Bind ViewModel.ResultMessage, Mode=OneWay}" />
+                    <Border
+                        HorizontalAlignment="Center"
+                        Padding="12,8"
+                        CornerRadius="6"
+                        Background="{ThemeResource SystemFillColorCautionBackgroundBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        Visibility="{x:Bind ViewModel.IsRetryingBusy, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <ProgressRing Width="16" Height="16" IsActive="{x:Bind ViewModel.IsRetryingBusy, Mode=OneWay}" />
+                            <TextBlock TextWrapping="Wrap" MaxWidth="520" Text="{x:Bind ViewModel.BusyText, Mode=OneWay}" />
+                        </StackPanel>
+                    </Border>
+                    <ItemsRepeater
+                        x:Name="DonePhotosRepeater"
+                        Margin="0,8,0,0"
+                        ItemsSource="{x:Bind ViewModel.DonePhotos}">
                         <ItemsRepeater.Layout>
-                            <StackLayout Spacing="8" />
+                            <UniformGridLayout
+                                MinItemWidth="64"
+                                MinItemHeight="48"
+                                MinColumnSpacing="6"
+                                MinRowSpacing="6"
+                                ItemsJustification="Center" />
                         </ItemsRepeater.Layout>
                         <ItemsRepeater.ItemTemplate>
-                            <DataTemplate x:DataType="vm:ResultTargetRow">
-                                <Border Style="{StaticResource CardBorderStyle}" Padding="16,14">
-                                    <Grid ColumnSpacing="16" RowSpacing="10">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                        </Grid.RowDefinitions>
-                                        <FontIcon Glyph="{x:Bind Glyph}" FontSize="20" />
-                                        <StackPanel Grid.Column="1">
-                                            <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                                            <TextBlock
-                                                Text="{x:Bind Location}"
-                                                Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                                                TextWrapping="NoWrap"
-                                                TextTrimming="CharacterEllipsis"
-                                                ToolTipService.ToolTip="{x:Bind Location}" />
-                                        </StackPanel>
-                                        <Button
-                                            Grid.Column="2"
-                                            Content="{x:Bind OpenButtonText}"
-                                            Command="{x:Bind OpenCommand}"
-                                            Visibility="{x:Bind HasOpenButton}" />
-                                        <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Orientation="Horizontal" Spacing="32" Margin="36,0,0,0">
-                                            <StackPanel>
-                                                <TextBlock Text="{x:Bind SucceededCount}" FontSize="20" FontWeight="SemiBold" />
-                                                <TextBlock Text="{x:Bind SucceededLabel}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
-                                            </StackPanel>
-                                            <StackPanel>
-                                                <TextBlock
-                                                    Text="{x:Bind FailedCount}"
-                                                    FontSize="20"
-                                                    FontWeight="SemiBold"
-                                                    Foreground="{x:Bind views:XamlFunctions.FailureCountBrush(FailedCount)}" />
-                                                <TextBlock Text="{l:Loc Key=Result_FailedLabel}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
-                                            </StackPanel>
-                                        </StackPanel>
-                                    </Grid>
+                            <DataTemplate x:DataType="vm:DonePhotoViewModel">
+                                <Border
+                                    Width="64"
+                                    Height="48"
+                                    CornerRadius="4"
+                                    Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                    Opacity="{x:Bind views:XamlFunctions.DonePhotoOpacity(HasFailed, IsGone, IsContrastTheme), Mode=OneWay}">
+                                    <Border.OpacityTransition>
+                                        <ScalarTransition Duration="0:0:1.3" />
+                                    </Border.OpacityTransition>
+                                    <Image Stretch="UniformToFill" Source="{x:Bind Thumbnail, Mode=OneWay}" />
                                 </Border>
                             </DataTemplate>
                         </ItemsRepeater.ItemTemplate>
                     </ItemsRepeater>
-                    <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.ResultHasFailures, Mode=OneWay}">
-                        <TextBlock Text="{l:Loc Key=Result_Failures}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.ShowsFailures, Mode=OneWay}">
+                        <InfoBar
+                            IsOpen="True"
+                            IsClosable="False"
+                            Severity="Warning"
+                            Message="{x:Bind ViewModel.ResultFailureMessage, Mode=OneWay}" />
                         <Border Style="{StaticResource CardBorderStyle}" Padding="16,8">
                             <ItemsRepeater ItemsSource="{x:Bind ViewModel.ResultFailures}">
                                 <ItemsRepeater.ItemTemplate>
@@ -401,9 +441,23 @@
                                 </ItemsRepeater.ItemTemplate>
                             </ItemsRepeater>
                         </Border>
-                        <Button Content="{l:Loc Key=Result_RetryFailed}" Click="OnRetryFailedClick" />
+                        <Button HorizontalAlignment="Center" Content="{l:Loc Key=Result_RetryFailed}" Click="OnRetryFailedClick" />
                     </StackPanel>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
+                    <StackPanel
+                        Margin="0,8,0,0"
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        Visibility="{x:Bind ViewModel.IsStagedResult, Mode=OneWay}">
+                        <Button Style="{StaticResource AccentButtonStyle}" Content="{l:Loc Key=Done_ReviewAndDelete}" Command="{x:Bind ViewModel.ReviewAndDeleteCommand}" />
+                        <Button Content="{l:Loc Key=Done_Later}" Command="{x:Bind ViewModel.BackToLibraryCommand}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="0,8,0,0"
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        Visibility="{x:Bind ViewModel.EndsWithLibraryButtons, Mode=OneWay}">
                         <Button Style="{StaticResource AccentButtonStyle}" Content="{l:Loc Key=Result_BackToLibrary}" Command="{x:Bind ViewModel.BackToLibraryCommand}" />
                         <Button Content="{l:Loc Key=Result_ViewHistory}" Command="{x:Bind ViewModel.ViewHistoryCommand}" />
                     </StackPanel>

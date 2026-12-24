@@ -31,4 +31,16 @@ public static class FileSizeText
             _ => text.FormatIn(culture, "Size_Terabytes", number),
         };
     }
+
+    // A size counting up to finalBytes keeps one unit and one number of decimals all
+    // the way, so the figure doesn't jump: GB from 1 GB, MB below.
+    public static string FormatCountingUp(long bytes, long finalBytes, CultureInfo? culture = null)
+    {
+        const double Megabyte = 1024 * 1024;
+        const double Gigabyte = Megabyte * 1024;
+        var text = CoreText.Strings;
+        return finalBytes >= Gigabyte
+            ? text.FormatIn(culture, "Size_Gigabytes", (bytes / Gigabyte).ToString("0.00", culture ?? CultureInfo.CurrentCulture))
+            : text.FormatIn(culture, "Size_Megabytes", (bytes / Megabyte).ToString("0.0", culture ?? CultureInfo.CurrentCulture));
+    }
 }
