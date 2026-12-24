@@ -627,26 +627,17 @@
   <data name="Preview_ShowInFolder" xml:space="preserve">
     <value>Näita kaustas (F)</value>
   </data>
-  <data name="Staged_Title" xml:space="preserve">
-    <value>Kõrvale pandud fotod</value>
-  </data>
   <data name="Staged_Checking" xml:space="preserve">
     <value>Kontrollin kõrvalepaneku kaustu</value>
   </data>
   <data name="Staged_Explained" xml:space="preserve">
-    <value>Need fotod teisaldati viimaseks ülevaatuseks teie sihtkohtadest välja. Teisaldage tagasi need, mida soovite alles jätta, ja kustutage ülejäänud.</value>
-  </data>
-  <data name="Staged_OpenPhoto" xml:space="preserve">
-    <value>Ava foto</value>
+    <value>Need fotod pole enam kaamerarullis, kuid pole ka kustutatud. Teisaldage tagasi, mida soovite alles jätta, ja kustutage ülejäänud.</value>
   </data>
   <data name="Staged_MoveBack" xml:space="preserve">
     <value>Teisalda tagasi</value>
   </data>
   <data name="Staged_MoveAllBack" xml:space="preserve">
     <value>Teisalda kõik tagasi</value>
-  </data>
-  <data name="Staged_DeleteAll" xml:space="preserve">
-    <value>Kustuta kõik…</value>
   </data>
   <data name="Flow_RangeSetAfterPick" xml:space="preserve">
     <value>ajavahemik määratakse pärast valimist</value>
@@ -861,9 +852,6 @@
   <data name="Staged_NoneLeft" xml:space="preserve">
     <value>Kõrvale pandud fotosid ei jäänud.</value>
   </data>
-  <data name="Staged_Summary" xml:space="preserve">
-    <value>Ootel: {0:N0} · {1} · {2}</value>
-  </data>
   <data name="Staged_CantReach" xml:space="preserve">
     <value>{0} pole kättesaadav. Sinna kõrvale pandud fotod ilmuvad siia, kui see on taas saadaval.</value>
   </data>
@@ -893,21 +881,6 @@
   </data>
   <data name="Staged_FromSubfolder" xml:space="preserve">
     <value>Asukohast {0} · {1}</value>
-  </data>
-  <data name="Staged_DeleteTitle_one" xml:space="preserve">
-    <value>Kas kustutada {0:N0} kõrvale pandud foto?</value>
-  </data>
-  <data name="Staged_DeleteTitle_other" xml:space="preserve">
-    <value>Kas kustutada {0:N0} kõrvale pandud fotot?</value>
-  </data>
-  <data name="Staged_DeleteButton" xml:space="preserve">
-    <value>Kustuta</value>
-  </data>
-  <data name="Staged_DeletePermanentWarning" xml:space="preserve">
-    <value>Mõned kõrvalepaneku kaustad on võrgukettal, mis jätab Windowsi prügikasti vahele: seal kustutamine on jäädav, kui NAS-il pole ühiskausta jaoks oma prügikasti. Teisaldage esmalt tagasi iga foto, mida soovite alles jätta.</value>
-  </data>
-  <data name="Staged_DeleteToRecycleBin" xml:space="preserve">
-    <value>Need lähevad prügikasti. Teisaldage esmalt tagasi iga foto, mida soovite alles jätta.</value>
   </data>
   <data name="Stage_Title_one" xml:space="preserve">
     <value>Kas panna {0:N0} foto kõrvale?</value>
@@ -1643,5 +1616,32 @@
   </data>
   <data name="DayStrip_ShowOlder" xml:space="preserve">
     <value>Näita varasemaid aastaid</value>
+  </data>
+  <data name="Staged_Breadcrumb" xml:space="preserve">
+    <value>Ülevaatuskaust · {0}</value>
+  </data>
+  <data name="Staged_OpenFolder" xml:space="preserve">
+    <value>Ava kaust</value>
+  </data>
+  <data name="Staged_WaitingCount_one" xml:space="preserve">
+    <value>{0:N0} foto · {1}</value>
+  </data>
+  <data name="Staged_WaitingCount_other" xml:space="preserve">
+    <value>{0:N0} fotot · {1}</value>
+  </data>
+  <data name="Staged_MovedOn" xml:space="preserve">
+    <value>Teisaldatud {0} · {1}</value>
+  </data>
+  <data name="Staged_DeleteButtonCount_one" xml:space="preserve">
+    <value>Kustuta {0:N0} foto…</value>
+  </data>
+  <data name="Staged_DeleteButtonCount_other" xml:space="preserve">
+    <value>Kustuta {0:N0} fotot…</value>
+  </data>
+  <data name="Staged_WaitingWhere_one" xml:space="preserve">
+    <value>ootab ülevaatuskaustas</value>
+  </data>
+  <data name="Staged_WaitingWhere_other" xml:space="preserve">
+    <value>ootavad ülevaatuskaustas</value>
   </data>
 </root>

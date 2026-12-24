@@ -1,5 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using PhotoRecull.App.Localization;
 using PhotoRecull.App.ViewModels;
@@ -8,7 +10,11 @@ namespace PhotoRecull.App.Views;
 
 public sealed partial class StagedReviewPage : Page
 {
-    public StagedReviewPage() => InitializeComponent();
+    public StagedReviewPage()
+    {
+        InitializeComponent();
+        DangerAccent.ApplyTo(DeleteAllButton.Resources);
+    }
 
     public StagedReviewViewModel ViewModel { get; private set; } = null!;
 
@@ -51,26 +57,96 @@ public sealed partial class StagedReviewPage : Page
             // cleanup's staged photos ask to buy first (StoreLicense).
             if (!await ViewModel.MayDeleteAsync(id => PurchaseDialog.AllowActAsync(XamlRoot, id)))
                 return;
-            int count = ViewModel.Photos.Count;
-            var dialog = ConfirmDialogContent.Create(XamlRoot, AppText.Strings.Plural("Staged_DeleteTitle", count));
-            dialog.PrimaryButtonText = AppText.Strings.Get("Staged_DeleteButton");
-            dialog.CloseButtonText = AppText.Strings.Get("Common_Cancel");
-            dialog.DefaultButton = ContentDialogButton.Close;
-            dialog.Content = new InfoBar
-            {
-                IsOpen = true,
-                IsClosable = false,
-                Severity = ViewModel.DeletesArePermanent ? InfoBarSeverity.Error : InfoBarSeverity.Warning,
-                Message = ViewModel.DeletesArePermanent
-                    ? AppText.Strings.Get("Staged_DeletePermanentWarning")
-                    : AppText.Strings.Get("Staged_DeleteToRecycleBin"),
-            };
-            if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            var thumbnails = ViewModel.Days.SelectMany(d => d.Tiles).Select(t => t.Photo.StagedPath).ToList();
+            var dialog = new DeleteDialog(XamlRoot, ViewModel.Photos.Count, thumbnails, keptByUserCount: 0,
+                nasRecycleBins: new Dictionary<Core.Settings.TargetSettings, string?>(), offersReviewFolder: false, ViewModel.PhotosPerTarget());
+            if (await dialog.ChooseAsync() == DeleteChoice.Delete)
                 await ViewModel.DeleteAllAsync();
         }
         finally
         {
             _isConfirming = false;
         }
+    }
+
+    private void OnOpenFolderClick(Microsoft.UI.Xaml.Documents.Hyperlink sender, Microsoft.UI.Xaml.Documents.HyperlinkClickEventArgs args) =>
+        _ = ViewModel.OpenFolderCommand.ExecuteAsync(null);
+
+    // Each tile as wide and as tall (4:3) as in Review, at the window's width.
+    private const double TileMinWidth = 150, TileSpacing = 10, SideMargins = 80;
+
+    private void OnTimelineSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        double width = TimelineScroller.ActualWidth - SideMargins;
+        if (width <= 0)
+            return;
+        int columns = Math.Clamp((int)((width + TileSpacing) / (TileMinWidth + TileSpacing)), 1, 6);
+        double columnWidth = (width - (columns - 1) * TileSpacing) / columns;
+        ViewModel.Layout.ColumnWidth = columnWidth;
+        ViewModel.Layout.Columns = columns;
+        ViewModel.Layout.ImageHeight = Math.Round(columnWidth * 3 / 4);
+    }
+
+    // Move back shows while the pointer is over a photo or focus is in it. Touch and pen
+    // have no hover, so once one is seen, Move back shows on every photo.
+    private void OnTilePointerEntered(object sender, PointerRoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { DataContext: StagedTileViewModel tile } element)
+            return;
+        if (e.Pointer.PointerDeviceType != Microsoft.UI.Input.PointerDeviceType.Mouse)
+        {
+            tile.Layout.ShowsKeepAlways = true;
+            return;
+        }
+        tile.IsPointerOver = true;
+        ZoomPhoto(element, zoomIn: true);
+    }
+
+    private void OnTilePointerExited(object sender, PointerRoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { DataContext: StagedTileViewModel tile } element)
+            return;
+        tile.IsPointerOver = false;
+        ZoomPhoto(element, zoomIn: false);
+    }
+
+    private void OnTileGotFocus(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: StagedTileViewModel tile })
+            tile.IsFocusWithin = true;
+    }
+
+    // Focus moving from the photo to its Move back button stays within the tile.
+    private void OnTileLostFocus(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { DataContext: StagedTileViewModel tile } element)
+            return;
+        var focused = FocusManager.GetFocusedElement(XamlRoot) as DependencyObject;
+        while (focused is not null && focused != element)
+            focused = VisualTreeHelper.GetParent(focused);
+        tile.IsFocusWithin = focused is not null;
+    }
+
+    private static void ZoomPhoto(FrameworkElement tile, bool zoomIn)
+    {
+        if (FindImage(tile) is not { } image)
+            return;
+        if (zoomIn && (!Services.SystemLook.AnimationsEnabled || Services.SystemLook.IsHighContrast))
+            return;
+        image.CenterPoint = new System.Numerics.Vector3((float)image.ActualWidth / 2, (float)image.ActualHeight / 2, 0);
+        image.Scale = zoomIn ? new System.Numerics.Vector3(1.04f) : System.Numerics.Vector3.One;
+    }
+
+    private static Image? FindImage(DependencyObject parent)
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is Image image)
+                return image;
+            if (FindImage(child) is { } nested)
+                return nested;
+        }
+        return null;
     }
 }

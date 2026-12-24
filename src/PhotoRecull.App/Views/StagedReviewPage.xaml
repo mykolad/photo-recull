@@ -20,14 +20,13 @@
                     <TextBlock Text="{l:Loc Key=Library_Title}" Style="{StaticResource TitleTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                 </HyperlinkButton>
                 <FontIcon Glyph="&#xE76C;" FontSize="16" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
-                <TextBlock Text="{x:Bind ViewModel.Title}" Style="{StaticResource TitleTextBlockStyle}" />
+                <TextBlock Text="{x:Bind ViewModel.Breadcrumb}" Style="{StaticResource TitleTextBlockStyle}" AutomationProperties.HeadingLevel="Level1" />
             </StackPanel>
-            <TextBlock Text="{l:Loc Key=Staged_Title}" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,8,0,0" />
             <ProgressBar IsIndeterminate="True" Visibility="{x:Bind ViewModel.IsLoading, Mode=OneWay}" ToolTipService.ToolTip="{l:Loc Key=Staged_Checking}" />
-            <TextBlock
-                Text="{l:Loc Key=Staged_Explained}"
-                Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                TextWrapping="Wrap" />
+            <TextBlock MaxWidth="720" HorizontalAlignment="Left" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                <Run Text="{l:Loc Key=Staged_Explained}" />
+                <Hyperlink Click="OnOpenFolderClick"><Run Text="{l:Loc Key=Staged_OpenFolder}" /></Hyperlink>
+            </TextBlock>
             <InfoBar
                 Margin="0,8,0,0"
                 IsClosable="True"
@@ -42,55 +41,95 @@
                 IsOpen="{x:Bind views:XamlFunctions.IsNotEmpty(ViewModel.UnreachableMessage), Mode=OneWay}" />
         </StackPanel>
 
-        <ScrollViewer Grid.Row="1" Padding="40,0,40,16">
-            <ItemsRepeater ItemsSource="{x:Bind ViewModel.Photos}">
+        <!-- The same tiles and day grouping as Review. -->
+        <ScrollViewer x:Name="TimelineScroller" Grid.Row="1" SizeChanged="OnTimelineSizeChanged">
+            <ItemsRepeater Margin="40,8,40,24" ItemsSource="{x:Bind ViewModel.Days}">
                 <ItemsRepeater.Layout>
-                    <UniformGridLayout MinItemWidth="200" MinItemHeight="236" MinRowSpacing="12" MinColumnSpacing="12" ItemsStretch="Fill" />
+                    <StackLayout Spacing="20" />
                 </ItemsRepeater.Layout>
                 <ItemsRepeater.ItemTemplate>
-                    <DataTemplate x:DataType="vm:StagedTileViewModel">
-                        <StackPanel Spacing="4">
-                            <Button
-                                Padding="0"
-                                BorderThickness="0"
-                                Background="Transparent"
-                                HorizontalAlignment="Stretch"
-                                HorizontalContentAlignment="Stretch"
-                                Command="{x:Bind OpenOriginalCommand}"
-                                ToolTipService.ToolTip="{l:Loc Key=Staged_OpenPhoto}"
-                                AutomationProperties.Name="{x:Bind FileName}">
-                                <Grid Height="140" CornerRadius="4" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}">
-                                    <Image Source="{x:Bind Thumbnail, Mode=OneWay}" Stretch="UniformToFill" />
-                                    <Border
-                                        Margin="6"
-                                        MinWidth="22"
-                                        Height="22"
-                                        Padding="4,0"
-                                        CornerRadius="4"
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Bottom"
-                                        Background="White">
-                                        <FontIcon Glyph="{x:Bind TargetGlyph}" FontSize="13" Foreground="Black" />
-                                    </Border>
-                                </Grid>
-                            </Button>
-                            <TextBlock Text="{x:Bind FileName}" FontSize="12" TextTrimming="CharacterEllipsis" />
-                            <TextBlock
-                                Text="{x:Bind OriginalFolder}"
-                                Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                                TextWrapping="NoWrap"
-                                TextTrimming="CharacterEllipsis"
-                                ToolTipService.ToolTip="{x:Bind Photo.OriginalPath}" />
-                            <Grid>
-                                <TextBlock Text="{x:Bind Details}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" VerticalAlignment="Center" />
-                                <Button
-                                    HorizontalAlignment="Right"
-                                    Height="26"
-                                    Padding="8,0"
-                                    FontSize="12"
-                                    Content="{l:Loc Key=Staged_MoveBack}"
-                                    Command="{x:Bind MoveBackCommand}" />
-                            </Grid>
+                    <DataTemplate x:DataType="vm:StagedDayViewModel">
+                        <StackPanel Spacing="8">
+                            <TextBlock TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level3" AutomationProperties.Name="{x:Bind AutomationName}">
+                                <Run Text="{x:Bind DayLabel}" FontSize="14" FontWeight="SemiBold" />
+                                <Run Text="{x:Bind CountsText}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </TextBlock>
+                            <Rectangle Height="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                            <ItemsRepeater ItemsSource="{x:Bind Tiles}">
+                                <ItemsRepeater.Layout>
+                                    <UniformGridLayout
+                                        MinItemWidth="150"
+                                        MinColumnSpacing="10"
+                                        MinRowSpacing="12"
+                                        MaximumRowsOrColumns="6"
+                                        ItemsStretch="Fill" />
+                                </ItemsRepeater.Layout>
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:StagedTileViewModel">
+                                        <StackPanel Spacing="2">
+                                            <!-- Move back shows on hover and on focus (or always, once a touch was seen). -->
+                                            <!-- DataContext for the handlers: ItemsRepeater may leave it unset. -->
+                                            <Grid
+                                                DataContext="{x:Bind}"
+                                                Height="{x:Bind Layout.ImageHeight, Mode=OneWay}"
+                                                CornerRadius="6"
+                                                Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                                                PointerEntered="OnTilePointerEntered"
+                                                PointerExited="OnTilePointerExited"
+                                                PointerCanceled="OnTilePointerExited"
+                                                GotFocus="OnTileGotFocus"
+                                                LostFocus="OnTileLostFocus">
+                                                <Button
+                                                    Padding="0"
+                                                    BorderThickness="0"
+                                                    CornerRadius="6"
+                                                    Background="Transparent"
+                                                    HorizontalAlignment="Stretch"
+                                                    VerticalAlignment="Stretch"
+                                                    HorizontalContentAlignment="Stretch"
+                                                    VerticalContentAlignment="Stretch"
+                                                    Command="{x:Bind OpenOriginalCommand}"
+                                                    ToolTipService.ToolTip="{x:Bind OriginalFolder}"
+                                                    AutomationProperties.Name="{x:Bind AutomationName}">
+                                                    <Image Source="{x:Bind Thumbnail, Mode=OneWay}" Stretch="UniformToFill">
+                                                        <Image.ScaleTransition>
+                                                            <Vector3Transition Duration="0:0:0.25" />
+                                                        </Image.ScaleTransition>
+                                                    </Image>
+                                                </Button>
+                                                <Border
+                                                    Margin="6"
+                                                    HorizontalAlignment="Left"
+                                                    VerticalAlignment="Bottom"
+                                                    Style="{StaticResource PhotoChipStyle}"
+                                                    Background="{ThemeResource PhotoChipDarkBackground}"
+                                                    IsHitTestVisible="False"
+                                                    Visibility="{x:Bind IsVideo}">
+                                                    <TextBlock Text="{l:Loc Key=Review_VideoBadge}" FontSize="11" Foreground="{ThemeResource PhotoChipDarkForeground}" />
+                                                </Border>
+                                                <Button
+                                                    Margin="6"
+                                                    Height="26"
+                                                    Padding="10,0"
+                                                    HorizontalAlignment="Right"
+                                                    VerticalAlignment="Bottom"
+                                                    FontSize="12"
+                                                    FontWeight="SemiBold"
+                                                    Background="{ThemeResource PhotoActionBackground}"
+                                                    Foreground="{ThemeResource PhotoActionForeground}"
+                                                    BorderBrush="{ThemeResource PhotoActionBorder}"
+                                                    Content="{l:Loc Key=Staged_MoveBack}"
+                                                    Command="{x:Bind MoveBackCommand}"
+                                                    Visibility="{x:Bind views:XamlFunctions.HoverActionVisibility(IsPointerOver, IsFocusWithin, Layout.ShowsKeepAlways), Mode=OneWay}" />
+                                            </Grid>
+                                            <Grid>
+                                                <TextBlock Text="{x:Bind TimeText}" FontSize="12" />
+                                                <TextBlock Text="{x:Bind SizeText}" FontSize="12" HorizontalAlignment="Right" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                            </Grid>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
                         </StackPanel>
                     </DataTemplate>
                 </ItemsRepeater.ItemTemplate>
@@ -110,7 +149,16 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="{x:Bind ViewModel.Summary, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                <TextBlock>
+                    <Run Text="{x:Bind ViewModel.WaitingCount, Mode=OneWay}" FontWeight="SemiBold" />
+                    <Run Text="{x:Bind ViewModel.WaitingWhere, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock
+                    Text="{x:Bind ViewModel.MovedText, Mode=OneWay}"
+                    Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                    TextTrimming="CharacterEllipsis"
+                    ToolTipService.ToolTip="{x:Bind ViewModel.MovedText, Mode=OneWay}"
+                    Visibility="{x:Bind ViewModel.HasPhotos, Mode=OneWay}" />
                 <ProgressBar IsIndeterminate="True" Margin="0,6,0,0" Visibility="{x:Bind ViewModel.IsActing, Mode=OneWay}" />
             </StackPanel>
             <Button
@@ -119,16 +167,13 @@
                 Command="{x:Bind ViewModel.MoveAllBackCommand}"
                 Visibility="{x:Bind ViewModel.HasPhotos, Mode=OneWay}" />
             <Button
+                x:Name="DeleteAllButton"
                 Grid.Column="2"
                 Style="{StaticResource AccentButtonStyle}"
+                Content="{x:Bind ViewModel.DeleteButtonText, Mode=OneWay}"
                 Click="OnDeleteAllClick"
                 Visibility="{x:Bind ViewModel.HasPhotos, Mode=OneWay}"
-                IsEnabled="{x:Bind views:XamlFunctions.Not(ViewModel.IsActing), Mode=OneWay}">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE74D;" FontSize="14" />
-                    <TextBlock Text="{l:Loc Key=Staged_DeleteAll}" />
-                </StackPanel>
-            </Button>
+                IsEnabled="{x:Bind views:XamlFunctions.Not(ViewModel.IsActing), Mode=OneWay}" />
         </Grid>
     </Grid>
 </Page>

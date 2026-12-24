@@ -832,21 +832,13 @@
     <value>Show in folder (F)</value>
     <comment>Button in the preview: opens the photo's folder in File Explorer with the photo selected, with its keyboard key.</comment>
   </data>
-  <data name="Staged_Title" xml:space="preserve">
-    <value>Staged photos</value>
-    <comment>Heading of the staged photos page: photos moved to a review folder, not deleted yet.</comment>
-  </data>
   <data name="Staged_Checking" xml:space="preserve">
     <value>Checking the stage folders</value>
     <comment>Tooltip of the progress bar while the review folders are checked.</comment>
   </data>
   <data name="Staged_Explained" xml:space="preserve">
-    <value>These photos were moved out of your targets for a last look. Move back any you want to keep, then delete the rest.</value>
-    <comment>Under the staged photos heading. 'Targets' are the backup folders.</comment>
-  </data>
-  <data name="Staged_OpenPhoto" xml:space="preserve">
-    <value>Open the photo</value>
-    <comment>Tooltip of a staged photo's thumbnail: opens the file.</comment>
+    <value>These photos are out of your Camera Roll but not deleted. Move back anything you want to keep, then delete the rest.</value>
+    <comment>Review folder, under the heading. Followed by the "Open folder" link.</comment>
   </data>
   <data name="Staged_MoveBack" xml:space="preserve">
     <value>Move back</value>
@@ -855,10 +847,6 @@
   <data name="Staged_MoveAllBack" xml:space="preserve">
     <value>Move all back</value>
     <comment>Button: moves every staged photo back to its backup folder.</comment>
-  </data>
-  <data name="Staged_DeleteAll" xml:space="preserve">
-    <value>Delete all…</value>
-    <comment>Button: opens the confirmation to delete every staged photo. The … means a dialog follows.</comment>
   </data>
   <data name="Flow_RangeSetAfterPick" xml:space="preserve">
     <value>date range is set after you pick</value>
@@ -1144,10 +1132,6 @@
     <value>No staged photos are left.</value>
     <comment>Staged photos page, when empty.</comment>
   </data>
-  <data name="Staged_Summary" xml:space="preserve">
-    <value>Waiting: {0:N0} · {1} · {2}</value>
-    <comment>Staged photos page: how many photos wait to be deleted, their size, and their backups' names (separated by commas).</comment>
-  </data>
   <data name="Staged_CantReach" xml:space="preserve">
     <value>Can't reach {0}. Its staged photos show here once it's back.</value>
     <comment>Staged photos page, when a review folder is offline. {0}: the folders, separated by commas.</comment>
@@ -1187,26 +1171,6 @@
   <data name="Staged_FromSubfolder" xml:space="preserve">
     <value>From {0} · {1}</value>
     <comment>Same, from a subfolder. {0}: the backup's name, {1}: the subfolder.</comment>
-  </data>
-  <data name="Staged_DeleteTitle_one" xml:space="preserve">
-    <value>Delete {0:N0} staged photo?</value>
-    <comment>Title of the dialog deleting all staged photos. {0}: how many.</comment>
-  </data>
-  <data name="Staged_DeleteTitle_other" xml:space="preserve">
-    <value>Delete {0:N0} staged photos?</value>
-    <comment>Title of the dialog deleting all staged photos. {0}: how many.</comment>
-  </data>
-  <data name="Staged_DeleteButton" xml:space="preserve">
-    <value>Delete</value>
-    <comment>Button of that dialog: deletes them.</comment>
-  </data>
-  <data name="Staged_DeletePermanentWarning" xml:space="preserve">
-    <value>Some stage folders are on a network drive, which skips the Windows Recycle Bin: deleting there is permanent unless the NAS keeps its own recycle bin for the shared folder. Move back any photo you want to keep first.</value>
-    <comment>Warning in that dialog for review folders on a NAS.</comment>
-  </data>
-  <data name="Staged_DeleteToRecycleBin" xml:space="preserve">
-    <value>They go to the Recycle Bin. Move back any photo you want to keep first.</value>
-    <comment>Warning in that dialog for local review folders.</comment>
   </data>
   <data name="Stage_Title_one" xml:space="preserve">
     <value>Stage {0:N0} photo?</value>
@@ -2187,5 +2151,41 @@
   <data name="DayStrip_ShowOlder" xml:space="preserve">
     <value>Show older years</value>
     <comment>Link under Photos by day when there are more than six years.</comment>
+  </data>
+  <data name="Staged_Breadcrumb" xml:space="preserve">
+    <value>Review folder · {0}</value>
+    <comment>Review folder heading, after "Library ›". {0}: the cleanup's dates, e.g. "1–31 Oct 2026".</comment>
+  </data>
+  <data name="Staged_OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+    <comment>Review folder: link that opens the review folder in File Explorer.</comment>
+  </data>
+  <data name="Staged_WaitingCount_one" xml:space="preserve">
+    <value>{0:N0} photo · {1}</value>
+    <comment>Review folder command bar, in bold, followed by "waiting in the review folder". {1}: their size, e.g. "21.6 MB".</comment>
+  </data>
+  <data name="Staged_WaitingCount_other" xml:space="preserve">
+    <value>{0:N0} photos · {1}</value>
+    <comment>Review folder command bar, in bold, followed by "waiting in the review folder". {1}: their size, e.g. "21.6 MB".</comment>
+  </data>
+  <data name="Staged_MovedOn" xml:space="preserve">
+    <value>Moved on {0} · {1}</value>
+    <comment>Review folder command bar, second line. {0}: when, e.g. "Thu 10 Dec 2026, 21:29". {1}: the review folder's path.</comment>
+  </data>
+  <data name="Staged_DeleteButtonCount_one" xml:space="preserve">
+    <value>Delete {0:N0} photo…</value>
+    <comment>Review folder: red button that opens the Delete dialog.</comment>
+  </data>
+  <data name="Staged_DeleteButtonCount_other" xml:space="preserve">
+    <value>Delete {0:N0} photos…</value>
+    <comment>Review folder: red button that opens the Delete dialog.</comment>
+  </data>
+  <data name="Staged_WaitingWhere_one" xml:space="preserve">
+    <value>waiting in the review folder</value>
+    <comment>Review folder command bar, after "17 photos · 21.6 MB" (the count picks the form; no number shown).</comment>
+  </data>
+  <data name="Staged_WaitingWhere_other" xml:space="preserve">
+    <value>waiting in the review folder</value>
+    <comment>Review folder command bar, after "17 photos · 21.6 MB" (the count picks the form; no number shown).</comment>
   </data>
 </root>
