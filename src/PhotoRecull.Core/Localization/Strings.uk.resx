@@ -177,4 +177,16 @@
   <data name="Suggest_UpToToday" xml:space="preserve">
     <value>До сьогодні</value>
   </data>
+  <data name="Duration_UnderASecond" xml:space="preserve">
+    <value>менше 1 с</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} с</value>
+  </data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve">
+    <value>{0} хв {1} с</value>
+  </data>
+  <data name="Duration_HoursMinutes" xml:space="preserve">
+    <value>{0} год {1} хв</value>
+  </data>
 </root>

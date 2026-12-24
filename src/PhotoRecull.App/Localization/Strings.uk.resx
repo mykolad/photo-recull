@@ -639,32 +639,14 @@
   <data name="Result_ViewHistory" xml:space="preserve">
     <value>Переглянути історію</value>
   </data>
-  <data name="Review_ShowFilter" xml:space="preserve">
-    <value>Показати</value>
-  </data>
   <data name="Review_FilterAll" xml:space="preserve">
-    <value>Усі фото</value>
-  </data>
-  <data name="Review_FilterHideToRemove" xml:space="preserve">
-    <value>Сховати фото до видалення</value>
-  </data>
-  <data name="Review_FilterOnlyToRemove" xml:space="preserve">
-    <value>Лише фото до видалення</value>
-  </data>
-  <data name="Review_TimeZone" xml:space="preserve">
-    <value>Часовий пояс</value>
+    <value>Усі</value>
   </data>
   <data name="Review_ExportCsv" xml:space="preserve">
     <value>Експортувати список (CSV)</value>
   </data>
-  <data name="Review_StackAgain" xml:space="preserve">
-    <value>Знову згорнути серію</value>
-  </data>
-  <data name="Review_Stack" xml:space="preserve">
-    <value>Згорнути</value>
-  </data>
   <data name="Review_KeptBadge" xml:space="preserve">
-    <value>Залишено</value>
+    <value>Залишено вами</value>
   </data>
   <data name="Review_ToRemove" xml:space="preserve">
     <value>До видалення</value>
@@ -672,26 +654,11 @@
   <data name="Review_VideoBadge" xml:space="preserve">
     <value>Відео</value>
   </data>
-  <data name="Review_Stay" xml:space="preserve">
-    <value>Залишаються</value>
-  </data>
-  <data name="Review_OpenOriginal" xml:space="preserve">
-    <value>Відкрити оригінал</value>
-  </data>
-  <data name="Review_ShowInFolder" xml:space="preserve">
-    <value>Показати в папці</value>
-  </data>
-  <data name="Review_ShowFrames" xml:space="preserve">
-    <value>Показати кадри</value>
-  </data>
   <data name="Review_MarkAsDone" xml:space="preserve">
     <value>Позначити як готове</value>
   </data>
   <data name="Review_Delete" xml:space="preserve">
     <value>Видалити зараз…</value>
-  </data>
-  <data name="Review_StageCandidates" xml:space="preserve">
-    <value>Перемістити в папку для перегляду…</value>
   </data>
   <data name="Preview_PreviousTooltip" xml:space="preserve">
     <value>Попереднє (←)</value>
@@ -948,26 +915,17 @@
   <data name="Scan_Percent" xml:space="preserve">
     <value>{0:0}%</value>
   </data>
-  <data name="Review_TimelineExplained" xml:space="preserve">
-    <value>Спершу найновіші. Фото без відповідника в Google Фото приглушено й позначено до видалення. Серії згорнуто: клацніть серію, щоб побачити її кадри.</value>
-  </data>
   <data name="Review_SkippedExplained" xml:space="preserve">
     <value>Без часу зйомки, з іншої камери в папці лише для фото з iPhone або без часового поясу біля меж періоду. PhotoRecull ніколи їх не переміщує й не видаляє.</value>
   </data>
   <data name="Review_NothingSkipped" xml:space="preserve">
     <value>Нічого не пропущено.</value>
   </data>
-  <data name="Review_NothingToRemove" xml:space="preserve">
-    <value>Нічого видаляти: кожне фото має відповідник у Google Фото.</value>
-  </data>
   <data name="Review_AllToRemove" xml:space="preserve">
     <value>Кожне фото в цьому періоді позначено до видалення. Покажіть усі фото, щоб їх переглянути.</value>
   </data>
   <data name="Review_NoPhotos" xml:space="preserve">
     <value>У цьому періоді немає фото.</value>
-  </data>
-  <data name="Review_LocalTime" xml:space="preserve">
-    <value>Місцевий час ({0})</value>
   </data>
   <data name="Preview_BurstFrame" xml:space="preserve">
     <value>Кадр {0} з {1}, у межах {2} с</value>
@@ -980,36 +938,6 @@
   </data>
   <data name="Review_NoCaptureTime" xml:space="preserve">
     <value>Немає часу зйомки</value>
-  </data>
-  <data name="Review_ToActOn_one" xml:space="preserve">
-    <value>{0:N0} фото для відкладення чи видалення · {1}</value>
-  </data>
-  <data name="Review_ToActOn_few" xml:space="preserve">
-    <value>{0:N0} фото для відкладення чи видалення · {1}</value>
-  </data>
-  <data name="Review_ToActOn_many" xml:space="preserve">
-    <value>{0:N0} фото для відкладення чи видалення · {1}</value>
-  </data>
-  <data name="Review_ToActOn_other" xml:space="preserve">
-    <value>{0:N0} фото для відкладення чи видалення · {1}</value>
-  </data>
-  <data name="Review_ToActOnWithFiles_one" xml:space="preserve">
-    <value>{0:N0} фото для відкладення чи видалення · файлів: {2:N0} · {1}</value>
-  </data>
-  <data name="Review_ToActOnWithFiles_few" xml:space="preserve">
-    <value>{0:N0} фото для відкладення чи видалення · файлів: {2:N0} · {1}</value>
-  </data>
-  <data name="Review_ToActOnWithFiles_many" xml:space="preserve">
-    <value>{0:N0} фото для відкладення чи видалення · файлів: {2:N0} · {1}</value>
-  </data>
-  <data name="Review_ToActOnWithFiles_other" xml:space="preserve">
-    <value>{0:N0} фото для відкладення чи видалення · файлів: {2:N0} · {1}</value>
-  </data>
-  <data name="Review_KeptExcluded" xml:space="preserve">
-    <value>Залишено вами, виключено: {0:N0}</value>
-  </data>
-  <data name="Review_PressKeep" xml:space="preserve">
-    <value>Натисніть «Залишити» на кожному фото, яке ви забули вибрати</value>
   </data>
   <data name="Review_CsvFileType" xml:space="preserve">
     <value>Файл CSV</value>
@@ -1059,9 +987,6 @@
   <data name="Preview_TimeFromVideo" xml:space="preserve">
     <value>Метадані відео</value>
   </data>
-  <data name="Review_Undo" xml:space="preserve">
-    <value>Скасувати</value>
-  </data>
   <data name="Review_Keep" xml:space="preserve">
     <value>Залишити</value>
   </data>
@@ -1076,21 +1001,6 @@
   </data>
   <data name="Preview_LivePhotoType" xml:space="preserve">
     <value>{0} + {1} (Live Photo)</value>
-  </data>
-  <data name="Review_BurstTitle_one" xml:space="preserve">
-    <value>Серія · {0:N0} кадр за {1} с</value>
-  </data>
-  <data name="Review_BurstTitle_few" xml:space="preserve">
-    <value>Серія · {0:N0} кадри за {1} с</value>
-  </data>
-  <data name="Review_BurstTitle_many" xml:space="preserve">
-    <value>Серія · {0:N0} кадрів за {1} с</value>
-  </data>
-  <data name="Review_BurstTitle_other" xml:space="preserve">
-    <value>Серія · {0:N0} кадру за {1} с</value>
-  </data>
-  <data name="Review_BurstSpoken" xml:space="preserve">
-    <value>{0}, {1}. Показати кадри</value>
   </data>
   <data name="Review_DayPhotos_one" xml:space="preserve">
     <value>{0:N0} фото</value>
@@ -1308,12 +1218,6 @@
   <data name="Bars_NoValidRange" xml:space="preserve">
     <value>Некоректний період</value>
   </data>
-  <data name="Review_TimelineTab" xml:space="preserve">
-    <value>Хронологія · {0:N0}</value>
-  </data>
-  <data name="Review_SkippedTab" xml:space="preserve">
-    <value>Пропущені · {0:N0}</value>
-  </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
     <value>Залишено · Скасувати (K)</value>
   </data>
@@ -1496,6 +1400,252 @@
   </data>
   <data name="Review_MostRemoved" xml:space="preserve">
     <value>Буде видалено {0:P0} фото на {1} за ці дні, більше, ніж зазвичай. Переконайтеся, що ваша вибірка містить усе, що ви залишили.</value>
+  </data>
+  <data name="Review_FilterToRemove" xml:space="preserve">
+    <value>До видалення</value>
+  </data>
+  <data name="Review_FilterStaying" xml:space="preserve">
+    <value>Залишаються</value>
+  </data>
+  <data name="Review_FilterToRemoveSpoken_one" xml:space="preserve">
+    <value>До видалення, {0:N0} фото</value>
+  </data>
+  <data name="Review_FilterToRemoveSpoken_few" xml:space="preserve">
+    <value>До видалення, {0:N0} фото</value>
+  </data>
+  <data name="Review_FilterToRemoveSpoken_many" xml:space="preserve">
+    <value>До видалення, {0:N0} фото</value>
+  </data>
+  <data name="Review_FilterToRemoveSpoken_other" xml:space="preserve">
+    <value>До видалення, {0:N0} фото</value>
+  </data>
+  <data name="Review_FilterStayingSpoken_one" xml:space="preserve">
+    <value>Залишаються, {0:N0} фото</value>
+  </data>
+  <data name="Review_FilterStayingSpoken_few" xml:space="preserve">
+    <value>Залишаються, {0:N0} фото</value>
+  </data>
+  <data name="Review_FilterStayingSpoken_many" xml:space="preserve">
+    <value>Залишаються, {0:N0} фото</value>
+  </data>
+  <data name="Review_FilterStayingSpoken_other" xml:space="preserve">
+    <value>Залишаються, {0:N0} фото</value>
+  </data>
+  <data name="Review_FilterAllSpoken_one" xml:space="preserve">
+    <value>Усі, {0:N0} фото</value>
+  </data>
+  <data name="Review_FilterAllSpoken_few" xml:space="preserve">
+    <value>Усі, {0:N0} фото</value>
+  </data>
+  <data name="Review_FilterAllSpoken_many" xml:space="preserve">
+    <value>Усі, {0:N0} фото</value>
+  </data>
+  <data name="Review_FilterAllSpoken_other" xml:space="preserve">
+    <value>Усі, {0:N0} фото</value>
+  </data>
+  <data name="Review_PhotosToRemove_one" xml:space="preserve">
+    <value>{0:N0} фото до видалення</value>
+  </data>
+  <data name="Review_PhotosToRemove_few" xml:space="preserve">
+    <value>{0:N0} фото до видалення</value>
+  </data>
+  <data name="Review_PhotosToRemove_many" xml:space="preserve">
+    <value>{0:N0} фото до видалення</value>
+  </data>
+  <data name="Review_PhotosToRemove_other" xml:space="preserve">
+    <value>{0:N0} фото до видалення</value>
+  </data>
+  <data name="Review_NothingToRemoveTitle" xml:space="preserve">
+    <value>Нічого видаляти</value>
+  </data>
+  <data name="Review_SizeOnTargets" xml:space="preserve">
+    <value>{0} на {1}</value>
+  </data>
+  <data name="Review_MatchYourPick_one" xml:space="preserve">
+    <value>{0:N0} збігається з вашою вибіркою</value>
+  </data>
+  <data name="Review_MatchYourPick_few" xml:space="preserve">
+    <value>{0:N0} збігаються з вашою вибіркою</value>
+  </data>
+  <data name="Review_MatchYourPick_many" xml:space="preserve">
+    <value>{0:N0} збігаються з вашою вибіркою</value>
+  </data>
+  <data name="Review_MatchYourPick_other" xml:space="preserve">
+    <value>{0:N0} збігаються з вашою вибіркою</value>
+  </data>
+  <data name="Review_KeptByYouCount_one" xml:space="preserve">
+    <value>{0:N0} залишено вами</value>
+  </data>
+  <data name="Review_KeptByYouCount_few" xml:space="preserve">
+    <value>{0:N0} залишено вами</value>
+  </data>
+  <data name="Review_KeptByYouCount_many" xml:space="preserve">
+    <value>{0:N0} залишено вами</value>
+  </data>
+  <data name="Review_KeptByYouCount_other" xml:space="preserve">
+    <value>{0:N0} залишено вами</value>
+  </data>
+  <data name="Review_SkippedLink_one" xml:space="preserve">
+    <value>{0:N0} файл пропущено</value>
+  </data>
+  <data name="Review_SkippedLink_few" xml:space="preserve">
+    <value>{0:N0} файли пропущено</value>
+  </data>
+  <data name="Review_SkippedLink_many" xml:space="preserve">
+    <value>{0:N0} файлів пропущено</value>
+  </data>
+  <data name="Review_SkippedLink_other" xml:space="preserve">
+    <value>{0:N0} файлу пропущено</value>
+  </data>
+  <data name="Review_MoreOptions" xml:space="preserve">
+    <value>Інші параметри</value>
+  </data>
+  <data name="Review_ShowUtcTimes" xml:space="preserve">
+    <value>Показувати час в UTC</value>
+  </data>
+  <data name="Review_ShowLocalTimes" xml:space="preserve">
+    <value>Показувати місцевий час ({0})</value>
+  </data>
+  <data name="Review_PickAgainInGooglePhotos" xml:space="preserve">
+    <value>Вибрати знову в Google Фото</value>
+  </data>
+  <data name="Review_DayToRemove_one" xml:space="preserve">
+    <value>{0:N0} до видалення</value>
+  </data>
+  <data name="Review_DayToRemove_few" xml:space="preserve">
+    <value>{0:N0} до видалення</value>
+  </data>
+  <data name="Review_DayToRemove_many" xml:space="preserve">
+    <value>{0:N0} до видалення</value>
+  </data>
+  <data name="Review_DayToRemove_other" xml:space="preserve">
+    <value>{0:N0} до видалення</value>
+  </data>
+  <data name="Review_DayStaying_one" xml:space="preserve">
+    <value>{0:N0} залишається</value>
+  </data>
+  <data name="Review_DayStaying_few" xml:space="preserve">
+    <value>{0:N0} залишаються</value>
+  </data>
+  <data name="Review_DayStaying_many" xml:space="preserve">
+    <value>{0:N0} залишаються</value>
+  </data>
+  <data name="Review_DayStaying_other" xml:space="preserve">
+    <value>{0:N0} залишаються</value>
+  </data>
+  <data name="Review_DayCounts" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Review_ReasonKeptByYou" xml:space="preserve">
+    <value>ви залишили</value>
+  </data>
+  <data name="Review_ReasonMatches" xml:space="preserve">
+    <value>збігається з вашою вибіркою</value>
+  </data>
+  <data name="Review_ReasonFrame" xml:space="preserve">
+    <value>Кадр {0} з {1}</value>
+  </data>
+  <data name="Review_ReasonNoneKeptThatDay" xml:space="preserve">
+    <value>того дня нічого не залишено</value>
+  </data>
+  <data name="Review_ReasonKeptEarlier" xml:space="preserve">
+    <value>залишено фото на {0} раніше</value>
+  </data>
+  <data name="Review_ReasonKeptLater" xml:space="preserve">
+    <value>залишено фото на {0} пізніше</value>
+  </data>
+  <data name="Review_UndoKeep" xml:space="preserve">
+    <value>Скасувати «Залишити»</value>
+  </data>
+  <data name="Review_InYourPickBadge" xml:space="preserve">
+    <value>✓ У вашій вибірці</value>
+  </data>
+  <data name="Review_RemoveBadge" xml:space="preserve">
+    <value>Видалити</value>
+  </data>
+  <data name="Review_AlreadyMatches" xml:space="preserve">
+    <value>{0} уже відповідає тому, що ви залишили в Google Фото за {1}.</value>
+  </data>
+  <data name="Review_KeptEveryPhoto" xml:space="preserve">
+    <value>Ви залишили кожне фото. Нічого не буде видалено.</value>
+  </data>
+  <data name="Review_BurstLabel_one" xml:space="preserve">
+    <value>Серія · {0:N0} кадр за {1} с</value>
+  </data>
+  <data name="Review_BurstLabel_few" xml:space="preserve">
+    <value>Серія · {0:N0} кадри за {1} с</value>
+  </data>
+  <data name="Review_BurstLabel_many" xml:space="preserve">
+    <value>Серія · {0:N0} кадрів за {1} с</value>
+  </data>
+  <data name="Review_BurstLabel_other" xml:space="preserve">
+    <value>Серія · {0:N0} кадру за {1} с</value>
+  </data>
+  <data name="Review_BurstLabelKept_one" xml:space="preserve">
+    <value>Серія · {0:N0} кадр за {1} с · ви залишили кадр {2}</value>
+  </data>
+  <data name="Review_BurstLabelKept_few" xml:space="preserve">
+    <value>Серія · {0:N0} кадри за {1} с · ви залишили кадр {2}</value>
+  </data>
+  <data name="Review_BurstLabelKept_many" xml:space="preserve">
+    <value>Серія · {0:N0} кадрів за {1} с · ви залишили кадр {2}</value>
+  </data>
+  <data name="Review_BurstLabelKept_other" xml:space="preserve">
+    <value>Серія · {0:N0} кадру за {1} с · ви залишили кадр {2}</value>
+  </data>
+  <data name="Review_LeaveTargets_one" xml:space="preserve">
+    <value>{0:N0} фото · {1} буде прибрано з {2}</value>
+  </data>
+  <data name="Review_LeaveTargets_few" xml:space="preserve">
+    <value>{0:N0} фото · {1} буде прибрано з {2}</value>
+  </data>
+  <data name="Review_LeaveTargets_many" xml:space="preserve">
+    <value>{0:N0} фото · {1} буде прибрано з {2}</value>
+  </data>
+  <data name="Review_LeaveTargets_other" xml:space="preserve">
+    <value>{0:N0} фото · {1} буде прибрано з {2}</value>
+  </data>
+  <data name="Review_LeaveTargetsWithFiles_one" xml:space="preserve">
+    <value>{0:N0} фото (файлів: {3:N0}) · {1} буде прибрано з {2}</value>
+  </data>
+  <data name="Review_LeaveTargetsWithFiles_few" xml:space="preserve">
+    <value>{0:N0} фото (файлів: {3:N0}) · {1} буде прибрано з {2}</value>
+  </data>
+  <data name="Review_LeaveTargetsWithFiles_many" xml:space="preserve">
+    <value>{0:N0} фото (файлів: {3:N0}) · {1} буде прибрано з {2}</value>
+  </data>
+  <data name="Review_LeaveTargetsWithFiles_other" xml:space="preserve">
+    <value>{0:N0} фото (файлів: {3:N0}) · {1} буде прибрано з {2}</value>
+  </data>
+  <data name="Review_NothingLeaves" xml:space="preserve">
+    <value>З {0} нічого не буде прибрано.</value>
+  </data>
+  <data name="Review_GooglePhotosUnchanged" xml:space="preserve">
+    <value>Google Фото не змінюється. Натисніть «Залишити» на кожному фото, яке ви забули вибрати.</value>
+  </data>
+  <data name="Review_GooglePhotosUnchangedKept_one" xml:space="preserve">
+    <value>Google Фото не змінюється. Ви залишили {0:N0} фото. Натисніть «Залишити» на кожному фото, яке ви забули вибрати.</value>
+  </data>
+  <data name="Review_GooglePhotosUnchangedKept_few" xml:space="preserve">
+    <value>Google Фото не змінюється. Ви залишили {0:N0} фото. Натисніть «Залишити» на кожному фото, яке ви забули вибрати.</value>
+  </data>
+  <data name="Review_GooglePhotosUnchangedKept_many" xml:space="preserve">
+    <value>Google Фото не змінюється. Ви залишили {0:N0} фото. Натисніть «Залишити» на кожному фото, яке ви забули вибрати.</value>
+  </data>
+  <data name="Review_GooglePhotosUnchangedKept_other" xml:space="preserve">
+    <value>Google Фото не змінюється. Ви залишили {0:N0} фото. Натисніть «Залишити» на кожному фото, яке ви забули вибрати.</value>
+  </data>
+  <data name="Review_MoveToReviewFolder_one" xml:space="preserve">
+    <value>Перемістити {0:N0} в папку для перегляду…</value>
+  </data>
+  <data name="Review_MoveToReviewFolder_few" xml:space="preserve">
+    <value>Перемістити {0:N0} в папку для перегляду…</value>
+  </data>
+  <data name="Review_MoveToReviewFolder_many" xml:space="preserve">
+    <value>Перемістити {0:N0} в папку для перегляду…</value>
+  </data>
+  <data name="Review_MoveToReviewFolder_other" xml:space="preserve">
+    <value>Перемістити {0:N0} в папку для перегляду…</value>
   </data>
   <data name="Review_GapNothingExtra" xml:space="preserve">
     <value>У вашій вибірці немає фото за {0}. Жодне фото за ці дні на {1} не буде прибрано.</value>

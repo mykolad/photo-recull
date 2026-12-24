@@ -426,53 +426,113 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <StackPanel Padding="40,0,40,8" Spacing="4">
-                <Grid ColumnSpacing="8">
+                <!-- The headline, with the filter and ⋯ beside it, or under it when they don't fit (OnReviewSummarySizeChanged). -->
+                <Grid x:Name="ReviewSummary" ColumnSpacing="16" RowSpacing="12" SizeChanged="OnReviewSummarySizeChanged">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <SelectorBar x:Name="ReviewTabs" SelectionChanged="OnReviewTabChanged">
-                        <SelectorBarItem
-                            x:Name="TimelineTab"
-                            IsSelected="True"
-                            Text="{x:Bind views:XamlFunctions.TimelineTabText(ViewModel.Review.TimelineCount), Mode=OneWay}" />
-                        <SelectorBarItem Text="{x:Bind views:XamlFunctions.SkippedTabText(ViewModel.Review.SkippedCount), Mode=OneWay}" />
-                    </SelectorBar>
-                    <ComboBox
-                        Grid.Column="1"
-                        VerticalAlignment="Center"
-                        AutomationProperties.Name="{l:Loc Key=Review_ShowFilter}"
-                        Visibility="{x:Bind ViewModel.Review.IsTimelineTab, Mode=OneWay}"
-                        SelectedIndex="{x:Bind ViewModel.Review.FilterIndex, Mode=TwoWay}">
-                        <ComboBoxItem Content="{l:Loc Key=Review_FilterAll}" />
-                        <ComboBoxItem Content="{l:Loc Key=Review_FilterHideToRemove}" />
-                        <ComboBoxItem Content="{l:Loc Key=Review_FilterOnlyToRemove}" />
-                    </ComboBox>
-                    <ComboBox
-                        Grid.Column="2"
-                        VerticalAlignment="Center"
-                        AutomationProperties.Name="{l:Loc Key=Review_TimeZone}"
-                        SelectedIndex="{x:Bind ViewModel.Review.TimeModeIndex, Mode=TwoWay}">
-                        <ComboBoxItem Content="{x:Bind ViewModel.Review.LocalTimeLabel, Mode=OneWay}" />
-                        <ComboBoxItem Content="UTC" />
-                    </ComboBox>
-                    <Button Grid.Column="3" VerticalAlignment="Center" Command="{x:Bind ViewModel.Review.ExportCandidatesCommand, Mode=OneWay}">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE896;" FontSize="14" />
-                            <TextBlock Text="{l:Loc Key=Review_ExportCsv}" />
-                        </StackPanel>
-                    </Button>
-                    <HyperlinkButton Grid.Column="4" VerticalAlignment="Center" Command="{x:Bind ViewModel.PickAgainCommand}">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE72C;" FontSize="14" />
-                            <TextBlock Text="{l:Loc Key=Flow_PickAgain}" />
-                        </StackPanel>
-                    </HyperlinkButton>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel x:Name="ReviewHeadline" Spacing="2">
+                        <TextBlock
+                            Text="{x:Bind ViewModel.Review.Headline, Mode=OneWay}"
+                            Style="{StaticResource SubtitleTextBlockStyle}"
+                            AutomationProperties.HeadingLevel="Level2" />
+                        <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}">
+                            <Run Text="{x:Bind ViewModel.Review.SummaryText, Mode=OneWay}" />
+                        </TextBlock>
+                        <HyperlinkButton
+                            Padding="0"
+                            FontSize="12"
+                            Content="{x:Bind ViewModel.Review.SkippedLinkText, Mode=OneWay}"
+                            Command="{x:Bind ViewModel.Review.ShowSkippedCommand, Mode=OneWay}"
+                            Visibility="{x:Bind ViewModel.Review.HasSkipped, Mode=OneWay}" />
+                    </StackPanel>
+                    <StackPanel x:Name="ReviewFilterBar" Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Border Style="{StaticResource SegmentTrackStyle}">
+                            <StackPanel Orientation="Horizontal" Spacing="2">
+                                <RadioButton
+                                    GroupName="ReviewFilter"
+                                    Tag="ToRemove"
+                                    Style="{StaticResource SegmentRadioButtonStyle}"
+                                    IsChecked="{x:Bind ViewModel.Review.IsToRemoveFilter, Mode=OneWay}"
+                                    Checked="OnReviewFilterChecked"
+                                    AutomationProperties.Name="{x:Bind ViewModel.Review.ToRemoveFilterName, Mode=OneWay}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Text="{l:Loc Key=Review_FilterToRemove}" />
+                                        <Border Style="{StaticResource CountBadgeStyle}" Background="{ThemeResource RemovalBadgeBackground}">
+                                            <TextBlock Text="{x:Bind ViewModel.Review.ToRemoveCountText, Mode=OneWay}" FontSize="11" Foreground="{ThemeResource RemovalBadgeForeground}" />
+                                        </Border>
+                                    </StackPanel>
+                                </RadioButton>
+                                <RadioButton
+                                    GroupName="ReviewFilter"
+                                    Tag="Staying"
+                                    Style="{StaticResource SegmentRadioButtonStyle}"
+                                    IsChecked="{x:Bind ViewModel.Review.IsStayingFilter, Mode=OneWay}"
+                                    Checked="OnReviewFilterChecked"
+                                    AutomationProperties.Name="{x:Bind ViewModel.Review.StayingFilterName, Mode=OneWay}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Text="{l:Loc Key=Review_FilterStaying}" />
+                                        <Border Style="{StaticResource CountBadgeStyle}">
+                                            <TextBlock Text="{x:Bind ViewModel.Review.StayingCountText, Mode=OneWay}" FontSize="11" Foreground="{ThemeResource CountBadgeForeground}" />
+                                        </Border>
+                                    </StackPanel>
+                                </RadioButton>
+                                <RadioButton
+                                    GroupName="ReviewFilter"
+                                    Tag="All"
+                                    Style="{StaticResource SegmentRadioButtonStyle}"
+                                    IsChecked="{x:Bind ViewModel.Review.IsAllFilter, Mode=OneWay}"
+                                    Checked="OnReviewFilterChecked"
+                                    AutomationProperties.Name="{x:Bind ViewModel.Review.AllFilterName, Mode=OneWay}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Text="{l:Loc Key=Review_FilterAll}" />
+                                        <Border Style="{StaticResource CountBadgeStyle}">
+                                            <TextBlock Text="{x:Bind ViewModel.Review.AllCountText, Mode=OneWay}" FontSize="11" Foreground="{ThemeResource CountBadgeForeground}" />
+                                        </Border>
+                                    </StackPanel>
+                                </RadioButton>
+                            </StackPanel>
+                        </Border>
+                        <Button
+                            Width="36"
+                            Height="32"
+                            Padding="0"
+                            ToolTipService.ToolTip="{l:Loc Key=Review_MoreOptions}"
+                            AutomationProperties.Name="{l:Loc Key=Review_MoreOptions}">
+                            <FontIcon Glyph="&#xE712;" FontSize="16" />
+                            <Button.Flyout>
+                                <MenuFlyout Placement="BottomEdgeAlignedRight">
+                                    <MenuFlyoutItem Text="{x:Bind ViewModel.Review.TimesMenuText, Mode=OneWay}" Command="{x:Bind ViewModel.Review.ToggleTimesCommand, Mode=OneWay}">
+                                        <MenuFlyoutItem.Icon>
+                                            <FontIcon Glyph="&#xE823;" />
+                                        </MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutItem Text="{l:Loc Key=Review_ExportCsv}" Command="{x:Bind ViewModel.Review.ExportCandidatesCommand, Mode=OneWay}">
+                                        <MenuFlyoutItem.Icon>
+                                            <FontIcon Glyph="&#xE896;" />
+                                        </MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutSeparator />
+                                    <MenuFlyoutItem Text="{l:Loc Key=Review_PickAgainInGooglePhotos}" Command="{x:Bind ViewModel.PickAgainCommand}">
+                                        <MenuFlyoutItem.Icon>
+                                            <FontIcon Glyph="&#xE72C;" />
+                                        </MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                </MenuFlyout>
+                            </Button.Flyout>
+                        </Button>
+                    </StackPanel>
                 </Grid>
-                <TextBlock Text="{x:Bind ViewModel.Review.TabExplanation, Mode=OneWay}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                <TextBlock
+                    Text="{x:Bind ViewModel.Review.SkippedExplanation, Mode=OneWay}"
+                    Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                    TextWrapping="Wrap"
+                    Visibility="{x:Bind ViewModel.Review.IsSkippedTab, Mode=OneWay}" />
                 <!-- Nothing matched: moving and deleting wait for "I checked". -->
                 <InfoBar
                     Margin="0,8,0,0"
@@ -514,10 +574,22 @@
             <TextBlock
                 Grid.Row="1"
                 Margin="40,24"
+                MaxWidth="720"
+                HorizontalAlignment="Left"
+                TextWrapping="Wrap"
                 Text="{x:Bind ViewModel.Review.NothingShownText, Mode=OneWay}"
-                Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                 Visibility="{x:Bind ViewModel.Review.HasNothingShown, Mode=OneWay}" />
-            <ScrollViewer x:Name="ReviewTimelineScroller" Grid.Row="1">
+            <ScrollViewer x:Name="ReviewTimelineScroller" Grid.Row="1" SizeChanged="OnReviewTimelineSizeChanged">
+                <StackPanel>
+                <TextBlock
+                    Margin="40,0,40,16"
+                    MaxWidth="720"
+                    HorizontalAlignment="Left"
+                    TextWrapping="Wrap"
+                    Text="{x:Bind ViewModel.Review.KeptEveryPhotoText, Mode=OneWay}"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Visibility="{x:Bind ViewModel.Review.HasKeptEveryPhoto, Mode=OneWay}" />
                 <ItemsRepeater Margin="40,0,40,24" ItemsSource="{x:Bind ViewModel.Review.Days, Mode=OneWay}">
                     <ItemsRepeater.Layout>
                         <StackLayout Spacing="20" />
@@ -525,225 +597,142 @@
                     <ItemsRepeater.ItemTemplate>
                         <DataTemplate x:DataType="vm:ReviewDayViewModel">
                             <StackPanel Spacing="8">
-                                <TextBlock Text="{x:Bind Header, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" FontSize="13" />
+                                <TextBlock TextWrapping="Wrap" AutomationProperties.HeadingLevel="Level3" AutomationProperties.Name="{x:Bind AutomationName, Mode=OneWay}">
+                                    <Run Text="{x:Bind DayLabel}" FontSize="14" FontWeight="SemiBold" />
+                                    <Run Text="{x:Bind CountsText, Mode=OneWay}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </TextBlock>
                                 <Rectangle Height="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
                                 <ItemsRepeater ItemsSource="{x:Bind Segments}">
                                     <ItemsRepeater.Layout>
-                                        <StackLayout Spacing="8" />
+                                        <StackLayout Spacing="10" />
                                     </ItemsRepeater.Layout>
                                     <ItemsRepeater.ItemTemplate>
                                         <DataTemplate x:DataType="vm:ReviewSegmentViewModel">
                                             <Border
                                                 CornerRadius="8"
-                                                Padding="{x:Bind views:XamlFunctions.BurstPadding(IsExpandedBurst)}"
-                                                Background="{x:Bind views:XamlFunctions.BurstBackground(IsExpandedBurst)}">
+                                                HorizontalAlignment="{x:Bind views:XamlFunctions.SegmentAlignment(IsBurst, Tiles.Count, Layout.Columns), Mode=OneWay}"
+                                                Width="{x:Bind views:XamlFunctions.SegmentWidth(IsBurst, Tiles.Count, Layout.ColumnWidth, Layout.Columns), Mode=OneWay}"
+                                                Padding="{x:Bind views:XamlFunctions.BurstPadding(IsBurst)}"
+                                                Background="{x:Bind views:XamlFunctions.BurstBackground(IsBurst)}"
+                                                BorderBrush="{ThemeResource TintedTileBorderBrush}"
+                                                BorderThickness="{x:Bind views:XamlFunctions.BurstBorder(IsBurst)}">
                                                 <StackPanel Spacing="6">
-                                                    <Grid ColumnSpacing="6" Visibility="{x:Bind IsExpandedBurst}">
+                                                    <Grid ColumnSpacing="6" Visibility="{x:Bind IsBurst}">
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="Auto" />
                                                             <ColumnDefinition Width="*" />
-                                                            <ColumnDefinition Width="Auto" />
                                                         </Grid.ColumnDefinitions>
-                                                        <FontIcon Glyph="&#xE8C8;" FontSize="13" VerticalAlignment="Center" />
-                                                        <TextBlock
-                                                            Grid.Column="1"
-                                                            FontSize="12"
-                                                            VerticalAlignment="Center"
-                                                            TextTrimming="CharacterEllipsis"
-                                                            Text="{x:Bind ExpandedBurst.Header, Mode=OneWay}" />
-                                                        <Button
-                                                            Grid.Column="2"
-                                                            Height="26"
-                                                            Padding="8,0"
-                                                            FontSize="12"
-                                                            Tag="{x:Bind ExpandedBurst}"
-                                                            Command="{x:Bind ExpandedBurst.ToggleExpandedCommand}"
-                                                            AutomationProperties.Name="{l:Loc Key=Review_StackAgain}">
-                                                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                                                <FontIcon Glyph="&#xE70E;" FontSize="10" />
-                                                                <TextBlock Text="{l:Loc Key=Review_Stack}" />
-                                                            </StackPanel>
-                                                        </Button>
+                                                        <FontIcon Glyph="&#xE8C8;" FontSize="12" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="1" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap" Text="{x:Bind BurstLabel}" />
                                                     </Grid>
-                                                    <ItemsRepeater ItemsSource="{x:Bind Cells}">
+                                                    <ItemsRepeater ItemsSource="{x:Bind Tiles}">
                                                         <ItemsRepeater.Layout>
                                                             <UniformGridLayout
                                                                 MinItemWidth="150"
-                                                                MinColumnSpacing="8"
+                                                                MinColumnSpacing="10"
                                                                 MinRowSpacing="12"
                                                                 MaximumRowsOrColumns="6"
                                                                 ItemsStretch="Fill" />
                                                         </ItemsRepeater.Layout>
                                                         <ItemsRepeater.ItemTemplate>
-                                                            <DataTemplate x:DataType="vm:ReviewStackViewModel">
-                                                                <StackPanel Spacing="4">
-                                                                    <Button
-                                                                        Padding="0"
-                                                                        BorderThickness="0"
-                                                                        CornerRadius="4"
-                                                                        Background="Transparent"
-                                                                        HorizontalAlignment="Stretch"
-                                                                        HorizontalContentAlignment="Stretch"
-                                                                        Tag="{x:Bind}"
-                                                                        Command="{x:Bind ActivateCommand}"
-                                                                        AutomationProperties.Name="{x:Bind AutomationName, Mode=OneWay}">
-                                                                        <Grid Height="112">
-                                                                            <Grid
-                                                                                Margin="8,0,0,8"
-                                                                                CornerRadius="4"
-                                                                                Background="Black"
-                                                                                BorderBrush="{x:Bind views:XamlFunctions.StackBackCardBorder(FrameBehindCover.IsMarkedToRemove), Mode=OneWay}"
-                                                                                BorderThickness="{x:Bind views:XamlFunctions.ToRemoveOutline(FrameBehindCover.IsMarkedToRemove), Mode=OneWay}"
-                                                                                Visibility="{x:Bind IsBurst}">
-                                                                                <Image Source="{x:Bind FrameBehindCover.Thumbnail, Mode=OneWay}" Stretch="UniformToFill" Opacity="0.55" />
-                                                                            </Grid>
-                                                                            <Grid
-                                                                                Margin="{x:Bind views:XamlFunctions.StackCoverMargin(IsBurst)}"
-                                                                                CornerRadius="4"
-                                                                                Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
-                                                                                BorderBrush="{ThemeResource SystemFillColorCriticalBrush}"
-                                                                                BorderThickness="{x:Bind views:XamlFunctions.ToRemoveOutline(Cover.IsMarkedToRemove), Mode=OneWay}">
-                                                                                <Image Source="{x:Bind Cover.Thumbnail, Mode=OneWay}" Stretch="UniformToFill" Opacity="{x:Bind Cover.ThumbnailOpacity, Mode=OneWay}" />
-                                                                                <Border
-                                                                                    Margin="6"
-                                                                                    Padding="8,1"
-                                                                                    CornerRadius="9"
-                                                                                    HorizontalAlignment="Left"
-                                                                                    VerticalAlignment="Top"
-                                                                                    Background="{ThemeResource PillDoneBackground}"
-                                                                                    Visibility="{x:Bind Cover.IsKept, Mode=OneWay}">
-                                                                                    <TextBlock Text="{l:Loc Key=Review_KeptBadge}" FontSize="11" Foreground="{ThemeResource PillDoneForeground}" />
-                                                                                </Border>
-                                                                                <Border
-                                                                                    Margin="6"
-                                                                                    Width="22"
-                                                                                    Height="22"
-                                                                                    CornerRadius="11"
-                                                                                    HorizontalAlignment="Right"
-                                                                                    VerticalAlignment="Top"
-                                                                                    Background="{ThemeResource SystemFillColorCriticalBrush}"
-                                                                                    ToolTipService.ToolTip="{l:Loc Key=Review_ToRemove}"
-                                                                                    Visibility="{x:Bind Cover.IsMarkedToRemove, Mode=OneWay}">
-                                                                                    <FontIcon Glyph="&#xE74D;" FontSize="11" Foreground="White" />
-                                                                                </Border>
-                                                                                <Border
-                                                                                    Margin="6"
-                                                                                    MinWidth="22"
-                                                                                    Height="22"
-                                                                                    Padding="4,0"
-                                                                                    CornerRadius="4"
-                                                                                    HorizontalAlignment="Left"
-                                                                                    VerticalAlignment="Bottom"
-                                                                                    Background="White"
-                                                                                    ToolTipService.ToolTip="{x:Bind Cover.CopyMarksText, Mode=OneWay}">
-                                                                                    <FontIcon Glyph="{x:Bind Cover.TargetGlyphs, Mode=OneWay}" FontSize="13" Foreground="Black" />
-                                                                                </Border>
-                                                                                <Border
-                                                                                    Margin="6"
-                                                                                    Padding="6,1"
-                                                                                    CornerRadius="4"
-                                                                                    HorizontalAlignment="Right"
-                                                                                    VerticalAlignment="Bottom"
-                                                                                    Background="#99000000"
-                                                                                    Visibility="{x:Bind ShowsVideoBadge, Mode=OneWay}">
-                                                                                    <TextBlock Text="{l:Loc Key=Review_VideoBadge}" FontSize="11" Foreground="White" />
-                                                                                </Border>
-                                                                                <Border
-                                                                                    Margin="6"
-                                                                                    Padding="6,2"
-                                                                                    CornerRadius="4"
-                                                                                    HorizontalAlignment="Right"
-                                                                                    VerticalAlignment="Bottom"
-                                                                                    Background="#99000000"
-                                                                                    Visibility="{x:Bind ShowsFrameCount, Mode=OneWay}">
-                                                                                    <StackPanel Orientation="Horizontal" Spacing="4">
-                                                                                        <FontIcon Glyph="&#xE8C8;" FontSize="11" Foreground="White" />
-                                                                                        <TextBlock Text="{x:Bind FrameCountText}" FontSize="11" Foreground="White" />
-                                                                                    </StackPanel>
-                                                                                </Border>
-                                                                                <!-- A burst with frames that stay and frames that go shows both counts, so the cover that stays doesn't read as the whole burst. -->
-                                                                                <Border
-                                                                                    Margin="6"
-                                                                                    CornerRadius="4"
-                                                                                    HorizontalAlignment="Right"
-                                                                                    VerticalAlignment="Bottom"
-                                                                                    Visibility="{x:Bind IsMixedBurst, Mode=OneWay}">
-                                                                                    <StackPanel Orientation="Horizontal">
-                                                                                        <StackPanel Orientation="Horizontal" Spacing="3" Padding="6,2" Background="#99000000" ToolTipService.ToolTip="{l:Loc Key=Review_Stay}">
-                                                                                            <FontIcon Glyph="&#xE73E;" FontSize="11" Foreground="White" />
-                                                                                            <TextBlock Text="{x:Bind StayingCountText, Mode=OneWay}" FontSize="11" Foreground="White" />
-                                                                                        </StackPanel>
-                                                                                        <StackPanel Orientation="Horizontal" Spacing="3" Padding="6,2" Background="{ThemeResource SystemFillColorCriticalBrush}" ToolTipService.ToolTip="{l:Loc Key=Review_ToRemove}">
-                                                                                            <FontIcon Glyph="&#xE74D;" FontSize="11" Foreground="White" />
-                                                                                            <TextBlock Text="{x:Bind ToRemoveCountText, Mode=OneWay}" FontSize="11" Foreground="White" />
-                                                                                        </StackPanel>
-                                                                                    </StackPanel>
-                                                                                </Border>
-                                                                            </Grid>
-                                                                        </Grid>
-                                                                    </Button>
-                                                                    <TextBlock
-                                                                        Text="{x:Bind Title}"
-                                                                        FontSize="12"
-                                                                        TextTrimming="CharacterEllipsis"
-                                                                        ToolTipService.ToolTip="{x:Bind Cover.FullPath, Mode=OneWay}" />
-                                                                    <Grid ColumnSpacing="4">
-                                                                        <Grid.ColumnDefinitions>
-                                                                            <ColumnDefinition Width="*" />
-                                                                            <ColumnDefinition Width="Auto" />
-                                                                            <ColumnDefinition Width="Auto" />
-                                                                            <ColumnDefinition Width="Auto" />
-                                                                        </Grid.ColumnDefinitions>
-                                                                        <TextBlock
-                                                                            Text="{x:Bind Subtitle, Mode=OneWay}"
-                                                                            Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                                                                            TextWrapping="NoWrap"
-                                                                            TextTrimming="CharacterEllipsis"
-                                                                            VerticalAlignment="Center" />
+                                                            <DataTemplate x:DataType="vm:ReviewTileViewModel">
+                                                                <StackPanel Spacing="2">
+                                                                    <!-- Keep shows on hover and on focus (or always, once a touch was seen). -->
+                                                                    <!-- DataContext for the handlers: ItemsRepeater may leave it unset. -->
+                                                                    <Grid
+                                                                        DataContext="{x:Bind}"
+                                                                        Height="{x:Bind Layout.ImageHeight, Mode=OneWay}"
+                                                                        CornerRadius="6"
+                                                                        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                                                                        PointerEntered="OnTilePointerEntered"
+                                                                        PointerExited="OnTilePointerExited"
+                                                                        PointerCanceled="OnTilePointerExited"
+                                                                        GotFocus="OnTileGotFocus"
+                                                                        LostFocus="OnTileLostFocus">
                                                                         <Button
-                                                                            Grid.Column="1"
-                                                                            Width="26"
-                                                                            Height="26"
                                                                             Padding="0"
-                                                                            Command="{x:Bind Cover.OpenOriginalCommand, Mode=OneWay}"
-                                                                            Visibility="{x:Bind views:XamlFunctions.CollapsedWhenTrue(IsBurst)}"
-                                                                            ToolTipService.ToolTip="{l:Loc Key=Review_OpenOriginal}"
-                                                                            AutomationProperties.Name="{l:Loc Key=Review_OpenOriginal}">
-                                                                            <FontIcon Glyph="&#xE8A7;" FontSize="12" />
+                                                                            BorderThickness="0"
+                                                                            CornerRadius="6"
+                                                                            Background="Transparent"
+                                                                            HorizontalAlignment="Stretch"
+                                                                            VerticalAlignment="Stretch"
+                                                                            HorizontalContentAlignment="Stretch"
+                                                                            VerticalContentAlignment="Stretch"
+                                                                            Command="{x:Bind OpenPreviewCommand}"
+                                                                            AutomationProperties.Name="{x:Bind AutomationName, Mode=OneWay}">
+                                                                            <Image
+                                                                                Source="{x:Bind Thumbnail, Mode=OneWay}"
+                                                                                Stretch="UniformToFill"
+                                                                                Opacity="{x:Bind views:XamlFunctions.PhotoOpacity(IsDimmed, Layout.DimmedOpacity), Mode=OneWay}">
+                                                                                <Image.ScaleTransition>
+                                                                                    <Vector3Transition Duration="0:0:0.25" />
+                                                                                </Image.ScaleTransition>
+                                                                            </Image>
                                                                         </Button>
+                                                                        <StackPanel
+                                                                            Margin="6"
+                                                                            Spacing="4"
+                                                                            HorizontalAlignment="Left"
+                                                                            VerticalAlignment="Top"
+                                                                            IsHitTestVisible="False">
+                                                                            <Border Style="{StaticResource PhotoChipStyle}" Background="{ThemeResource PillDoneBackground}" Visibility="{x:Bind IsKept, Mode=OneWay}">
+                                                                                <TextBlock Text="{l:Loc Key=Review_KeptBadge}" FontSize="11" Foreground="{ThemeResource PillDoneForeground}" />
+                                                                            </Border>
+                                                                            <Border Style="{StaticResource PhotoChipStyle}" Background="{ThemeResource PillDoneBackground}" Visibility="{x:Bind IsBurstFrameInYourPick}">
+                                                                                <TextBlock Text="{l:Loc Key=Review_InYourPickBadge}" FontSize="11" Foreground="{ThemeResource PillDoneForeground}" />
+                                                                            </Border>
+                                                                            <Border Style="{StaticResource PhotoChipStyle}" Background="{ThemeResource PhotoChipDarkBackground}" Visibility="{x:Bind IsDimmed, Mode=OneWay}">
+                                                                                <TextBlock Text="{l:Loc Key=Review_RemoveBadge}" FontSize="11" Foreground="{ThemeResource PhotoChipDarkForeground}" />
+                                                                            </Border>
+                                                                        </StackPanel>
+                                                                        <StackPanel
+                                                                            Margin="6"
+                                                                            Spacing="4"
+                                                                            Orientation="Horizontal"
+                                                                            HorizontalAlignment="Left"
+                                                                            VerticalAlignment="Bottom">
+                                                                            <Border
+                                                                                Style="{StaticResource PhotoChipStyle}"
+                                                                                Background="{ThemeResource PhotoChipDarkBackground}"
+                                                                                IsHitTestVisible="False"
+                                                                                Visibility="{x:Bind IsVideo}">
+                                                                                <TextBlock Text="{l:Loc Key=Review_VideoBadge}" FontSize="11" Foreground="{ThemeResource PhotoChipDarkForeground}" />
+                                                                            </Border>
+                                                                            <!-- On several backup folders, each copy is matched on its own: the tooltip says where each one stands. -->
+                                                                            <Border
+                                                                                Style="{StaticResource PhotoChipStyle}"
+                                                                                Background="{ThemeResource PhotoChipDarkBackground}"
+                                                                                ToolTipService.ToolTip="{x:Bind CopyMarksText, Mode=OneWay}"
+                                                                                Visibility="{x:Bind IsOnSeveralTargets}">
+                                                                                <FontIcon Glyph="{x:Bind TargetGlyphs}" FontSize="12" Foreground="{ThemeResource PhotoChipDarkForeground}" />
+                                                                            </Border>
+                                                                        </StackPanel>
                                                                         <Button
-                                                                            Grid.Column="2"
-                                                                            Width="26"
+                                                                            Margin="6"
                                                                             Height="26"
-                                                                            Padding="0"
-                                                                            Command="{x:Bind Cover.ShowInFolderCommand, Mode=OneWay}"
-                                                                            Visibility="{x:Bind views:XamlFunctions.CollapsedWhenTrue(IsBurst)}"
-                                                                            ToolTipService.ToolTip="{l:Loc Key=Review_ShowInFolder}"
-                                                                            AutomationProperties.Name="{l:Loc Key=Review_ShowInFolder}">
-                                                                            <FontIcon Glyph="&#xE838;" FontSize="12" />
-                                                                        </Button>
-                                                                        <Button
-                                                                            Grid.Column="3"
-                                                                            Height="26"
-                                                                            Padding="8,0"
+                                                                            Padding="10,0"
+                                                                            HorizontalAlignment="Right"
+                                                                            VerticalAlignment="Bottom"
                                                                             FontSize="12"
-                                                                            Content="{x:Bind Cover.KeepButtonText, Mode=OneWay}"
-                                                                            Command="{x:Bind Cover.ToggleKeepCommand, Mode=OneWay}"
-                                                                            Visibility="{x:Bind views:XamlFunctions.ShowsKeepButton(IsBurst, Cover.CanBeKept), Mode=OneWay}"
-                                                                            Background="{x:Bind views:XamlFunctions.KeepButtonBackground(Cover.IsKept), Mode=OneWay}"
-                                                                            Foreground="{x:Bind views:XamlFunctions.KeepButtonForeground(Cover.IsKept), Mode=OneWay}" />
-                                                                        <Button
-                                                                            Grid.Column="3"
-                                                                            Width="26"
-                                                                            Height="26"
-                                                                            Padding="0"
-                                                                            Command="{x:Bind ToggleExpandedCommand}"
-                                                                            Visibility="{x:Bind IsBurst}"
-                                                                            ToolTipService.ToolTip="{l:Loc Key=Review_ShowFrames}"
-                                                                            AutomationProperties.Name="{l:Loc Key=Review_ShowFrames}">
-                                                                            <FontIcon Glyph="&#xE70D;" FontSize="10" />
-                                                                        </Button>
+                                                                            FontWeight="SemiBold"
+                                                                            Background="{ThemeResource PhotoActionBackground}"
+                                                                            Foreground="{ThemeResource PhotoActionForeground}"
+                                                                            BorderBrush="{ThemeResource PhotoActionBorder}"
+                                                                            Content="{x:Bind KeepButtonText, Mode=OneWay}"
+                                                                            Command="{x:Bind ToggleKeepCommand}"
+                                                                            Visibility="{x:Bind views:XamlFunctions.KeepVisibility(CanBeKept, IsPointerOver, IsFocusWithin, Layout.ShowsKeepAlways), Mode=OneWay}" />
                                                                     </Grid>
+                                                                    <TextBlock Text="{x:Bind TimeLine, Mode=OneWay}" FontSize="12" />
+                                                                    <!-- Two lines at most and the same height on every tile, so a row lines up. -->
+                                                                    <TextBlock
+                                                                        Height="32"
+                                                                        Text="{x:Bind Reason, Mode=OneWay}"
+                                                                        FontSize="12"
+                                                                        TextWrapping="Wrap"
+                                                                        MaxLines="2"
+                                                                        TextTrimming="CharacterEllipsis"
+                                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                                        ToolTipService.ToolTip="{x:Bind Reason, Mode=OneWay}" />
                                                                 </StackPanel>
                                                             </DataTemplate>
                                                         </ItemsRepeater.ItemTemplate>
@@ -757,6 +746,7 @@
                         </DataTemplate>
                     </ItemsRepeater.ItemTemplate>
                 </ItemsRepeater>
+                </StackPanel>
             </ScrollViewer>
 
             <Border
@@ -764,45 +754,54 @@
                 Padding="40,12"
                 BorderThickness="0,1,0,0"
                 BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
-                Background="{ThemeResource LayerFillColorDefaultBrush}">
-                <Grid ColumnSpacing="8">
+                Background="{ThemeResource LayerOnMicaBaseAltFillColorDefaultBrush}">
+                <!-- The buttons go under the text, on the right, when both don't fit on one row (OnReviewCommandBarSizeChanged). -->
+                <Grid x:Name="ReviewCommandBar" ColumnSpacing="16" RowSpacing="8" SizeChanged="OnReviewCommandBarSizeChanged">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="{x:Bind ViewModel.Review.ActionSummaryTitle, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                        <TextBlock Text="{x:Bind ViewModel.Review.ActionSummaryDetail, Mode=OneWay}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                        <TextBlock Text="{x:Bind ViewModel.Review.ActionSummaryTitle, Mode=OneWay}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                        <TextBlock Text="{x:Bind ViewModel.Review.ActionSummaryDetail, Mode=OneWay}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" TextWrapping="Wrap" />
                         <ProgressBar IsIndeterminate="True" Margin="0,6,0,0" Visibility="{x:Bind ViewModel.IsActing, Mode=OneWay}" />
                     </StackPanel>
-                    <Button
+                    <StackPanel
+                        x:Name="ReviewCommandButtons"
                         Grid.Column="1"
-                        Content="{l:Loc Key=Review_MarkAsDone}"
-                        Style="{StaticResource AccentButtonStyle}"
-                        Command="{x:Bind ViewModel.MarkAsDoneCommand}"
-                        Visibility="{x:Bind ViewModel.Review.HasNothingToActOn, Mode=OneWay}" />
-                    <Button
-                        Grid.Column="1"
-                        Click="OnDeleteClick"
-                        Visibility="{x:Bind ViewModel.Review.HasCandidatesToActOn, Mode=OneWay}"
-                        IsEnabled="{x:Bind views:XamlFunctions.CanAct(ViewModel.Review.CanActOnCandidates, ViewModel.IsActing), Mode=OneWay}">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE74D;" FontSize="14" />
-                            <TextBlock Text="{l:Loc Key=Review_Delete}" />
-                        </StackPanel>
-                    </Button>
-                    <Button
-                        Grid.Column="2"
-                        Style="{StaticResource AccentButtonStyle}"
-                        Click="OnStageClick"
-                        Visibility="{x:Bind ViewModel.Review.HasCandidatesToActOn, Mode=OneWay}"
-                        IsEnabled="{x:Bind views:XamlFunctions.CanAct(ViewModel.Review.CanActOnCandidates, ViewModel.IsActing), Mode=OneWay}">
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE8B7;" FontSize="14" />
-                            <TextBlock Text="{l:Loc Key=Review_StageCandidates}" />
-                        </StackPanel>
-                    </Button>
+                        Orientation="Horizontal"
+                        Spacing="8"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center">
+                        <Button
+                            Content="{l:Loc Key=Review_MarkAsDone}"
+                            Style="{StaticResource AccentButtonStyle}"
+                            Command="{x:Bind ViewModel.MarkAsDoneCommand}"
+                            Visibility="{x:Bind ViewModel.Review.HasNothingToActOn, Mode=OneWay}" />
+                        <Button
+                            Click="OnDeleteClick"
+                            Visibility="{x:Bind ViewModel.Review.HasCandidatesToActOn, Mode=OneWay}"
+                            IsEnabled="{x:Bind views:XamlFunctions.CanAct(ViewModel.Review.CanActOnCandidates, ViewModel.IsActing), Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE74D;" FontSize="14" />
+                                <TextBlock Text="{l:Loc Key=Review_Delete}" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                            Style="{StaticResource AccentButtonStyle}"
+                            Click="OnStageClick"
+                            Visibility="{x:Bind ViewModel.Review.HasCandidatesToActOn, Mode=OneWay}"
+                            IsEnabled="{x:Bind views:XamlFunctions.CanAct(ViewModel.Review.CanActOnCandidates, ViewModel.IsActing), Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8B7;" FontSize="14" />
+                                <TextBlock Text="{x:Bind ViewModel.Review.MoveButtonText, Mode=OneWay}" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
                 </Grid>
             </Border>
         </Grid>

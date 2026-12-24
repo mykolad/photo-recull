@@ -609,32 +609,14 @@
   <data name="Result_ViewHistory" xml:space="preserve">
     <value>[Ṽîéŵ ĥîšţöŕý ~~~~~~~]</value>
   </data>
-  <data name="Review_ShowFilter" xml:space="preserve">
-    <value>[Šĥöŵ ~~~~]</value>
-  </data>
   <data name="Review_FilterAll" xml:space="preserve">
-    <value>[Åļļ þĥöţöš ~~~~~~~~~~]</value>
-  </data>
-  <data name="Review_FilterHideToRemove" xml:space="preserve">
-    <value>[Ĥîđé þĥöţöš ţö ŕéɱöṽé ~~~~~~~~]</value>
-  </data>
-  <data name="Review_FilterOnlyToRemove" xml:space="preserve">
-    <value>[Öñļý þĥöţöš ţö ŕéɱöṽé ~~~~~~~~]</value>
-  </data>
-  <data name="Review_TimeZone" xml:space="preserve">
-    <value>[Ţîɱé žöñé ~~~~~~~~~]</value>
+    <value>[Åļļ ~~~]</value>
   </data>
   <data name="Review_ExportCsv" xml:space="preserve">
     <value>[Éẋþöŕţ ļîšţ (ÇŠṼ) ~~~~~~~~~~]</value>
   </data>
-  <data name="Review_StackAgain" xml:space="preserve">
-    <value>[Šţåçķ ţĥé ƀûŕšţ åĝåîñ ~~~~~~~~]</value>
-  </data>
-  <data name="Review_Stack" xml:space="preserve">
-    <value>[Šţåçķ ~~~~~]</value>
-  </data>
   <data name="Review_KeptBadge" xml:space="preserve">
-    <value>[Ķéþţ ~~~~]</value>
+    <value>[Ķéþţ ƀý ýöû ~~~~~~]</value>
   </data>
   <data name="Review_ToRemove" xml:space="preserve">
     <value>[Ţö ŕéɱöṽé ~~~~~~~~~]</value>
@@ -642,26 +624,11 @@
   <data name="Review_VideoBadge" xml:space="preserve">
     <value>[Ṽîđéö ~~~~~]</value>
   </data>
-  <data name="Review_Stay" xml:space="preserve">
-    <value>[Šţåý ~~~~]</value>
-  </data>
-  <data name="Review_OpenOriginal" xml:space="preserve">
-    <value>[Öþéñ öŕîĝîñåļ ~~~~~~~]</value>
-  </data>
-  <data name="Review_ShowInFolder" xml:space="preserve">
-    <value>[Šĥöŵ îñ ƒöļđéŕ ~~~~~~~~]</value>
-  </data>
-  <data name="Review_ShowFrames" xml:space="preserve">
-    <value>[Šĥöŵ ƒŕåɱéš ~~~~~~]</value>
-  </data>
   <data name="Review_MarkAsDone" xml:space="preserve">
     <value>[Ṁåŕķ åš đöñé ~~~~~~~]</value>
   </data>
   <data name="Review_Delete" xml:space="preserve">
     <value>[Đéļéţé ñöŵ… ~~~~~~]</value>
-  </data>
-  <data name="Review_StageCandidates" xml:space="preserve">
-    <value>[Ṁöṽé ţö ŕéṽîéŵ ƒöļđéŕ… ~~~~~~~~]</value>
   </data>
   <data name="Preview_PreviousTooltip" xml:space="preserve">
     <value>[Þŕéṽîöûš (←) ~~~~~~~]</value>
@@ -876,26 +843,17 @@
   <data name="Scan_Percent" xml:space="preserve">
     <value>[{0:0}% ~~]</value>
   </data>
-  <data name="Review_TimelineExplained" xml:space="preserve">
-    <value>[Ñéŵéšţ ƒîŕšţ. Þĥöţöš ŵîţĥ ñö ɱåţçĥ îñ Ĝööĝļé Þĥöţöš åŕé đîɱɱéđ åñđ ɱåŕķéđ ţö ŕéɱöṽé. Ɓûŕšţš åŕé šţåçķéđ: çļîçķ öñé ţö šéé îţš ƒŕåɱéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Review_SkippedExplained" xml:space="preserve">
     <value>[Ŵîţĥöûţ å çåþţûŕé ţîɱé, ƒŕöɱ åñöţĥéŕ çåɱéŕå îñ å ƒöļđéŕ šéţ ţö îÞĥöñé þĥöţöš öñļý, öŕ ŵîţĥöûţ å ţîɱé žöñé ñéåŕ ţĥé ŕåñĝé'š éđĝéš. ÞĥöţöŔéçûļļ ñéṽéŕ ɱöṽéš öŕ đéļéţéš ţĥéšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Review_NothingSkipped" xml:space="preserve">
     <value>[Ñöţĥîñĝ ŵåš šķîþþéđ. ~~~~~~~~~~~~]</value>
   </data>
-  <data name="Review_NothingToRemove" xml:space="preserve">
-    <value>[Ñöţĥîñĝ ţö ŕéɱöṽé: éṽéŕý þĥöţö ɱåţçĥéđ öñé îñ Ĝööĝļé Þĥöţöš. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Review_AllToRemove" xml:space="preserve">
     <value>[Éṽéŕý þĥöţö îñ ţĥîš ŕåñĝé îš ɱåŕķéđ ţö ŕéɱöṽé. Šĥöŵ åļļ þĥöţöš ţö ŕéṽîéŵ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Review_NoPhotos" xml:space="preserve">
     <value>[Ñö þĥöţöš îñ ţĥîš ŕåñĝé. ~~~~~~~~~]</value>
-  </data>
-  <data name="Review_LocalTime" xml:space="preserve">
-    <value>[Ļöçåļ ţîɱé ({0}) ~~~~~~~]</value>
   </data>
   <data name="Preview_BurstFrame" xml:space="preserve">
     <value>[Ƒŕåɱé {0} öƒ {1}, ŵîţĥîñ {2} š ~~~~~~~~]</value>
@@ -908,24 +866,6 @@
   </data>
   <data name="Review_NoCaptureTime" xml:space="preserve">
     <value>[Ñö çåþţûŕé ţîɱé ~~~~~~~~~]</value>
-  </data>
-  <data name="Review_ToActOn_one" xml:space="preserve">
-    <value>[{0:N0} þĥöţö ţö šţåĝé öŕ đéļéţé · {1} ~~~~~~~~~~~]</value>
-  </data>
-  <data name="Review_ToActOn_other" xml:space="preserve">
-    <value>[{0:N0} þĥöţöš ţö šţåĝé öŕ đéļéţé · {1} ~~~~~~~~~~~]</value>
-  </data>
-  <data name="Review_ToActOnWithFiles_one" xml:space="preserve">
-    <value>[{0:N0} þĥöţö ţö šţåĝé öŕ đéļéţé · ƒîļéš: {2:N0} · {1} ~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Review_ToActOnWithFiles_other" xml:space="preserve">
-    <value>[{0:N0} þĥöţöš ţö šţåĝé öŕ đéļéţé · ƒîļéš: {2:N0} · {1} ~~~~~~~~~~~~~~~]</value>
-  </data>
-  <data name="Review_KeptExcluded" xml:space="preserve">
-    <value>[Ķéþţ ƀý ýöû, éẋçļûđéđ: {0:N0} ~~~~~~~~~]</value>
-  </data>
-  <data name="Review_PressKeep" xml:space="preserve">
-    <value>[Þŕéšš Ķééþ öñ åñý þĥöţö ýöû ƒöŕĝöţ ţö þîçķ ~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Review_CsvFileType" xml:space="preserve">
     <value>[ÇŠṼ ƒîļé ~~~~~~~~]</value>
@@ -969,9 +909,6 @@
   <data name="Preview_TimeFromVideo" xml:space="preserve">
     <value>[Ṽîđéö ɱéţåđåţå ~~~~~~~~]</value>
   </data>
-  <data name="Review_Undo" xml:space="preserve">
-    <value>[Ûñđö ~~~~]</value>
-  </data>
   <data name="Review_Keep" xml:space="preserve">
     <value>[Ķééþ ~~~~]</value>
   </data>
@@ -986,15 +923,6 @@
   </data>
   <data name="Preview_LivePhotoType" xml:space="preserve">
     <value>[{0} + {1} (Ļîṽé Þĥöţö) ~~~~~~~~~]</value>
-  </data>
-  <data name="Review_BurstTitle_one" xml:space="preserve">
-    <value>[Ɓûŕšţ · {0:N0} ƒŕåɱé ŵîţĥîñ {1} š ~~~~~~~~~]</value>
-  </data>
-  <data name="Review_BurstTitle_other" xml:space="preserve">
-    <value>[Ɓûŕšţ · {0:N0} ƒŕåɱéš ŵîţĥîñ {1} š ~~~~~~~~~~]</value>
-  </data>
-  <data name="Review_BurstSpoken" xml:space="preserve">
-    <value>[{0}, {1}. Šĥöŵ ƒŕåɱéš ~~~~~~~~~]</value>
   </data>
   <data name="Review_DayPhotos_one" xml:space="preserve">
     <value>[{0:N0} þĥöţö ~~~~~~]</value>
@@ -1151,12 +1079,6 @@
   </data>
   <data name="Bars_NoValidRange" xml:space="preserve">
     <value>[Ñö ṽåļîđ ŕåñĝé ~~~~~~~~]</value>
-  </data>
-  <data name="Review_TimelineTab" xml:space="preserve">
-    <value>[Ţîɱéļîñé · {0:N0} ~~~~~~]</value>
-  </data>
-  <data name="Review_SkippedTab" xml:space="preserve">
-    <value>[Šķîþþéđ · {0:N0} ~~~~~~~~~~]</value>
   </data>
   <data name="Preview_KeptUndo" xml:space="preserve">
     <value>[Ķéþţ · Ûñđö (Ķ) ~~~~~~~~~]</value>
@@ -1316,6 +1238,162 @@
   </data>
   <data name="Review_MostRemoved" xml:space="preserve">
     <value>[Ţĥîš ŵöûļđ ŕéɱöṽé {0:P0} öƒ ţĥé þĥöţöš öñ {1} ƒŕöɱ ţĥéšé đåţéš, ɱöŕé ţĥåñ ûšûåļ. Ṁåķé šûŕé ýöûŕ þîçķ îñçļûđéš éṽéŕýţĥîñĝ ýöû ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_FilterToRemove" xml:space="preserve">
+    <value>[Ţö ŕéɱöṽé ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_FilterStaying" xml:space="preserve">
+    <value>[Šţåýîñĝ ~~~~~~~]</value>
+  </data>
+  <data name="Review_FilterToRemoveSpoken_one" xml:space="preserve">
+    <value>[Ţö ŕéɱöṽé, {0:N0} þĥöţö ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_FilterToRemoveSpoken_other" xml:space="preserve">
+    <value>[Ţö ŕéɱöṽé, {0:N0} þĥöţöš ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_FilterStayingSpoken_one" xml:space="preserve">
+    <value>[Šţåýîñĝ, {0:N0} þĥöţö ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_FilterStayingSpoken_other" xml:space="preserve">
+    <value>[Šţåýîñĝ, {0:N0} þĥöţöš ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_FilterAllSpoken_one" xml:space="preserve">
+    <value>[Åļļ, {0:N0} þĥöţö ~~~~~~]</value>
+  </data>
+  <data name="Review_FilterAllSpoken_other" xml:space="preserve">
+    <value>[Åļļ, {0:N0} þĥöţöš ~~~~~~~]</value>
+  </data>
+  <data name="Review_PhotosToRemove_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö ţö ŕéɱöṽé ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_PhotosToRemove_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš ţö ŕéɱöṽé ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_NothingToRemoveTitle" xml:space="preserve">
+    <value>[Ñöţĥîñĝ ţö ŕéɱöṽé ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_SizeOnTargets" xml:space="preserve">
+    <value>[{0} öñ {1} ~~~~]</value>
+  </data>
+  <data name="Review_MatchYourPick_one" xml:space="preserve">
+    <value>[{0:N0} ɱåţçĥéš ýöûŕ þîçķ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_MatchYourPick_other" xml:space="preserve">
+    <value>[{0:N0} ɱåţçĥ ýöûŕ þîçķ ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_KeptByYouCount_one" xml:space="preserve">
+    <value>[{0:N0} ķéþţ ƀý ýöû ~~~~~~~]</value>
+  </data>
+  <data name="Review_KeptByYouCount_other" xml:space="preserve">
+    <value>[{0:N0} ķéþţ ƀý ýöû ~~~~~~~]</value>
+  </data>
+  <data name="Review_SkippedLink_one" xml:space="preserve">
+    <value>[{0:N0} ƒîļé šķîþþéđ ~~~~~~~]</value>
+  </data>
+  <data name="Review_SkippedLink_other" xml:space="preserve">
+    <value>[{0:N0} ƒîļéš šķîþþéđ ~~~~~~~~]</value>
+  </data>
+  <data name="Review_MoreOptions" xml:space="preserve">
+    <value>[Ṁöŕé öþţîöñš ~~~~~~~]</value>
+  </data>
+  <data name="Review_ShowUtcTimes" xml:space="preserve">
+    <value>[Šĥöŵ ţîɱéš îñ ÛŢÇ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_ShowLocalTimes" xml:space="preserve">
+    <value>[Šĥöŵ ļöçåļ ţîɱéš ({0}) ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_PickAgainInGooglePhotos" xml:space="preserve">
+    <value>[Þîçķ åĝåîñ îñ Ĝööĝļé Þĥöţöš ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_DayToRemove_one" xml:space="preserve">
+    <value>[{0:N0} ţö ŕéɱöṽé ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_DayToRemove_other" xml:space="preserve">
+    <value>[{0:N0} ţö ŕéɱöṽé ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_DayStaying_one" xml:space="preserve">
+    <value>[{0:N0} šţåýîñĝ ~~~~~~~~]</value>
+  </data>
+  <data name="Review_DayStaying_other" xml:space="preserve">
+    <value>[{0:N0} šţåýîñĝ ~~~~~~~~]</value>
+  </data>
+  <data name="Review_DayCounts" xml:space="preserve">
+    <value>[{0} · {1} ~~~]</value>
+  </data>
+  <data name="Review_ReasonKeptByYou" xml:space="preserve">
+    <value>[ýöû ķéþţ îţ ~~~~~~]</value>
+  </data>
+  <data name="Review_ReasonMatches" xml:space="preserve">
+    <value>[ɱåţçĥéš ýöûŕ þîçķ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_ReasonFrame" xml:space="preserve">
+    <value>[Ƒŕåɱé {0} öƒ {1} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_ReasonNoneKeptThatDay" xml:space="preserve">
+    <value>[ñöţĥîñĝ ķéþţ ţĥåţ đåý ~~~~~~~~]</value>
+  </data>
+  <data name="Review_ReasonKeptEarlier" xml:space="preserve">
+    <value>[ķéþţ öñé {0} éåŕļîéŕ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_ReasonKeptLater" xml:space="preserve">
+    <value>[ķéþţ öñé {0} ļåţéŕ ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_UndoKeep" xml:space="preserve">
+    <value>[Ûñđö ķééþ ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_InYourPickBadge" xml:space="preserve">
+    <value>[✓ Îñ ýöûŕ þîçķ ~~~~~~~~]</value>
+  </data>
+  <data name="Review_RemoveBadge" xml:space="preserve">
+    <value>[Ŕéɱöṽé ~~~~~~]</value>
+  </data>
+  <data name="Review_AlreadyMatches" xml:space="preserve">
+    <value>[{0} åļŕéåđý ɱåţçĥéš ŵĥåţ ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš ƒöŕ {1}. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_KeptEveryPhoto" xml:space="preserve">
+    <value>[Ýöû ķéþţ éṽéŕý þĥöţö. Ñöţĥîñĝ ŵîļļ ƀé ŕéɱöṽéđ. ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_BurstLabel_one" xml:space="preserve">
+    <value>[Ɓûŕšţ · {0:N0} ƒŕåɱé îñ {1} š ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_BurstLabel_other" xml:space="preserve">
+    <value>[Ɓûŕšţ · {0:N0} ƒŕåɱéš îñ {1} š ~~~~~~~~]</value>
+  </data>
+  <data name="Review_BurstLabelKept_one" xml:space="preserve">
+    <value>[Ɓûŕšţ · {0:N0} ƒŕåɱé îñ {1} š · ýöû ķéþţ ƒŕåɱé {2} ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_BurstLabelKept_other" xml:space="preserve">
+    <value>[Ɓûŕšţ · {0:N0} ƒŕåɱéš îñ {1} š · ýöû ķéþţ ƒŕåɱé {2} ~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_LeaveTargets_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö · {1} ļéåṽéš {2} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_LeaveTargets_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš · {1} ļéåṽé {2} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_LeaveTargetsWithFiles_one" xml:space="preserve">
+    <value>[{0:N0} þĥöţö ({3:N0} ƒîļéš) · {1} ļéåṽé {2} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_LeaveTargetsWithFiles_other" xml:space="preserve">
+    <value>[{0:N0} þĥöţöš ({3:N0} ƒîļéš) · {1} ļéåṽé {2} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_NothingLeaves" xml:space="preserve">
+    <value>[Ñöţĥîñĝ ļéåṽéš {0}. ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_GooglePhotosUnchanged" xml:space="preserve">
+    <value>[Ĝööĝļé Þĥöţöš îšñ'ţ çĥåñĝéđ. Þŕéšš Ķééþ öñ åñý þĥöţö ýöû ƒöŕĝöţ ţö þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_GooglePhotosUnchangedKept_one" xml:space="preserve">
+    <value>[Ĝööĝļé Þĥöţöš îšñ'ţ çĥåñĝéđ. {0:N0} ķéþţ ƀý ýöû. Þŕéšš Ķééþ öñ åñý þĥöţö ýöû ƒöŕĝöţ ţö þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_GooglePhotosUnchangedKept_other" xml:space="preserve">
+    <value>[Ĝööĝļé Þĥöţöš îšñ'ţ çĥåñĝéđ. {0:N0} ķéþţ ƀý ýöû. Þŕéšš Ķééþ öñ åñý þĥöţö ýöû ƒöŕĝöţ ţö þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_MoveToReviewFolder_one" xml:space="preserve">
+    <value>[Ṁöṽé {0:N0} ţö ŕéṽîéŵ ƒöļđéŕ… ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_MoveToReviewFolder_other" xml:space="preserve">
+    <value>[Ṁöṽé {0:N0} ţö ŕéṽîéŵ ƒöļđéŕ… ~~~~~~~~~]</value>
   </data>
   <data name="Review_GapNothingExtra" xml:space="preserve">
     <value>[Ýöûŕ þîçķ ĥåš ñö þĥöţöš öñ {0}. Ñö þĥöţöš öñ {1} ƒŕöɱ ţĥöšé đåýš ŵîļļ ƀé ŕéɱöṽéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
