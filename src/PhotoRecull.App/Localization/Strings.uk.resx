@@ -1983,9 +1983,6 @@
   <data name="Setup_ChangeCredentials" xml:space="preserve">
     <value>Змінити…</value>
   </data>
-  <data name="Setup_MoreInSettings" xml:space="preserve">
-    <value>Які камери очищати, можна вибрати в налаштуваннях.</value>
-  </data>
   <data name="Settings_SignedInTitle" xml:space="preserve">
     <value>Вхід виконано</value>
   </data>
@@ -2213,5 +2210,8 @@
   </data>
   <data name="Review_NoPhotosFromCameras" xml:space="preserve">
     <value>У цьому періоді немає фото з цих камер. Виберіть «Усе», щоб побачити інші.</value>
+  </data>
+  <data name="Setup_CamerasInReview" xml:space="preserve">
+    <value>Фото з яких камер очищати, вибирається під час перегляду.</value>
   </data>
 </root>

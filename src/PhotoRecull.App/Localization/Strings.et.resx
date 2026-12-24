@@ -1599,9 +1599,6 @@
   <data name="Setup_ChangeCredentials" xml:space="preserve">
     <value>Muuda…</value>
   </data>
-  <data name="Setup_MoreInSettings" xml:space="preserve">
-    <value>Milliste kaamerate fotosid puhastada, saab valida seadetes.</value>
-  </data>
   <data name="Settings_SignedInTitle" xml:space="preserve">
     <value>Sisse logitud</value>
   </data>
@@ -1799,5 +1796,8 @@
   </data>
   <data name="Review_NoPhotosFromCameras" xml:space="preserve">
     <value>Selles vahemikus pole nende kaamerate fotosid. Teiste nägemiseks valige „Kõik“.</value>
+  </data>
+  <data name="Setup_CamerasInReview" xml:space="preserve">
+    <value>Milliste kaamerate fotosid puhastada, valite ülevaatuses.</value>
   </data>
 </root>

@@ -305,7 +305,7 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <TextBlock
-                    Text="{l:Loc Key=Setup_MoreInSettings}"
+                    Text="{l:Loc Key=Setup_CamerasInReview}"
                     Style="{StaticResource SecondaryCaptionTextBlockStyle}"
                     TextWrapping="Wrap"
                     VerticalAlignment="Center" />

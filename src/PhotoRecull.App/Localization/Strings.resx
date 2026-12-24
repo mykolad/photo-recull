@@ -2128,10 +2128,6 @@
     <value>Change…</value>
     <comment>Button that chooses another credentials.json. Developer builds only.</comment>
   </data>
-  <data name="Setup_MoreInSettings" xml:space="preserve">
-    <value>Which cameras to clean up is in Settings.</value>
-    <comment>Hint beside Finish setup.</comment>
-  </data>
   <data name="Settings_SignedInTitle" xml:space="preserve">
     <value>Signed in</value>
     <comment>Google Photos is signed in: Settings, Setup and the sidebar.</comment>
@@ -2395,5 +2391,9 @@
   <data name="Review_NoPhotosFromCameras" xml:space="preserve">
     <value>No photos from these cameras in this range. Choose “Everything” to see the others.</value>
     <comment>Review, when the chosen cameras have no photos in the range but others do. “Everything” is Review_CamerasAll.</comment>
+  </data>
+  <data name="Setup_CamerasInReview" xml:space="preserve">
+    <value>Which cameras' photos to clean up is chosen in Review.</value>
+    <comment>Setup, next to the Finish button. Review is the step of a cleanup where its photos are looked through.</comment>
   </data>
 </root>
