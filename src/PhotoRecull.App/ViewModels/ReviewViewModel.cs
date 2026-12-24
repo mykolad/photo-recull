@@ -304,7 +304,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     {
         ShowTimesInUtc = !ShowTimesInUtc;
         AppServices.Database.SaveSettings(AppServices.Database.LoadSettings() with { ShowCaptureTimesInUtc = ShowTimesInUtc });
-        ShowTab(SelectedTab);
+        ShowTab(SelectedTab, keepsWhatIsShown: true);
     }
 
     private static string LocalUtcOffset
@@ -338,8 +338,11 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     [RelayCommand]
     private void ShowSkipped() => ShowTab(ReviewTab.Skipped);
 
-    private void ShowTab(ReviewTab tab)
+    // keepsWhatIsShown: a photo just kept under To remove stays there, to undo, until the
+    // view is changed.
+    private void ShowTab(ReviewTab tab, bool keepsWhatIsShown = false)
     {
+        var shownBefore = keepsWhatIsShown ? _shownInOrder.ToHashSet() : null;
         SelectedTab = tab;
         var tiles = tab == ReviewTab.Timeline ? _timeline : _skipped;
         var filter = tab == ReviewTab.Timeline ? Filter : ReviewFilter.All;
@@ -354,10 +357,12 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         var tileByPhoto = tiles.ToDictionary<ReviewTileViewModel, PhotoFile>(t => t.Photo, ReferenceEqualityComparer.Instance);
         var zone = ShowTimesInUtc ? TimeZoneInfo.Utc : TimeZoneInfo.Local;
 
+        bool IsShown(PhotoFile photo) => shownBefore?.Contains(tileByPhoto[photo]) ?? ReviewTimeline.IsShown(tileByPhoto[photo].Mark, filter);
+
         Days.Clear();
         _dayOfTile.Clear();
         var shownInOrder = new List<ReviewTileViewModel>();
-        foreach (var day in ReviewTimeline.NewestFirst(tiles.Select(t => t.Photo), p => tileByPhoto[p].Mark, filter, zone))
+        foreach (var day in ReviewTimeline.NewestFirst(tiles.Select(t => t.Photo), IsShown, zone))
         {
             var segments = new List<ReviewSegmentViewModel>();
             var run = new List<ReviewTileViewModel>();
@@ -392,11 +397,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
                 segments.Add(new ReviewSegmentViewModel(null, run, Layout));
 
             foreach (var segment in segments)
-            {
-                bool hasDetails = segment.Tiles.Any(t => t.Detail.Length > 0);
-                foreach (var tile in segment.Tiles)
-                    tile.HasRoomForDetail = hasDetails;
-            }
+                segment.MakeRoomForDetails();
 
             var dayLabel = day.Day is { } d
                 ? d.ToDateTime(TimeOnly.MinValue).ToString(AppText.Strings.Get("Pattern_ReviewDay"), DisplayLanguage.Culture)
@@ -494,7 +495,10 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         foreach (var copy in tile.IsKept ? tile.CandidateCopies : tile.Copies)
             AppServices.Database.SetPhotoKept(_cleanup.Id, copy.Photo.Path, tile.IsKept);
         if (_dayOfTile.TryGetValue(tile, out var day))
+        {
             day.Refresh();
+            day.Segments.FirstOrDefault(s => s.Tiles.Contains(tile))?.MakeRoomForDetails();
+        }
         foreach (var changed in (string[])[nameof(Headline), nameof(SummaryText), nameof(ToRemoveCountText), nameof(StayingCountText),
             nameof(ToRemoveFilterName), nameof(StayingFilterName), nameof(MoveButtonText)])
             OnPropertyChanged(changed);

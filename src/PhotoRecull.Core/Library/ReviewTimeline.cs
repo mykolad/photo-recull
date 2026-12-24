@@ -42,9 +42,12 @@ public static class ReviewTimeline
     // burst; stacks and days the filter empties are left out.
     public static List<TimelineDay> NewestFirst(
         IEnumerable<PhotoFile> photos, Func<PhotoFile, ReviewMark> markOf, ReviewFilter filter, TimeZoneInfo dayTimeZone) =>
+        NewestFirst(photos, p => IsShown(markOf(p), filter), dayTimeZone);
+
+    public static List<TimelineDay> NewestFirst(IEnumerable<PhotoFile> photos, Func<PhotoFile, bool> isShown, TimeZoneInfo dayTimeZone) =>
         ReviewGrouping.NewestFirstByDayWithBursts(photos, dayTimeZone)
             .Select(day => new TimelineDay(day.Day, day.Groups.SelectMany(g => g.Photos).ToList(), day.Groups
-                .Select(group => new TimelineStack(group.Photos, group.Photos.Where(p => IsShown(markOf(p), filter)).ToList(), group.SpanSeconds))
+                .Select(group => new TimelineStack(group.Photos, group.Photos.Where(isShown).ToList(), group.SpanSeconds))
                 .Where(stack => stack.Shown.Count > 0)
                 .ToList()))
             .Where(day => day.Stacks.Count > 0)
