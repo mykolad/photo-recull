@@ -15,6 +15,7 @@ namespace PhotoRecull.App.ViewModels;
 public sealed partial class ReviewViewModel : PhotoPreviewViewModel
 {
     private readonly Cleanup _cleanup;
+    private readonly IReadOnlyDictionary<PhotoFilter, int> _photosPerCameras;
     private readonly HashSet<string> _keptPaths;
     private readonly List<ReviewTileViewModel> _candidates;
     private readonly List<ReviewTileViewModel> _timeline;
@@ -25,8 +26,10 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     private readonly ReviewThumbnails _thumbnails;
 
     public ReviewViewModel(
-        Cleanup cleanup, IReadOnlyList<TargetScanResult> scanResults, IReadOnlyList<TargetSettings> targets, string targetsLine)
+        Cleanup cleanup, IReadOnlyList<TargetScanResult> scanResults, IReadOnlyDictionary<PhotoFilter, int> photosPerCameras,
+        IReadOnlyList<TargetSettings> targets, string targetsLine)
     {
+        _photosPerCameras = photosPerCameras;
         _cleanup = cleanup;
         _keptPaths = AppServices.Database.LoadKeptPhotoPaths(cleanup.Id);
         _targetsLine = targetsLine;
@@ -49,7 +52,8 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
 
         _timeline = Tiles([.. Copies(ReviewTileKind.Candidate, m => m.Unmatched), .. Copies(ReviewTileKind.Match, m => m.Matched)]);
         _candidates = _timeline.Where(t => t.CanBeKept).ToList();
-        _skipped = Tiles(Copies(ReviewTileKind.Skipped, m => m.Skipped));
+        // Other cameras' photos aren't skipped: another choice of cameras shows them.
+        _skipped = Tiles(Copies(ReviewTileKind.Skipped, m => m.Skipped.Where(p => p.Timestamp is null || cleanup.Cameras.Includes(p)).ToList()));
         FindClosestKept();
         var settings = AppServices.Database.LoadSettings();
         ShowTimesInUtc = settings.ShowCaptureTimesInUtc;
@@ -260,6 +264,32 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     public string StayingFilterName => AppText.Strings.Plural("Review_FilterStayingSpoken", _timeline.Count - ToRemoveCount);
     public string AllFilterName => AppText.Strings.Plural("Review_FilterAllSpoken", _timeline.Count);
 
+    // ---------------------------------------------------------------- cameras
+
+    public string CamerasText => NameOf(_cleanup.Cameras);
+    public string CamerasAutomationName => AppText.Strings.Format("Review_CamerasSpoken", CamerasText);
+
+    public string PhonesChoice => ChoiceText(PhotoFilter.Phones);
+    public string IphoneChoice => ChoiceText(PhotoFilter.IphoneOnly);
+    public string AndroidChoice => ChoiceText(PhotoFilter.AndroidOnly);
+    public string EverythingChoice => ChoiceText(PhotoFilter.All);
+
+    public bool ShowsPhones => _cleanup.Cameras == PhotoFilter.Phones;
+    public bool ShowsIphone => _cleanup.Cameras == PhotoFilter.IphoneOnly;
+    public bool ShowsAndroid => _cleanup.Cameras == PhotoFilter.AndroidOnly;
+    public bool ShowsEverything => _cleanup.Cameras == PhotoFilter.All;
+
+    private string ChoiceText(PhotoFilter cameras) =>
+        AppText.Strings.Format("Review_CamerasWithCount", NameOf(cameras), _photosPerCameras[cameras]);
+
+    private static string NameOf(PhotoFilter cameras) => cameras switch
+    {
+        PhotoFilter.Phones => AppText.Strings.Get("Review_CamerasPhones"),
+        PhotoFilter.IphoneOnly => AppText.Strings.Get("Review_CamerasIphone"),
+        PhotoFilter.AndroidOnly => AppText.Strings.Get("Review_CamerasAndroid"),
+        _ => AppText.Strings.Get("Review_CamerasAll"),
+    };
+
     public bool HasSkipped => _skipped.Count > 0;
 
     public string SkippedLinkText => AppText.Strings.Plural("Review_SkippedLink", _skipped.Count);
@@ -284,6 +314,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     public string NothingShownText => (SelectedTab, Filter) switch
     {
         (ReviewTab.Skipped, _) => AppText.Strings.Get("Review_NothingSkipped"),
+        _ when _timeline.Count == 0 && _photosPerCameras[PhotoFilter.All] > 0 => AppText.Strings.Get("Review_NoPhotosFromCameras"),
         (_, ReviewFilter.ToRemove) when _candidates.Count == 0 =>
             AppText.Strings.Format("Review_AlreadyMatches", _targetsLine, DateRangeLabel.Format(_cleanup.From, _cleanup.To)),
         (_, ReviewFilter.ToRemove) => KeptEveryPhotoText,

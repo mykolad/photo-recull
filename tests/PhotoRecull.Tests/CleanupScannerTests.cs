@@ -13,7 +13,7 @@ public class CleanupScannerTests
     public void PickedOnce_OneCopyKeptAndTheOtherBecomesACandidate()
     {
         var result = CleanupScanner.ScanAndMatch(new FolderTarget("OneDrive", TestDataDir), [SamplePhotoTime],
-            new DateOnly(2026, 4, 1), new DateOnly(2026, 4, 30), TimeZoneInfo.Utc);
+            new DateOnly(2026, 4, 1), new DateOnly(2026, 4, 30), TimeZoneInfo.Utc).For(PhotoFilter.IphoneOnly);
 
         Assert.Equal(2, result.PhotoFilesFound);
         Assert.Equal(2, result.MatchablePhotosInRange);
@@ -25,7 +25,7 @@ public class CleanupScannerTests
     public void RangeExcludesThePhotos_NothingInRange()
     {
         var result = CleanupScanner.ScanAndMatch(new FolderTarget("OneDrive", TestDataDir), [],
-            new DateOnly(2026, 5, 1), new DateOnly(2026, 5, 31), TimeZoneInfo.Utc);
+            new DateOnly(2026, 5, 1), new DateOnly(2026, 5, 31), TimeZoneInfo.Utc).For(PhotoFilter.IphoneOnly);
 
         Assert.Equal(2, result.PhotoFilesFound);
         Assert.Equal(0, result.MatchablePhotosInRange);
@@ -39,16 +39,29 @@ public class CleanupScannerTests
         var pickedJustBeforeMidnight = new DateTimeOffset(2026, 7, 31, 23, 59, 59, TimeSpan.Zero);
 
         var result = CleanupScanner.ScanAndMatch(new FixedTarget([justAfterMidnight]), [pickedJustBeforeMidnight],
-            new DateOnly(2026, 8, 1), new DateOnly(2026, 8, 31), TimeZoneInfo.Utc);
+            new DateOnly(2026, 8, 1), new DateOnly(2026, 8, 31), TimeZoneInfo.Utc).For(PhotoFilter.IphoneOnly);
 
         Assert.Equal([justAfterMidnight], result.Match.Unmatched);
+    }
+
+    [Fact]
+    public void AnotherCamerasPhotoOfTheSameMoment_CantTakeAnIphonePhotosMatch()
+    {
+        var taken = new DateTimeOffset(2026, 8, 10, 12, 0, 0, TimeSpan.Zero);
+        var edited = new PhotoFile(@"C:\fake\a edited.jpg", "a edited.jpg", taken, IsIphone: false, TimestampSource: "exif");
+        var original = new PhotoFile(@"C:\fake\a.heic", "a.heic", taken, IsIphone: true, TimestampSource: "exif");
+
+        var scan = CleanupScanner.ScanAndMatch(new FixedTarget([edited, original]), [taken],
+            new DateOnly(2026, 8, 1), new DateOnly(2026, 8, 31), TimeZoneInfo.Utc);
+
+        Assert.Equal([original], scan.For(PhotoFilter.Phones).Match.Matched);
+        Assert.Empty(scan.For(PhotoFilter.Phones).Match.Unmatched);
+        Assert.Equal(2, scan.For(PhotoFilter.All).MatchablePhotosInRange);
     }
 
     private sealed class FixedTarget(List<PhotoFile> photos) : ISyncTarget
     {
         public string DisplayName => "Test";
-
-        public PhotoFilter Photos => PhotoFilter.IphoneOnly;
 
         public string FolderPath => @"C:\fake";
 

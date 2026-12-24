@@ -13,7 +13,7 @@ public enum CameraGroup
     OtherCamera,
 }
 
-/// <summary>Which of a target's photos a cleanup considers; the others are skipped and left alone.</summary>
+/// <summary>Which cameras' photos a cleanup considers; the others are left alone.</summary>
 public enum PhotoFilter
 {
     /// <summary>iPhone photos only: they save the time zone, so they match Google Photos exactly.</summary>
@@ -22,6 +22,8 @@ public enum PhotoFilter
     Phones,
     /// <summary>Every photo with a capture time, from any camera.</summary>
     All,
+    /// <summary>Android phones' photos only.</summary>
+    AndroidOnly,
 }
 
 public static partial class CameraGroups
@@ -56,6 +58,7 @@ public static partial class CameraGroups
     public static bool Includes(this PhotoFilter filter, PhotoFile photo) => filter switch
     {
         PhotoFilter.IphoneOnly => photo.Group == CameraGroup.Iphone,
+        PhotoFilter.AndroidOnly => photo.Group == CameraGroup.Android,
         PhotoFilter.Phones => photo.Group is CameraGroup.Iphone or CameraGroup.Android,
         _ => true,
     };

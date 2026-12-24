@@ -35,7 +35,7 @@ public sealed record ProblemReport(
     bool IsStoreBuild,
     string WindowsVersion,
     string Language,
-    IReadOnlyList<(TargetLocation Location, PhotoFilter Photos)> Targets)
+    IReadOnlyList<TargetLocation> Targets)
 {
     /// <summary>How the app's last run crashed, if it did: codes and method names.</summary>
     public string? LastCrash { get; init; }
@@ -50,7 +50,7 @@ public sealed record ProblemReport(
         {
             var targets = Targets.Count == 0
                 ? "none"
-                : string.Join(", ", Targets.Select(t => $"{LocationText(t.Location)} ({PhotosText(t.Photos)})"));
+                : string.Join(", ", Targets.Select(LocationText));
             return string.Join("\n",
                 $"PhotoRecull {AppVersion} ({(IsStoreBuild ? "Microsoft Store" : "open source")})",
                 WindowsVersion,
@@ -121,12 +121,5 @@ public sealed record ProblemReport(
         TargetLocation.OneDrive => "OneDrive",
         TargetLocation.NetworkFolder => "network folder",
         _ => "folder on this PC",
-    };
-
-    private static string PhotosText(PhotoFilter photos) => photos switch
-    {
-        PhotoFilter.Phones => "iPhone and Android photos",
-        PhotoFilter.All => "all photos",
-        _ => "iPhone photos",
     };
 }

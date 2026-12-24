@@ -84,7 +84,7 @@ public sealed partial class ReviewTileViewModel : PreviewedPhoto
 
     private string CopyMarkText(ReviewCopy copy) => copy.Kind switch
     {
-        ReviewTileKind.Skipped => AppText.Strings.Format("Review_SkippedBecause", PhotoMatcher.WhySkipped(copy.Photo, copy.Target.PhotoFilter)),
+        ReviewTileKind.Skipped => AppText.Strings.Format("Review_SkippedBecause", PhotoMatcher.WhySkipped(copy.Photo, PhotoFilter.All)),
         ReviewTileKind.Match => AppText.Strings.Get("Review_Stays"),
         _ => IsKept ? AppText.Strings.Get("Review_KeptByYou") : AppText.Strings.Get("Review_ToRemove"),
     };
@@ -116,7 +116,7 @@ public sealed partial class ReviewTileViewModel : PreviewedPhoto
 
     // Under the time, only what the photo's badges don't say. The preview explains the rest.
     public string Detail => Kind == ReviewTileKind.Skipped
-        ? PhotoMatcher.WhySkipped(Copies[0].Photo, Copies[0].Target.PhotoFilter)
+        ? PhotoMatcher.WhySkipped(Copies[0].Photo, PhotoFilter.All)
         : Mark switch
         {
             ReviewMark.ToRemove when StaysSomewhere => MarkText,
@@ -140,7 +140,7 @@ public sealed partial class ReviewTileViewModel : PreviewedPhoto
         };
 
     public override string WhyText => Kind == ReviewTileKind.Skipped
-        ? AppText.Strings.Format("Preview_Skipped", PhotoMatcher.WhySkipped(Copies[0].Photo, Copies[0].Target.PhotoFilter))
+        ? AppText.Strings.Format("Preview_Skipped", PhotoMatcher.WhySkipped(Copies[0].Photo, PhotoFilter.All))
         : Mark switch
         {
             ReviewMark.KeptByYou when StaysSomewhere => AppText.Strings.Format("Preview_WhyKeptByYouAlsoOn",
@@ -232,7 +232,7 @@ public sealed partial class ReviewTileViewModel : PreviewedPhoto
     public bool IsMarkedToRemove => Mark == ReviewMark.ToRemove;
 
     public string MarkText => Kind == ReviewTileKind.Skipped
-        ? AppText.Strings.Format("Review_SkippedBecause", PhotoMatcher.WhySkipped(Copies[0].Photo, Copies[0].Target.PhotoFilter))
+        ? AppText.Strings.Format("Review_SkippedBecause", PhotoMatcher.WhySkipped(Copies[0].Photo, PhotoFilter.All))
         : Mark switch
         {
             ReviewMark.ToRemove when StaysSomewhere => AppText.Strings.Format("Review_ToRemoveFromStaysOn",

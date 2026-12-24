@@ -172,26 +172,6 @@
     <value>What PhotoRecull calls this folder. Suggested from the folder until you type one.</value>
     <comment>Under the name field.</comment>
   </data>
-  <data name="Target_Photos" xml:space="preserve">
-    <value>Photos to clean up</value>
-    <comment>Label above the choice of which photos in this backup folder a cleanup considers.</comment>
-  </data>
-  <data name="Target_PhotosIphone" xml:space="preserve">
-    <value>iPhone photos only (recommended)</value>
-    <comment>Camera choice.</comment>
-  </data>
-  <data name="Target_PhotosPhones" xml:space="preserve">
-    <value>iPhone and Android photos</value>
-    <comment>Choice: photos taken with an iPhone or an Android phone.</comment>
-  </data>
-  <data name="Target_PhotosAll" xml:space="preserve">
-    <value>All photos</value>
-    <comment>Choice: photos from any phone or camera.</comment>
-  </data>
-  <data name="Target_PhotosExplained" xml:space="preserve">
-    <value>iPhones save the time zone with each photo, so they match Google Photos exactly. Many Android phones and cameras don't: a photo without a time zone is only removed when no photo you kept could be it. Photos from cameras not chosen here are left alone.</value>
-    <comment>Under the choice of which photos to clean up.</comment>
-  </data>
   <data name="Library_DiscardTooltip" xml:space="preserve">
     <value>Forget this cleanup. No files are moved or deleted.</value>
     <comment>Tooltip of the Discard link on a cleanup card in the Library.</comment>
@@ -901,8 +881,8 @@
     <comment>Scan step: progress. {0}: the percentage. Write it the way the language writes percentages, e.g. '{0:0} %'.</comment>
   </data>
   <data name="Review_SkippedExplained" xml:space="preserve">
-    <value>Without a capture time, from another camera in a folder set to iPhone photos only, or without a time zone near the range's edges. PhotoRecull never moves or deletes these.</value>
-    <comment>Review's Skipped tab explanation: why photos are listed there.</comment>
+    <value>Without a capture time, or without a time zone near the range's edges. PhotoRecull never moves or deletes these.</value>
+    <comment>Review: explains the skipped files.</comment>
   </data>
   <data name="Review_NothingSkipped" xml:space="preserve">
     <value>Nothing was skipped.</value>
@@ -2172,14 +2152,6 @@
     <value>{0} · subfolders included</value>
     <comment>{0}: a folder's path.</comment>
   </data>
-  <data name="Settings_OtherCameras" xml:space="preserve">
-    <value>Photos from other cameras</value>
-    <comment>Expander in Settings with the choice of cameras to clean up.</comment>
-  </data>
-  <data name="Settings_PhotosDiffer" xml:space="preserve">
-    <value>Different for each folder</value>
-    <comment>Summary of the camera choice when folders were saved with different ones.</comment>
-  </data>
   <data name="Settings_VersionOpenSource" xml:space="preserve">
     <value>Version {0} · open source</value>
     <comment>{0}: a version number.</comment>
@@ -2391,5 +2363,37 @@
   <data name="Review_PreparingThumbnails" xml:space="preserve">
     <value>Preparing thumbnails: {0:N0} of {1:N0}</value>
     <comment>Review, while thumbnails are made ahead of scrolling. {0}: how many are ready, {1}: how many in all.</comment>
+  </data>
+  <data name="Review_CamerasPhones" xml:space="preserve">
+    <value>iPhone and Android</value>
+    <comment>Review: choice of whose photos to show, the default: photos from iPhones and Android phones.</comment>
+  </data>
+  <data name="Review_CamerasIphone" xml:space="preserve">
+    <value>iPhone</value>
+    <comment>Review: choice of whose photos to show: only photos from iPhones.</comment>
+  </data>
+  <data name="Review_CamerasAndroid" xml:space="preserve">
+    <value>Android</value>
+    <comment>Review: choice of whose photos to show: only photos from Android phones.</comment>
+  </data>
+  <data name="Review_CamerasAll" xml:space="preserve">
+    <value>Everything</value>
+    <comment>Review: choice of whose photos to show: photos from every camera, and ones that don't say which.</comment>
+  </data>
+  <data name="Review_CamerasWithCount" xml:space="preserve">
+    <value>{0} ({1:N0})</value>
+    <comment>Review: a choice of cameras in the menu, with how many photos it shows, such as "iPhone (120)".</comment>
+  </data>
+  <data name="Review_CamerasTooltip" xml:space="preserve">
+    <value>Whose photos to show and remove. Photos from other cameras are left alone.</value>
+    <comment>Review: tooltip of the button that chooses the cameras.</comment>
+  </data>
+  <data name="Review_CamerasSpoken" xml:space="preserve">
+    <value>Photos from: {0}</value>
+    <comment>Review: screen reader name of the button that chooses the cameras. {0} is the choice, such as "iPhone and Android".</comment>
+  </data>
+  <data name="Review_NoPhotosFromCameras" xml:space="preserve">
+    <value>No photos from these cameras in this range. Choose “Everything” to see the others.</value>
+    <comment>Review, when the chosen cameras have no photos in the range but others do. “Everything” is Review_CamerasAll.</comment>
   </data>
 </root>

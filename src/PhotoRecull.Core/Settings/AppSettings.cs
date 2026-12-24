@@ -1,24 +1,7 @@
-using System.Text.Json.Serialization;
-
 namespace PhotoRecull.Core.Settings;
 
 // A folder a cleanup repeats the Google Photos culls in, and what it's called.
-public record TargetSettings(string Name, string FolderPath)
-{
-    // Which photos a cleanup considers. Settings saved before there was a choice
-    // have only OnlyIphonePhotos: on is iPhone photos, off is all photos.
-    public PhotoFilter? Photos { get; init; }
-
-    // Kept beside Photos for settings saved before it, and so a version from before
-    // reads a newer setting as close as it can (phones read as all photos).
-    public bool OnlyIphonePhotos { get; init; } = true;
-
-    [JsonIgnore]
-    public PhotoFilter PhotoFilter => Photos ?? (OnlyIphonePhotos ? PhotoFilter.IphoneOnly : PhotoFilter.All);
-
-    public TargetSettings WithPhotoFilter(PhotoFilter filter) =>
-        this with { Photos = filter, OnlyIphonePhotos = filter == PhotoFilter.IphoneOnly };
-}
+public record TargetSettings(string Name, string FolderPath);
 
 public record AppSettings
 {

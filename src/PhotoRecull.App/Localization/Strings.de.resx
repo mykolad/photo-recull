@@ -132,21 +132,6 @@
   <data name="Target_NameExplained" xml:space="preserve">
     <value>Wie PhotoRecull diesen Ordner nennt. Wird aus dem Ordner vorgeschlagen, bis Sie selbst einen eingeben.</value>
   </data>
-  <data name="Target_Photos" xml:space="preserve">
-    <value>Zu bereinigende Fotos</value>
-  </data>
-  <data name="Target_PhotosIphone" xml:space="preserve">
-    <value>Nur iPhone-Fotos (empfohlen)</value>
-  </data>
-  <data name="Target_PhotosPhones" xml:space="preserve">
-    <value>iPhone- und Android-Fotos</value>
-  </data>
-  <data name="Target_PhotosAll" xml:space="preserve">
-    <value>Alle Fotos</value>
-  </data>
-  <data name="Target_PhotosExplained" xml:space="preserve">
-    <value>iPhones speichern die Zeitzone mit jedem Foto, daher passen sie genau zu Google Fotos. Viele Android-Smartphones und Kameras tun das nicht: Ein Foto ohne Zeitzone wird nur entfernt, wenn keines Ihrer behaltenen Fotos es sein könnte. Fotos von Kameras, die hier nicht gewählt sind, bleiben unberührt.</value>
-  </data>
   <data name="Library_DiscardTooltip" xml:space="preserve">
     <value>Diese Bereinigung vergessen. Es werden keine Dateien verschoben oder gelöscht.</value>
   </data>
@@ -679,7 +664,7 @@
     <value>{0:0} %</value>
   </data>
   <data name="Review_SkippedExplained" xml:space="preserve">
-    <value>Ohne Aufnahmezeit, von einer anderen Kamera in einem Ordner nur für iPhone-Fotos oder ohne Zeitzone nahe den Rändern des Zeitraums. PhotoRecull verschiebt oder löscht diese nie.</value>
+    <value>Ohne Aufnahmezeit oder ohne Zeitzone nahe den Rändern des Zeitraums. PhotoRecull verschiebt oder löscht diese nie.</value>
   </data>
   <data name="Review_NothingSkipped" xml:space="preserve">
     <value>Nichts wurde übersprungen.</value>
@@ -1632,12 +1617,6 @@
   <data name="Settings_FolderWithSubfolders" xml:space="preserve">
     <value>{0} · einschließlich Unterordnern</value>
   </data>
-  <data name="Settings_OtherCameras" xml:space="preserve">
-    <value>Fotos von anderen Kameras</value>
-  </data>
-  <data name="Settings_PhotosDiffer" xml:space="preserve">
-    <value>Je nach Ordner unterschiedlich</value>
-  </data>
   <data name="Settings_VersionOpenSource" xml:space="preserve">
     <value>Version {0} · Open Source</value>
   </data>
@@ -1796,5 +1775,29 @@
   </data>
   <data name="Review_PreparingThumbnails" xml:space="preserve">
     <value>Miniaturansichten werden vorbereitet: {0:N0} von {1:N0}</value>
+  </data>
+  <data name="Review_CamerasPhones" xml:space="preserve">
+    <value>iPhone und Android</value>
+  </data>
+  <data name="Review_CamerasIphone" xml:space="preserve">
+    <value>iPhone</value>
+  </data>
+  <data name="Review_CamerasAndroid" xml:space="preserve">
+    <value>Android</value>
+  </data>
+  <data name="Review_CamerasAll" xml:space="preserve">
+    <value>Alles</value>
+  </data>
+  <data name="Review_CamerasWithCount" xml:space="preserve">
+    <value>{0} ({1:N0})</value>
+  </data>
+  <data name="Review_CamerasTooltip" xml:space="preserve">
+    <value>Wessen Fotos angezeigt und entfernt werden. Fotos von anderen Kameras bleiben unberührt.</value>
+  </data>
+  <data name="Review_CamerasSpoken" xml:space="preserve">
+    <value>Fotos von: {0}</value>
+  </data>
+  <data name="Review_NoPhotosFromCameras" xml:space="preserve">
+    <value>Keine Fotos von diesen Kameras in diesem Zeitraum. Wählen Sie „Alles“, um die anderen zu sehen.</value>
   </data>
 </root>

@@ -212,6 +212,7 @@ public class SettleStagedCleanupsTests : IDisposable
             command.CommandText = """
                 DROP TABLE review_folder_files;
                 ALTER TABLE cleanups DROP COLUMN takeout_paths;
+                ALTER TABLE cleanups DROP COLUMN cameras;
                 PRAGMA user_version = 14;
                 """;
             command.ExecuteNonQuery();

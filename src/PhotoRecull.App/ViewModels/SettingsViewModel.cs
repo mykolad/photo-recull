@@ -16,49 +16,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     {
         foreach (var saved in AppServices.Database.LoadSettings().Targets)
             Targets.Add(NewRow(saved));
-        ShowPhotoFilter();
         RefreshWhichTargetsCanBeRemoved();
-    }
-
-    // Which cameras to clean up: one choice for every folder. Folders saved with
-    // different ones by an earlier version keep them until a choice is made here.
-    [ObservableProperty]
-    public partial int PhotoFilterIndex { get; set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(PhotoFilterAutomationName))]
-    public partial string PhotoFilterSummary { get; set; } = "";
-
-    public string PhotoFilterAutomationName => $"{AppText.Strings.Get("Settings_OtherCameras")}, {PhotoFilterSummary}";
-
-    private PhotoFilter? SharedPhotoFilter =>
-        Targets.Select(row => row.Saved).OfType<TargetSettings>().Select(saved => saved.PhotoFilter).Distinct().ToList() is [var only]
-            ? only : null;
-
-    private void ShowPhotoFilter()
-    {
-        // A folder not saved yet follows the choice shown, which removing another can change.
-        if (SharedPhotoFilter is { } current)
-            foreach (var row in Targets.Where(row => row.Saved is null))
-                row.UsePhotoFilter(current);
-        PhotoFilterIndex = SharedPhotoFilter is { } shared ? (int)shared : -1;
-        PhotoFilterSummary = SharedPhotoFilter switch
-        {
-            PhotoFilter.IphoneOnly => AppText.Strings.Get("Target_PhotosIphone"),
-            PhotoFilter.Phones => AppText.Strings.Get("Target_PhotosPhones"),
-            PhotoFilter.All => AppText.Strings.Get("Target_PhotosAll"),
-            _ => AppText.Strings.Get("Settings_PhotosDiffer"),
-        };
-    }
-
-    partial void OnPhotoFilterIndexChanged(int value)
-    {
-        // -1: nothing chosen, as while the buttons load.
-        if (!Enum.IsDefined((PhotoFilter)value) || SharedPhotoFilter == (PhotoFilter)value)
-            return;
-        foreach (var row in Targets)
-            row.UsePhotoFilter((PhotoFilter)value);
-        SaveTargets();
     }
 
     private TargetSettingsRowViewModel NewRow(TargetSettings? saved) =>
@@ -106,7 +64,6 @@ public sealed partial class SettingsViewModel : ObservableObject
     private void AddTarget()
     {
         var row = NewRow(null);
-        row.UsePhotoFilter(SharedPhotoFilter ?? PhotoFilter.IphoneOnly);
         Targets.Add(row);
         RefreshWhichTargetsCanBeRemoved();
     }
@@ -129,7 +86,6 @@ public sealed partial class SettingsViewModel : ObservableObject
             Targets = Targets.Select(row => row.Saved).OfType<TargetSettings>().ToList(),
         };
         AppServices.Database.SaveSettings(settings);
-        ShowPhotoFilter();
         RefreshWhichTargetsCanBeRemoved();
         ShellPage.Current?.RefreshConnectedServices();
     }
@@ -303,12 +259,6 @@ public sealed partial class TargetSettingsRowViewModel : ObservableObject
 
     // Closed, a card says so only when the folder it shows isn't the one cleanups use.
     public bool ShowsStatus => IsEditing || _refusedForOverlapping is not null || Saved?.FolderPath != Folder.Settings.FolderPath;
-
-    public void UsePhotoFilter(PhotoFilter filter)
-    {
-        Folder.PhotoFilter = filter;
-        Saved = Saved?.WithPhotoFilter(filter);
-    }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(StatusText))]

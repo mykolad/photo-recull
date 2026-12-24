@@ -255,7 +255,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         await ScanTargetsAsync(from, to);
         if (!IsScanComplete)
             return;
-        if (ScanResults.Sum(r => r.MatchablePhotosInRange + r.Match.Skipped.Count) == 0)
+        if (_scans.Select(s => s.For(PhotoFilter.All)).Sum(r => r.MatchablePhotosInRange + r.Match.Skipped.Count) == 0)
             NoPhotosInRangeMessage = AppText.Strings.Format("Flow_NoPhotosInRange", TargetsLine, Title);
         else
             ShowReview();
@@ -642,7 +642,10 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
     public bool IsScanRunning => IsScanStarted && !IsScanComplete && ScanError is null;
 
-    public IReadOnlyList<TargetScanResult> ScanResults { get; private set; } = [];
+    private IReadOnlyList<TargetScan> _scans = [];
+
+    // Matched among the photos of the cameras Review shows.
+    private List<TargetScanResult> ScanResults => _scans.Select(s => s.For(_cleanup!.Cameras)).ToList();
 
     private async Task ScanTargetsAsync(DateOnly from, DateOnly to)
     {
@@ -681,16 +684,17 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         try
         {
             var picked = _pickedTimestamps;
-            ScanResults = await Task.WhenAll(ScanRows.Select(row =>
+            var cameras = _cleanup.Cameras;
+            _scans = await Task.WhenAll(ScanRows.Select(row =>
             {
                 var progress = new ThrottledProgress<ScanProgress>(
                     new Progress<ScanProgress>(row.ShowProgress), TimeSpan.FromMilliseconds(100));
                 return Task.Run(() =>
                 {
-                    var result = CleanupScanner.ScanAndMatch(SyncTargets.Create(row.Target), picked,
+                    var scan = CleanupScanner.ScanAndMatch(SyncTargets.Create(row.Target), picked,
                         from, to, TimeZoneInfo.Local, progress, cancellation.Token);
-                    _uiThread.TryEnqueue(() => row.ShowResult(result));
-                    return result;
+                    _uiThread.TryEnqueue(() => row.ShowResult(scan.For(cameras)));
+                    return scan;
                 }, cancellation.Token);
             }));
         }
@@ -712,16 +716,44 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         _cleanup = _cleanup with
         {
             State = CleanupState.ReadyToAct,
+            LastActivityAt = DateTimeOffset.Now,
+        };
+        SaveWhatTheScanFound();
+        IsScanComplete = true;
+    }
+
+    private void SaveWhatTheScanFound()
+    {
+        _cleanup = _cleanup! with
+        {
             ToRemoveCount = ScanResults.Sum(r => r.Match.Unmatched.Count),
             ToRemoveBytes = ScanResults.Sum(r => r.Match.Unmatched.Sum(p => p.SizeBytes)),
-            LastActivityAt = DateTimeOffset.Now,
         };
         SaveCleanup();
         AppServices.Database.SaveCoverPaths(_cleanup.Id, CoverPhotos.Pick(OnePerPhoto(ScanResults.SelectMany(r => r.Match.Matched.Select(p => (Photo: p, r.Target))))));
         // Matched and candidates: the photos in range the scan read, no folder read again.
         AppServices.Database.SaveDayCounts(_cleanup.Id, DayCounts.Of(
             ScanResults.Select(r => r.Match.Matched.Concat(r.Match.Unmatched)), _cleanup.From, _cleanup.To, TimeZoneInfo.Local));
-        IsScanComplete = true;
+    }
+
+    // Everything was scanned, so another choice of cameras needs no folder read again.
+    [RelayCommand]
+    private void ShowCameras(string name)
+    {
+        var cameras = Enum.Parse<PhotoFilter>(name);
+        if (_cleanup is not { State: CleanupState.ReadyToAct } || Review is not { IsActionRunning: false } shown || cameras == _cleanup.Cameras)
+            return;
+        _cleanup = _cleanup with { Cameras = cameras };
+        SaveWhatTheScanFound();
+        ShowReview();
+        Review.ShowFilter(shown.Filter);
+    }
+
+    private Dictionary<PhotoFilter, int> CountPhotosPerCameras()
+    {
+        var photos = OnePerPhoto(_scans.Select(s => s.For(PhotoFilter.All))
+            .SelectMany(r => r.Match.Matched.Concat(r.Match.Unmatched).Select(p => (Photo: p, r.Target)))).ToList();
+        return Enum.GetValues<PhotoFilter>().ToDictionary(cameras => cameras, cameras => photos.Count(p => cameras.Includes(p)));
     }
 
     // The picked card with a row per backup folder, before the first file is read.
@@ -786,7 +818,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     {
         if (_cleanup is null)
             return;
-        Review = new ReviewViewModel(_cleanup, ScanResults, Targets, TargetsLine);
+        Review = new ReviewViewModel(_cleanup, ScanResults, CountPhotosPerCameras(), Targets, TargetsLine);
         Review.ToRemoveChanged += (_, _) => SaveWhatReviewRemoves();
         SaveWhatReviewRemoves();
         Step = CleanupFlowStep.Review;

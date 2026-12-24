@@ -210,6 +210,8 @@ smaller can be a follow-up issue.
 - [ ] Scan, then Review: bursts are stacked, Live Photos go with their video, **Keep** works.
 - [ ] Review opens on *All*, with *In your pick* only on burst frames; *To remove* shows only
       photos that go. After **Keep**, a photo is under *Staying*, where it can be undone.
+- [ ] In Review, choosing *iPhone*, *Android* or *Everything* changes the photos, the counts and
+      the buttons without a new scan, and the choice is still there on reopening the cleanup.
 - [ ] After a scan, Review shows *Preparing thumbnails* with a thin bar; meanwhile scrolling
       works, and once it's done, photos show at once. Leaving Review or closing the app
       midway works, and it goes on from there the next time.
@@ -359,7 +361,7 @@ Deleted it from Google Photos? PhotoRecull removes it from OneDrive, your NAS an
 - One timeline for the whole range, with the photos to remove dimmed
 - Bursts stacked like in Google Photos; Live Photos kept with their video
 - Stage first, review, then delete; move back anything you want to keep
-- Only iPhone photos by default, so other cameras' photos are left alone
+- iPhone and Android photos by default; other cameras' photos are left alone unless you choose them
 - History of every stage and delete
 - Runs on your PC: only capture times are read from Google Photos
 - Or use a Google Takeout export: your whole library, nothing to select

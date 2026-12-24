@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using PhotoRecull.Core;
+using PhotoRecull.Core.Library;
 using PhotoRecull.Core.Settings;
 using PhotoRecull.Core.Storage;
 
@@ -51,6 +52,7 @@ public class CameraFilterTests : IDisposable
 
     [Theory]
     [InlineData(PhotoFilter.IphoneOnly, "iphone")]
+    [InlineData(PhotoFilter.AndroidOnly, "pixel")]
     [InlineData(PhotoFilter.Phones, "iphone,pixel")]
     [InlineData(PhotoFilter.All, "iphone,pixel,canon,scan")]
     public void Match_ConsidersOnlyTheChosenCameras(PhotoFilter filter, string considered)
@@ -75,32 +77,23 @@ public class CameraFilterTests : IDisposable
         Assert.Equal("Not taken with an iPhone or Android phone", PhotoMatcher.WhySkipped(Photo("scan", CameraGroup.Unknown), PhotoFilter.Phones));
     }
 
-    [Theory]
-    [InlineData(true, PhotoFilter.IphoneOnly)]
-    [InlineData(false, PhotoFilter.All)]
-    public void SettingsFromBeforeTheChoice_KeepWhatTheySaid(bool onlyIphonePhotos, PhotoFilter expected)
+    [Fact]
+    public void ACleanupsCameras_AreIphoneAndAndroidUntilAnotherChoiceIsSaved()
     {
-        var json = $$"""{"Name":"NAS","FolderPath":"\\\\nas\\photo","OnlyIphonePhotos":{{(onlyIphonePhotos ? "true" : "false")}}}""";
+        var database = new AppStateDatabase(Path.Combine(_folder, "photorecull.db"));
+        var cleanup = new Cleanup(Guid.NewGuid(), new DateOnly(2026, 10, 1), new DateOnly(2026, 10, 31), CleanupState.ReadyToAct, 1, Taken, Taken);
+        database.SaveCleanup(cleanup);
+        Assert.Equal(PhotoFilter.Phones, Assert.Single(database.LoadCleanups()).Cameras);
 
-        Assert.Equal(expected, JsonSerializer.Deserialize<TargetSettings>(json, JsonOptions)!.PhotoFilter);
+        database.SaveCleanup(cleanup with { Cameras = PhotoFilter.All });
+        Assert.Equal(PhotoFilter.All, Assert.Single(database.LoadCleanups()).Cameras);
     }
 
-    [Theory]
-    [InlineData(PhotoFilter.IphoneOnly)]
-    [InlineData(PhotoFilter.Phones)]
-    [InlineData(PhotoFilter.All)]
-    public void TheChoice_IsSavedAndLoaded(PhotoFilter filter)
+    [Fact]
+    public void FoldersSavedWithACameraChoice_StillLoad()
     {
-        var path = Path.Combine(_folder, "photorecull.db");
-        new AppStateDatabase(path).SaveSettings(new AppSettings
-        {
-            Targets = [new TargetSettings("OneDrive", @"D:\Camera Roll").WithPhotoFilter(filter)],
-        });
+        const string json = """{"Name":"NAS","FolderPath":"D:\\Photos","Photos":"All","OnlyIphonePhotos":false}""";
 
-        var loaded = Assert.Single(new AppStateDatabase(path).LoadSettings().Targets);
-
-        Assert.Equal(filter, loaded.PhotoFilter);
-        // A version from before the choice reads OnlyIphonePhotos: phones read as all photos.
-        Assert.Equal(filter == PhotoFilter.IphoneOnly, loaded.OnlyIphonePhotos);
+        Assert.Equal(new TargetSettings("NAS", @"D:\Photos"), JsonSerializer.Deserialize<TargetSettings>(json, JsonOptions));
     }
 }

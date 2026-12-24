@@ -25,7 +25,6 @@ public sealed partial class TargetFolderViewModel : ObservableObject
         _otherTargetNames = otherTargetNames;
         _isNameTyped = saved is not null;
         Name = saved?.Name ?? "";
-        PhotoFilter = saved?.PhotoFilter ?? PhotoFilter.IphoneOnly;
         FolderPath = saved?.FolderPath ?? suggestedFolderPath;
         if (!_isNameTyped)
             SuggestName();
@@ -44,9 +43,6 @@ public sealed partial class TargetFolderViewModel : ObservableObject
 
     [ObservableProperty]
     public partial string Name { get; set; } = "";
-
-    // Chosen in Settings, for every folder at once.
-    public PhotoFilter PhotoFilter { get; set; }
 
     partial void OnNameChanged(string value)
     {
@@ -72,8 +68,7 @@ public sealed partial class TargetFolderViewModel : ObservableObject
 
     public TargetSettings Settings => new TargetSettings(
         string.IsNullOrWhiteSpace(Name) ? SyncTargets.SuggestedName(FolderPath, _otherTargetNames()) : Name.Trim(),
-        FolderPath.Trim())
-        .WithPhotoFilter(PhotoFilter);
+        FolderPath.Trim());
 
     [RelayCommand]
     private async Task BrowseFolderAsync()
