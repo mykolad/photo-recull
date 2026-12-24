@@ -49,10 +49,11 @@ public sealed class ReviewThumbnailsTests : IDisposable
         new ReviewThumbnails(Thumbnails, underReview).Save(photo, [1]);
         new ReviewThumbnails(Thumbnails, done).Save(photo, [2]);
 
-        ReviewThumbnails.DeleteAllExcept(Thumbnails, new HashSet<Guid> { underReview });
+        ReviewThumbnails.DeleteAllExcept(Thumbnails, () => new HashSet<Guid> { underReview });
 
         Assert.True(new ReviewThumbnails(Thumbnails, underReview).Has(photo));
         Assert.False(new ReviewThumbnails(Thumbnails, done).Has(photo));
+        Assert.Equal([underReview.ToString("N")], Directory.GetDirectories(Thumbnails).Select(Path.GetFileName));
     }
 
     [Fact]
@@ -63,7 +64,7 @@ public sealed class ReviewThumbnailsTests : IDisposable
         var ofUnderReview = new ReviewThumbnails(Thumbnails, underReview);
         var ofDiscarded = new ReviewThumbnails(Thumbnails, discarded);
 
-        ReviewThumbnails.DeleteAllExcept(Thumbnails, new HashSet<Guid> { underReview });
+        ReviewThumbnails.DeleteAllExcept(Thumbnails, () => new HashSet<Guid> { underReview });
         ofUnderReview.Save(photo, [1]);
         ofDiscarded.Save(photo, [2]);
 
