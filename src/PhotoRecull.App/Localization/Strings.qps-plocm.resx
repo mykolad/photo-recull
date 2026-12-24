@@ -1800,4 +1800,13 @@
   <data name="NewCleanup_ChangeTakeoutFolder" xml:space="preserve">
     <value>[Çĥåñĝé ţĥé Ĝööĝļé Ţåķéöûţ ƒöļđéŕ ~~~~~~~~~~~~]</value>
   </data>
+  <data name="Flow_ReadTakeoutAgainExplained" xml:space="preserve">
+    <value>[Ŕéåđš ţĥé šåɱé Ĝööĝļé Ţåķéöûţ éẋþöŕţ åĝåîñ åñđ ŕéþļåçéš ţĥé šåṽéđ þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_OrAnotherTakeout" xml:space="preserve">
+    <value>[Ñöţ ţĥé ŕîĝĥţ éẋþöŕţ? ~~~~~~~~]</value>
+  </data>
+  <data name="Review_ReadTakeoutAgain" xml:space="preserve">
+    <value>[Ŕéåđ Ĝööĝļé Ţåķéöûţ åĝåîñ ~~~~~~~~~~]</value>
+  </data>
 </root>

@@ -102,7 +102,7 @@
                                     <StackPanel>
                                         <TextBlock Text="{l:Loc Key=Flow_PickAgain}" />
                                         <TextBlock
-                                            Text="{x:Bind ViewModel.PickAgainDescription}"
+                                            Text="{x:Bind ViewModel.PickAgainDescription, Mode=OneWay}"
                                             Style="{StaticResource SecondaryCaptionTextBlockStyle}"
                                             TextWrapping="Wrap" />
                                     </StackPanel>
@@ -120,6 +120,10 @@
                                     </DropDownButton.Flyout>
                                 </DropDownButton>
                             </StackPanel>
+                            <HyperlinkButton
+                                Content="{l:Loc Key=Flow_SelectInGooglePhotos}"
+                                Command="{x:Bind ViewModel.PickInGooglePhotosCommand}"
+                                Visibility="{x:Bind ViewModel.IsPickFromTakeout, Mode=OneWay}" />
                         </StackPanel>
                     </Border>
 
@@ -294,9 +298,9 @@
                                         FontSize="12"
                                         TextWrapping="Wrap"
                                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0" Visibility="{x:Bind ViewModel.IsChoosingTakeout, Mode=OneWay}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0" Visibility="{x:Bind ViewModel.IsTakeoutChoiceCancelVisible, Mode=OneWay}">
                                         <Button Content="{l:Loc Key=Common_Cancel}" Command="{x:Bind ViewModel.CancelPickCommand}" />
-                                        <HyperlinkButton Content="{l:Loc Key=Flow_SelectInGooglePhotos}" Command="{x:Bind ViewModel.PickAgainCommand}" />
+                                        <HyperlinkButton Content="{l:Loc Key=Flow_SelectInGooglePhotos}" Command="{x:Bind ViewModel.PickInGooglePhotosCommand}" />
                                     </StackPanel>
                                 </StackPanel>
                                 <DropDownButton Grid.Column="1" VerticalAlignment="Center" Content="{l:Loc Key=Flow_ChooseExport}">
@@ -682,7 +686,15 @@
                                         </MenuFlyoutItem.Icon>
                                     </MenuFlyoutItem>
                                     <MenuFlyoutSeparator />
-                                    <MenuFlyoutItem Text="{l:Loc Key=Review_PickAgainInGooglePhotos}" Command="{x:Bind ViewModel.PickAgainCommand}">
+                                    <MenuFlyoutItem
+                                        Text="{l:Loc Key=Review_ReadTakeoutAgain}"
+                                        Command="{x:Bind ViewModel.PickAgainCommand}"
+                                        Visibility="{x:Bind ViewModel.IsPickFromTakeout, Mode=OneWay}">
+                                        <MenuFlyoutItem.Icon>
+                                            <FontIcon Glyph="&#xE72C;" />
+                                        </MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutItem Text="{l:Loc Key=Review_PickAgainInGooglePhotos}" Command="{x:Bind ViewModel.PickInGooglePhotosCommand}">
                                         <MenuFlyoutItem.Icon>
                                             <FontIcon Glyph="&#xE72C;" />
                                         </MenuFlyoutItem.Icon>
@@ -715,16 +727,15 @@
                 <InfoBar
                     Margin="0,8,0,0"
                     Severity="Warning"
-                    IsClosable="False"
-                    IsOpen="{x:Bind views:XamlFunctions.IsNotEmpty(ViewModel.Review.MostRemovedMessage), Mode=OneWay}"
-                    Visibility="{x:Bind views:XamlFunctions.VisibleWhenNotEmpty(ViewModel.Review.MostRemovedMessage), Mode=OneWay}"
+                    IsOpen="{x:Bind ViewModel.Review.IsMostRemovedOpen, Mode=TwoWay}"
+                    Visibility="{x:Bind ViewModel.Review.IsMostRemovedOpen, Mode=OneWay}"
                     Message="{x:Bind ViewModel.Review.MostRemovedMessage, Mode=OneWay}" />
-                <!-- Days outside the pick: a warning that stays while files from them would go, a note to close otherwise. -->
+                <!-- Days outside the pick: a warning while files from them would go, a note otherwise. -->
                 <InfoBar
-                    x:Name="GapInfoBar"
                     Margin="0,8,0,0"
                     Severity="{x:Bind views:XamlFunctions.GapSeverity(ViewModel.Review.IsGapWarning), Mode=OneWay}"
-                    IsClosable="{x:Bind views:XamlFunctions.Not(ViewModel.Review.IsGapWarning), Mode=OneWay}"
+                    IsOpen="{x:Bind ViewModel.Review.IsGapOpen, Mode=TwoWay}"
+                    Visibility="{x:Bind ViewModel.Review.IsGapOpen, Mode=OneWay}"
                     Message="{x:Bind ViewModel.Review.GapMessage, Mode=OneWay}">
                     <InfoBar.ActionButton>
                         <Button

@@ -46,30 +46,7 @@
                     </Grid>
                     <Border Style="{StaticResource SettingRowDividerStyle}">
                         <StackPanel Spacing="8">
-                            <Grid ColumnSpacing="16" RowSpacing="8">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
-                                <TextBlock Text="{l:Loc Key=Common_SignInBrowser}" TextWrapping="Wrap" VerticalAlignment="Center" />
-                                <ComboBox
-                                    Grid.Column="1"
-                                    MinWidth="220"
-                                    AutomationProperties.Name="{l:Loc Key=Common_SignInBrowser}"
-                                    ItemsSource="{x:Bind ViewModel.GooglePhotos.SignInBrowserChoices}"
-                                    DisplayMemberPath="Label"
-                                    SelectedIndex="{x:Bind ViewModel.GooglePhotos.SelectedSignInBrowserIndex, Mode=TwoWay}" />
-                                <TextBox
-                                    Grid.Row="1"
-                                    Grid.ColumnSpan="2"
-                                    PlaceholderText="C:\Program Files\Browser\browser.exe"
-                                    Text="{x:Bind ViewModel.GooglePhotos.CustomBrowserPath, Mode=TwoWay}"
-                                    Visibility="{x:Bind ViewModel.GooglePhotos.IsCustomBrowserPathVisible, Mode=OneWay}" />
-                            </Grid>
+                            <views:SignInBrowserRow GooglePhotos="{x:Bind ViewModel.GooglePhotos}" />
                             <InfoBar
                                 Severity="Error"
                                 IsOpen="{x:Bind views:XamlFunctions.IsNotEmpty(ViewModel.GooglePhotos.SignInError), Mode=OneWay}"

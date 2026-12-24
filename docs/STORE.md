@@ -224,6 +224,12 @@ smaller can be a follow-up issue.
 - [ ] After a crash more than a minute after its start, Windows opens the app again.
 
 **A cleanup with a Google Takeout export** (see #63 for checking the export itself)
+- [ ] With a Takeout folder chosen in Setup, New cleanup starts on *Use a Google Takeout
+      export*; with Google Photos chosen, it and Setup offer the browser to use.
+- [ ] After a Takeout pick, **Pick again** reads the same export; **Pick again in Google
+      Photos** (Review's **⋯** menu) opens the browser.
+- [ ] Review's yellow warnings close with their X and stay closed after a **Keep**.
+- [ ] With VLC as the default player, videos show a picture, not its icon.
 - [ ] New cleanup › *Use a Google Takeout export*: no browser opens; **Choose export** ›
       *.zip files* reads every chosen `.zip`, then says how many files of which type it
       analyzed and skipped. **Continue** saves the pick, and the toast gives the number of

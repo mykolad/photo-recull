@@ -182,6 +182,20 @@ public class AppStateDatabaseTests : IDisposable
     }
 
     [Fact]
+    public void Pick_RemembersTheTakeoutExportUntilPickedInGooglePhotos()
+    {
+        var database = new AppStateDatabase(DatabasePath);
+        var cleanup = CleanupFor(new(2026, 8, 1), new(2026, 8, 31));
+        string[] paths = [@"D:\Takeout\takeout-001.zip", @"D:\Takeout\takeout-002.zip"];
+
+        database.SavePickWithCleanup(cleanup with { TakeoutPaths = paths }, [DateTimeOffset.UnixEpoch]);
+        Assert.Equal(paths, Assert.Single(new AppStateDatabase(DatabasePath).LoadCleanups()).TakeoutPaths);
+
+        database.SavePickWithCleanup(cleanup with { TakeoutPaths = null }, [DateTimeOffset.UnixEpoch]);
+        Assert.Null(Assert.Single(database.LoadCleanups()).TakeoutPaths);
+    }
+
+    [Fact]
     public void Pick_SavedAgainReplacesThePreviousPick()
     {
         var database = new AppStateDatabase(DatabasePath);

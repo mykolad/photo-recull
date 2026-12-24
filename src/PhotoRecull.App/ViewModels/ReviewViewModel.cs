@@ -74,18 +74,28 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
 
     // Days of the range before the first or after the last picked photo: whatever is
     // there has nothing to match, so the message says what that means for the files.
-    // When files from those days would go, it can't be closed. Photos kept by hand
-    // stay, so the checks are made again after each Keep or Undo.
+    // Photos kept by hand stay, so the checks are made again after each Keep or Undo.
     [ObservableProperty]
     public partial string? GapMessage { get; private set; }
 
     [ObservableProperty]
     public partial bool IsGapWarning { get; private set; }
 
+    // Each has an X. Once closed, one is back only when it's news: the counts in it change
+    // with every Keep.
+    [ObservableProperty]
+    public partial bool IsGapOpen { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsMostRemovedOpen { get; set; }
+
     private void RefreshChecks()
     {
+        bool hadGap = GapMessage is not null, wasGapWarning = IsGapWarning, wereMostRemoved = MostRemovedMessage is not null;
         (GapMessage, IsGapWarning) = DescribeGap(_targetsLine);
         (NoMatchMessage, MostRemovedMessage) = DescribeSuspiciousResults(_targetsLine);
+        IsGapOpen = GapMessage is not null && (IsGapOpen || !hadGap || (IsGapWarning && !wasGapWarning));
+        IsMostRemovedOpen = MostRemovedMessage is not null && (IsMostRemovedOpen || !wereMostRemoved);
         OnPropertyChanged(nameof(CanActOnCandidates));
     }
 

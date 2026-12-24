@@ -5,6 +5,7 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using PhotoRecull.Core;
+using Windows.Media.Editing;
 using Windows.Storage;
 using Windows.Storage.FileProperties;
 using Windows.Storage.Streams;
@@ -13,7 +14,7 @@ namespace PhotoRecull.App.Services;
 
 // iPhone photos are HEIC, which Windows can only decode with optional codecs
 // installed, so photos are decoded here with Magick.NET; videos use the shell's
-// thumbnails. A whole photo is in memory while it's decoded (100 MB for 24 megapixels),
+// thumbnails, or a frame where it only has an icon. A whole photo is in memory while it's decoded (100 MB for 24 megapixels),
 // so only a few run at once, and results (videos' too) are cached for the session so
 // scrolling back doesn't decode again.
 internal static class Thumbnails
@@ -161,15 +162,45 @@ internal static class Thumbnails
         Debug.Assert(DispatcherQueue.GetForCurrentThread() is null);
         var file = await StorageFile.GetFileFromPathAsync(path);
         using var thumbnail = await file.GetThumbnailAsync(ThumbnailMode.SingleItem, (uint)longestSidePixels);
+        // A player set as the default one, such as VLC, can replace Windows' pictures with its icon.
+        if (thumbnail is not { Type: ThumbnailType.Image } && ThumbnailCache.IsOnThisPc(new FileInfo(path))
+            && await FrameOrNullAsync(file, longestSidePixels) is { } frame)
+            return frame;
         if (thumbnail is null || thumbnail.Size == 0)
             return null;
-        var bytes = new byte[thumbnail.Size];
-        using var reader = new DataReader(thumbnail.GetInputStreamAt(0));
-        await reader.LoadAsync((uint)thumbnail.Size);
-        reader.ReadBytes(bytes);
+        var bytes = await ReadAsync(thumbnail);
         // The shell gives it larger than asked for, and the icon it has for a video without a
         // picture as a bitmap of almost 1 MB.
         using var image = new MagickImage(bytes);
         return ShrinkAndEncode(image, longestSidePixels, thumbnail.Type == ThumbnailType.Icon ? MagickFormat.Png : MagickFormat.Jpeg);
+    }
+
+    // Null when Windows can't play it, for want of a codec.
+    private static async Task<byte[]?> FrameOrNullAsync(StorageFile video, int longestSidePixels)
+    {
+        try
+        {
+            var clip = await MediaClip.CreateFromFileAsync(video);
+            var composition = new MediaComposition();
+            composition.Clips.Add(clip);
+            // Not the very first: it's often dark or still moving into place.
+            var at = TimeSpan.FromSeconds(Math.Min(1, clip.OriginalDuration.TotalSeconds / 2));
+            using var frame = await composition.GetThumbnailAsync(at, 0, longestSidePixels, VideoFramePrecision.NearestKeyFrame);
+            using var image = new MagickImage(await ReadAsync(frame));
+            return ShrinkAndEncode(image, longestSidePixels, MagickFormat.Jpeg);
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+    }
+
+    private static async Task<byte[]> ReadAsync(IRandomAccessStream stream)
+    {
+        var bytes = new byte[stream.Size];
+        using var reader = new DataReader(stream.GetInputStreamAt(0));
+        await reader.LoadAsync((uint)stream.Size);
+        reader.ReadBytes(bytes);
+        return bytes;
     }
 }

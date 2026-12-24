@@ -142,7 +142,7 @@ internal static class ThumbnailCache
         }
     }
 
-    private static bool IsOnThisPc(FileInfo photo)
+    public static bool IsOnThisPc(FileInfo photo)
     {
         try
         {

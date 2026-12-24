@@ -18,28 +18,27 @@
             TextWrapping="Wrap" />
         <StackPanel Spacing="4">
             <TextBlock Text="{l:Loc Key=NewCleanup_KeptPhotos}" Style="{StaticResource BodyStrongTextBlockStyle}" />
-            <RadioButtons SelectedIndex="{x:Bind SourceIndex, Mode=TwoWay}">
-                <RadioButton>
-                    <StackPanel>
-                        <TextBlock Text="{l:Loc Key=NewCleanup_FromPicker}" />
-                        <TextBlock
-                            Text="{l:Loc Key=NewCleanup_FromPickerExplained}"
-                            Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                            TextWrapping="Wrap" />
-                    </StackPanel>
-                </RadioButton>
-                <RadioButton>
-                    <StackPanel>
-                        <TextBlock Text="{l:Loc Key=NewCleanup_FromTakeout}" />
-                        <TextBlock
-                            Text="{l:Loc Key=NewCleanup_FromTakeoutExplained}"
-                            Style="{StaticResource SecondaryCaptionTextBlockStyle}"
-                            TextWrapping="Wrap" />
-                    </StackPanel>
-                </RadioButton>
-            </RadioButtons>
-            <!-- Under the choices, not in one: a button can't be pressed inside a radio button. -->
-            <Grid ColumnSpacing="12" Margin="28,0,0,0" Visibility="{x:Bind views:XamlFunctions.VisibleWhenNotEmpty(TakeoutFolder), Mode=OneWay}">
+            <RadioButton GroupName="KeptPhotosSource" IsChecked="{x:Bind UsesPicker, Mode=TwoWay}">
+                <StackPanel>
+                    <TextBlock Text="{l:Loc Key=NewCleanup_FromPicker}" TextWrapping="Wrap" />
+                    <TextBlock
+                        Text="{l:Loc Key=NewCleanup_FromPickerExplained}"
+                        Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+            </RadioButton>
+            <views:SignInBrowserRow Margin="28,0,0,4" GooglePhotos="{x:Bind GooglePhotos}" Visibility="{x:Bind UsesPicker, Mode=OneWay}" />
+            <RadioButton GroupName="KeptPhotosSource" IsChecked="{x:Bind UsesTakeout, Mode=TwoWay}">
+                <StackPanel>
+                    <TextBlock Text="{l:Loc Key=NewCleanup_FromTakeout}" TextWrapping="Wrap" />
+                    <TextBlock
+                        Text="{l:Loc Key=NewCleanup_FromTakeoutExplained}"
+                        Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+            </RadioButton>
+            <!-- Under its choice, not in it: a button can't be pressed inside a radio button. -->
+            <Grid ColumnSpacing="12" Margin="28,0,0,0" Visibility="{x:Bind IsTakeoutFolderVisible, Mode=OneWay}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />

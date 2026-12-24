@@ -34,6 +34,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     private CancellationTokenSource? _scanCancellation;
     private CancellationTokenSource? _takeoutCancellation;
     private GoogleTakeout? _takeout;
+    private IReadOnlyList<string>? _takeoutPaths;
     private readonly bool _startWithTakeout;
     private string? _pickerUri;
 
@@ -97,7 +98,11 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
     public string UseSavedPickDescription => AppText.Strings.Get("Flow_UseSavedPickExplained");
 
-    public string PickAgainDescription => AppText.Strings.Format("Flow_PickAgainExplained", SignInBrowserName);
+    public string PickAgainDescription => IsPickFromTakeout
+        ? AppText.Strings.Get("Flow_ReadTakeoutAgainExplained")
+        : AppText.Strings.Format("Flow_PickAgainExplained", SignInBrowserName);
+
+    public bool IsPickFromTakeout => _cleanup?.TakeoutPaths is { Count: > 0 };
 
     public string WaitingCaption => AppText.Strings.Format("Flow_WaitingForPicker", SignInBrowserName);
 
@@ -142,8 +147,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [ObservableProperty]
     public partial string? PickError { get; set; }
 
-    // The pick error's button opens the picker again, which signs in first when
-    // needed. A sign-in problem says so on the button, or, when signing in again
+    // The pick error's button tries the same source again: the export, or the picker, which
+    // signs in first when needed. A sign-in problem says so on the button, or, when signing in again
     // can't fix it, the button reports it instead.
     private GoogleSignInProblem? _pickErrorSignInProblem;
     private GoogleSignInProblem? _signInProblemBeingShown;
@@ -152,7 +157,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     {
         GoogleSignInProblem.SignInAgain => AppText.Strings.Get("Flow_SignInAgain"),
         GoogleSignInProblem.AppCantSignIn => AppText.Strings.Get("Settings_ReportProblem"),
-        _ => AppText.Strings.Get("Flow_OpenPickerAgain"),
+        _ => IsChoosingTakeout ? AppText.Strings.Get("Takeout_Retry") : AppText.Strings.Get("Flow_OpenPickerAgain"),
     };
 
     private void ShowSignInProblem(GoogleSignInProblem problem)
@@ -174,8 +179,10 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     {
         if (_pickErrorSignInProblem == GoogleSignInProblem.AppCantSignIn && ShellPage.Current?.XamlRoot is { } xamlRoot)
             await ReportProblemDialog.ShowAsync(xamlRoot);
+        else if (IsChoosingTakeout && _takeoutPaths is { } paths)
+            await ReadTakeoutAtAsync(paths);
         else
-            await PickAgainAsync();
+            await PickInGooglePhotosAsync();
     }
 
     [ObservableProperty]
@@ -191,14 +198,15 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     // A new cleanup started with "Use a Google Takeout export": the browser's picker isn't
     // opened, and choosing the export comes first.
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsBrowserWaitVisible), nameof(TakeoutHeading))]
+    [NotifyPropertyChangedFor(nameof(IsBrowserWaitVisible), nameof(TakeoutHeading), nameof(IsTakeoutChoiceCancelVisible), nameof(PickErrorActionText))]
     public partial bool IsChoosingTakeout { get; set; }
 
-    public string TakeoutHeading => IsChoosingTakeout ? AppText.Strings.Get("Flow_ChooseYourTakeout") : AppText.Strings.Get("Flow_OrUseTakeout");
+    public string TakeoutHeading => IsTakeoutReportVisible ? AppText.Strings.Get("Flow_OrAnotherTakeout")
+        : IsChoosingTakeout ? AppText.Strings.Get("Flow_ChooseYourTakeout") : AppText.Strings.Get("Flow_OrUseTakeout");
 
     // The export was read: what it held, until it's used, read again or cancelled.
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsTakeoutReportVisible), nameof(HasTakeoutProblems), nameof(IsTakeoutReadWhole), nameof(IsBrowserWaitVisible), nameof(IsTakeoutChoiceVisible))]
+    [NotifyPropertyChangedFor(nameof(IsTakeoutReportVisible), nameof(HasTakeoutProblems), nameof(IsTakeoutReadWhole), nameof(IsBrowserWaitVisible), nameof(TakeoutHeading), nameof(IsTakeoutChoiceCancelVisible))]
     public partial TakeoutReportViewModel? TakeoutReport { get; set; }
 
     public bool IsTakeoutReportVisible => TakeoutReport is not null;
@@ -209,7 +217,10 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
     public bool IsBrowserWaitVisible => !IsReadingTakeout && !IsChoosingTakeout && !IsTakeoutReportVisible;
 
-    public bool IsTakeoutChoiceVisible => !IsReadingTakeout && !IsTakeoutReportVisible;
+    public bool IsTakeoutChoiceVisible => !IsReadingTakeout;
+
+    // The report has its own Cancel.
+    public bool IsTakeoutChoiceCancelVisible => IsChoosingTakeout && !IsTakeoutReportVisible;
 
     public string TakeoutHelp =>
         AppText.Strings.Get("Flow_TakeoutHelp");
@@ -230,7 +241,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         if (IsSavedPickVisible)
             return;
         if (_startWithTakeout && _settings.TakeoutFolder is { } folder)
-            _ = ChooseAndReadTakeoutAsync(() => Task.FromResult<IReadOnlyList<string>>([folder]));
+            _ = ReadTakeoutAtAsync([folder]);
         else if (_startWithTakeout)
             IsChoosingTakeout = true;
         else
@@ -255,8 +266,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     {
         if (SavedPickChoiceIndex == 1)
         {
-            IsSavedPickVisible = false;
-            await PickInBrowserAsync();
+            await PickAgainAsync();
             return;
         }
         if (_cleanup is null || AppServices.Database.LoadPick(_cleanup.Id) is not { } savedPick)
@@ -298,14 +308,32 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             BrowserLauncher.Open(_pickerUri, _settings.SignInBrowser);
     }
 
+    // From the same source as the pick it replaces.
     [RelayCommand(CanExecute = nameof(CanPickAgain))]
     private async Task PickAgainAsync()
+    {
+        if (_cleanup?.TakeoutPaths is not { Count: > 0 } paths)
+        {
+            await PickInGooglePhotosAsync();
+            return;
+        }
+        BackToPickStep();
+        await ReadTakeoutAtAsync(paths);
+    }
+
+    [RelayCommand(CanExecute = nameof(CanPickAgain))]
+    private async Task PickInGooglePhotosAsync()
+    {
+        BackToPickStep();
+        await PickInBrowserAsync();
+    }
+
+    private void BackToPickStep()
     {
         _scanCancellation?.Cancel();
         Step = CleanupFlowStep.Pick;
         IsSavedPickVisible = false;
         IsScanStarted = false;
-        await PickInBrowserAsync();
     }
 
     private bool CanPickAgain() => !IsActing;
@@ -354,7 +382,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                 PickError = AppText.Strings.Get("Flow_NothingPicked");
                 return;
             }
-            await SavePickAsync(timestamps);
+            await SavePickAsync(timestamps, takeoutPaths: null);
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
         {
@@ -399,6 +427,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         return [];
     }
 
+    private Task ReadTakeoutAtAsync(IReadOnlyList<string> paths) => ChooseAndReadTakeoutAsync(() => Task.FromResult(paths));
+
     // From the moment the file dialog opens, the export is the source: the browser's picker
     // is no longer waited for, so it can't save a pick behind the dialog, and a Cancel or
     // leaving the page while the dialog is open makes whatever it returns stale.
@@ -428,6 +458,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             }
             return;
         }
+        _takeoutPaths = paths;
         _takeout = new GoogleTakeout(paths);
         await ReadTakeoutAsync(_takeout, cancellation);
     }
@@ -486,7 +517,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             PickError = AppText.Strings.Get("Flow_TakeoutEmpty");
             return;
         }
-        if (!await SavePickAsync(read.Timestamps))
+        if (!await SavePickAsync(read.Timestamps, _takeoutPaths))
             return;
         TakeoutReport = null;
         var toast = AppText.Strings.Plural("Toast_TakeoutRead", read.Timestamps.Count);
@@ -500,7 +531,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     // off the UI thread: a Google Takeout export is a whole library, a row per photo.
     // A new cleanup takes the first suggested range (whole months); Change range in
     // Review picks another. Then the scan starts, and Review opens when it ends.
-    private async Task<bool> SavePickAsync(List<DateTimeOffset> timestamps)
+    private async Task<bool> SavePickAsync(List<DateTimeOffset> timestamps, IReadOnlyList<string>? takeoutPaths)
     {
         var pickedDays = timestamps.Select(t => DateRangeFilter.CaptureDay(t, TimeZoneInfo.Local)).ToList();
         var earliest = pickedDays.Min();
@@ -521,6 +552,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             State = CleanupState.Picked,
             PickedCount = timestamps.Count,
             PickedAt = now,
+            TakeoutPaths = takeoutPaths,
             LastActivityAt = now,
             EarliestPickedDay = earliest,
             LatestPickedDay = latest,
@@ -549,6 +581,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         _pickedTimestamps = timestamps;
         OnPropertyChanged(nameof(SavedPickTitle));
         OnPropertyChanged(nameof(SavedPickDetail));
+        OnPropertyChanged(nameof(PickAgainDescription));
+        OnPropertyChanged(nameof(IsPickFromTakeout));
         OnPropertyChanged(nameof(WaitingHeadline));
         OnPropertyChanged(nameof(PickTips));
         OnPropertyChanged(nameof(CanChangeRange));
@@ -987,7 +1021,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     }
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(PickAgainCommand), nameof(PickErrorActionCommand), nameof(BackToLibraryCommand), nameof(ViewHistoryCommand), nameof(ReviewAndDeleteCommand))]
+    [NotifyCanExecuteChangedFor(nameof(PickAgainCommand), nameof(PickInGooglePhotosCommand), nameof(PickErrorActionCommand), nameof(BackToLibraryCommand), nameof(ViewHistoryCommand), nameof(ReviewAndDeleteCommand))]
     public partial bool IsActing { get; set; }
 
     // Leaving mid-run would let the same cleanup be reopened and scanned or acted
