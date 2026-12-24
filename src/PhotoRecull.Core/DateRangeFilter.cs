@@ -44,6 +44,15 @@ public static class DateRangeFilter
     public static DateOnly CaptureDay(DateTimeOffset timestamp, TimeZoneInfo zone) =>
         DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(timestamp, zone).DateTime);
 
+    // The first moment of the day there: not always midnight, where the clocks change at midnight.
+    public static DateTimeOffset StartOfDay(DateOnly day, TimeZoneInfo zone)
+    {
+        var start = day.ToDateTime(TimeOnly.MinValue);
+        while (zone.IsInvalidTime(start))
+            start = start.AddMinutes(15);
+        return new DateTimeOffset(start, zone.IsAmbiguousTime(start) ? zone.GetAmbiguousTimeOffsets(start).Max() : zone.GetUtcOffset(start));
+    }
+
     private static bool IsWithin(DateOnly day, DateOnly? firstDay, DateOnly? lastDay) =>
         (firstDay is null || day >= firstDay) && (lastDay is null || day <= lastDay);
 }

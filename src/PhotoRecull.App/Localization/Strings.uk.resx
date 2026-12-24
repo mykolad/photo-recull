@@ -213,9 +213,6 @@
   <data name="History_Title" xml:space="preserve">
     <value>Історія</value>
   </data>
-  <data name="History_Explained" xml:space="preserve">
-    <value>Кожне відкладення й видалення, від найновішого. Вилучення запису лише забуває його; файли не змінюються.</value>
-  </data>
   <data name="History_Empty" xml:space="preserve">
     <value>Ще жодне фото не було відкладено чи видалено.</value>
   </data>
@@ -226,10 +223,7 @@
     <value>Перервано</value>
   </data>
   <data name="History_OpenFolder" xml:space="preserve">
-    <value>Відкрити папку</value>
-  </data>
-  <data name="History_Remove" xml:space="preserve">
-    <value>Вилучити з Історії</value>
+    <value>Відкрити папку для перегляду</value>
   </data>
   <data name="NewCleanup_Start" xml:space="preserve">
     <value>Почати</value>
@@ -432,9 +426,6 @@
   <data name="Library_DiscardRange" xml:space="preserve">
     <value>Відкинути {0}</value>
   </data>
-  <data name="History_RemoveTooltip" xml:space="preserve">
-    <value>Вилучити з Історії. Файли не змінюються.</value>
-  </data>
   <data name="History_CheckingStaged" xml:space="preserve">
     <value>Перевірка, чи фото ще відкладені…</value>
   </data>
@@ -445,16 +436,16 @@
     <value>ddd, d MMM yyyy, HH:mm</value>
   </data>
   <data name="History_StagedPhotos_one" xml:space="preserve">
-    <value>Відкладено {0:N0} фото</value>
+    <value>Переміщено {0:N0} фото до папки для перегляду</value>
   </data>
   <data name="History_StagedPhotos_few" xml:space="preserve">
-    <value>Відкладено {0:N0} фото</value>
+    <value>Переміщено {0:N0} фото до папки для перегляду</value>
   </data>
   <data name="History_StagedPhotos_many" xml:space="preserve">
-    <value>Відкладено {0:N0} фото</value>
+    <value>Переміщено {0:N0} фото до папки для перегляду</value>
   </data>
   <data name="History_StagedPhotos_other" xml:space="preserve">
-    <value>Відкладено {0:N0} фото</value>
+    <value>Переміщено {0:N0} фото до папки для перегляду</value>
   </data>
   <data name="History_MovedBackPhotos_one" xml:space="preserve">
     <value>Повернуто {0:N0} фото</value>
@@ -481,7 +472,7 @@
     <value>Видалено {0:N0} фото</value>
   </data>
   <data name="History_Freed" xml:space="preserve">
-    <value>Звільнено: {0}</value>
+    <value>звільнено {0}</value>
   </data>
   <data name="History_CleanupRange" xml:space="preserve">
     <value>Очищення {0}</value>
@@ -489,17 +480,11 @@
   <data name="History_Failed" xml:space="preserve">
     <value>Не вдалося: {0:N0}</value>
   </data>
-  <data name="History_MovedTo" xml:space="preserve">
-    <value>Переміщено в {0}</value>
-  </data>
-  <data name="History_MovedBackTo" xml:space="preserve">
-    <value>Повернуто в {0} і залишено</value>
-  </data>
   <data name="History_ToRecycleBin" xml:space="preserve">
-    <value>Переміщено до Кошика</value>
+    <value>переміщено до кошика</value>
   </data>
   <data name="History_DeletedOnNas" xml:space="preserve">
-    <value>Видалено на NAS (у його кошик, якщо його ввімкнено)</value>
+    <value>видалено на NAS, до його кошика, якщо його ввімкнено</value>
   </data>
   <data name="Toast_StageFolderGone" xml:space="preserve">
     <value>Папки відкладених уже немає.</value>
@@ -517,10 +502,10 @@
     <value>Ваше останнє очищення закінчується {0}. У вікні вибору починайте з {1}.</value>
   </data>
   <data name="History_RemoveTitle" xml:space="preserve">
-    <value>Вилучити з Історії?</value>
+    <value>Забути цей запис?</value>
   </data>
   <data name="History_RemoveButton" xml:space="preserve">
-    <value>Вилучити</value>
+    <value>Забути</value>
   </data>
   <data name="History_RemoveText" xml:space="preserve">
     <value>{0}, {1}. PhotoRecull забуде цей запис; жодні файли не повертаються й не видаляються.</value>
@@ -2066,5 +2051,50 @@
   </data>
   <data name="Done_TrialNoPrice" xml:space="preserve">
     <value>Переміщення й видалення в {0} безкоштовні. Для наступних очищень придбайте PhotoRecull один раз, без підписки.</value>
+  </data>
+  <data name="History_Kept" xml:space="preserve">
+    <value>залишено</value>
+  </data>
+  <data name="History_RecycleBin" xml:space="preserve">
+    <value>Кошик</value>
+  </data>
+  <data name="History_Forget" xml:space="preserve">
+    <value>Забути</value>
+  </data>
+  <data name="History_ForgetTooltip" xml:space="preserve">
+    <value>Забути цей запис. Файли не змінюються.</value>
+  </data>
+  <data name="History_ForgetNote" xml:space="preserve">
+    <value>Забутий запис лише зникає з цього списку. Файли не змінюються.</value>
+  </data>
+  <data name="History_SpaceFreed" xml:space="preserve">
+    <value>Звільнене місце</value>
+  </data>
+  <data name="History_FreedPerCleanup" xml:space="preserve">
+    <value>За кожне очищення у {0} році, на {1}</value>
+  </data>
+  <data name="History_NothingFreed" xml:space="preserve">
+    <value>Цього року ще нічого не звільнено.</value>
+  </data>
+  <data name="History_KeptAndRemoved" xml:space="preserve">
+    <value>Залишено й видалено</value>
+  </data>
+  <data name="History_KeptExplained" xml:space="preserve">
+    <value>Частка фото, які ви залишили в Google Фото, за кожне очищення</value>
+  </data>
+  <data name="History_KeptShare" xml:space="preserve">
+    <value>{0} залишено</value>
+  </data>
+  <data name="History_LegendKept" xml:space="preserve">
+    <value>Залишено в Google Фото</value>
+  </data>
+  <data name="History_LegendRemoved" xml:space="preserve">
+    <value>Видалено</value>
+  </data>
+  <data name="History_Everything" xml:space="preserve">
+    <value>Усе, що зробив PhotoRecull</value>
+  </data>
+  <data name="Done_YearSoFar" xml:space="preserve">
+    <value>{0} рік досі</value>
   </data>
 </root>

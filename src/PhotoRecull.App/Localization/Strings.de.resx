@@ -213,9 +213,6 @@
   <data name="History_Title" xml:space="preserve">
     <value>Verlauf</value>
   </data>
-  <data name="History_Explained" xml:space="preserve">
-    <value>Jedes Auslagern und Löschen, das neueste zuerst. Ein Eintrag wird beim Entfernen nur vergessen; Dateien bleiben unberührt.</value>
-  </data>
   <data name="History_Empty" xml:space="preserve">
     <value>Es wurden noch keine Fotos ausgelagert oder gelöscht.</value>
   </data>
@@ -226,10 +223,7 @@
     <value>Unterbrochen</value>
   </data>
   <data name="History_OpenFolder" xml:space="preserve">
-    <value>Ordner öffnen</value>
-  </data>
-  <data name="History_Remove" xml:space="preserve">
-    <value>Aus dem Verlauf entfernen</value>
+    <value>Prüfordner öffnen</value>
   </data>
   <data name="NewCleanup_Start" xml:space="preserve">
     <value>Starten</value>
@@ -420,9 +414,6 @@
   <data name="Library_DiscardRange" xml:space="preserve">
     <value>{0} verwerfen</value>
   </data>
-  <data name="History_RemoveTooltip" xml:space="preserve">
-    <value>Aus dem Verlauf entfernen. Dateien bleiben unberührt.</value>
-  </data>
   <data name="History_CheckingStaged" xml:space="preserve">
     <value>Es wird geprüft, ob die Fotos noch ausgelagert sind…</value>
   </data>
@@ -433,10 +424,10 @@
     <value>ddd, d. MMM yyyy, HH:mm</value>
   </data>
   <data name="History_StagedPhotos_one" xml:space="preserve">
-    <value>{0:N0} Foto ausgelagert</value>
+    <value>{0:N0} Foto in den Prüfordner verschoben</value>
   </data>
   <data name="History_StagedPhotos_other" xml:space="preserve">
-    <value>{0:N0} Fotos ausgelagert</value>
+    <value>{0:N0} Fotos in den Prüfordner verschoben</value>
   </data>
   <data name="History_MovedBackPhotos_one" xml:space="preserve">
     <value>{0:N0} Foto zurückverschoben</value>
@@ -451,7 +442,7 @@
     <value>{0:N0} Fotos gelöscht</value>
   </data>
   <data name="History_Freed" xml:space="preserve">
-    <value>Freigegeben: {0}</value>
+    <value>{0} freigegeben</value>
   </data>
   <data name="History_CleanupRange" xml:space="preserve">
     <value>Bereinigung {0}</value>
@@ -459,17 +450,11 @@
   <data name="History_Failed" xml:space="preserve">
     <value>Fehlgeschlagen: {0:N0}</value>
   </data>
-  <data name="History_MovedTo" xml:space="preserve">
-    <value>Verschoben nach {0}</value>
-  </data>
-  <data name="History_MovedBackTo" xml:space="preserve">
-    <value>Zurück nach {0} und behalten</value>
-  </data>
   <data name="History_ToRecycleBin" xml:space="preserve">
-    <value>In den Papierkorb verschoben</value>
+    <value>in den Papierkorb verschoben</value>
   </data>
   <data name="History_DeletedOnNas" xml:space="preserve">
-    <value>Auf dem NAS gelöscht (in seinen Papierkorb, falls aktiviert)</value>
+    <value>auf dem NAS gelöscht, in dessen Papierkorb, falls aktiviert</value>
   </data>
   <data name="Toast_StageFolderGone" xml:space="preserve">
     <value>Der Auslagerungsordner ist nicht mehr vorhanden.</value>
@@ -487,10 +472,10 @@
     <value>Ihre letzte Bereinigung endet am {0}. Beginnen Sie in der Fotoauswahl ab dem {1}.</value>
   </data>
   <data name="History_RemoveTitle" xml:space="preserve">
-    <value>Aus dem Verlauf entfernen?</value>
+    <value>Diesen Eintrag vergessen?</value>
   </data>
   <data name="History_RemoveButton" xml:space="preserve">
-    <value>Entfernen</value>
+    <value>Vergessen</value>
   </data>
   <data name="History_RemoveText" xml:space="preserve">
     <value>{0}, {1}. PhotoRecull vergisst diesen Eintrag; es werden keine Dateien zurückverschoben oder gelöscht.</value>
@@ -1664,5 +1649,50 @@
   </data>
   <data name="Done_TrialNoPrice" xml:space="preserve">
     <value>Verschieben und Löschen in {0} ist kostenlos. Für die Bereinigungen danach kaufen Sie PhotoRecull einmalig, ohne Abo.</value>
+  </data>
+  <data name="History_Kept" xml:space="preserve">
+    <value>behalten</value>
+  </data>
+  <data name="History_RecycleBin" xml:space="preserve">
+    <value>Papierkorb</value>
+  </data>
+  <data name="History_Forget" xml:space="preserve">
+    <value>Vergessen</value>
+  </data>
+  <data name="History_ForgetTooltip" xml:space="preserve">
+    <value>Diesen Eintrag vergessen. Dateien bleiben unverändert.</value>
+  </data>
+  <data name="History_ForgetNote" xml:space="preserve">
+    <value>Wenn Sie einen Eintrag vergessen, wird er nur aus dieser Liste entfernt. Dateien bleiben unverändert.</value>
+  </data>
+  <data name="History_SpaceFreed" xml:space="preserve">
+    <value>Freigegebener Speicher</value>
+  </data>
+  <data name="History_FreedPerCleanup" xml:space="preserve">
+    <value>Pro Bereinigung in {0}, auf {1}</value>
+  </data>
+  <data name="History_NothingFreed" xml:space="preserve">
+    <value>In diesem Jahr wurde noch nichts freigegeben.</value>
+  </data>
+  <data name="History_KeptAndRemoved" xml:space="preserve">
+    <value>Behalten und entfernt</value>
+  </data>
+  <data name="History_KeptExplained" xml:space="preserve">
+    <value>Anteil der Fotos, die Sie in Google Fotos behalten haben, pro Bereinigung</value>
+  </data>
+  <data name="History_KeptShare" xml:space="preserve">
+    <value>{0} behalten</value>
+  </data>
+  <data name="History_LegendKept" xml:space="preserve">
+    <value>In Google Fotos behalten</value>
+  </data>
+  <data name="History_LegendRemoved" xml:space="preserve">
+    <value>Entfernt</value>
+  </data>
+  <data name="History_Everything" xml:space="preserve">
+    <value>Alles, was PhotoRecull getan hat</value>
+  </data>
+  <data name="Done_YearSoFar" xml:space="preserve">
+    <value>{0} bisher</value>
   </data>
 </root>
