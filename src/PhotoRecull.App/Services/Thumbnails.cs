@@ -31,6 +31,9 @@ internal static class Thumbnails
 
     public static bool IsVideo(string path) => VideoExtensions.Contains(Path.GetExtension(path));
 
+    // The only thumbnails encoded as PNG (see LoadVideoThumbnailAsync).
+    public static bool IsPlayerIcon(byte[] encoded) => encoded is [0x89, (byte)'P', (byte)'N', (byte)'G', ..];
+
     public static async Task<ImageSource?> LoadAsync(string path, int longestSidePixels) =>
         await EncodeAsync(path, longestSidePixels) is { } encoded ? await ToImageAsync(encoded) : null;
 
