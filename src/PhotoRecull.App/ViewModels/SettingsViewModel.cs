@@ -40,6 +40,8 @@ public sealed partial class SettingsViewModel
 
     public LicenseSettingsViewModel License { get; } = new();
 
+    public ThumbnailCacheSettingsViewModel ThumbnailCache { get; } = new();
+
     public string AppVersionText => AppText.Strings.Format("Settings_AppVersion", AppInfo.Version);
 
     public string AppBuildText => AppInfo.IsStoreBuild

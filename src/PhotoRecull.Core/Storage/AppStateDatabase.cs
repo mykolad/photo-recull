@@ -224,6 +224,50 @@ public sealed class AppStateDatabase
                 : "DELETE FROM kept_photos WHERE cleanup_id = $cleanupId AND path_key = $key",
             ("$cleanupId", cleanupId.ToString()), ("$key", filePath.ToUpperInvariant()), ("$path", filePath));
 
+    // ------------------------------------------------------------------ cover photos
+
+    // Replaces the cleanup's covers: each scan picks them again.
+    public void SaveCoverPaths(Guid cleanupId, IReadOnlyList<string> paths)
+    {
+        using var connection = Open();
+        using var transaction = connection.BeginTransaction();
+        using (var delete = connection.CreateCommand())
+        {
+            delete.Transaction = transaction;
+            delete.CommandText = "DELETE FROM cleanup_covers WHERE cleanup_id = $cleanupId";
+            delete.Parameters.AddWithValue("$cleanupId", cleanupId.ToString());
+            delete.ExecuteNonQuery();
+        }
+        for (int position = 0; position < paths.Count; position++)
+        {
+            using var insert = connection.CreateCommand();
+            insert.Transaction = transaction;
+            insert.CommandText = "INSERT INTO cleanup_covers (cleanup_id, position, file_path) VALUES ($cleanupId, $position, $path)";
+            insert.Parameters.AddWithValue("$cleanupId", cleanupId.ToString());
+            insert.Parameters.AddWithValue("$position", position);
+            insert.Parameters.AddWithValue("$path", paths[position]);
+            insert.ExecuteNonQuery();
+        }
+        transaction.Commit();
+    }
+
+    public Dictionary<Guid, List<string>> LoadCoverPaths()
+    {
+        using var connection = Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT cleanup_id, file_path FROM cleanup_covers ORDER BY cleanup_id, position";
+        using var reader = command.ExecuteReader();
+        var covers = new Dictionary<Guid, List<string>>();
+        while (reader.Read())
+        {
+            var id = Guid.Parse(reader.GetString(0));
+            if (!covers.TryGetValue(id, out var paths))
+                covers[id] = paths = [];
+            paths.Add(reader.GetString(1));
+        }
+        return covers;
+    }
+
     // Forgets a cleanup with its pick and the photos kept in it; files are never
     // touched. Checked again here, against what's saved, so a screen opened before
     // a stage or delete can't discard a cleanup that has run one since: its runs
@@ -356,8 +400,9 @@ public sealed class AppStateDatabase
         {
             insert.Transaction = transaction;
             insert.CommandText = """
-                INSERT INTO run_files (run_id, path, destination, video_path, video_destination, succeeded, failure_reason, bytes)
-                VALUES ($runId, $path, $destination, $videoPath, $videoDestination, $succeeded, $reason, $bytes)
+                INSERT INTO run_files (run_id, path, destination, video_path, video_destination, succeeded, failure_reason, bytes,
+                    photo, photo_copies)
+                VALUES ($runId, $path, $destination, $videoPath, $videoDestination, $succeeded, $reason, $bytes, $photo, $photoCopies)
                 """;
             insert.Parameters.AddWithValue("$runId", runId);
             insert.Parameters.AddWithValue("$path", file.Path);
@@ -367,6 +412,8 @@ public sealed class AppStateDatabase
             insert.Parameters.AddWithValue("$succeeded", file.Succeeded ? 1 : 0);
             insert.Parameters.AddWithValue("$reason", (object?)file.FailureReason ?? DBNull.Value);
             insert.Parameters.AddWithValue("$bytes", file.Bytes);
+            insert.Parameters.AddWithValue("$photo", (object?)file.Photo?.Number ?? DBNull.Value);
+            insert.Parameters.AddWithValue("$photoCopies", (object?)file.Photo?.Copies ?? DBNull.Value);
             insert.ExecuteNonQuery();
         }
         if (keptFor is { } cleanupId && file.Succeeded && file.Destination is { } keptPath)
@@ -420,7 +467,8 @@ public sealed class AppStateDatabase
         using var update = connection.CreateCommand();
         update.Transaction = transaction;
         update.CommandText = """
-            UPDATE runs SET succeeded_count = $succeeded, failed_count = $failed, freed_bytes = $freed, status = 'Complete'
+            UPDATE runs SET succeeded_count = $succeeded, failed_count = $failed, freed_bytes = $freed,
+                photos_completed = $photos, status = 'Complete'
             WHERE id = $id
             """;
         foreach (var run in runs)
@@ -429,6 +477,7 @@ public sealed class AppStateDatabase
             update.Parameters.AddWithValue("$id", run.Id);
             update.Parameters.AddWithValue("$succeeded", run.SucceededCount);
             update.Parameters.AddWithValue("$failed", run.FailedCount);
+            update.Parameters.AddWithValue("$photos", (object?)run.PhotosCompleted ?? DBNull.Value);
             update.Parameters.AddWithValue("$freed", run.FreedBytes);
             update.ExecuteNonQuery();
         }
@@ -454,11 +503,15 @@ public sealed class AppStateDatabase
                                   THEN (SELECT COALESCE(SUM(bytes), 0) FROM run_files WHERE run_id = runs.id) ELSE 0 END,
                 status = 'Interrupting'
             WHERE status = 'InProgress';
+            """;
+        command.ExecuteNonQuery();
+        SavePhotosCompletedOfInterruptedRuns(transaction);
 
+        command.CommandText = """
             UPDATE cleanups SET
                 staged_count  = staged_count  + (SELECT COALESCE(SUM(succeeded_count), 0) FROM runs
                                                  WHERE cleanup_id = cleanups.id AND status = 'Interrupting' AND action = 'Staged'),
-                removed_count = removed_count + (SELECT COALESCE(SUM(succeeded_count), 0) FROM runs
+                removed_count = removed_count + (SELECT COALESCE(SUM(COALESCE(photos_completed, succeeded_count)), 0) FROM runs
                                                  WHERE cleanup_id = cleanups.id AND status = 'Interrupting' AND action = 'Deleted'),
                 freed_bytes   = freed_bytes   + (SELECT COALESCE(SUM(freed_bytes), 0) FROM runs
                                                  WHERE cleanup_id = cleanups.id AND status = 'Interrupting'),
@@ -479,8 +532,75 @@ public sealed class AppStateDatabase
         return interrupted;
     }
 
+    // A crash leaves every run of the act it cut off in progress: each photo counts in the
+    // run that completed its last copy, so trying the rest again later counts it once.
+    private static void SavePhotosCompletedOfInterruptedRuns(SqliteTransaction transaction)
+    {
+        var acts = new Dictionary<(string CleanupId, string RanAt), List<(long RunId, ActPhoto? Photo, bool Succeeded)>>();
+        using (var select = transaction.Connection!.CreateCommand())
+        {
+            select.Transaction = transaction;
+            select.CommandText = """
+                SELECT r.cleanup_id, r.ran_at, f.run_id, f.photo, f.photo_copies, f.succeeded
+                FROM run_files f JOIN runs r ON r.id = f.run_id
+                WHERE r.status = 'Interrupting' ORDER BY f.rowid
+                """;
+            using var reader = select.ExecuteReader();
+            while (reader.Read())
+            {
+                var act = (reader.GetString(0), reader.GetString(1));
+                if (!acts.TryGetValue(act, out var files))
+                    acts[act] = files = [];
+                files.Add((reader.GetInt64(2),
+                    reader.IsDBNull(3) || reader.IsDBNull(4) ? null : new ActPhoto(reader.GetInt32(3), reader.GetInt32(4)),
+                    reader.GetBoolean(5)));
+            }
+        }
+        using var update = transaction.Connection.CreateCommand();
+        update.Transaction = transaction;
+        update.CommandText = "UPDATE runs SET photos_completed = $photos WHERE id = $id";
+        foreach (var files in acts.Values)
+        {
+            foreach (var (runId, photos) in PhotosCompleted.PerRun(files) ?? [])
+            {
+                update.Parameters.Clear();
+                update.Parameters.AddWithValue("$id", runId);
+                update.Parameters.AddWithValue("$photos", photos);
+                update.ExecuteNonQuery();
+            }
+        }
+    }
+
     // Forgets a run in History: only the record goes, never any file.
-    public void RemoveRun(long runId) => Execute("DELETE FROM runs WHERE id = $id", ("$id", runId));
+    // What a delete freed stays in Library's yearly total: only the History entry goes.
+    public void RemoveRun(long runId) => Execute("""
+        BEGIN;
+        INSERT INTO removed_deletes (cleanup_id, ran_at, succeeded_count, freed_bytes, photos_completed)
+            SELECT cleanup_id, ran_at, succeeded_count, freed_bytes, photos_completed FROM runs WHERE id = $id AND action = 'Deleted';
+        DELETE FROM runs WHERE id = $id;
+        COMMIT;
+        """, ("$id", runId));
+
+    // Every delete, including those since removed from History.
+    public List<FreedByDelete> LoadFreedByDeletes()
+    {
+        using var connection = Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT cleanup_id, ran_at, COALESCE(photos_completed, succeeded_count), freed_bytes FROM runs WHERE action = 'Deleted'
+            UNION ALL
+            SELECT cleanup_id, ran_at, COALESCE(photos_completed, succeeded_count), freed_bytes FROM removed_deletes
+            """;
+        using var reader = command.ExecuteReader();
+        var deletes = new List<FreedByDelete>();
+        while (reader.Read())
+            deletes.Add(new FreedByDelete(
+                Guid.Parse(reader.GetString(0)),
+                DateTimeOffset.Parse(reader.GetString(1), CultureInfo.InvariantCulture),
+                reader.GetInt32(2),
+                reader.GetInt64(3)));
+        return deletes;
+    }
 
     // ------------------------------------------------------------------ key/value used by the Google token store
 
@@ -676,6 +796,32 @@ public sealed class AppStateDatabase
         -- that ran first.
         ALTER TABLE cleanups ADD COLUMN first_run_at TEXT;
         UPDATE cleanups SET first_run_at = (SELECT MIN(ran_at) FROM runs WHERE runs.cleanup_id = cleanups.id);
+        """,
+        """
+        -- A few photos that stayed, for the cleanup's card in Library.
+        CREATE TABLE cleanup_covers (
+            cleanup_id TEXT NOT NULL REFERENCES cleanups(id) ON DELETE CASCADE,
+            position   INTEGER NOT NULL,
+            file_path  TEXT NOT NULL,
+            PRIMARY KEY (cleanup_id, position));
+        """,
+        """
+        -- Deletes removed from History, for Library's yearly total of space freed.
+        CREATE TABLE removed_deletes (
+            cleanup_id      TEXT NOT NULL REFERENCES cleanups(id) ON DELETE CASCADE,
+            ran_at          TEXT NOT NULL,
+            succeeded_count INTEGER NOT NULL,
+            freed_bytes     INTEGER NOT NULL);
+        """,
+        """
+        -- Photos rather than files: one deleted from two backups is one photo.
+        ALTER TABLE runs ADD COLUMN photos_completed INTEGER;
+        ALTER TABLE removed_deletes ADD COLUMN photos_completed INTEGER;
+        """,
+        """
+        -- Which photo of its act each file is, so a crash's runs count photos too.
+        ALTER TABLE run_files ADD COLUMN photo INTEGER;
+        ALTER TABLE run_files ADD COLUMN photo_copies INTEGER;
         """,
     ];
 

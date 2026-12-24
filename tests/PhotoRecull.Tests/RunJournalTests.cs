@@ -132,4 +132,75 @@ public class RunJournalTests : IDisposable
         Assert.Empty(_database.LoadRunFiles(id));
         Assert.Single(_database.LoadCleanups());
     }
+
+    [Fact]
+    public void RemovingADeleteFromHistory_KeepsWhatItFreedForLibrary()
+    {
+        var delete = RunOf(CleanupAction.Deleted);
+        long deleteId = _database.StartRun(delete);
+        long stageId = _database.StartRun(RunOf(CleanupAction.Staged, @"C:\_staged"));
+        _database.CompleteRunsWithCleanup(_cleanup, [delete with { Id = deleteId, SucceededCount = 3, FreedBytes = 300 }]);
+
+        _database.RemoveRun(deleteId);
+        _database.RemoveRun(stageId);
+
+        Assert.Empty(_database.LoadRunsNewestFirst());
+        Assert.Equal([new FreedByDelete(_cleanup.Id, delete.RanAt, 3, 300)], _database.LoadFreedByDeletes());
+    }
+
+    // Two backups' copies of the same 2 photos: 4 files, 2 photos, counted in the run that
+    // completed them, here or once removed from History.
+    [Fact]
+    public void ADeleteFromTwoBackups_CountsPhotosNotFiles_ForLibrary()
+    {
+        var first = RunOf(CleanupAction.Deleted);
+        var second = RunOf(CleanupAction.Deleted);
+        long firstId = _database.StartRun(first);
+        long secondId = _database.StartRun(second);
+        _database.CompleteRunsWithCleanup(_cleanup,
+        [
+            first with { Id = firstId, SucceededCount = 2, FreedBytes = 200, PhotosCompleted = 0 },
+            second with { Id = secondId, SucceededCount = 2, FreedBytes = 200, PhotosCompleted = 2 },
+        ]);
+        Assert.Equal(2, _database.LoadFreedByDeletes().Sum(d => d.PhotosRemoved));
+
+        _database.RemoveRun(secondId);
+
+        Assert.Equal(2, _database.LoadFreedByDeletes().Sum(d => d.PhotosRemoved));
+        Assert.Equal(400, _database.LoadFreedByDeletes().Sum(d => d.FreedBytes));
+    }
+
+    // Photo 0 is on OneDrive and the NAS, photo 1 only on OneDrive. The app stops after
+    // OneDrive's two deletes, before the NAS copy: only photo 1 is complete. Deleting the
+    // NAS copy later, as its only copy, completes photo 0: two photos in all, not three.
+    [Fact]
+    public void ACrashBetweenBackups_ThenTheRest_CountsEachPhotoOnce()
+    {
+        var nas = new TargetSettings("NAS", @"\\nas\photos");
+        long oneDriveRun = _database.StartRun(RunOf(CleanupAction.Deleted));
+        _database.StartRun(RunOf(CleanupAction.Deleted) with { Target = nas });
+        _database.RecordRunFile(oneDriveRun, new(@"C:\Camera Roll\a.heic", null, null, null, true, null, 100) { Photo = new ActPhoto(0, 2) });
+        _database.RecordRunFile(oneDriveRun, new(@"C:\Camera Roll\b.heic", null, null, null, true, null, 100) { Photo = new ActPhoto(1, 1) });
+
+        _database.FinishInterruptedRuns();
+        Assert.Equal(1, _database.LoadFreedByDeletes().Sum(d => d.PhotosRemoved));
+        Assert.Equal(1, Assert.Single(_database.LoadCleanups()).RemovedCount);
+
+        var later = RunOf(CleanupAction.Deleted) with { RanAt = new DateTimeOffset(2026, 11, 2, 9, 0, 0, TimeSpan.Zero), Target = nas };
+        long laterRun = _database.StartRun(later);
+        _database.CompleteRunsWithCleanup(_cleanup, [later with { Id = laterRun, SucceededCount = 1, FreedBytes = 100, PhotosCompleted = 1 }]);
+        Assert.Equal(2, _database.LoadFreedByDeletes().Sum(d => d.PhotosRemoved));
+    }
+
+    [Fact]
+    public void APhotoCounts_InTheRunThatCompletedItsLastCopy_AndNotWhileACopyIsLeft()
+    {
+        var perRun = PhotosCompleted.PerRun(
+        [
+            (1, new ActPhoto(0, 2), true), (1, new ActPhoto(1, 2), true), (1, new ActPhoto(2, 1), true),
+            (2, new ActPhoto(0, 2), true), (2, new ActPhoto(1, 2), false),
+        ]);
+        Assert.Equal(new Dictionary<long, int> { [1] = 1, [2] = 1 }, perRun);
+        Assert.Null(PhotosCompleted.PerRun([(1, null, true)]));
+    }
 }
