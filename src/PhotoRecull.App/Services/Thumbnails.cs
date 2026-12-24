@@ -28,6 +28,8 @@ internal static class Thumbnails
     // Keyed by the file's version too, so a photo replaced at the same path (and
     // scanned again) never shows the previous file's picture.
     private static readonly Dictionary<(string Path, DateTime LastWriteUtc, long Length, int Size), byte[]> EncodedCache = [];
+    // A photo shown while it's being prepared waits for that one rather than being decoded twice.
+    private static readonly Dictionary<(string Path, DateTime LastWriteUtc, long Length, int Size), Task<byte[]?>> BeingDecoded = [];
     // The version each path had when last shown, for the picture of a file gone since.
     // Small (a path and a version each), so it outlives the pictures' cache.
     private static readonly Dictionary<string, (DateTime LastWriteUtc, long Length)> LastSeenVersion = new(StringComparer.OrdinalIgnoreCase);
@@ -75,9 +77,16 @@ internal static class Thumbnails
         {
             var file = new FileInfo(path);
             // One only in the cloud would be downloaded: that waits until it's scrolled to.
-            if (file.Exists && ThumbnailCache.IsOnThisPc(file) && !saved.Has(file)
-                && await DecodeAsync(path, longestSidePixels) is { } encoded && !IsPlayerIcon(encoded))
-                saved.Save(file, encoded);
+            if (!file.Exists || !ThumbnailCache.IsOnThisPc(file) || saved.Has(file))
+                return;
+            var key = (path, file.LastWriteTimeUtc, file.Length, longestSidePixels);
+            byte[]? shown;
+            lock (EncodedCache)
+                shown = EncodedCache.GetValueOrDefault(key);
+            if (shown is null)
+                await FindSavedOrDecodeOnceAsync(key, file, saved);
+            else if (!IsPlayerIcon(shown))
+                saved.Save(file, shown);
         }
         catch (Exception)
         {
@@ -132,17 +141,9 @@ internal static class Thumbnails
         if (found is not null || cacheKey is not { } key)
             return found;
 
-        var file = new FileInfo(path);
-        var encoded = saved?.Find(file);
+        var encoded = await FindSavedOrDecodeOnceAsync(key, new FileInfo(path), saved);
         if (encoded is null)
-        {
-            encoded = await DecodeAsync(path, longestSidePixels);
-            if (encoded is null)
-                return null;
-            // The video's own picture may come later: once it's downloaded, or a codec installed.
-            if (!IsPlayerIcon(encoded))
-                saved?.Save(file, encoded);
-        }
+            return null;
         lock (EncodedCache)
         {
             if (EncodedCache.Count >= MaxCachedThumbnails)
@@ -150,6 +151,41 @@ internal static class Thumbnails
             EncodedCache[key] = encoded;
         }
         return encoded;
+    }
+
+    private static async Task<byte[]?> FindSavedOrDecodeOnceAsync(
+        (string Path, DateTime LastWriteUtc, long Length, int Size) key, FileInfo file, ReviewThumbnails? saved)
+    {
+        TaskCompletionSource<byte[]?> decoded;
+        Task<byte[]?>? underWay;
+        lock (BeingDecoded)
+        {
+            decoded = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            if (!BeingDecoded.TryGetValue(key, out underWay))
+                BeingDecoded[key] = decoded.Task;
+        }
+        if (underWay is not null)
+            return await underWay;
+        byte[]? encoded = null;
+        try
+        {
+            encoded = saved?.Find(file);
+            if (encoded is null)
+            {
+                encoded = await DecodeAsync(key.Path, key.Size);
+                // The video's own picture may come later: once it's downloaded, or a codec installed.
+                if (encoded is not null && !IsPlayerIcon(encoded))
+                    saved?.Save(file, encoded);
+            }
+            return encoded;
+        }
+        finally
+        {
+            // Only once it's saved, so whoever comes next finds it there.
+            lock (BeingDecoded)
+                BeingDecoded.Remove(key);
+            decoded.SetResult(encoded);
+        }
     }
 
     // A null key: the file is gone, so there's nothing to decode.

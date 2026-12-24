@@ -23,8 +23,8 @@ internal static class ThumbnailCache
 
     public static ReviewThumbnails OfReview(Guid cleanupId) => new(ReviewFolder, cleanupId);
 
-    public static void DeleteFinishedReviews(IEnumerable<Cleanup> cleanups) =>
-        ReviewThumbnails.DeleteAllExcept(ReviewFolder, cleanups
+    public static void DeleteFinishedReviews() =>
+        ReviewThumbnails.DeleteAllExcept(ReviewFolder, () => AppServices.Database.LoadCleanups()
             .Where(c => c.State is CleanupState.Picked or CleanupState.ReadyToAct).Select(c => c.Id).ToHashSet());
 
     // Clear bumps it, so a cover already being drawn isn't saved after the clear.
@@ -133,7 +133,7 @@ internal static class ThumbnailCache
                 return;
             foreach (var file in Directory.EnumerateFiles(Folder))
                 TryDelete(file);
-            DeleteFinishedReviews([]);
+            ReviewThumbnails.DeleteAllExcept(ReviewFolder, () => new HashSet<Guid>());
         }
     }
 
