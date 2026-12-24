@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml.Controls;
 using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
+using PhotoRecull.App.ViewModels;
 using PhotoRecull.Core.Library;
 using PhotoRecull.Core.Settings;
 
@@ -30,7 +31,7 @@ public sealed partial class NewCleanupDialog : ContentDialog, INotifyPropertyCha
     {
         var settings = AppServices.Database.LoadSettings();
         TakeoutFolder = settings.TakeoutFolder;
-        SourceIndex = TakeoutFolder is null ? 0 : 1;
+        UsesTakeout = TakeoutFolder is not null;
         TargetChoices = settings.Targets
             .Select(t => new TargetChoice(t, () => OnPropertyChanged(nameof(HasSelectedTarget))))
             .ToList();
@@ -47,10 +48,30 @@ public sealed partial class NewCleanupDialog : ContentDialog, INotifyPropertyCha
 
     public bool HasSelectedTarget => TargetChoices.Any(t => t.IsSelected);
 
-    // 0: select the photos you kept in Google's Photos Picker; 1: a Google Takeout export.
-    public int SourceIndex { get; set; }
+    public GooglePhotosSettingsViewModel GooglePhotos { get; } = new();
 
-    public bool UsesTakeout => SourceIndex == 1;
+    // A Google Takeout export, or else the photos are selected in Google's Photos Picker.
+    public bool UsesTakeout
+    {
+        get;
+        set
+        {
+            if (field == value)
+                return;
+            field = value;
+            OnPropertyChanged(nameof(UsesTakeout));
+            OnPropertyChanged(nameof(UsesPicker));
+            OnPropertyChanged(nameof(IsTakeoutFolderVisible));
+        }
+    }
+
+    public bool UsesPicker
+    {
+        get => !UsesTakeout;
+        set => UsesTakeout = !value;
+    }
+
+    public bool IsTakeoutFolderVisible => UsesTakeout && TakeoutFolder is not null;
 
     // Chosen in Setup: read as soon as the cleanup starts. Without one, the cleanup asks.
     public string? TakeoutFolder { get; private set; }
@@ -63,6 +84,7 @@ public sealed partial class NewCleanupDialog : ContentDialog, INotifyPropertyCha
         TakeoutFolder = folder;
         AppServices.Database.SaveSettings(AppServices.Database.LoadSettings() with { TakeoutFolder = folder });
         OnPropertyChanged(nameof(TakeoutFolder));
+        OnPropertyChanged(nameof(IsTakeoutFolderVisible));
     }
 
     private void OnPropertyChanged(string propertyName) =>

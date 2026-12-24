@@ -106,6 +106,7 @@
                                     </StackPanel>
                                 </Grid>
                                 <StackPanel Visibility="{x:Bind ViewModel.IsGooglePhotosChosen, Mode=OneWay}">
+                                    <views:SignInBrowserRow Margin="40,0,16,14" GooglePhotos="{x:Bind ViewModel.GooglePhotos}" />
                                     <InfoBar
                                         Margin="16,0,16,16"
                                         Severity="Error"

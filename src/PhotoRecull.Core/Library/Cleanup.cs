@@ -22,6 +22,10 @@ public record Cleanup(
     DateTimeOffset LastActivityAt)
 {
     public List<TargetSettings>? Targets { get; init; }
+
+    // The Google Takeout .zip files or folder the pick was read from; null when it was
+    // picked in Google's Photos Picker (or saved before this was).
+    public IReadOnlyList<string>? TakeoutPaths { get; init; }
     public DateOnly? EarliestPickedDay { get; init; }
     public DateOnly? LatestPickedDay { get; init; }
     public int? ToRemoveCount { get; init; }

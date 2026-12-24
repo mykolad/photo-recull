@@ -103,12 +103,7 @@ public sealed partial class CleanupFlowPage : Page
         if (e.PropertyName == nameof(CleanupFlowViewModel.Review))
         {
             if (ViewModel.Review is { } review)
-            {
-                review.PropertyChanged += OnReviewPropertyChanged;
                 UpdateTileLayout(review);
-            }
-            // A note closed in an earlier review comes back with new results.
-            GapInfoBar.IsOpen = ViewModel.Review?.GapMessage is not null;
         }
     }
 
@@ -184,13 +179,6 @@ public sealed partial class CleanupFlowPage : Page
         Grid.SetRow(Stepper, fitsBeside ? 0 : 1);
         Grid.SetColumn(Stepper, fitsBeside ? 1 : 0);
         Stepper.HorizontalAlignment = fitsBeside ? HorizontalAlignment.Right : HorizontalAlignment.Left;
-    }
-
-    private void OnReviewPropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        // An Undo that makes files from the gap days go again brings back a closed note, now a warning.
-        if (e.PropertyName == nameof(ReviewViewModel.IsGapWarning) && sender is ReviewViewModel { IsGapWarning: true })
-            GapInfoBar.IsOpen = true;
     }
 
     // Following the deciding photo can switch the filter to All, which builds the photos

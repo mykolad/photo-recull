@@ -13,9 +13,9 @@ namespace PhotoRecull.App.Services;
 
 // iPhone photos are HEIC, which Windows can only decode with optional codecs
 // installed, so photos are decoded here with Magick.NET; videos use the shell's
-// thumbnails. A whole photo is in memory while it's decoded (100 MB for 24 megapixels),
-// so only a few run at once, and results (videos' too) are cached for the session so
-// scrolling back doesn't decode again.
+// thumbnails (see VideoThumbnail for when it has none). A whole photo is in memory while
+// it's decoded (100 MB for 24 megapixels), so only a few run at once, and results (videos'
+// too) are cached for the session so scrolling back doesn't decode again.
 internal static class Thumbnails
 {
     private static readonly HashSet<string> VideoExtensions = new(StringComparer.OrdinalIgnoreCase) { ".mp4", ".mov" };
@@ -30,6 +30,9 @@ internal static class Thumbnails
     private const int MaxCachedThumbnails = 600;
 
     public static bool IsVideo(string path) => VideoExtensions.Contains(Path.GetExtension(path));
+
+    // The only thumbnails encoded as PNG (see LoadVideoThumbnailAsync).
+    public static bool IsPlayerIcon(byte[] encoded) => encoded is [0x89, (byte)'P', (byte)'N', (byte)'G', ..];
 
     public static async Task<ImageSource?> LoadAsync(string path, int longestSidePixels) =>
         await EncodeAsync(path, longestSidePixels) is { } encoded ? await ToImageAsync(encoded) : null;
@@ -161,15 +164,27 @@ internal static class Thumbnails
         Debug.Assert(DispatcherQueue.GetForCurrentThread() is null);
         var file = await StorageFile.GetFileFromPathAsync(path);
         using var thumbnail = await file.GetThumbnailAsync(ThumbnailMode.SingleItem, (uint)longestSidePixels);
+        if (thumbnail is not { Type: ThumbnailType.Image } && ThumbnailCache.IsOnThisPc(new FileInfo(path))
+            && await VideoThumbnail.LoadOrNullAsync(path, longestSidePixels) is { } picture)
+        {
+            using (picture)
+                return ShrinkAndEncode(picture, longestSidePixels, MagickFormat.Jpeg);
+        }
         if (thumbnail is null || thumbnail.Size == 0)
             return null;
-        var bytes = new byte[thumbnail.Size];
-        using var reader = new DataReader(thumbnail.GetInputStreamAt(0));
-        await reader.LoadAsync((uint)thumbnail.Size);
-        reader.ReadBytes(bytes);
+        var bytes = await ReadAsync(thumbnail);
         // The shell gives it larger than asked for, and the icon it has for a video without a
         // picture as a bitmap of almost 1 MB.
         using var image = new MagickImage(bytes);
         return ShrinkAndEncode(image, longestSidePixels, thumbnail.Type == ThumbnailType.Icon ? MagickFormat.Png : MagickFormat.Jpeg);
+    }
+
+    private static async Task<byte[]> ReadAsync(IRandomAccessStream stream)
+    {
+        var bytes = new byte[stream.Size];
+        using var reader = new DataReader(stream.GetInputStreamAt(0));
+        await reader.LoadAsync((uint)stream.Size);
+        reader.ReadBytes(bytes);
+        return bytes;
     }
 }

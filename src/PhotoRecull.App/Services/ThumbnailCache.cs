@@ -52,7 +52,7 @@ internal static class ThumbnailCache
         if (encoded is null && saveAs is not null)
         {
             encoded = await Thumbnails.EncodeAsync(photoPath, CoverPixels);
-            if (encoded is not null)
+            if (encoded is not null && !Thumbnails.IsPlayerIcon(encoded))
                 Save(photoPath, saveAs, encoded, generation);
         }
         return encoded;
@@ -77,7 +77,9 @@ internal static class ThumbnailCache
         if (exists)
         {
             var current = Path.Combine(Folder, $"{pathKey}-{VersionKeyOf(photo)}.jpg");
-            if (ReadOrNull(current) is { } encoded)
+            var encoded = ReadOrNull(current);
+            // An icon was saved before a video's own picture could be made: that's tried again.
+            if (encoded is not null && !(Thumbnails.IsPlayerIcon(encoded) && IsOnThisPc(photo)))
                 return (encoded, null);
             if (IsOnThisPc(photo))
                 return (null, current);
@@ -142,7 +144,7 @@ internal static class ThumbnailCache
         }
     }
 
-    private static bool IsOnThisPc(FileInfo photo)
+    public static bool IsOnThisPc(FileInfo photo)
     {
         try
         {

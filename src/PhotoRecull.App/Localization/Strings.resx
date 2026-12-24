@@ -2396,4 +2396,16 @@
     <value>Change the Google Takeout folder</value>
     <comment>New cleanup dialog: the name for screen readers of the button that chooses another folder with a Google Takeout export.</comment>
   </data>
+  <data name="Flow_ReadTakeoutAgainExplained" xml:space="preserve">
+    <value>Reads the same Google Takeout export again and replaces the saved pick.</value>
+    <comment>Under Pick again, when the saved pick was read from a Google Takeout export.</comment>
+  </data>
+  <data name="Flow_OrAnotherTakeout" xml:space="preserve">
+    <value>Not the right export?</value>
+    <comment>Heading beside a button that chooses another Google Takeout export, under what the one just read held.</comment>
+  </data>
+  <data name="Review_ReadTakeoutAgain" xml:space="preserve">
+    <value>Read Google Takeout again</value>
+    <comment>Review's menu: reads the same Google Takeout export again, in place of the saved pick.</comment>
+  </data>
 </root>

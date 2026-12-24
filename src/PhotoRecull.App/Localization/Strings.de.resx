@@ -1800,4 +1800,13 @@
   <data name="NewCleanup_ChangeTakeoutFolder" xml:space="preserve">
     <value>Google Takeout-Ordner ändern</value>
   </data>
+  <data name="Flow_ReadTakeoutAgainExplained" xml:space="preserve">
+    <value>Liest denselben Google-Takeout-Export erneut und ersetzt die gespeicherte Auswahl.</value>
+  </data>
+  <data name="Flow_OrAnotherTakeout" xml:space="preserve">
+    <value>Nicht der richtige Export?</value>
+  </data>
+  <data name="Review_ReadTakeoutAgain" xml:space="preserve">
+    <value>Google Takeout erneut lesen</value>
+  </data>
 </root>

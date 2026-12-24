@@ -209,9 +209,11 @@ public class SettleStagedCleanupsTests : IDisposable
         {
             connection.Open();
             using var command = connection.CreateCommand();
-            command.CommandText = "PRAGMA user_version";
-            long version = (long)command.ExecuteScalar()!;
-            command.CommandText = $"DROP TABLE review_folder_files; PRAGMA user_version = {version - 1}";
+            command.CommandText = """
+                DROP TABLE review_folder_files;
+                ALTER TABLE cleanups DROP COLUMN takeout_paths;
+                PRAGMA user_version = 14;
+                """;
             command.ExecuteNonQuery();
         }
 

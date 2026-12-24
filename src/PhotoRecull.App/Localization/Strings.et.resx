@@ -1800,4 +1800,13 @@
   <data name="NewCleanup_ChangeTakeoutFolder" xml:space="preserve">
     <value>Muuda Google Takeouti kausta</value>
   </data>
+  <data name="Flow_ReadTakeoutAgainExplained" xml:space="preserve">
+    <value>Loeb sama Google Takeouti eksporti uuesti ja asendab salvestatud valiku.</value>
+  </data>
+  <data name="Flow_OrAnotherTakeout" xml:space="preserve">
+    <value>Pole õige eksport?</value>
+  </data>
+  <data name="Review_ReadTakeoutAgain" xml:space="preserve">
+    <value>Loe Google Takeouti uuesti</value>
+  </data>
 </root>

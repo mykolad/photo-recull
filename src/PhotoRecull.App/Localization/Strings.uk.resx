@@ -2214,4 +2214,13 @@
   <data name="NewCleanup_ChangeTakeoutFolder" xml:space="preserve">
     <value>Змінити папку Google Takeout</value>
   </data>
+  <data name="Flow_ReadTakeoutAgainExplained" xml:space="preserve">
+    <value>Знову читає той самий експорт Google Takeout і замінює збережений вибір.</value>
+  </data>
+  <data name="Flow_OrAnotherTakeout" xml:space="preserve">
+    <value>Не той експорт?</value>
+  </data>
+  <data name="Review_ReadTakeoutAgain" xml:space="preserve">
+    <value>Прочитати Google Takeout ще раз</value>
+  </data>
 </root>
