@@ -749,12 +749,11 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         Review.ShowFilter(shown.Filter);
     }
 
-    private Dictionary<PhotoFilter, int> CountPhotosPerCameras()
-    {
-        var photos = OnePerPhoto(_scans.Select(s => s.For(PhotoFilter.All))
-            .SelectMany(r => r.Match.Matched.Concat(r.Match.Unmatched).Select(p => (Photo: p, r.Target)))).ToList();
-        return Enum.GetValues<PhotoFilter>().ToDictionary(cameras => cameras, cameras => photos.Count(p => cameras.Includes(p)));
-    }
+    // From each choice's own match, as Review shows it: copies of one photo can say different
+    // cameras, such as an edited one that lost them.
+    private Dictionary<PhotoFilter, int> CountPhotosPerCameras() =>
+        Enum.GetValues<PhotoFilter>().ToDictionary(cameras => cameras, cameras => OnePerPhoto(_scans.Select(s => s.For(cameras))
+            .SelectMany(r => r.Match.Matched.Concat(r.Match.Unmatched).Select(p => (Photo: p, r.Target)))).Count());
 
     // The picked card with a row per backup folder, before the first file is read.
     public void PrepareScanRows()
