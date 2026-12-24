@@ -41,6 +41,9 @@ public record CleanupRun(
     // Whether a delete went to the Windows Recycle Bin; null when not recorded.
     public bool? WentToRecycleBin { get; init; }
 
+    // False for a run in a library restored from another PC: its folders may not be on this one.
+    public bool RanOnThisPc { get; init; } = true;
+
     // Photos, not files: see PhotosCompleted. Null when not counted (older runs, the
     // review folder's), where SucceededCount stands in.
     public int? PhotosCompleted { get; init; }

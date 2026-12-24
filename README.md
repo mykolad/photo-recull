@@ -107,8 +107,9 @@ Work **one month at a time** so the manual pick stays manageable, and prefer
 | `tests/PhotoRecull.Tests` | xUnit tests |
 
 To run the Windows app: `dotnet run --project src/PhotoRecull.App`. It keeps its settings,
-cleanups, picks and Google sign-in in a SQLite database, `%LOCALAPPDATA%\PhotoRecull\photorecull.db`. See [docs/SETUP.md](docs/SETUP.md#windows-app-built-in-google-client)
-for giving it a built-in Google client.
+cleanups, picks and Google sign-in in a SQLite database, `%LOCALAPPDATA%\PhotoRecull\photorecull.db`. With the library
+backup on, a copy without the sign-in goes to `Apps\PhotoRecull` in OneDrive, or another folder.
+See [docs/SETUP.md](docs/SETUP.md#windows-app-built-in-google-client) for giving it a built-in Google client.
 
 The Microsoft Store build is paid, with a free trial that stages and deletes in one cleanup;
 builds from source and the command-line app are never limited. See

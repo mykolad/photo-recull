@@ -156,7 +156,7 @@ public static class StagedPhotos
         {
             if (run.Destination is not { } stageFolder)
                 continue;
-            switch (Check(stageFolder))
+            switch (CheckOf(run, stageFolder))
             {
                 case PathCheck.Present:
                     try
@@ -224,19 +224,19 @@ public static class StagedPhotos
                     if (path is not null)
                         stagedAt[path] = run.RanAt;
                 if (file.Destination is { } staged)
-                    photo.Stills.Add((staged, run.Destination));
+                    photo.Stills.Add((staged, run));
                 if (file.VideoDestination is { } stagedVideo)
-                    photo.Videos.Add((stagedVideo, run.Destination));
+                    photo.Videos.Add((stagedVideo, run));
             }
         }
 
-        PathCheck CheckOwn((string Path, string? StageFolder) staged)
+        PathCheck CheckOwn((string Path, CleanupRun Run) staged)
         {
             if (!isOwn(staged.Path))
                 return PathCheck.Missing;
-            var check = Check(staged.Path);
+            var check = CheckOf(staged.Run, staged.Path);
             if (check == PathCheck.Unknown)
-                unreachable.Add(staged.StageFolder ?? Path.GetDirectoryName(staged.Path)!);
+                unreachable.Add(staged.Run.Destination ?? Path.GetDirectoryName(staged.Path)!);
             return check;
         }
 
@@ -276,8 +276,8 @@ public static class StagedPhotos
     {
         public TargetSettings Target { get; } = target;
         public string? VideoPath { get; set; }
-        public List<(string Path, string? StageFolder)> Stills { get; } = [];
-        public List<(string Path, string? StageFolder)> Videos { get; } = [];
+        public List<(string Path, CleanupRun Run)> Stills { get; } = [];
+        public List<(string Path, CleanupRun Run)> Videos { get; } = [];
     }
 
     // Synology's own folders (@eaDir thumbnails, #recycle, #snapshot) and hidden
@@ -313,8 +313,17 @@ public static class StagedPhotos
         Unknown,
     }
 
+    // A folder another PC moved photos to can be missing here without being emptied: only
+    // where the folder is there too does a missing photo mean it's gone.
+    private static PathCheck CheckOf(CleanupRun run, string path) =>
+        Check(path) is var check && check == PathCheck.Missing && !run.RanOnThisPc
+            && Check(run.Destination ?? Path.GetDirectoryName(path)!) != PathCheck.Present
+            ? PathCheck.Unknown
+            : check;
+
     // File.Exists and Directory.Exists answer false for a path that can't be read
-    // as well as for one that's gone; only "not found" means gone.
+    // as well as for one that's gone; only "not found" means gone,
+    // and not even that on a drive that isn't connected.
     private static PathCheck Check(string path)
     {
         try
@@ -324,7 +333,7 @@ public static class StagedPhotos
         }
         catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
         {
-            return PathCheck.Missing;
+            return Directory.Exists(Path.GetPathRoot(Path.GetFullPath(path))) ? PathCheck.Missing : PathCheck.Unknown;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {

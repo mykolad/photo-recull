@@ -42,6 +42,8 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public ThumbnailCacheSettingsViewModel ThumbnailCache { get; } = new();
 
+    public BackupSettingsViewModel Backup { get; } = new();
+
     public string AppVersionText => AppInfo.IsStoreBuild
         ? AppText.Strings.Format("Settings_VersionStore", AppInfo.Version)
         : AppText.Strings.Format("Settings_VersionOpenSource", AppInfo.Version);
@@ -57,6 +59,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         _isClosed = true;
         GooglePhotos.SignInCancelCommand.Execute(null);
         License.Detach();
+        Backup.Detach();
     }
 
     // A new folder is saved once it's found, like a changed one.

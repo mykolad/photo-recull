@@ -9,4 +9,6 @@ internal static class AppDataPaths
         ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PhotoRecull");
 
     public static string DatabaseFile => Path.Combine(Root, "photorecull.db");
+
+    public static string ThisPcFile => Path.Combine(Root, "this-pc.json");
 }

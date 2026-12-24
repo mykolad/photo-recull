@@ -1,0 +1,181 @@
+using System.Globalization;
+using Microsoft.Data.Sqlite;
+using PhotoRecull.App.Localization;
+using PhotoRecull.Core.Storage;
+
+namespace PhotoRecull.App.Services;
+
+// Keeps the library's backup up to date while the app is open. All file work is off the UI
+// thread: the folder can be a network one, or OneDrive can have to download the file first.
+internal sealed class LibraryBackupService
+{
+    private static readonly TimeSpan CheckInterval = TimeSpan.FromSeconds(20);
+
+    private readonly LibraryBackup _backup;
+    private readonly ThisPcFile _thisPc;
+    private bool _isKeepingSaved;
+    private int _failuresInARow;
+    private string? _toldAbout;
+
+    public LibraryBackupService(AppStateDatabase library, ThisPcFile thisPc)
+    {
+        _thisPc = thisPc;
+        _backup = new LibraryBackup(library, thisPc, Environment.MachineName, OneDriveFolders.ByAccount);
+    }
+
+    public bool IsOn => _thisPc.Current is { IsBackupOn: true, BackupFolder: not null };
+
+    public string? Folder => _thisPc.Current.BackupFolder;
+
+    public DateTimeOffset? LastSavedAt => _thisPc.Current.LastBackupAt;
+
+    public static string? SuggestedFolder =>
+        OneDriveFolders.All().FirstOrDefault(Directory.Exists) is { } oneDrive ? LibraryBackup.SuggestedFolderIn(oneDrive) : null;
+
+    public LibraryBackupCheck LastCheck { get; private set; } = new(LibraryBackupStatus.Off);
+
+    // Why the last check or save didn't work, or null.
+    public string? Failure { get; private set; }
+
+    public event EventHandler? Changed;
+
+    public static string TimeText(DateTimeOffset time) => time.ToLocalTime().ToString("g", CultureInfo.CurrentCulture);
+
+    // What needs the user, in words, or null while all is well.
+    public string? ProblemText => Failure is { } failure ? AppText.Strings.Format("Backup_Failed", failure) : LastCheck.Status switch
+    {
+        LibraryBackupStatus.ReadyToRestore or LibraryBackupStatus.BothChanged =>
+            AppText.Strings.Format("Backup_OtherIsNewer", LastCheck.Backup!.ComputerName),
+        LibraryBackupStatus.NeedsNewerApp => AppText.Strings.Get("Backup_NeedsNewerApp"),
+        LibraryBackupStatus.Damaged => AppText.Strings.Get("Backup_Damaged"),
+        LibraryBackupStatus.FolderMissing => AppText.Strings.Get("Backup_FolderMissing"),
+        _ => null,
+    };
+
+    public Task<LibraryBackupCheck> CheckAsync() => RunAsync(_backup.Check);
+
+    public Task<LibraryBackupCheck> SaveAsync(bool replacesOther = false) => RunAsync(() => _backup.Save(replacesOther));
+
+    public async Task<LibraryBackupCheck> TurnOnAsync(string folder) =>
+        await RunAsync(() =>
+        {
+            _backup.TurnOn(folder);
+            return _backup.Save();
+        });
+
+    public async Task TurnOffAsync() =>
+        await RunAsync(() =>
+        {
+            _backup.TurnOff();
+            return new(LibraryBackupStatus.Off);
+        });
+
+    public void StartAfresh() => _backup.StartAfresh();
+
+    public async Task DeleteAsync() =>
+        await RunAsync(() =>
+        {
+            _backup.Delete();
+            return new(LibraryBackupStatus.Off);
+        });
+
+    // The backup now used here, or null if it couldn't be: Failure says why.
+    public async Task<LibraryBackupInfo?> RestoreAsync()
+    {
+        var check = await RunAsync(() => new(LibraryBackupStatus.UpToDate, _backup.Restore()));
+        return Failure is null ? check.Backup : null;
+    }
+
+    // Null too for one that can't be read.
+    public Task<LibraryBackupInfo?> FindAsync(string folder) => Task.Run(() =>
+    {
+        try
+        {
+            return _backup.Find(folder);
+        }
+        catch (Exception ex) when (IsExpected(ex))
+        {
+            return null;
+        }
+    });
+
+    public Task<List<string>> FoldersMissingHereAsync() => Task.Run(_backup.FoldersMissingHere);
+
+    public Task UseFolderInsteadAsync(string missingFolder, string folderHere) =>
+        Task.Run(() => _backup.UseFolderInstead(missingFolder, folderHere));
+
+    private async Task<LibraryBackupCheck> RunAsync(Func<LibraryBackupCheck> work)
+    {
+        try
+        {
+            LastCheck = await Task.Run(work);
+            Failure = null;
+        }
+        catch (Exception ex) when (IsExpected(ex))
+        {
+            Failure = ex.Message;
+        }
+        Changed?.Invoke(this, EventArgs.Empty);
+        return LastCheck;
+    }
+
+    private static bool IsExpected(Exception ex) =>
+        ex is IOException or UnauthorizedAccessException or SqliteException or InvalidDataException or NotSupportedException or ArgumentException;
+
+    // Saves once the library has been left alone for a moment, and notices another PC's.
+    public async void KeepSaved()
+    {
+        if (_isKeepingSaved)
+            return;
+        _isKeepingSaved = true;
+        var last = default(Stamp);
+        var settled = default(Stamp);
+        while (true)
+        {
+            await Task.Delay(CheckInterval);
+            if (!IsOn || AppServices.IsRunInProgress)
+                continue;
+            var folder = Folder!;
+            if (await Task.Run(() => Stamp.OfOrNull(folder)) is not { } now)
+                continue;
+            bool isStill = now == last;
+            last = now;
+            if (!isStill || now == settled)
+                continue;
+            var check = await SaveAsync();
+            if (Failure is null && check.Status != LibraryBackupStatus.ReadyToSave)
+                settled = now;
+            _failuresInARow = Failure is null ? 0 : _failuresInARow + 1;
+            // OneDrive can hold the file for a moment: the next try usually works.
+            if (_failuresInARow is 0 or >= 3)
+                TellOnce();
+        }
+    }
+
+    // Each problem once, not at every check.
+    public void TellOnce()
+    {
+        if (ProblemText is { } problem && problem != _toldAbout)
+            Views.ShellPage.Current?.ShowToast(problem, Microsoft.UI.Xaml.Controls.InfoBarSeverity.Warning);
+        _toldAbout = ProblemText;
+    }
+
+    // When the library and its backup were last written.
+    private readonly record struct Stamp(DateTime Library, DateTime Log, DateTime Backup)
+    {
+        public static Stamp? OfOrNull(string folder)
+        {
+            try
+            {
+                return new(
+                    File.GetLastWriteTimeUtc(AppDataPaths.DatabaseFile),
+                    File.GetLastWriteTimeUtc(AppDataPaths.DatabaseFile + "-wal"),
+                    File.GetLastWriteTimeUtc(Path.Combine(folder, LibraryBackup.FileName)));
+            }
+            catch (Exception ex) when (IsExpected(ex))
+            {
+                return null;
+            }
+        }
+    }
+}

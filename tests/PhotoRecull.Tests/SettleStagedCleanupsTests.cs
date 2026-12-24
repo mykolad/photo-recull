@@ -213,6 +213,7 @@ public class SettleStagedCleanupsTests : IDisposable
                 DROP TABLE review_folder_files;
                 ALTER TABLE cleanups DROP COLUMN takeout_paths;
                 ALTER TABLE cleanups DROP COLUMN cameras;
+                ALTER TABLE runs DROP COLUMN computer_id;
                 PRAGMA user_version = 14;
                 """;
             command.ExecuteNonQuery();

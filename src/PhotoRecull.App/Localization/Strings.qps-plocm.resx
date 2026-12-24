@@ -1800,4 +1800,127 @@
   <data name="Review_NoPhotosFromCameras" xml:space="preserve">
     <value>[Ñö þĥöţöš ƒŕöɱ ţĥéšé çåɱéŕåš îñ ţĥîš ŕåñĝé. Çĥööšé “Éṽéŕýţĥîñĝ” ţö šéé ţĥé öţĥéŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Setup_RestoreTitle" xml:space="preserve">
+    <value>[Ŕéšţöŕé ýöûŕ ļîƀŕåŕý ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_RestoreFound_one" xml:space="preserve">
+    <value>[{0:N0} çļéåñûþ, šåṽéđ ƒŕöɱ {1} öñ {2}. Ýöûŕ šéţţîñĝš çöɱé ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_RestoreFound_other" xml:space="preserve">
+    <value>[{0:N0} çļéåñûþš, šåṽéđ ƒŕöɱ {1} öñ {2}. Ýöûŕ šéţţîñĝš çöɱé ŵîţĥ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_Restore" xml:space="preserve">
+    <value>[Ŕéšţöŕé ~~~~~~~]</value>
+  </data>
+  <data name="Setup_RestoreFromFolder" xml:space="preserve">
+    <value>[Ŕéšţöŕé ƒŕöɱ å ƀåçķûþ… ~~~~~~~~]</value>
+  </data>
+  <data name="Setup_NoBackupInFolder" xml:space="preserve">
+    <value>[Ţĥéŕé'š ñö ÞĥöţöŔéçûļļ ƀåçķûþ îñ {0} ţĥåţ ţĥîš ṽéŕšîöñ çåñ ŕéåđ. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_BackUp" xml:space="preserve">
+    <value>[Ɓåçķ ûþ ýöûŕ ļîƀŕåŕý åñđ šéţţîñĝš ţö ÖñéĐŕîṽé ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_BackUpExplained" xml:space="preserve">
+    <value>[Ţö çåŕŕý öñ ƒŕöɱ åñöţĥéŕ ÞÇ, öŕ å ñéŵ öñé. Îţ ĥöļđš ýöûŕ çļéåñûþš, ĥîšţöŕý, šéţţîñĝš åñđ ţĥé çåþţûŕé ţîɱéš öƒ ţĥé þĥöţöš ýöû ķéþţ. Ñö þĥöţöš, åñđ ñöţ ýöûŕ Ĝööĝļé šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_Title" xml:space="preserve">
+    <value>[Ļîƀŕåŕý åñđ šéţţîñĝš ƀåçķûþ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_OffExplained" xml:space="preserve">
+    <value>[Öƒƒ. Ţûŕñ îţ öñ ţö çåŕŕý öñ ƒŕöɱ åñöţĥéŕ ÞÇ, öŕ å ñéŵ öñé: ýöûŕ çļéåñûþš, ĥîšţöŕý, šéţţîñĝš åñđ ţĥé çåþţûŕé ţîɱéš öƒ ţĥé þĥöţöš ýöû ķéþţ, ŵîţĥöûţ ţĥé þĥöţöš öŕ ýöûŕ Ĝööĝļé šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_OffCopyStays" xml:space="preserve">
+    <value>[Öƒƒ. Ţĥé ļåšţ çöþý îš šţîļļ ţĥéŕé, ûñţîļ ýöû đéļéţé îţ. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_SavedAt" xml:space="preserve">
+    <value>[Ļåšţ šåṽéđ {0}. Çĥåñĝéš åŕé šåṽéđ ŵîţĥîñ å ɱîñûţé, åñđ ŵĥéñ ýöû çļöšé ÞĥöţöŔéçûļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_NotSavedYet" xml:space="preserve">
+    <value>[Ñöţ šåṽéđ ýéţ. ~~~~~~~~]</value>
+  </data>
+  <data name="Backup_OtherIsNewer" xml:space="preserve">
+    <value>[Ţĥé ƀåçķûþ ĥåš çĥåñĝéš ƒŕöɱ {0} ţĥåţ ţĥîš ÞÇ đöéšñ'ţ ĥåṽé. Ñöţĥîñĝ îš šåṽéđ ûñţîļ ýöû çĥööšé ŵĥîçĥ ļîƀŕåŕý ţö ûšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_NeedsNewerApp" xml:space="preserve">
+    <value>[Ţĥé ƀåçķûþ ŵåš šåṽéđ ƀý å ñéŵéŕ ÞĥöţöŔéçûļļ. Ûþđåţé ÞĥöţöŔéçûļļ öñ ţĥîš ÞÇ ţö ûšé îţ; ûñţîļ ţĥéñ ñöţĥîñĝ îš šåṽéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_Damaged" xml:space="preserve">
+    <value>[Ţĥé ƀåçķûþ çåñ'ţ ƀé ŕéåđ. Ŕéþļåçé îţ ŵîţĥ ţĥîš ÞÇ'š ļîƀŕåŕý; ţĥé ƒîļé ţĥéŕé ñöŵ îš ķéþţ ƀéšîđé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_FolderMissing" xml:space="preserve">
+    <value>[Ţĥé ƀåçķûþ ƒöļđéŕ îšñ'ţ ţĥéŕé. Çöññéçţ îţš đŕîṽé, öŕ çĥööšé åñöţĥéŕ ƒöļđéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_Failed" xml:space="preserve">
+    <value>[Ţĥé ƀåçķûþ đîđñ'ţ ŵöŕķ: {0} ~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_ChangeFolder" xml:space="preserve">
+    <value>[Çĥåñĝé ƒöļđéŕ ~~~~~~~]</value>
+  </data>
+  <data name="Backup_Delete" xml:space="preserve">
+    <value>[Đéļéţé ƀåçķûþ ~~~~~~~]</value>
+  </data>
+  <data name="Backup_Replace" xml:space="preserve">
+    <value>[Ŕéþļåçé ~~~~~~~]</value>
+  </data>
+  <data name="Backup_Choose" xml:space="preserve">
+    <value>[Çĥööšé… ~~~~~~~]</value>
+  </data>
+  <data name="Backup_DeleteTitle" xml:space="preserve">
+    <value>[Đéļéţé ţĥé ƀåçķûþ öƒ ýöûŕ ļîƀŕåŕý? ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_DeleteExplained" xml:space="preserve">
+    <value>[Ɓåçķîñĝ ûþ îš ţûŕñéđ öƒƒ ţöö. Ţĥé ļîƀŕåŕý öñ ţĥîš ÞÇ šţåýš, ƀûţ åñöţĥéŕ ÞÇ çåñ'ţ çåŕŕý öñ ƒŕöɱ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_ChooseTitle" xml:space="preserve">
+    <value>[Ŵĥîçĥ ļîƀŕåŕý đö ýöû ŵåñţ ţö ûšé? ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_ChooseExplained" xml:space="preserve">
+    <value>[Ţĥé ƀåçķûþ åñđ ţĥîš ÞÇ ĥåṽé đîƒƒéŕéñţ çĥåñĝéš, åñđ ţĥéý çåñ'ţ ƀé çöɱƀîñéđ. Ţĥé ļîƀŕåŕý ýöû đöñ'ţ çĥööšé îš ķéþţ åš å ƒîļé, ûñţîļ ţĥé ñéẋţ ţîɱé ýöû çĥööšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_ChooseBackup_one" xml:space="preserve">
+    <value>[Ɓåçķûþ: {0:N0} çļéåñûþ, šåṽéđ ƒŕöɱ {1} öñ {2} ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_ChooseBackup_other" xml:space="preserve">
+    <value>[Ɓåçķûþ: {0:N0} çļéåñûþš, šåṽéđ ƒŕöɱ {1} öñ {2} ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_ChooseThisPc_one" xml:space="preserve">
+    <value>[Ţĥîš ÞÇ: {0:N0} çļéåñûþ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_ChooseThisPc_other" xml:space="preserve">
+    <value>[Ţĥîš ÞÇ: {0:N0} çļéåñûþš ~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_UseBackup" xml:space="preserve">
+    <value>[Ûšé ţĥé ƀåçķûþ ~~~~~~~~]</value>
+  </data>
+  <data name="Backup_UseThisPc" xml:space="preserve">
+    <value>[Ûšé ţĥîš ÞÇ'š ~~~~~~~]</value>
+  </data>
+  <data name="Backup_ChooseLater" xml:space="preserve">
+    <value>[Đéçîđé ļåţéŕ ~~~~~~~]</value>
+  </data>
+  <data name="Backup_MissingFoldersTitle" xml:space="preserve">
+    <value>[Ŵĥéŕé åŕé ţĥéšé ƒöļđéŕš öñ ţĥîš ÞÇ? ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_MissingFoldersExplained" xml:space="preserve">
+    <value>[Ýöûŕ ļîƀŕåŕý çåɱé ƒŕöɱ å ÞÇ ţĥåţ ķéþţ ţĥéɱ éļšéŵĥéŕé. Þĥöţöš ýöû çĥöšé ţö ķééþ šţåý ķéþţ. Šķîþ å ƒöļđéŕ ţĥåţ îšñ'ţ öñ ţĥîš ÞÇ, öŕ ŵĥöšé đŕîṽé îšñ'ţ çöññéçţéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_FolderHere" xml:space="preserve">
+    <value>[Ĥéŕé: {0} ~~~~~~]</value>
+  </data>
+  <data name="Backup_FolderHereOverlaps" xml:space="preserve">
+    <value>[{0} îš åļŕéåđý öñé öƒ ýöûŕ ƀåçķûþ ƒöļđéŕš, öŕ öṽéŕļåþš öñé. ~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Backup_Continue" xml:space="preserve">
+    <value>[Çöñţîñûé ~~~~~~~~]</value>
+  </data>
+  <data name="Backup_Checking" xml:space="preserve">
+    <value>[Çĥéçķîñĝ ýöûŕ ļîƀŕåŕý'š ƀåçķûþ… ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Toast_LibraryRestored" xml:space="preserve">
+    <value>[Ýöûŕ ļîƀŕåŕý åš šåṽéđ ƒŕöɱ {0} öñ {1} ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Toast_BackupFolderChanged" xml:space="preserve">
+    <value>[Šåṽéđ îñ ţĥé ñéŵ ƒöļđéŕ. Ţĥé çöþý îñ {0} šţåýš ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
 </root>

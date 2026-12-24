@@ -1,0 +1,317 @@
+using System.Text;
+using Microsoft.Data.Sqlite;
+using PhotoRecull.Core.Library;
+using PhotoRecull.Core.Settings;
+using PhotoRecull.Core.Storage;
+
+namespace PhotoRecull.Tests;
+
+public sealed class LibraryBackupTests : IDisposable
+{
+    private readonly string _root = Directory.CreateTempSubdirectory("photorecull-backup-").FullName;
+
+    // OneDrive's folder is the same one for both PCs, unless a test gives a PC its own.
+    private sealed class Pc
+    {
+        public Pc(string root, string name, string? oneDrive = null)
+        {
+            DataFolder = Path.Combine(root, name);
+            OneDrive = oneDrive ?? Path.Combine(root, "OneDrive");
+            Directory.CreateDirectory(OneDrive);
+            File = new ThisPcFile(Path.Combine(DataFolder, "this-pc.json"));
+            Library = new AppStateDatabase(Path.Combine(DataFolder, "photorecull.db"), File.Current.ComputerId);
+            Backup = new LibraryBackup(Library, File, name, () => new() { ["OneDrive"] = OneDrive });
+        }
+
+        public string DataFolder { get; }
+        public string OneDrive { get; }
+        public ThisPcFile File { get; }
+        public AppStateDatabase Library { get; }
+        public LibraryBackup Backup { get; }
+        public string BackupFolder => LibraryBackup.SuggestedFolderIn(OneDrive);
+        public string BackupFile => Path.Combine(BackupFolder, LibraryBackup.FileName);
+
+        public Pc SetUp()
+        {
+            Library.SaveSettings(new AppSettings
+            {
+                Targets = [new("OneDrive", Path.Combine(OneDrive, "Camera Roll"))],
+                SetupCompletedAt = DateTimeOffset.UnixEpoch,
+                SignInBrowser = "browser of " + DataFolder,
+            });
+            return this;
+        }
+
+        public Pc TurnOn()
+        {
+            Backup.TurnOn(BackupFolder);
+            return this;
+        }
+
+        public Cleanup AddCleanup(int month)
+        {
+            var cleanup = new Cleanup(Guid.NewGuid(), new(2026, month, 1), new(2026, month, 28), CleanupState.ReadyToAct,
+                PickedCount: 5, PickedAt: DateTimeOffset.UnixEpoch, LastActivityAt: DateTimeOffset.UnixEpoch)
+            { Targets = Library.LoadSettings().Targets };
+            Library.SaveCleanup(cleanup);
+            return cleanup;
+        }
+
+        public List<int> Months => Library.LoadCleanups().Select(c => c.From.Month).ToList();
+    }
+
+    public void Dispose()
+    {
+        SqliteConnection.ClearAllPools();
+        Directory.Delete(_root, recursive: true);
+    }
+
+    [Fact]
+    public void AMonthOnOnePcThenAnotherOnTheOther_CarriesOnWithoutAsking()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        first.AddCleanup(1);
+        Assert.Equal(LibraryBackupStatus.UpToDate, first.Backup.Save().Status);
+
+        var second = new Pc(_root, "second").TurnOn();
+        Assert.Equal("first", second.Backup.Find(second.BackupFolder)!.ComputerName);
+        second.Backup.Restore();
+        Assert.Equal([1], second.Months);
+        Assert.Equal(LibraryBackupStatus.UpToDate, second.Backup.Check().Status);
+        second.AddCleanup(2);
+        Assert.Equal(LibraryBackupStatus.ReadyToSave, second.Backup.Check().Status);
+        second.Backup.Save();
+
+        Assert.Equal(LibraryBackupStatus.ReadyToRestore, first.Backup.Check().Status);
+        first.Backup.Restore();
+        Assert.Equal([1, 2], first.Months);
+        Assert.Equal(LibraryBackupStatus.UpToDate, first.Backup.Check().Status);
+    }
+
+    [Fact]
+    public void WhenBothPcsChanged_NeitherIsReplacedUntilTheUserChooses()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        first.AddCleanup(1);
+        first.Backup.Save();
+        second.AddCleanup(2);
+
+        Assert.Equal(LibraryBackupStatus.BothChanged, second.Backup.Save().Status);
+        Assert.Equal(1, second.Backup.Find(second.BackupFolder)!.Cleanups);
+        Assert.Equal([2], second.Months);
+
+        Assert.Equal(LibraryBackupStatus.UpToDate, second.Backup.Save(replacesOther: true).Status);
+        Assert.True(File.Exists(Path.Combine(second.BackupFolder, LibraryBackup.ReplacedFileName)));
+        first.Backup.Restore();
+        Assert.Equal([2], first.Months);
+        // The library that made way is still there.
+        Assert.Equal([1], new AppStateDatabase(first.Backup.LibraryBeforeRestorePath).LoadCleanups().Select(c => c.From.Month));
+    }
+
+    [Fact]
+    public void ALibraryNotSetUp_NeverTakesABackupsPlace()
+    {
+        new Pc(_root, "first").SetUp().TurnOn().Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+
+        Assert.Equal(LibraryBackupStatus.BothChanged, second.Backup.Save(replacesOther: true).Status);
+
+        Assert.Equal("first", second.Backup.Find(second.BackupFolder)!.ComputerName);
+    }
+
+    // Damaged, a library is replaced by an empty one, and set up again on the same PC.
+    [Fact]
+    public void ALibrarySetUpAgain_AsksBeforeReplacingItsOwnBackup()
+    {
+        var before = new Pc(_root, "first").SetUp().TurnOn();
+        before.AddCleanup(1);
+        before.Backup.Save();
+        foreach (var file in Directory.GetFiles(before.DataFolder, "photorecull.db*"))
+            File.Delete(file);
+
+        var again = new Pc(_root, "first");
+        again.Backup.StartAfresh();
+        again.SetUp().TurnOn();
+
+        Assert.Equal(LibraryBackupStatus.BothChanged, again.Backup.Save().Status);
+        again.Backup.Restore();
+        Assert.Equal([1], again.Months);
+    }
+
+    [Fact]
+    public async Task TheGoogleSignInStaysOnItsPc()
+    {
+        const string token = "encrypted-token-of-the-first-pc";
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        await new SqliteGoogleTokenStore(first.Library).StoreAsync("user", token);
+        first.Backup.Save();
+        var content = Encoding.Latin1.GetString(File.ReadAllBytes(first.BackupFile));
+        Assert.DoesNotContain(token, content);
+        Assert.DoesNotContain("browser of", content);
+
+        var second = new Pc(_root, "second").SetUp().TurnOn();
+        await new SqliteGoogleTokenStore(second.Library).StoreAsync("user", "second");
+        second.Backup.Restore();
+
+        Assert.Equal("second", await new SqliteGoogleTokenStore(second.Library).GetAsync<string>("user"));
+        Assert.EndsWith("second", second.Library.LoadSettings().SignInBrowser);
+        // Signing in changes nothing that's backed up.
+        await new SqliteGoogleTokenStore(second.Library).StoreAsync("user", "second again");
+        Assert.Equal(LibraryBackupStatus.UpToDate, second.Backup.Check().Status);
+    }
+
+    [Fact]
+    public void OneDriveInAnotherPlace_TakesEveryPathWithIt()
+    {
+        var first = new Pc(_root, "first", Path.Combine(_root, "Users", "ann", "OneDrive")).SetUp().TurnOn();
+        var cleanup = first.AddCleanup(1);
+        string In(Pc pc, string path) => Path.Combine(pc.OneDrive, path);
+        first.Library.SaveCleanup(cleanup with { TakeoutPaths = [In(first, "takeout.zip")] });
+        first.Library.SetPhotoKept(cleanup.Id, In(first, @"Camera Roll\фото.jpg"), isKept: true);
+        first.Library.SaveCoverPaths(cleanup.Id, [In(first, @"Camera Roll\cover.jpg")]);
+        long run = first.Library.StartRun(new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch, CleanupAction.Staged,
+            new("OneDrive", In(first, "Camera Roll")), In(first, "Review"), 0, 0, 0));
+        first.Library.RecordRunFile(run, new RunFile(In(first, @"Camera Roll\a.heic"), In(first, @"Review\a.heic"),
+            In(first, @"Camera Roll\a.mov"), In(first, @"Review\a.mov"), Succeeded: true, null, 1));
+        first.Library.FinishInterruptedRuns();
+        first.Backup.Save();
+
+        var second = new Pc(_root, "second", Path.Combine(_root, "Users", "bob", "OneDrive")).TurnOn();
+        Directory.CreateDirectory(second.BackupFolder);
+        File.Copy(first.BackupFile, second.BackupFile);
+        second.Backup.Restore();
+
+        Assert.Contains(In(second, @"Camera Roll\фото.jpg"), second.Library.LoadKeptPhotoPaths(cleanup.Id));
+        // Kept by a key in capitals: taking it back only works if that moved too.
+        second.Library.SetPhotoKept(cleanup.Id, In(second, @"Camera Roll\фото.jpg"), isKept: false);
+        Assert.Empty(second.Library.LoadKeptPhotoPaths(cleanup.Id));
+        Assert.DoesNotContain(TextsIn(second.Library), text => text.Contains("ann", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(TextsIn(second.Library), text => text.EndsWith("a.mov", StringComparison.Ordinal));
+    }
+
+    private static List<string> TextsIn(AppStateDatabase library)
+    {
+        using var connection = new SqliteConnection($"Data Source={library.DatabasePath};Pooling=False");
+        connection.Open();
+        List<string> Read(string sql)
+        {
+            using var command = connection.CreateCommand();
+            command.CommandText = sql;
+            using var reader = command.ExecuteReader();
+            var texts = new List<string>();
+            while (reader.Read())
+                for (int i = 0; i < reader.FieldCount; i++)
+                    texts.Add(reader.GetValue(i).ToString()!);
+            return texts;
+        }
+        return Read("SELECT name FROM sqlite_master WHERE type = 'table'").SelectMany(table => Read($"SELECT * FROM {table}")).ToList();
+    }
+
+    [Fact]
+    public void AFolderMissingHere_IsAskedForOnce()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        var there = Path.Combine(_root, "there");
+        Directory.CreateDirectory(there);
+        first.Library.SaveSettings(first.Library.LoadSettings() with { Targets = [new("Photos", there), new("NAS", @"\\nas\photos")] });
+        first.Backup.Save();
+        Directory.Delete(there);
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        Assert.Equal([there], second.Backup.FoldersMissingHere());
+
+        second.Backup.UseFolderInstead(there, Path.Combine(_root, "here"));
+        Assert.Equal(Path.Combine(_root, "here"), second.Library.LoadSettings().Targets[0].FolderPath);
+        first.AddCleanup(1);
+        first.Backup.Save();
+        second.Backup.Restore();
+        Assert.Equal(Path.Combine(_root, "here"), second.Library.LoadSettings().Targets[0].FolderPath);
+    }
+
+    // Emptied and missing look the same from here: only the PC that moved the photos knows.
+    [Fact]
+    public void AReviewFolderOfAnotherPc_IsNotTakenForAnEmptiedOne()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        var cleanup = first.AddCleanup(1);
+        var reviewFolder = Path.Combine(_root, "review on the first pc");
+        var run = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch, CleanupAction.Staged, cleanup.Targets![0], reviewFolder, 0, 0, 0);
+        long id = first.Library.StartRun(run);
+        first.Library.RecordRunFile(id, new RunFile(Path.Combine(first.OneDrive, "a.heic"), Path.Combine(reviewFolder, "a.heic"), null, null, true, null, 1));
+        first.Library.CompleteRunsWithCleanup(cleanup with { State = CleanupState.Staged, StagedCount = 1 }, [run with { Id = id, SucceededCount = 1 }]);
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+
+        Assert.Empty(StagedPhotos.SettleStagedCleanups(second.Library));
+        // There, but emptied: gone on both.
+        Directory.CreateDirectory(reviewFolder);
+        Assert.Single(StagedPhotos.SettleStagedCleanups(second.Library));
+        Directory.Delete(reviewFolder);
+        Assert.Single(StagedPhotos.SettleStagedCleanups(first.Library));
+    }
+
+    [Fact]
+    public void ABackupThisAppCantRead_IsLeftAlone()
+    {
+        var pc = new Pc(_root, "first").SetUp().TurnOn();
+        pc.Backup.Save();
+        using (var backup = new SqliteConnection($"Data Source={pc.BackupFile};Pooling=False"))
+        {
+            backup.Open();
+            using var command = backup.CreateCommand();
+            command.CommandText = "PRAGMA user_version = 9999";
+            command.ExecuteNonQuery();
+        }
+        pc.AddCleanup(1);
+        Assert.Equal(LibraryBackupStatus.NeedsNewerApp, pc.Backup.Save(replacesOther: true).Status);
+
+        File.WriteAllText(pc.BackupFile, "not a database, but long enough to be read as one");
+        Assert.Equal(LibraryBackupStatus.Damaged, pc.Backup.Save().Status);
+        Assert.Equal(LibraryBackupStatus.UpToDate, pc.Backup.Save(replacesOther: true).Status);
+    }
+
+    [Fact]
+    public void WhilePhotosAreBeingMoved_NothingIsSaved()
+    {
+        var pc = new Pc(_root, "first").SetUp().TurnOn();
+        var cleanup = pc.AddCleanup(1);
+        pc.Library.StartRun(new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch, CleanupAction.Deleted, cleanup.Targets![0], null, 0, 0, 0));
+
+        pc.Backup.Save();
+
+        Assert.False(File.Exists(pc.BackupFile));
+    }
+
+    [Fact]
+    public void TurnedOff_TheCopyStaysUntilItsDeleted()
+    {
+        var pc = new Pc(_root, "first").SetUp().TurnOn();
+        pc.Backup.Save();
+        pc.Backup.TurnOff();
+        pc.AddCleanup(1);
+        Assert.Equal(LibraryBackupStatus.Off, pc.Backup.Save().Status);
+        Assert.Equal(0, pc.Backup.Find(pc.BackupFolder)!.Cleanups);
+
+        // On again, it's still this PC's own copy.
+        Assert.Equal(LibraryBackupStatus.UpToDate, pc.TurnOn().Backup.Save().Status);
+        pc.Backup.Delete();
+        Assert.Empty(Directory.GetFiles(pc.BackupFolder));
+        Assert.False(pc.File.Current.IsBackupOn);
+        Assert.DoesNotContain(Directory.GetFiles(pc.DataFolder), file => file.EndsWith(".tmp", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void ADriveThatIsGone_IsSaidNotRecreated()
+    {
+        var pc = new Pc(_root, "first").SetUp();
+        var folder = Path.Combine(_root, "usb", "backup");
+        pc.Backup.TurnOn(folder);
+        Directory.Delete(folder);
+        Assert.Equal(LibraryBackupStatus.FolderMissing, pc.Backup.Save().Status);
+        Assert.False(Directory.Exists(folder));
+    }
+}

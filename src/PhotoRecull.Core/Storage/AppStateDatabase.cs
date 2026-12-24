@@ -10,20 +10,25 @@ namespace PhotoRecull.Core.Storage;
 // The Windows app's state (settings, cleanups, picks, Google sign-in) in one
 // SQLite file. Writes that belong together share a transaction, so the app never
 // sees, say, a new pick next to the old cleanup details after an interruption.
-public sealed class AppStateDatabase
+public sealed partial class AppStateDatabase
 {
     private const string DayFormat = "yyyy-MM-dd";
 
     private static readonly JsonSerializerOptions JsonOptions = new() { Converters = { new JsonStringEnumConverter() } };
 
     private readonly string _connectionString;
+    private readonly string _computerId;
 
-    public AppStateDatabase(string databasePath)
+    // computerId tells this PC's runs from those of a library restored from another PC.
+    public AppStateDatabase(string databasePath, string computerId = "")
     {
+        _computerId = computerId;
         DatabasePath = databasePath;
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(databasePath))!);
         _connectionString = new SqliteConnectionStringBuilder { DataSource = databasePath, Pooling = false }.ToString();
         OpenOrRecreateIfDamaged();
+        // Runs saved before the PC was recorded: no library could come from another one then.
+        Execute("UPDATE runs SET computer_id = $computer WHERE computer_id IS NULL", ("$computer", _computerId));
     }
 
     public string DatabasePath { get; }
@@ -371,9 +376,9 @@ public sealed class AppStateDatabase
         insert.Transaction = transaction;
         insert.CommandText = """
             INSERT INTO runs (cleanup_id, ran_at, action, target_name, target_folder, destination,
-                              succeeded_count, failed_count, freed_bytes)
+                              succeeded_count, failed_count, freed_bytes, computer_id)
             VALUES ($cleanupId, $ranAt, $action, $targetName, $targetFolder, $destination,
-                    $succeeded, $failed, $freed)
+                    $succeeded, $failed, $freed, $computer)
             """;
         foreach (var run in runs)
         {
@@ -389,6 +394,7 @@ public sealed class AppStateDatabase
             insert.Parameters.AddWithValue("$succeeded", run.SucceededCount);
             insert.Parameters.AddWithValue("$failed", run.FailedCount);
             insert.Parameters.AddWithValue("$freed", run.FreedBytes);
+            insert.Parameters.AddWithValue("$computer", _computerId);
             insert.ExecuteNonQuery();
         }
         transaction.Commit();
@@ -400,7 +406,7 @@ public sealed class AppStateDatabase
         using var command = connection.CreateCommand();
         command.CommandText = """
             SELECT cleanup_id, ran_at, action, target_name, target_folder, destination,
-                   succeeded_count, failed_count, freed_bytes, id, status, photos_recorded, went_to_recycle_bin
+                   succeeded_count, failed_count, freed_bytes, id, status, photos_recorded, went_to_recycle_bin, computer_id
             FROM runs ORDER BY ran_at DESC, id DESC
             """;
         using var reader = command.ExecuteReader();
@@ -421,6 +427,7 @@ public sealed class AppStateDatabase
                 Status = Enum.Parse<RunStatus>(reader.GetString(10)),
                 PhotosRecorded = reader.GetBoolean(11),
                 WentToRecycleBin = reader.IsDBNull(12) ? null : reader.GetBoolean(12),
+                RanOnThisPc = reader.IsDBNull(13) || reader.GetString(13) == _computerId,
             });
         }
         return runs;
@@ -437,8 +444,8 @@ public sealed class AppStateDatabase
         command.CommandText = """
             UPDATE cleanups SET has_ever_run = 1, first_run_at = COALESCE(first_run_at, $ranAt) WHERE id = $cleanupId;
             INSERT INTO runs (cleanup_id, ran_at, action, target_name, target_folder, destination,
-                              succeeded_count, failed_count, freed_bytes, status, photos_recorded, went_to_recycle_bin)
-            VALUES ($cleanupId, $ranAt, $action, $targetName, $targetFolder, $destination, 0, 0, 0, 'InProgress', 1, $recycled);
+                              succeeded_count, failed_count, freed_bytes, status, photos_recorded, went_to_recycle_bin, computer_id)
+            VALUES ($cleanupId, $ranAt, $action, $targetName, $targetFolder, $destination, 0, 0, 0, 'InProgress', 1, $recycled, $computer);
             SELECT last_insert_rowid();
             """;
         command.Parameters.AddWithValue("$cleanupId", run.CleanupId.ToString());
@@ -448,6 +455,7 @@ public sealed class AppStateDatabase
         command.Parameters.AddWithValue("$targetFolder", run.Target.FolderPath);
         command.Parameters.AddWithValue("$recycled", run.WentToRecycleBin is { } recycled ? (object)(recycled ? 1 : 0) : DBNull.Value);
         command.Parameters.AddWithValue("$destination", (object?)run.Destination ?? DBNull.Value);
+        command.Parameters.AddWithValue("$computer", _computerId);
         return (long)command.ExecuteScalar()!;
     }
 
@@ -787,6 +795,8 @@ public sealed class AppStateDatabase
         }
     }
 
+    internal static int SchemaVersion => SchemaMigrations.Length;
+
     // Applied in order; a database at user_version n runs migrations n.. onwards.
     // Never edit a released migration: add a new one instead.
     private static readonly string[] SchemaMigrations =
@@ -967,6 +977,10 @@ public sealed class AppStateDatabase
         """
         -- Whose photos a cleanup's Review shows and removes; until now, a setting of each folder.
         ALTER TABLE cleanups ADD COLUMN cameras TEXT NOT NULL DEFAULT 'Phones';
+        """,
+        """
+        -- The PC a run was on: a review folder missing on another PC wasn't emptied.
+        ALTER TABLE runs ADD COLUMN computer_id TEXT;
         """,
     ];
 

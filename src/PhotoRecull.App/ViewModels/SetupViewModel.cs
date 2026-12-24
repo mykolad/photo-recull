@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
+using PhotoRecull.App.Views;
 using PhotoRecull.Core;
 
 namespace PhotoRecull.App.ViewModels;
@@ -17,7 +18,72 @@ public sealed partial class SetupViewModel : ObservableObject
         OneDriveFolder = NewFolder(OneDriveCameraRoll.FindOrEmpty());
         IsOneDriveChosen = HasOneDriveFolder;
         OtherFolders.CollectionChanged += (_, _) => RefreshFolders();
+        AppServices.Backup.StartAfresh();
+        var suggestedFolder = LibraryBackupService.SuggestedFolder;
+        BackupFolder = suggestedFolder ?? "";
+        if ((AppServices.Backup.Folder ?? suggestedFolder) is { } folder)
+            _ = LookForBackupAsync(folder, saysIfNone: false);
     }
+
+    // ---------------------------------------------------------------- the library from another PC
+
+    private string? _foundBackupFolder;
+
+    [ObservableProperty]
+    public partial bool HasFoundBackup { get; set; }
+
+    [ObservableProperty]
+    public partial string FoundBackupText { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string? RestoreError { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanFinishSetup))]
+    public partial bool IsRestoring { get; set; }
+
+    private async Task LookForBackupAsync(string folder, bool saysIfNone)
+    {
+        var backup = await AppServices.Backup.FindAsync(folder);
+        if (backup is not null)
+        {
+            _foundBackupFolder = folder;
+            HasFoundBackup = true;
+            FoundBackupText = AppText.Strings.Plural("Setup_RestoreFound", backup.Cleanups, backup.ComputerName, LibraryBackupService.TimeText(backup.SavedAt));
+        }
+        RestoreError = backup is null && saysIfNone ? AppText.Strings.Format("Setup_NoBackupInFolder", folder) : null;
+    }
+
+    [RelayCommand]
+    private async Task RestoreFromFolderAsync()
+    {
+        if (await Pickers.PickFolderAsync() is { } folder)
+            await LookForBackupAsync(folder, saysIfNone: true);
+    }
+
+    [RelayCommand]
+    private async Task RestoreAsync()
+    {
+        IsRestoring = true;
+        GooglePhotos.SignInCancelCommand.Execute(null);
+        await AppServices.Backup.TurnOnAsync(_foundBackupFolder!);
+        if (await LibraryBackupDialogs.RestoreAsync(App.MainWindow.Content.XamlRoot) is { } restored)
+        {
+            App.MainWindow.ShowShell(restored);
+            return;
+        }
+        RestoreError = AppServices.Backup.ProblemText;
+        await AppServices.Backup.TurnOffAsync();
+        IsRestoring = false;
+    }
+
+    // Offered with OneDrive on this PC; another folder can be chosen in Settings.
+    public string BackupFolder { get; } = "";
+
+    public bool CanBackUp => BackupFolder.Length > 0;
+
+    [ObservableProperty]
+    public partial bool IsBackupChosen { get; set; }
 
     // ---------------------------------------------------------------- 1: the source
 
@@ -151,13 +217,13 @@ public sealed partial class SetupViewModel : ObservableObject
 
     // ---------------------------------------------------------------- finishing
 
-    public bool CanFinishSetup =>
+    public bool CanFinishSetup => !IsRestoring &&
         (IsGooglePhotosChosen || IsTakeoutFolderValid)
         && ChosenFolders is { Count: > 0 } chosen && chosen.TrueForAll(f => f.IsFolderValid)
         && OverlapText is null;
 
     [RelayCommand]
-    private void FinishSetup()
+    private async Task FinishSetupAsync()
     {
         // Finishing later, it would update this page, not the one shown next.
         GooglePhotos.SignInCancelCommand.Execute(null);
@@ -167,7 +233,11 @@ public sealed partial class SetupViewModel : ObservableObject
             Targets = [.. ChosenFolders.Select(f => f.Settings)],
             SetupCompletedAt = DateTimeOffset.Now,
         });
-        App.MainWindow.ShowShell(AppText.Strings.Get("Toast_SetupComplete"));
+        string? restored = null;
+        if (IsBackupChosen)
+            restored = await LibraryBackupDialogs.BringUpToDateAsync(
+                App.MainWindow.Content.XamlRoot, await AppServices.Backup.TurnOnAsync(BackupFolder), asksAlways: true);
+        App.MainWindow.ShowShell(restored ?? AppServices.Backup.ProblemText ?? AppText.Strings.Get("Toast_SetupComplete"));
     }
 }
 

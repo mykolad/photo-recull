@@ -1,0 +1,392 @@
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text.Json;
+using Microsoft.Data.Sqlite;
+
+namespace PhotoRecull.Core.Storage;
+
+public sealed record LibraryBackupInfo(
+    Guid Id,
+    DateTimeOffset SavedAt,
+    string ComputerId,
+    string ComputerName,
+    string Fingerprint,
+    Dictionary<string, string> OneDriveFolders)
+{
+    public int Cleanups { get; init; }
+}
+
+public enum LibraryBackupStatus
+{
+    Off,
+    UpToDate,
+    // Only this PC's library changed since the two were the same, or there's no backup yet.
+    ReadyToSave,
+    // Another PC saved a newer library, and nothing changed here.
+    ReadyToRestore,
+    // Both changed: the user chooses.
+    BothChanged,
+    // Saved by a newer PhotoRecull, which this one can't read.
+    NeedsNewerApp,
+    FolderMissing,
+    Damaged,
+}
+
+public sealed record LibraryBackupCheck(LibraryBackupStatus Status, LibraryBackupInfo? Backup = null);
+
+// One copy of the library and settings in a folder that OneDrive, say, takes to the user's
+// other PCs. Used from one PC at a time, not kept in step while two are open: a PC never
+// replaces a copy it hasn't seen without the user choosing to.
+public sealed class LibraryBackup(
+    AppStateDatabase library, ThisPcFile thisPc, string computerName, Func<Dictionary<string, string>> oneDriveFolders)
+{
+    public const string FileName = "photorecull-backup.db";
+    public const string ReplacedFileName = "photorecull-backup.previous.db";
+
+    // Of one PC only: the Google sign-in (encrypted for its Windows account besides), its
+    // browser and its developer credentials file.
+    private const string OwnSettings = "'SignInBrowser', 'DeveloperCredentialsPath'";
+
+    private readonly Lock _working = new();
+    private readonly string _dataFolder = Path.GetDirectoryName(Path.GetFullPath(library.DatabasePath))!;
+
+    public static string SuggestedFolderIn(string oneDriveFolder) => Path.Combine(oneDriveFolder, "Apps", "PhotoRecull");
+
+    public string LibraryBeforeRestorePath => Path.Combine(_dataFolder, "photorecull.before-restore.db");
+
+    public static bool ExistsIn(string folder) => File.Exists(Path.Combine(folder, FileName));
+
+    // What the backup in a folder holds, or null if there's none that can be read.
+    public LibraryBackupInfo? Find(string folder)
+    {
+        lock (_working)
+        {
+            using var copy = CopyOf(folder);
+            return copy is null || !TryReadInfo(copy.Path, out var info, out _) ? null : info;
+        }
+    }
+
+    public LibraryBackupCheck Check()
+    {
+        lock (_working)
+        {
+            var pc = thisPc.Current;
+            if (!pc.IsBackupOn || pc.BackupFolder is null)
+                return new(LibraryBackupStatus.Off);
+            if (!Directory.Exists(pc.BackupFolder) && !CanBeMadeAgain(pc.BackupFolder))
+                return new(LibraryBackupStatus.FolderMissing);
+            using var copy = CopyOf(pc.BackupFolder);
+            if (copy is null)
+                return new(LibraryBackupStatus.ReadyToSave);
+            if (!TryReadInfo(copy.Path, out var backup, out bool isNewer))
+                return new(isNewer ? LibraryBackupStatus.NeedsNewerApp : LibraryBackupStatus.Damaged);
+
+            var fingerprint = FingerprintOf(library.DatabasePath);
+            // The same library, or one saved here but cut off before this PC noted it.
+            if (backup.Id != pc.LastBackupId && (backup.Fingerprint == fingerprint || backup.Id == pc.BackupBeingSaved))
+            {
+                thisPc.Update(p => p.WithBackup(backup, backup.Fingerprint));
+                pc = thisPc.Current;
+            }
+            bool isBackupNew = backup.Id != pc.LastBackupId;
+            bool isLibraryChanged = fingerprint != pc.LastFingerprint;
+            return new((isBackupNew, isLibraryChanged) switch
+            {
+                (false, false) => LibraryBackupStatus.UpToDate,
+                (false, true) => LibraryBackupStatus.ReadyToSave,
+                (true, false) => LibraryBackupStatus.ReadyToRestore,
+                (true, true) => LibraryBackupStatus.BothChanged,
+            }, backup);
+        }
+    }
+
+    // Saves the library if it changed, unless that would replace another PC's: replacesOther
+    // is the user's choice to, and keeps the one replaced beside it.
+    public LibraryBackupCheck Save(bool replacesOther = false)
+    {
+        lock (_working)
+        {
+            var check = Check();
+            bool isReplacing = replacesOther && check.Status is LibraryBackupStatus.ReadyToRestore
+                or LibraryBackupStatus.BothChanged or LibraryBackupStatus.Damaged;
+            // A library not set up yet, or a fresh one made for a damaged one, holds nothing
+            // that should take a backup's place.
+            if ((check.Status != LibraryBackupStatus.ReadyToSave && !isReplacing) || library.LoadSettings().SetupCompletedAt is null)
+                return check;
+
+            using var copy = new TemporaryFile(_dataFolder);
+            using (var source = Open(library.DatabasePath))
+                Execute(source, "VACUUM INTO $path", ("$path", copy.Path));
+            LibraryBackupInfo saved;
+            using (var backup = Open(copy.Path))
+            {
+                // Photos are being moved: the next save has them all.
+                if (Scalar(backup, "SELECT COUNT(*) FROM runs WHERE status = 'InProgress'") is > 0L)
+                    return check;
+                saved = new LibraryBackupInfo(Guid.NewGuid(), DateTimeOffset.Now, thisPc.Current.ComputerId, computerName,
+                    FingerprintOf(backup), oneDriveFolders());
+                // The last VACUUM leaves nothing of what was deleted in the file.
+                Execute(backup, $"""
+                    PRAGMA journal_mode = DELETE;
+                    DELETE FROM google_token;
+                    DELETE FROM settings WHERE key IN ({OwnSettings});
+                    CREATE TABLE backup_info (json TEXT NOT NULL);
+                    """);
+                Execute(backup, "INSERT INTO backup_info (json) VALUES ($json)", ("$json", JsonSerializer.Serialize(saved)));
+                Execute(backup, "VACUUM");
+            }
+
+            var folder = thisPc.Current.BackupFolder!;
+            Directory.CreateDirectory(folder);
+            var path = Path.Combine(folder, FileName);
+            File.Copy(copy.Path, path + ".tmp", overwrite: true);
+            thisPc.Update(p => p with { BackupBeingSaved = saved.Id });
+            if (isReplacing)
+                File.Copy(path, Path.Combine(folder, ReplacedFileName), overwrite: true);
+            File.Move(path + ".tmp", path, overwrite: true);
+            thisPc.Update(p => p.WithBackup(saved, saved.Fingerprint));
+            return new(LibraryBackupStatus.UpToDate, saved);
+        }
+    }
+
+    // Replaces this PC's library with the backup, keeping its own sign-in. The library
+    // replaced stays in the data folder.
+    public LibraryBackupInfo Restore()
+    {
+        lock (_working)
+        {
+            using var copy = CopyOf(thisPc.Current.BackupFolder!) ?? throw new FileNotFoundException();
+            if (!TryReadInfo(copy.Path, out var backup, out _))
+                throw new InvalidDataException();
+
+            var restored = new AppStateDatabase(copy.Path, thisPc.Current.ComputerId);
+            var oneDriveHere = oneDriveFolders();
+            restored.MovePaths(new MovedFolders(backup.OneDriveFolders
+                .Where(f => oneDriveHere.ContainsKey(f.Key))
+                .Select(f => KeyValuePair.Create(f.Value, oneDriveHere[f.Key]))));
+            restored.MovePaths(new MovedFolders(thisPc.Current.MovedFolders));
+
+            using (var source = Open(copy.Path))
+            {
+                Execute(source, "ATTACH $library AS here", ("$library", library.DatabasePath));
+                Execute(source, $"""
+                    DROP TABLE backup_info;
+                    INSERT INTO google_token SELECT * FROM here.google_token;
+                    INSERT INTO settings SELECT * FROM here.settings WHERE key IN ({OwnSettings});
+                    DETACH here;
+                    """);
+                using var destination = Open(library.DatabasePath);
+                if (library.LoadSettings().SetupCompletedAt is not null)
+                {
+                    File.Delete(LibraryBeforeRestorePath);
+                    Execute(destination, "VACUUM INTO $path", ("$path", LibraryBeforeRestorePath));
+                }
+                source.BackupDatabase(destination);
+            }
+            thisPc.Update(p => p.WithBackup(backup, FingerprintOf(library.DatabasePath)));
+            return backup;
+        }
+    }
+
+    public void TurnOn(string folder)
+    {
+        lock (_working)
+        {
+            Directory.CreateDirectory(folder);
+            bool isSameFolder = string.Equals(folder, thisPc.Current.BackupFolder, StringComparison.OrdinalIgnoreCase);
+            thisPc.Update(p => (isSameFolder ? p : p with { LastBackupId = null, LastFingerprint = null, LastBackupAt = null })
+                with { IsBackupOn = true, BackupFolder = folder });
+        }
+    }
+
+    // For a library that starts from nothing, on a new PC or in place of a damaged one: a
+    // backup already there is then never replaced without asking.
+    public void StartAfresh()
+    {
+        lock (_working)
+            thisPc.Update(p => p with
+            {
+                IsBackupOn = false, LastBackupId = null, LastFingerprint = null, LastBackupAt = null, BackupBeingSaved = null,
+            });
+    }
+
+    public void TurnOff()
+    {
+        lock (_working)
+            thisPc.Update(p => p with { IsBackupOn = false });
+    }
+
+    public void Delete()
+    {
+        lock (_working)
+        {
+            if (thisPc.Current.BackupFolder is { } folder && Directory.Exists(folder))
+                foreach (var file in new[] { FileName, ReplacedFileName, FileName + ".tmp" })
+                    File.Delete(Path.Combine(folder, file));
+            thisPc.Update(p => p with
+            {
+                IsBackupOn = false, BackupFolder = null, LastBackupId = null, LastFingerprint = null, LastBackupAt = null,
+            });
+        }
+    }
+
+    // Backup folders that aren't on this PC. A network folder is one place by the same name
+    // from any PC, so one that's missing is only not connected.
+    public List<string> FoldersMissingHere() =>
+        library.LoadSettings().Targets
+            .Select(t => t.FolderPath)
+            .Where(folder => !folder.StartsWith(@"\\", StringComparison.Ordinal) && !Directory.Exists(folder))
+            .ToList();
+
+    // Remembered, so the next library from the other PC is changed without asking.
+    public void UseFolderInstead(string missingFolder, string folderHere)
+    {
+        lock (_working)
+        {
+            library.MovePaths(new MovedFolders([KeyValuePair.Create(missingFolder, folderHere)]));
+            thisPc.Update(p => p with
+            {
+                MovedFolders = new Dictionary<string, string>(p.MovedFolders, StringComparer.OrdinalIgnoreCase) { [missingFolder] = folderHere },
+            });
+        }
+    }
+
+    // A folder deleted in OneDrive can be made again; a drive that isn't connected can't, and
+    // neither can one in a OneDrive that's no longer on this PC.
+    private bool CanBeMadeAgain(string folder) =>
+        oneDriveFolders().Values.Any(root => Directory.Exists(root) && FileActions.IsSameOrInside(folder, root));
+
+    // Read from a copy: OneDrive can replace the file at any moment.
+    private TemporaryFile? CopyOf(string folder)
+    {
+        var path = Path.Combine(folder, FileName);
+        if (!File.Exists(path))
+            return null;
+        var copy = new TemporaryFile(_dataFolder);
+        try
+        {
+            File.Copy(path, copy.Path);
+            return copy;
+        }
+        catch
+        {
+            copy.Dispose();
+            throw;
+        }
+    }
+
+    private static bool TryReadInfo(string path, out LibraryBackupInfo info, out bool isNewer)
+    {
+        info = null!;
+        isNewer = false;
+        try
+        {
+            using var connection = Open(path);
+            isNewer = Scalar(connection, "PRAGMA user_version") is long version && version > AppStateDatabase.SchemaVersion;
+            if (isNewer || Scalar(connection, "PRAGMA quick_check") is not "ok"
+                || Scalar(connection, "SELECT json FROM backup_info") is not string json
+                || JsonSerializer.Deserialize<LibraryBackupInfo>(json) is not { OneDriveFolders: not null } read)
+                return false;
+            info = read with { Cleanups = Convert.ToInt32(Scalar(connection, "SELECT COUNT(*) FROM cleanups"), CultureInfo.InvariantCulture) };
+            return true;
+        }
+        catch (Exception ex) when (ex is SqliteException or JsonException)
+        {
+            return false;
+        }
+    }
+
+    private static string FingerprintOf(string databasePath)
+    {
+        using var connection = Open(databasePath);
+        return FingerprintOf(connection);
+    }
+
+    // Of all the backup holds: the same for two libraries only when nothing differs.
+    private static string FingerprintOf(SqliteConnection connection)
+    {
+        using var transaction = connection.BeginTransaction(deferred: true);
+        var tables = new List<string>();
+        using (var list = connection.CreateCommand())
+        {
+            list.CommandText = """
+                SELECT name FROM sqlite_master
+                WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT IN ('google_token', 'backup_info') ORDER BY name
+                """;
+            using var names = list.ExecuteReader();
+            while (names.Read())
+                tables.Add(names.GetString(0));
+        }
+        using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+        using var buffer = new MemoryStream();
+        using var writer = new BinaryWriter(buffer);
+        foreach (var table in tables)
+        {
+            writer.Write(table);
+            using var rows = connection.CreateCommand();
+            rows.CommandText = table == "settings"
+                ? $"SELECT key, value FROM settings WHERE key NOT IN ({OwnSettings}) ORDER BY key"
+                : $"SELECT * FROM {table} ORDER BY rowid";
+            using var reader = rows.ExecuteReader();
+            while (reader.Read())
+            {
+                for (int i = 0; i < reader.FieldCount; i++)
+                {
+                    writer.Write(!reader.IsDBNull(i));
+                    if (!reader.IsDBNull(i))
+                        writer.Write(Convert.ToString(reader.GetValue(i), CultureInfo.InvariantCulture)!);
+                }
+                writer.Flush();
+                hash.AppendData(buffer.GetBuffer(), 0, (int)buffer.Length);
+                buffer.SetLength(0);
+            }
+        }
+        writer.Flush();
+        hash.AppendData(buffer.GetBuffer(), 0, (int)buffer.Length);
+        return Convert.ToHexString(hash.GetHashAndReset());
+    }
+
+    private static SqliteConnection Open(string path)
+    {
+        var connection = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = path, Pooling = false }.ToString());
+        connection.Open();
+        Execute(connection, "PRAGMA busy_timeout = 5000");
+        return connection;
+    }
+
+    private static void Execute(SqliteConnection connection, string sql, params (string Name, object Value)[] parameters)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = sql;
+        foreach (var (name, value) in parameters)
+            command.Parameters.AddWithValue(name, value);
+        command.ExecuteNonQuery();
+    }
+
+    private static object? Scalar(SqliteConnection connection, string sql)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = sql;
+        return command.ExecuteScalar();
+    }
+
+    private sealed class TemporaryFile(string folder) : IDisposable
+    {
+        public string Path { get; } = System.IO.Path.Combine(folder, $"backup-{Guid.NewGuid():N}.tmp");
+
+        public void Dispose()
+        {
+            foreach (var companion in new[] { "", "-wal", "-shm", "-journal" })
+            {
+                try
+                {
+                    File.Delete(Path + companion);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    // An antivirus scan, say, has it open; nothing else uses it.
+                }
+            }
+        }
+    }
+}

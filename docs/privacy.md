@@ -13,7 +13,8 @@ it does with it.
 ## In short
 
 - PhotoRecull reads only the **capture time** of the Google Photos items you select.
-- That data stays on your computer. It's never sent to the developer or anyone else.
+- That data stays on your computer. It's never sent to the developer or anyone else. Only if
+  you turn on the library backup does a copy go to a folder of yours, such as your OneDrive.
 - PhotoRecull only talks to Google, to sign you in and to read the items you picked, and,
   in the Microsoft Store app, to the Microsoft Store, to check whether you've bought it.
 - The sign-in token Google issues is encrypted on your computer.
@@ -43,7 +44,17 @@ your OneDrive Camera Roll) to find copies of photos you've deleted from Google P
 
 You can delete these files at any time.
 
-**Sharing.** PhotoRecull doesn't share, sell or transfer Google user data to anyone.
+**The library backup, if you turn it on.** The Windows app can keep a copy of its database, with
+your cleanups, history, settings and those capture times, so you can carry on from another PC.
+It's off until you turn it on, in Setup or **Settings**. The app writes the copy to a folder on
+your computer: `Apps\PhotoRecull` in your OneDrive, or another you choose. If that folder is
+synced, as OneDrive's is, its provider stores the copy in your account under its own terms;
+PhotoRecull itself sends nothing. The Google sign-in token is never in the copy. The copy also
+holds the names of your PCs and the paths of your photos, so a restored library can find them.
+Turning the backup off leaves the last copy there; **Delete backup** in Settings removes it.
+
+**Sharing.** PhotoRecull doesn't share, sell or transfer Google user data to anyone. The library
+backup is a copy for you, in a folder of yours.
 
 **Limited Use.** PhotoRecull's use and transfer of information received from Google APIs
 adheres to the
@@ -60,9 +71,9 @@ signs it out on your computer.
 
 PhotoRecull protects Google user data with these security measures:
 
-- **No copies anywhere else.** PhotoRecull has no servers. Google user data stays on your
-  computer and is never sent to the developer or anyone else, so it can't be exposed by a
-  breach of an online service.
+- **No servers.** Google user data is never sent to the developer or anyone else. It stays on
+  your computer unless you turn on the library backup, which puts the capture times, never the
+  sign-in token, in a folder you choose.
 - **Encryption in transit.** PhotoRecull connects only to Google, always over HTTPS (TLS).
 - **Encryption at rest.** The sign-in token Google issues, the data that could be used to
   access your Google account, is encrypted with Windows Data Protection (DPAPI) for your
