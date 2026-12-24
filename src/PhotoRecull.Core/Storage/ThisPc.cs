@@ -27,7 +27,7 @@ public sealed record ThisPc
     public Dictionary<string, string> MovedFolders { get; init; } = [];
 
     public ThisPc WithBackup(LibraryBackupInfo backup, string fingerprint) =>
-        this with { LastBackupId = backup.Id, LastFingerprint = fingerprint, LastBackupAt = backup.SavedAt };
+        this with { LastBackupId = backup.Id, LastFingerprint = fingerprint, LastBackupAt = backup.SavedAt, BackupBeingSaved = null };
 }
 
 public sealed class ThisPcFile(string path)

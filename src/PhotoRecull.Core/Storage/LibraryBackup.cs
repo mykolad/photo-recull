@@ -141,13 +141,56 @@ public sealed class LibraryBackup(
             var path = Path.Combine(folder, FileName);
             File.Copy(copy.Path, path + ".tmp", overwrite: true);
             thisPc.Update(p => p with { BackupBeingSaved = saved.Id });
-            if (isReplacing)
-                File.Copy(path, Path.Combine(folder, ReplacedFileName), overwrite: true);
-            File.Move(path + ".tmp", path, overwrite: true);
+            if (!TryPutInPlace(path, RevisionOf(check), keepsReplaced: isReplacing))
+            {
+                thisPc.Update(p => p with { BackupBeingSaved = null });
+                return Check();
+            }
             thisPc.Update(p => p.WithBackup(saved, saved.Fingerprint));
             return new(LibraryBackupStatus.UpToDate, saved);
         }
     }
+
+    // OneDrive can bring another PC's backup while this one is being made. What's replaced is
+    // set aside in the same step, so if it isn't the one that was checked it goes back.
+    private bool TryPutInPlace(string path, string? checkedRevision, bool keepsReplaced)
+    {
+        var made = path + ".tmp";
+        if (!File.Exists(path))
+        {
+            // Not over one that arrives right now: that fails, and the next save sees it.
+            if (checkedRevision is null)
+                File.Move(made, path);
+            else
+                File.Delete(made);
+            return checkedRevision is null;
+        }
+        var replaced = path + ".replaced.tmp";
+        File.Replace(made, path, replaced);
+        if (RevisionIn(replaced) != checkedRevision)
+        {
+            File.Replace(replaced, path, null);
+            return false;
+        }
+        if (keepsReplaced)
+            File.Move(replaced, Path.Combine(Path.GetDirectoryName(path)!, ReplacedFileName), overwrite: true);
+        else
+            File.Delete(replaced);
+        return true;
+    }
+
+    private static string? RevisionOf(LibraryBackupCheck check) =>
+        check.Status == LibraryBackupStatus.Damaged ? DamagedRevision : check.Backup?.Id.ToString();
+
+    private string RevisionIn(string path)
+    {
+        // Read from a copy, as opening a database can leave files beside it.
+        using var copy = new TemporaryFile(_dataFolder);
+        File.Copy(path, copy.Path);
+        return TryReadInfo(copy.Path, out var info, out bool isNewer) ? info.Id.ToString() : isNewer ? "newer" : DamagedRevision;
+    }
+
+    private const string DamagedRevision = "damaged";
 
     // Replaces this PC's library with the backup, keeping its own sign-in. The library
     // replaced stays in the data folder.
@@ -216,17 +259,24 @@ public sealed class LibraryBackup(
             thisPc.Update(p => p with { IsBackupOn = false });
     }
 
-    public void Delete()
+    // A folder that can't be reached stays as it is, to delete the backup in it later.
+    public LibraryBackupCheck Delete()
     {
         lock (_working)
         {
-            if (thisPc.Current.BackupFolder is { } folder && Directory.Exists(folder))
-                foreach (var file in new[] { FileName, ReplacedFileName, FileName + ".tmp" })
-                    File.Delete(Path.Combine(folder, file));
+            if (thisPc.Current.BackupFolder is { } folder)
+            {
+                if (Directory.Exists(folder))
+                    foreach (var file in new[] { FileName, ReplacedFileName, FileName + ".tmp", FileName + ".replaced.tmp" })
+                        File.Delete(Path.Combine(folder, file));
+                else if (!CanBeMadeAgain(folder))
+                    return new(LibraryBackupStatus.FolderMissing);
+            }
             thisPc.Update(p => p with
             {
                 IsBackupOn = false, BackupFolder = null, LastBackupId = null, LastFingerprint = null, LastBackupAt = null,
             });
+            return new(LibraryBackupStatus.Off);
         }
     }
 

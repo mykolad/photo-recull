@@ -124,12 +124,16 @@ public sealed partial class BackupSettingsViewModel : ObservableObject
         if (IsWorking)
             return;
         IsWorking = true;
+        // Nothing else may change the library while it's being replaced.
+        var shell = ShellPage.Current;
+        shell?.SetNavigationLocked(true);
         try
         {
             await work();
         }
         finally
         {
+            shell?.SetNavigationLocked(false);
             IsWorking = false;
             Refresh();
         }

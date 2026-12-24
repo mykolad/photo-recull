@@ -73,11 +73,7 @@ internal sealed class LibraryBackupService
     public void StartAfresh() => _backup.StartAfresh();
 
     public async Task DeleteAsync() =>
-        await RunAsync(() =>
-        {
-            _backup.Delete();
-            return new(LibraryBackupStatus.Off);
-        });
+        await RunAsync(_backup.Delete);
 
     // The backup now used here, or null if it couldn't be: Failure says why.
     public async Task<LibraryBackupInfo?> RestoreAsync()
@@ -143,7 +139,8 @@ internal sealed class LibraryBackupService
             if (!isStill || now == settled)
                 continue;
             var check = await SaveAsync();
-            if (Failure is null && check.Status != LibraryBackupStatus.ReadyToSave)
+            // A folder that's back, empty, looks the same as before: it's tried each time.
+            if (Failure is null && check.Status is not (LibraryBackupStatus.ReadyToSave or LibraryBackupStatus.FolderMissing))
                 settled = now;
             _failuresInARow = Failure is null ? 0 : _failuresInARow + 1;
             // OneDrive can hold the file for a moment: the next try usually works.

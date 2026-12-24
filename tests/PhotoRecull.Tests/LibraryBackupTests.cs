@@ -20,8 +20,15 @@ public sealed class LibraryBackupTests : IDisposable
             Directory.CreateDirectory(OneDrive);
             File = new ThisPcFile(Path.Combine(DataFolder, "this-pc.json"));
             Library = new AppStateDatabase(Path.Combine(DataFolder, "photorecull.db"), File.Current.ComputerId);
-            Backup = new LibraryBackup(Library, File, name, () => new() { ["OneDrive"] = OneDrive });
+            Backup = new LibraryBackup(Library, File, name, () =>
+            {
+                WhileSaving?.Invoke();
+                return new() { ["OneDrive"] = OneDrive };
+            });
         }
+
+        // Called once the library was read, before the backup is put in its place.
+        public Action? WhileSaving { get; set; }
 
         public string DataFolder { get; }
         public string OneDrive { get; }
@@ -120,6 +127,45 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.Equal(LibraryBackupStatus.BothChanged, second.Backup.Save(replacesOther: true).Status);
 
         Assert.Equal("first", second.Backup.Find(second.BackupFolder)!.ComputerName);
+    }
+
+    [Fact]
+    public void AnotherPcsBackupArrivingDuringASave_IsNotReplaced()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        second.AddCleanup(2);
+        first.AddCleanup(1);
+        first.WhileSaving = () =>
+        {
+            first.WhileSaving = null;
+            second.Backup.Save();
+        };
+
+        Assert.Equal(LibraryBackupStatus.BothChanged, first.Backup.Save().Status);
+
+        Assert.Equal("second", first.Backup.Find(first.BackupFolder)!.ComputerName);
+        Assert.Single(Directory.GetFiles(first.BackupFolder));
+    }
+
+    // OneDrive can bring back an old version of the file.
+    [Fact]
+    public void AnOwnOlderBackupComingBack_IsAskedAbout()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        first.Backup.Save();
+        var old = File.ReadAllBytes(first.BackupFile);
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        second.AddCleanup(2);
+        second.Backup.Save();
+        first.Backup.Restore();
+        first.AddCleanup(3);
+        File.WriteAllBytes(first.BackupFile, old);
+
+        Assert.Equal(LibraryBackupStatus.BothChanged, first.Backup.Check().Status);
     }
 
     // Damaged, a library is replaced by an empty one, and set up again on the same PC.
@@ -255,6 +301,31 @@ public sealed class LibraryBackupTests : IDisposable
     }
 
     [Fact]
+    public void PhotosMovedAgainByThisPc_CountAsGoneOnceDeleted()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        var cleanup = first.AddCleanup(1);
+        var reviewFolder = Path.Combine(_root, "review");
+        void Stage(Pc pc, int day)
+        {
+            var run = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch.AddDays(day), CleanupAction.Staged, cleanup.Targets![0], reviewFolder, 0, 0, 0);
+            long id = pc.Library.StartRun(run);
+            pc.Library.RecordRunFile(id, new RunFile(Path.Combine(pc.OneDrive, "a.heic"), Path.Combine(reviewFolder, "a.heic"), null, null, true, null, 1));
+            pc.Library.CompleteRunsWithCleanup(cleanup with { State = CleanupState.Staged, StagedCount = 1 }, [run with { Id = id, SucceededCount = 1 }]);
+        }
+        Stage(first, 1);
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        Stage(second, 2);
+        second.Backup.Save();
+        first.Backup.Restore();
+
+        Assert.Empty(StagedPhotos.SettleStagedCleanups(first.Library));
+        Assert.Single(StagedPhotos.SettleStagedCleanups(second.Library));
+    }
+
+    [Fact]
     public void ABackupThisAppCantRead_IsLeftAlone()
     {
         var pc = new Pc(_root, "first").SetUp().TurnOn();
@@ -313,5 +384,8 @@ public sealed class LibraryBackupTests : IDisposable
         Directory.Delete(folder);
         Assert.Equal(LibraryBackupStatus.FolderMissing, pc.Backup.Save().Status);
         Assert.False(Directory.Exists(folder));
+        // Its backup can't be deleted now, so where it is isn't forgotten.
+        Assert.Equal(LibraryBackupStatus.FolderMissing, pc.Backup.Delete().Status);
+        Assert.Equal(folder, pc.File.Current.BackupFolder);
     }
 }

@@ -243,12 +243,12 @@ public static class StagedPhotos
         var photos = new List<StagedPhoto>();
         foreach (var (original, photo) in byOriginal)
         {
-            var stills = photo.Stills.DistinctBy(s => s.Path, StringComparer.OrdinalIgnoreCase)
+            var stills = NewestAtEachPath(photo.Stills)
                 .Where(s => CheckOwn(s) == PathCheck.Present).Select(s => s.Path).ToList();
             // A video that can't be checked stays with its still: moving back or
             // deleting the pair then fails, instead of acting on the still alone.
             var videos = photo.VideoPath is null ? []
-                : photo.Videos.DistinctBy(v => v.Path, StringComparer.OrdinalIgnoreCase)
+                : NewestAtEachPath(photo.Videos)
                     .Select(v => (v.Path, Check: CheckOwn(v)))
                     .Where(v => v.Check != PathCheck.Missing)
                     .ToList();
@@ -271,6 +271,10 @@ public static class StagedPhotos
         }
         return photos;
     }
+
+    // Oldest first, as given. The newest run is the one that says which PC put the file there.
+    private static IEnumerable<(string Path, CleanupRun Run)> NewestAtEachPath(IEnumerable<(string Path, CleanupRun Run)> staged) =>
+        staged.Reverse().DistinctBy(s => s.Path, StringComparer.OrdinalIgnoreCase).Reverse();
 
     private sealed class RecordedPhoto(TargetSettings target)
     {
