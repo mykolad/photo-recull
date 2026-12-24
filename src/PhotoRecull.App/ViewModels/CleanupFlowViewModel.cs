@@ -60,6 +60,13 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(IsPickStep), nameof(IsReviewStep), nameof(IsDoneStep), nameof(CanDiscard))]
     public partial CleanupFlowStep Step { get; set; }
 
+    // Picking again, or marking the cleanup done: its thumbnails aren't scrolled to any more.
+    partial void OnStepChanged(CleanupFlowStep value)
+    {
+        if (value != CleanupFlowStep.Review)
+            _ = Review?.StopPreparingThumbnailsAsync();
+    }
+
     public bool IsPickStep => Step == CleanupFlowStep.Pick;
     public bool IsReviewStep => Step == CleanupFlowStep.Review;
     public bool IsDoneStep => Step == CleanupFlowStep.Done;
