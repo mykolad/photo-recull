@@ -98,7 +98,10 @@ internal static class Thumbnails
         {
             return await Task.Run(() =>
             {
-                using var image = new MagickImage(path);
+                // Opened so that a thumbnail still being read never blocks moving or deleting
+                // the photo: Move back can be pressed while the large preview is loading.
+                using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+                using var image = new MagickImage(file);
                 image.AutoOrient();
                 image.Thumbnail(new MagickGeometry((uint)longestSidePixels, (uint)longestSidePixels));
                 image.Format = MagickFormat.Jpeg;

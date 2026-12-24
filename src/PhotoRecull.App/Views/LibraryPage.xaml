@@ -100,7 +100,7 @@
                                 LineHeight="26"
                                 FontWeight="SemiBold"
                                 Text="{x:Bind BigNumber, Mode=OneWay}"
-                                Foreground="{x:Bind views:XamlFunctions.FreedOrPrimaryBrush(IsDone)}" />
+                                Foreground="{x:Bind views:XamlFunctions.FreedOrPrimaryBrush(HasFreedSpace)}" />
                             <TextBlock
                                 Grid.Column="1"
                                 VerticalAlignment="Bottom"

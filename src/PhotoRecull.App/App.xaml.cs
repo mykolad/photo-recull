@@ -11,6 +11,10 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+#if DEBUG
+        if (DebugScreenshot.RequestedTheme() is { } theme)
+            RequestedTheme = theme;
+#endif
         UnhandledException += (_, e) => AppendToCrashLog(e.Exception);
     }
 

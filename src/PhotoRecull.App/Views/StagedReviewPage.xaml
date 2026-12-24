@@ -8,6 +8,13 @@
     xmlns:vm="using:PhotoRecull.App.ViewModels">
 
     <Grid>
+        <!-- Disabled while the preview is open, so Tab stays in the preview. -->
+        <ContentControl
+            IsTabStop="False"
+            HorizontalContentAlignment="Stretch"
+            VerticalContentAlignment="Stretch"
+            IsEnabled="{x:Bind views:XamlFunctions.Not(ViewModel.IsPreviewOpen), Mode=OneWay}">
+        <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -88,7 +95,7 @@
                                                     VerticalAlignment="Stretch"
                                                     HorizontalContentAlignment="Stretch"
                                                     VerticalContentAlignment="Stretch"
-                                                    Command="{x:Bind OpenOriginalCommand}"
+                                                    Command="{x:Bind OpenPreviewCommand}"
                                                     ToolTipService.ToolTip="{x:Bind OriginalFolder}"
                                                     AutomationProperties.Name="{x:Bind AutomationName}">
                                                     <Image Source="{x:Bind Thumbnail, Mode=OneWay}" Stretch="UniformToFill">
@@ -162,6 +169,7 @@
                 <ProgressBar IsIndeterminate="True" Margin="0,6,0,0" Visibility="{x:Bind ViewModel.IsActing, Mode=OneWay}" />
             </StackPanel>
             <Button
+                x:Name="MoveAllBackButton"
                 Grid.Column="1"
                 Content="{l:Loc Key=Staged_MoveAllBack}"
                 Command="{x:Bind ViewModel.MoveAllBackCommand}"
@@ -175,5 +183,12 @@
                 Visibility="{x:Bind ViewModel.HasPhotos, Mode=OneWay}"
                 IsEnabled="{x:Bind views:XamlFunctions.Not(ViewModel.IsActing), Mode=OneWay}" />
         </Grid>
+        </Grid>
+        </ContentControl>
+
+        <views:PhotoPreview
+            x:Name="PreviewOverlay"
+            Preview="{x:Bind ViewModel, Mode=OneWay}"
+            FocusLost="OnPreviewFocusLost" />
     </Grid>
 </Page>

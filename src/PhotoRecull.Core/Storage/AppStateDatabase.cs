@@ -124,20 +124,21 @@ public sealed class AppStateDatabase
         transaction.Commit();
     }
 
-    // Marks a Staged cleanup Done once its staged photos were all found gone, changing
+    // Marks a Staged cleanup finished (Done or KeptEverything) once its staged photos were
+    // all found gone, changing
     // nothing else, and only if no run of it started after lastRunId or is still going:
     // such a run (a delete or move back from Review staged, a stage that hasn't recorded
     // its first photo yet) may have changed its photos and counts since they were
-    // checked. Returns whether it was marked Done.
-    public bool SettleStagedCleanup(Guid cleanupId, long lastRunId, DateTimeOffset settledAt) =>
+    // checked. Returns whether it was marked.
+    public bool SettleStagedCleanup(Guid cleanupId, CleanupState finishedState, long lastRunId, DateTimeOffset settledAt) =>
         ScalarOrNull("""
-            UPDATE cleanups SET state = 'Done', staged_count = 0, last_activity_at = $settledAt
+            UPDATE cleanups SET state = $finished, staged_count = 0, last_activity_at = $settledAt
             WHERE id = $id AND state = 'Staged'
               AND COALESCE((SELECT MAX(id) FROM runs WHERE cleanup_id = $id), 0) = $lastRunId
               AND NOT EXISTS (SELECT 1 FROM runs WHERE cleanup_id = $id AND status IN ('InProgress', 'Interrupting'));
             SELECT changes();
             """,
-            ("$id", cleanupId.ToString()), ("$lastRunId", lastRunId),
+            ("$id", cleanupId.ToString()), ("$finished", finishedState.ToString()), ("$lastRunId", lastRunId),
             ("$settledAt", settledAt.ToString("O", CultureInfo.InvariantCulture))) == "1";
 
     // ------------------------------------------------------------------ picks
@@ -491,8 +492,36 @@ public sealed class AppStateDatabase
                 keep.ExecuteNonQuery();
             }
         }
+        SaveWhatIsInTheReviewFolder(transaction, runId, file);
         transaction.Commit();
     }
+
+    // Outlives the runs' History entries. Per file, unlike what's kept: of a Live Photo's
+    // two files, only one may go back.
+    private static void SaveWhatIsInTheReviewFolder(SqliteTransaction transaction, long runId, RunFile file)
+    {
+        foreach (var (from, to) in new[] { (file.Path, file.Destination), (file.VideoPath, file.VideoDestination) })
+        {
+            if (from is null || to is null)
+                continue;
+            using var command = transaction.Connection!.CreateCommand();
+            command.Transaction = transaction;
+            command.CommandText = """
+                INSERT OR REPLACE INTO review_folder_files (cleanup_id, path, went_back)
+                    SELECT cleanup_id, $to, 0 FROM runs WHERE id = $runId AND action = 'Staged';
+                UPDATE review_folder_files SET went_back = 1
+                    WHERE path = $from AND cleanup_id = (SELECT cleanup_id FROM runs WHERE id = $runId AND action = 'MovedBack');
+                """;
+            command.Parameters.AddWithValue("$runId", runId);
+            command.Parameters.AddWithValue("$from", from);
+            command.Parameters.AddWithValue("$to", to);
+            command.ExecuteNonQuery();
+        }
+    }
+
+    // Whether the app moved every file it ever put in the cleanup's review folder back.
+    public bool WentEveryFileBack(Guid cleanupId) =>
+        ScalarOrNull("SELECT MIN(went_back) FROM review_folder_files WHERE cleanup_id = $id", ("$id", cleanupId.ToString())) == "1";
 
     public List<RunFile> LoadRunFiles(long runId) => LoadRunFiles(runId, onlySucceeded: false, limit: -1);
 
@@ -904,6 +933,32 @@ public sealed class AppStateDatabase
         """
         -- The size of the photos a scan found to remove, for the Library card.
         ALTER TABLE cleanups ADD COLUMN to_remove_bytes INTEGER;
+        """,
+        """
+        -- Each file ever moved to a cleanup's review folder, by its path there, and whether
+        -- it was moved back. Filled from the runs so far, in the order things happened.
+        CREATE TABLE review_folder_files (
+            cleanup_id TEXT NOT NULL REFERENCES cleanups(id) ON DELETE CASCADE,
+            path       TEXT NOT NULL COLLATE NOCASE,
+            went_back  INTEGER NOT NULL,
+            PRIMARY KEY (cleanup_id, path));
+        INSERT OR REPLACE INTO review_folder_files (cleanup_id, path, went_back)
+            SELECT cleanup_id, path, went_back FROM (
+                SELECT r.cleanup_id, f.rowid AS happened, f.destination AS path, 0 AS went_back
+                    FROM run_files f JOIN runs r ON r.id = f.run_id WHERE r.action = 'Staged' AND f.destination IS NOT NULL
+                UNION ALL
+                SELECT r.cleanup_id, f.rowid, f.video_destination, 0
+                    FROM run_files f JOIN runs r ON r.id = f.run_id WHERE r.action = 'Staged' AND f.video_destination IS NOT NULL
+                UNION ALL
+                SELECT r.cleanup_id, f.rowid, f.path, 1
+                    FROM run_files f JOIN runs r ON r.id = f.run_id WHERE r.action = 'MovedBack' AND f.destination IS NOT NULL
+                UNION ALL
+                SELECT r.cleanup_id, f.rowid, f.video_path, 1
+                    FROM run_files f JOIN runs r ON r.id = f.run_id WHERE r.action = 'MovedBack' AND f.video_destination IS NOT NULL)
+            ORDER BY happened;
+        -- Runs from before files were recorded: what they moved isn't known, so never all back.
+        INSERT OR IGNORE INTO review_folder_files (cleanup_id, path, went_back)
+            SELECT cleanup_id, COALESCE(destination, ''), 0 FROM runs WHERE action = 'Staged' AND photos_recorded = 0;
         """,
     ];
 

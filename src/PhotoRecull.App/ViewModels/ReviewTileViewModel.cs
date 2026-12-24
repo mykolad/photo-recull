@@ -29,13 +29,9 @@ public enum ReviewTileKind
 // TimeApart: for a matched copy, how far it is from the picked photo that matched it.
 public sealed record ReviewCopy(PhotoFile Photo, TargetSettings Target, ReviewTileKind Kind, TimeSpan? TimeApart = null);
 
-// The preview's status pill, which also tints its Why box.
-public enum ReviewPill { ToRemove, Stays, KeptByYou, Skipped }
-
-public sealed partial class ReviewTileViewModel : ObservableObject
+public sealed partial class ReviewTileViewModel : PreviewedPhoto
 {
     public const int TileThumbnailPixels = 320;
-    public const int PreviewPixels = 1600;
 
     private readonly Action<ReviewTileViewModel> _toggleKeep;
     private readonly Action<ReviewTileViewModel> _openPreview;
@@ -62,8 +58,11 @@ public sealed partial class ReviewTileViewModel : ObservableObject
     public PhotoFile Photo => Copies[0].Photo;
     public IEnumerable<ReviewCopy> CandidateCopies => Copies.Where(c => c.Kind == ReviewTileKind.Candidate);
     public ReviewTileKind Kind => CandidateCopies.Any() ? ReviewTileKind.Candidate : Copies[0].Kind;
-    public string FileName => Photo.FileName;
-    public string FullPath => Photo.Path;
+    public override string FileName => Photo.FileName;
+    public override string FullPath => Photo.Path;
+    public override DateTimeOffset? TakenAt => Photo.Timestamp;
+    public override string? TakenAtSource => Photo.TimestampSource;
+    public override string? VideoOfLivePhoto => Photo.LivePhotoVideoPath;
     public string TargetGlyphs => string.Join(" ", Copies.Select(c => ShellPage.TargetGlyph(c.Target)));
     public string TargetNames => NamesOf(Copies);
     public bool IsOnSeveralTargets => Copies.Count > 1;
@@ -72,7 +71,6 @@ public sealed partial class ReviewTileViewModel : ObservableObject
     // one target and go from another.
     public string CopyMarksText => string.Join(Environment.NewLine, Copies.Select(c =>
         $"{c.Target.Name}: {CopyMarkText(c)}"));
-    public bool IsVideo => Thumbnails.IsVideo(Photo.Path);
     public bool CanBeKept => Kind == ReviewTileKind.Candidate;
 
     // Each target is matched on its own, so a copy can stay on one target and go
@@ -82,7 +80,7 @@ public sealed partial class ReviewTileViewModel : ObservableObject
     private static string NamesOf(IEnumerable<ReviewCopy> copies) =>
         string.Join(", ", copies.Select(c => c.Target.Name));
 
-    public string CopiesText => string.Join(Environment.NewLine + Environment.NewLine, Copies.Select(c =>
+    public override string FilesText => string.Join(Environment.NewLine + Environment.NewLine, Copies.Select(c =>
         $"{c.Target.Name} · {CopyMarkText(c)}{Environment.NewLine}{c.Photo.Path}"));
 
     private string CopyMarkText(ReviewCopy copy) => copy.Kind switch
@@ -91,16 +89,8 @@ public sealed partial class ReviewTileViewModel : ObservableObject
         ReviewTileKind.Match => AppText.Strings.Get("Review_Stays"),
         _ => IsKept ? AppText.Strings.Get("Review_KeptByYou") : AppText.Strings.Get("Review_ToRemove"),
     };
-    public string TimeSourceLabel => Photo.TimestampSource switch
-    {
-        "filename" => AppText.Strings.Get("Preview_TimeFromFileName"),
-        "exif" => "EXIF",
-        "video" => AppText.Strings.Get("Preview_TimeFromVideo"),
-        _ => AppText.Strings.Get("Review_NoCaptureTime"),
-    };
-
     // Burst position text ("Frame 3 of 5, within 3 s"), set when grouped.
-    public string BurstPositionText { get; set; } = AppText.Strings.Get("Preview_NotABurst");
+    public override string BurstPositionText { get; set; } = AppText.Strings.Get("Preview_NotABurst");
 
     // Set when grouped: the frame's number by capture time (0 when not in a burst),
     // and for a photo that goes, how far the closest photo kept that day is.
@@ -143,7 +133,7 @@ public sealed partial class ReviewTileViewModel : ObservableObject
 
     // ---------------------------------------------------------------- preview's Why
 
-    public ReviewPill StatusPill => Kind == ReviewTileKind.Skipped ? ReviewPill.Skipped
+    public override ReviewPill StatusPill => Kind == ReviewTileKind.Skipped ? ReviewPill.Skipped
         : Mark switch
         {
             ReviewMark.ToRemove => ReviewPill.ToRemove,
@@ -151,15 +141,7 @@ public sealed partial class ReviewTileViewModel : ObservableObject
             _ => ReviewPill.Stays,
         };
 
-    public string StatusPillText => StatusPill switch
-    {
-        ReviewPill.ToRemove => AppText.Strings.Get("Preview_PillToRemove"),
-        ReviewPill.KeptByYou => AppText.Strings.Get("Preview_PillKeptByYou"),
-        ReviewPill.Skipped => AppText.Strings.Get("Preview_PillSkipped"),
-        _ => AppText.Strings.Get("Preview_PillStays"),
-    };
-
-    public string WhyText => Kind == ReviewTileKind.Skipped
+    public override string WhyText => Kind == ReviewTileKind.Skipped
         ? AppText.Strings.Format("Preview_Skipped", PhotoMatcher.WhySkipped(Copies[0].Photo, Copies[0].Target.PhotoFilter))
         : Mark switch
         {
@@ -185,17 +167,17 @@ public sealed partial class ReviewTileViewModel : ObservableObject
         AppText.Strings.Format("Preview_SecondsApart", Math.Round(apart.TotalSeconds, 1).ToString("0.0", DisplayLanguage.Culture))
             .Replace(' ', '\u00A0');
 
-    public ReviewTileViewModel? DecidingPhoto => Mark == ReviewMark.ToRemove && !StaysSomewhere
+    public override PreviewedPhoto? DecidingPhoto => DecidingTile;
+
+    private ReviewTileViewModel? DecidingTile => Mark == ReviewMark.ToRemove && !StaysSomewhere
         ? BurstKeptFrame ?? ClosestKept
         : null;
 
-    public bool HasDecidingPhoto => DecidingPhoto is not null;
-
-    public string DecidingPhotoTitle => BurstKeptFrame is not null
+    public override string DecidingPhotoTitle => BurstKeptFrame is not null
         ? AppText.Strings.Get("Preview_TheFrameYouKept")
         : AppText.Strings.Get("Preview_ClosestYouKept");
 
-    public string DecidingPhotoDetail => DecidingPhoto switch
+    public override string DecidingPhotoDetail => DecidingTile switch
     {
         null => "",
         { } burstFrame when BurstKeptFrame is not null =>
@@ -206,7 +188,7 @@ public sealed partial class ReviewTileViewModel : ObservableObject
                 : AppText.Strings.Format("Preview_Later", DurationText.Format(ClosestKeptOffset ?? TimeSpan.Zero))),
     };
 
-    public bool IsInBurst => BurstFrames > 0;
+    public override bool IsInBurst => BurstFrames > 0;
 
     // In the All view, photos that go are dimmed among the ones that stay.
     [ObservableProperty]
@@ -225,23 +207,23 @@ public sealed partial class ReviewTileViewModel : ObservableObject
 
     public string AutomationName => $"{TimeLine}, {MarkText}, {Reason}";
 
-    public long SizeBytes => Photo.SizeBytes;
+    public override long SizeBytes => Photo.SizeBytes;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(KeepButtonText), nameof(Mark), nameof(IsMarkedToRemove), nameof(MarkText), nameof(Reason), nameof(IsDimmed), nameof(AutomationName), nameof(CopiesText), nameof(CopyMarksText),
+    [NotifyPropertyChangedFor(nameof(KeepButtonText), nameof(Mark), nameof(IsMarkedToRemove), nameof(MarkText), nameof(Reason), nameof(IsDimmed), nameof(AutomationName), nameof(FilesText), nameof(ActionText), nameof(CopyMarksText),
         nameof(StatusPill), nameof(StatusPillText), nameof(WhyText), nameof(DecidingPhoto), nameof(HasDecidingPhoto), nameof(DecidingPhotoTitle), nameof(DecidingPhotoDetail))]
     public partial bool IsKept { get; set; }
 
     // Read by the tile's Image binding when the tile is first laid out, which is
     // exactly when decoding should start; tiles that are never shown never decode.
-    public ImageSource? Thumbnail
+    public override ImageSource? Thumbnail
     {
         get
         {
             LoadThumbnailOnce();
             return _thumbnail;
         }
-        private set => SetProperty(ref _thumbnail, value);
+        protected set => SetProperty(ref _thumbnail, value);
     }
     private ImageSource? _thumbnail;
 
@@ -251,6 +233,9 @@ public sealed partial class ReviewTileViewModel : ObservableObject
 
     // Where the time came from (TimeSourceLabel) is in the preview, for when a match looks wrong.
     public string TimeLine => Photo.Timestamp is null ? TimeSourceLabel : ShortTimeText(ShowTimesInUtc);
+
+    public override bool HasAction => CanBeKept;
+    public override string ActionText => IsKept ? AppText.Strings.Get("Preview_KeptUndo") : AppText.Strings.Get("Preview_KeepThisPhoto");
 
     public string KeepButtonText => IsKept ? AppText.Strings.Get("Review_UndoKeep") : AppText.Strings.Get("Review_Keep");
     public ReviewMark Mark => Kind != ReviewTileKind.Candidate ? ReviewMark.Stays
@@ -274,27 +259,6 @@ public sealed partial class ReviewTileViewModel : ObservableObject
         ? (inUtc ? time.UtcDateTime : time.ToLocalTime().DateTime).ToString("HH:mm:ss", CultureInfo.CurrentCulture) + (inUtc ? " UTC" : "")
         : "–";
 
-    public string LocalTimeText => Photo.Timestamp is { } time
-        ? time.ToLocalTime().ToString(AppText.Strings.Get("Pattern_PreviewWhen"), DisplayLanguage.Culture)
-        : AppText.Strings.Get("Preview_Unknown");
-
-    public string UtcTimeText => Photo.Timestamp is { } time
-        ? time.UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss.fff", CultureInfo.InvariantCulture) + " UTC"
-        : AppText.Strings.Get("Preview_Unknown");
-
-    public string TypeAndSizeText
-    {
-        get
-        {
-            var type = IsVideo ? AppText.Strings.Get("Review_VideoBadge") : Extension(Photo.Path);
-            if (Photo.LivePhotoVideoPath is { } video)
-                type = AppText.Strings.Format("Preview_LivePhotoType", type, Extension(video));
-            return $"{type} · {FileSizeText.Format(SizeBytes)}";
-        }
-    }
-
-    private static string Extension(string path) => Path.GetExtension(path).TrimStart('.').ToUpperInvariant();
-
     private async void LoadThumbnailOnce()
     {
         if (_thumbnailRequested)
@@ -312,11 +276,4 @@ public sealed partial class ReviewTileViewModel : ObservableObject
 
     [RelayCommand]
     private void OpenPreview() => _openPreview(this);
-
-    [RelayCommand]
-    private void OpenOriginal() => BrowserLauncher.Open(Photo.Path);
-
-    [RelayCommand]
-    private void ShowInFolder() => FileExplorer.ShowInFolder(Photo.Path);
 }
-
