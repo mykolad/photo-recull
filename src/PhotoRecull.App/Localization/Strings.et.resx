@@ -1468,7 +1468,7 @@
     <value>Pisipildid</value>
   </data>
   <data name="Settings_ThumbnailCacheSize" xml:space="preserve">
-    <value>Väikesed koopiad iga puhastuse mõnest fotost kogu ja ajaloo jaoks; need jäävad alles ka pärast fotode kustutamist. Maht: {0}.</value>
+    <value>Väikesed koopiad iga puhastuse mõnest fotost kogu ja ajaloo jaoks, mis jäävad alles ka pärast fotode kustutamist, ning lõpetamata puhastuse kõigist fotodest. Maht: {0}.</value>
   </data>
   <data name="Settings_ClearCache" xml:space="preserve">
     <value>Tühjenda vahemälu</value>
@@ -1808,5 +1808,8 @@
   </data>
   <data name="Review_ReadTakeoutAgain" xml:space="preserve">
     <value>Loe Google Takeouti uuesti</value>
+  </data>
+  <data name="Review_PreparingThumbnails" xml:space="preserve">
+    <value>Pisipiltide ettevalmistamine: {0:N0}/{1:N0}</value>
   </data>
 </root>

@@ -618,6 +618,11 @@
                             Content="{x:Bind ViewModel.Review.SkippedLinkText, Mode=OneWay}"
                             Command="{x:Bind ViewModel.Review.ShowSkippedCommand, Mode=OneWay}"
                             Visibility="{x:Bind ViewModel.Review.HasSkipped, Mode=OneWay}" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.Review.PreparingText, Mode=OneWay}"
+                            Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                            TextWrapping="Wrap"
+                            Visibility="{x:Bind ViewModel.Review.IsPreparingShown, Mode=OneWay}" />
                     </StackPanel>
                     <StackPanel x:Name="ReviewFilterBar" Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                         <Border Style="{StaticResource SegmentTrackStyle}">
@@ -755,6 +760,14 @@
                 Text="{x:Bind ViewModel.Review.NothingShownText, Mode=OneWay}"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                 Visibility="{x:Bind ViewModel.Review.HasNothingShown, Mode=OneWay}" />
+            <ProgressBar
+                Grid.Row="1"
+                VerticalAlignment="Top"
+                Canvas.ZIndex="1"
+                AutomationProperties.Name="{x:Bind ViewModel.Review.PreparingText, Mode=OneWay}"
+                Maximum="{x:Bind ViewModel.Review.PreparingTotal, Mode=OneWay}"
+                Value="{x:Bind ViewModel.Review.PreparedCount, Mode=OneWay}"
+                Visibility="{x:Bind ViewModel.Review.IsPreparingShown, Mode=OneWay}" />
             <ScrollViewer x:Name="ReviewTimelineScroller" Grid.Row="1" SizeChanged="OnReviewTimelineSizeChanged">
                 <StackPanel>
                 <TextBlock

@@ -12,7 +12,8 @@ public sealed class DroppableWork
 /// <summary>
 /// Runs a few pieces of work at once, off the calling thread, the newest first: while
 /// scrolling, the photos just scrolled to matter more than the ones already scrolled past.
-/// Past a number waiting, the oldest of those that can be dropped are.
+/// Past a number waiting, the oldest of those that can be dropped are. Work in the background
+/// gets a turn only when nothing else waits.
 /// </summary>
 public sealed class NewestFirstQueue(int atOnce, int maxDroppableWaiting)
 {
@@ -20,12 +21,20 @@ public sealed class NewestFirstQueue(int atOnce, int maxDroppableWaiting)
 
     private readonly Lock _lock = new();
     private readonly LinkedList<Waiting> _newestFirst = [];
+    private readonly Queue<TaskCompletionSource> _background = [];
     private int _running;
 
     /// <summary>Throws <see cref="OperationCanceledException"/> for work that was dropped.</summary>
-    public async Task<T> RunAsync<T>(Func<Task<T>> work, DroppableWork? droppable = null)
+    public Task<T> RunAsync<T>(Func<Task<T>> work, DroppableWork? droppable = null) =>
+        RunInTurnAsync(WaitForTurnAsync(droppable), work);
+
+    /// <summary>Cancelled, it stops waiting at once; work that has started runs to its end.</summary>
+    public Task<T> RunInBackgroundAsync<T>(Func<Task<T>> work, CancellationToken cancellationToken = default) =>
+        RunInTurnAsync(WaitForIdleTurnAsync(cancellationToken), work);
+
+    private async Task<T> RunInTurnAsync<T>(Task turn, Func<Task<T>> work)
     {
-        await WaitForTurnAsync(droppable);
+        await turn;
         try
         {
             return await Task.Run(work);
@@ -74,18 +83,43 @@ public sealed class NewestFirstQueue(int atOnce, int maxDroppableWaiting)
         return waiting.Turn.Task;
     }
 
-    private void PassTurnOn()
+    private async Task WaitForIdleTurnAsync(CancellationToken cancellationToken)
     {
-        Waiting? next;
+        cancellationToken.ThrowIfCancellationRequested();
+        var turn = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         lock (_lock)
         {
-            next = _newestFirst.First?.Value;
-            if (next is null)
-                _running--;
-            else
-                Remove(_newestFirst.First!);
+            if (_running < atOnce)
+            {
+                _running++;
+                return;
+            }
+            _background.Enqueue(turn);
         }
-        next?.Turn.TrySetResult();
+        using var cancelled = cancellationToken.Register(() => turn.TrySetCanceled(cancellationToken));
+        await turn.Task;
+    }
+
+    private void PassTurnOn()
+    {
+        TaskCompletionSource? next;
+        do
+        {
+            lock (_lock)
+            {
+                if (_newestFirst.First is { } newest)
+                {
+                    next = newest.Value.Turn;
+                    Remove(newest);
+                }
+                else if (!_background.TryDequeue(out next))
+                {
+                    _running--;
+                }
+            }
+        }
+        // Cancelled work doesn't take its turn: the next one waiting does.
+        while (next is not null && !next.TrySetResult());
     }
 
     private void Remove(LinkedListNode<Waiting> place)

@@ -1468,7 +1468,7 @@
     <value>[Ţĥûɱƀñåîļš ~~~~~~~~~~]</value>
   </data>
   <data name="Settings_ThumbnailCacheSize" xml:space="preserve">
-    <value>[Šɱåļļ çöþîéš öƒ å ƒéŵ þĥöţöš þéŕ çļéåñûþ, ƒöŕ Ļîƀŕåŕý åñđ Ĥîšţöŕý, ķéþţ éṽéñ åƒţéŕ ţĥé þĥöţöš åŕé đéļéţéđ. Ûšîñĝ {0}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Šɱåļļ çöþîéš öƒ å ƒéŵ þĥöţöš þéŕ çļéåñûþ, ƒöŕ Ļîƀŕåŕý åñđ Ĥîšţöŕý, ķéþţ éṽéñ åƒţéŕ ţĥé þĥöţöš åŕé đéļéţéđ, åñđ öƒ éṽéŕý þĥöţö îñ å çļéåñûþ ýöû ĥåṽéñ'ţ ƒîñîšĥéđ. Ûšîñĝ {0}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Settings_ClearCache" xml:space="preserve">
     <value>[Çļéåŕ çåçĥé ~~~~~~]</value>
@@ -1808,5 +1808,8 @@
   </data>
   <data name="Review_ReadTakeoutAgain" xml:space="preserve">
     <value>[Ŕéåđ Ĝööĝļé Ţåķéöûţ åĝåîñ ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_PreparingThumbnails" xml:space="preserve">
+    <value>[Þŕéþåŕîñĝ ţĥûɱƀñåîļš: {0:N0} öƒ {1:N0} ~~~~~~~~~~]</value>
   </data>
 </root>

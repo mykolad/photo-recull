@@ -19,6 +19,7 @@ public sealed partial class LibraryViewModel : ObservableObject
     public LibraryViewModel()
     {
         var cleanups = _cleanups = AppServices.Database.LoadCleanups();
+        _ = Task.Run(ThumbnailCache.DeleteFinishedReviews);
 
         // The uncovered days are the Next cleanup card's, not a card of their own.
         var covers = AppServices.Database.LoadCoverPaths();

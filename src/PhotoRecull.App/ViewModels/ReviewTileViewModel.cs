@@ -38,7 +38,7 @@ public sealed partial class ReviewTileViewModel : PreviewedPhoto
 
     public ReviewTileViewModel(
         IReadOnlyList<ReviewCopy> copies, bool isKept, ReviewTileLayout layout,
-        Action<ReviewTileViewModel> toggleKeep, Action<ReviewTileViewModel> openPreview, Func<bool> isActionRunning)
+        Action<ReviewTileViewModel> toggleKeep, Action<ReviewTileViewModel> openPreview, Func<bool> isActionRunning, ReviewThumbnails thumbnails)
     {
         Copies = copies;
         IsKept = isKept;
@@ -46,7 +46,7 @@ public sealed partial class ReviewTileViewModel : PreviewedPhoto
         _toggleKeep = toggleKeep;
         _openPreview = openPreview;
         _isActionRunning = isActionRunning;
-        _thumbnail = new TileThumbnail(Photo.Path, () => OnPropertyChanged(nameof(Thumbnail)));
+        _thumbnail = new TileThumbnail(Photo.Path, () => OnPropertyChanged(nameof(Thumbnail)), thumbnails);
     }
 
     public ReviewTileLayout Layout { get; }

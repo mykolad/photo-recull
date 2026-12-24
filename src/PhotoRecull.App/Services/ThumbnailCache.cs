@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.UI.Xaml.Media;
+using PhotoRecull.Core.Library;
 
 namespace PhotoRecull.App.Services;
 
@@ -16,6 +17,15 @@ internal static class ThumbnailCache
         | (FileAttributes)0x00400000;  // FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS
 
     public static string Folder => Path.Combine(AppDataPaths.Root, "thumbnails");
+
+    // Every photo's of the cleanups under review (see ReviewThumbnails).
+    private static string ReviewFolder => Path.Combine(Folder, "review");
+
+    public static ReviewThumbnails OfReview(Guid cleanupId) => new(ReviewFolder, cleanupId);
+
+    public static void DeleteFinishedReviews() =>
+        ReviewThumbnails.DeleteAllExcept(ReviewFolder, () => AppServices.Database.LoadCleanups()
+            .Where(c => c.State is CleanupState.Picked or CleanupState.ReadyToAct).Select(c => c.Id).ToHashSet());
 
     // Clear bumps it, so a cover already being drawn isn't saved after the clear.
     private static readonly Lock WriteLock = new();
@@ -104,7 +114,7 @@ internal static class ThumbnailCache
         try
         {
             return Directory.Exists(Folder)
-                ? new DirectoryInfo(Folder).EnumerateFiles().Sum(f => f.Length)
+                ? new DirectoryInfo(Folder).EnumerateFiles("*", SearchOption.AllDirectories).Sum(f => f.Length)
                 : 0;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -123,6 +133,7 @@ internal static class ThumbnailCache
                 return;
             foreach (var file in Directory.EnumerateFiles(Folder))
                 TryDelete(file);
+            ReviewThumbnails.DeleteAllExcept(ReviewFolder, () => new HashSet<Guid>());
         }
     }
 

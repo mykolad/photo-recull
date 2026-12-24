@@ -22,6 +22,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     private readonly string _targetsLine;
     private readonly Dictionary<ReviewTileViewModel, ReviewDayViewModel> _dayOfTile = [];
     private List<ReviewTileViewModel> _shownInOrder = [];
+    private readonly ReviewThumbnails _thumbnails;
 
     public ReviewViewModel(
         Cleanup cleanup, IReadOnlyList<TargetScanResult> scanResults, IReadOnlyList<TargetSettings> targets, string targetsLine)
@@ -29,6 +30,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         _cleanup = cleanup;
         _keptPaths = AppServices.Database.LoadKeptPhotoPaths(cleanup.Id);
         _targetsLine = targetsLine;
+        _thumbnails = ThumbnailCache.OfReview(cleanup.Id);
         Targets = targets;
 
         IEnumerable<ReviewCopy> Copies(ReviewTileKind kind, Func<MatchResult, List<PhotoFile>> photos) =>
@@ -42,7 +44,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         List<ReviewTileViewModel> Tiles(IEnumerable<ReviewCopy> copies) =>
             TargetCopies.Group(copies.OrderBy(c => targets.ToList().IndexOf(c.Target)).ToList(), c => c.Photo, c => c.Target)
                 .Select(group => new ReviewTileViewModel(
-                    group, KeepEveryCopyIfOneIsKept(group), Layout, ToggleKeep, ShowPreview, () => IsActionRunning))
+                    group, KeepEveryCopyIfOneIsKept(group), Layout, ToggleKeep, ShowPreview, () => IsActionRunning, _thumbnails))
                 .ToList();
 
         _timeline = Tiles([.. Copies(ReviewTileKind.Candidate, m => m.Unmatched), .. Copies(ReviewTileKind.Match, m => m.Matched)]);
@@ -67,6 +69,60 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
             var found = candidate.Photo.Timestamp is { } taken ? closestKept.Find(taken) : null;
             candidate.ClosestKept = found?.Photo;
             candidate.ClosestKeptOffset = found?.Offset;
+        }
+    }
+
+    // ---------------------------------------------------------------- thumbnails made ahead
+
+    // Most reviews' are ready sooner than this, and don't need to say so.
+    private static readonly TimeSpan PreparingShownAfter = TimeSpan.FromSeconds(1);
+
+    private readonly CancellationTokenSource _preparing = new();
+    private Task _prepared = Task.CompletedTask;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PreparingText))]
+    public partial int PreparedCount { get; private set; }
+
+    public int PreparingTotal => _timeline.Count;
+
+    public string PreparingText => AppText.Strings.Format("Review_PreparingThumbnails", PreparedCount, PreparingTotal);
+
+    [ObservableProperty]
+    public partial bool IsPreparingShown { get; private set; }
+
+    // Newest first, as they're shown.
+    public void PrepareThumbnails()
+    {
+        var paths = _timeline.OrderByDescending(t => t.Photo.Timestamp).Select(t => t.Photo.Path).ToList();
+        var progress = new ThrottledProgress<int>(new Progress<int>(count => PreparedCount = count), TimeSpan.FromMilliseconds(200));
+        _prepared = Task.Run(() => Thumbnails.PrepareAsync(paths, TileThumbnail.LongestSidePixels, _thumbnails, progress, _preparing.Token));
+        _ = ShowPreparingAsync();
+    }
+
+    private async Task ShowPreparingAsync()
+    {
+        if (await Task.WhenAny(_prepared, Task.Delay(PreparingShownAfter)) != _prepared)
+            IsPreparingShown = true;
+        await StoppedAsync();
+        IsPreparingShown = false;
+    }
+
+    // Ends once no photo is being read for its thumbnail, so none is in the way of moving it.
+    public Task StopPreparingThumbnailsAsync()
+    {
+        _preparing.Cancel();
+        return StoppedAsync();
+    }
+
+    private async Task StoppedAsync()
+    {
+        try
+        {
+            await _prepared;
+        }
+        catch (OperationCanceledException)
+        {
         }
     }
 

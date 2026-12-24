@@ -60,6 +60,13 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(IsPickStep), nameof(IsReviewStep), nameof(IsDoneStep), nameof(CanDiscard))]
     public partial CleanupFlowStep Step { get; set; }
 
+    // Picking again, or marking the cleanup done: its thumbnails aren't scrolled to any more.
+    partial void OnStepChanged(CleanupFlowStep value)
+    {
+        if (value != CleanupFlowStep.Review)
+            _ = Review?.StopPreparingThumbnailsAsync();
+    }
+
     public bool IsPickStep => Step == CleanupFlowStep.Pick;
     public bool IsReviewStep => Step == CleanupFlowStep.Review;
     public bool IsDoneStep => Step == CleanupFlowStep.Done;
@@ -776,6 +783,12 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [ObservableProperty]
     public partial ReviewViewModel? Review { get; set; }
 
+    partial void OnReviewChanged(ReviewViewModel? oldValue, ReviewViewModel? newValue)
+    {
+        _ = oldValue?.StopPreparingThumbnailsAsync();
+        newValue?.PrepareThumbnails();
+    }
+
     private void ShowReview()
     {
         if (_cleanup is null)
@@ -844,6 +857,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         {
             if (!continuesLastRun)
                 StartDone(Review!.PhotosToActOn);
+            if (Review is { } review)
+                await review.StopPreparingThumbnailsAsync();
             await ActAndShowResultAsync(action, stageFolders, photos);
             // Only when every failure is a busy file: any other failure leaves the
             // cleanup to retry by hand, and the busy ones with it.
@@ -1302,6 +1317,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         _pickCancellation?.Cancel();
         _takeoutCancellation?.Cancel();
         _scanCancellation?.Cancel();
+        _ = Review?.StopPreparingThumbnailsAsync();
     }
 
     // ---------------------------------------------------------------- helpers
