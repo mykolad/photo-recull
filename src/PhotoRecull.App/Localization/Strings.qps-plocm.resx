@@ -91,7 +91,7 @@
     <value>[Ŵĥéŕé éļšé åŕé ýöûŕ îÞĥöñé þĥöţöš ƀåçķéđ ûþ? ~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Setup_FirstTargetExplained" xml:space="preserve">
-    <value>[ÞĥöţöŔéçûļļ ŕéɱöṽéš þĥöţöš ƒŕöɱ ţĥîš ƒöļđéŕ. Ýöû çåñ åđđ ɱöŕé ƒöļđéŕš ļåţéŕ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[ÞĥöţöŔéçûļļ ŕéɱöṽéš þĥöţöš ƒŕöɱ ţĥéšé ƒöļđéŕš. Åđđ éṽéŕý öñé ýöû ĥåṽé; ýöû çåñ çĥåñĝé ţĥéɱ ļåţéŕ îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Setup_Finish" xml:space="preserve">
     <value>[Ƒîñîšĥ šéţûþ ~~~~~~~]</value>
@@ -1617,12 +1617,6 @@
   <data name="Setup_FoundOnThisPc" xml:space="preserve">
     <value>[Ƒöûñđ öñ ţĥîš ÞÇ ~~~~~~~~~]</value>
   </data>
-  <data name="Setup_AnotherFolder" xml:space="preserve">
-    <value>[Åñöţĥéŕ ƒöļđéŕ ~~~~~~~~]</value>
-  </data>
-  <data name="Setup_AnotherFolderExplained" xml:space="preserve">
-    <value>[Å ÑÅŠ šûçĥ åš Šýñöļöĝý, öŕ åñý ƒöļđéŕ Ƒîļé Éẋþļöŕéŕ çåñ öþéñ ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Setup_DeveloperBuild" xml:space="preserve">
     <value>[Đéṽéļöþéŕ ƀûîļđ ~~~~~~~~~]</value>
   </data>
@@ -1636,7 +1630,7 @@
     <value>[Çĥåñĝé… ~~~~~~~]</value>
   </data>
   <data name="Setup_MoreInSettings" xml:space="preserve">
-    <value>[Ŵĥîçĥ çåɱéŕåš ţö çļéåñ ûþ, åñđ ɱöŕé ƒöļđéŕš, åŕé îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ŵĥîçĥ çåɱéŕåš ţö çļéåñ ûþ îš îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Settings_SignedInTitle" xml:space="preserve">
     <value>[Šîĝñéđ îñ ~~~~~~~~~]</value>
@@ -1712,5 +1706,98 @@
   </data>
   <data name="Preview_MoveBack" xml:space="preserve">
     <value>[Ṁöṽé ƀåçķ ţö Çåɱéŕå Ŕöļļ ~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_CouldntRead_one" xml:space="preserve">
+    <value>[{0:N0} ƒîļé öƒ ţĥé éẋþöŕţ çöûļđñ'ţ ƀé ŕéåđ ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_CouldntRead_other" xml:space="preserve">
+    <value>[{0:N0} ƒîļéš öƒ ţĥé éẋþöŕţ çöûļđñ'ţ ƀé ŕéåđ ~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_PhotosFound_one" xml:space="preserve">
+    <value>[Ţĥé éẋþöŕţ ĥåš {0:N0} þĥöţö öŕ ṽîđéö ƒŕöɱ Ĝööĝļé Þĥöţöš ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_PhotosFound_other" xml:space="preserve">
+    <value>[Ţĥé éẋþöŕţ ĥåš {0:N0} þĥöţöš åñđ ṽîđéöš ƒŕöɱ Ĝööĝļé Þĥöţöš ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_MoreProblems_one" xml:space="preserve">
+    <value>[Åñđ {0:N0} ɱöŕé ~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_MoreProblems_other" xml:space="preserve">
+    <value>[Åñđ {0:N0} ɱöŕé ~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_SkipWarning" xml:space="preserve">
+    <value>[Îƒ å ñéţŵöŕķ đŕîṽé đŕöþþéđ öûţ ƒöŕ å ɱöɱéñţ, ţŕý åĝåîñ. Îƒ ýöû šķîþ ţĥéšé ƒîļéš, åñý þĥöţöš îñ ţĥéɱ ļööķ đéļéţéđ ƒŕöɱ Ĝööĝļé Þĥöţöš, šö ţĥéîŕ çöþîéš îñ ýöûŕ ƀåçķûþš çåñ ƀé ɱåŕķéđ ţö ŕéɱöṽé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_Retry" xml:space="preserve">
+    <value>[Ţŕý åĝåîñ ~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_SkipAndContinue" xml:space="preserve">
+    <value>[Šķîþ åñđ çöñţîñûé ~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_FilesAnalyzed" xml:space="preserve">
+    <value>[Ƒîļéš åñåļýžéđ îñ ţĥé Ĝööĝļé Þĥöţöš ƒöļđéŕ ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_PhotosAndVideos" xml:space="preserve">
+    <value>[Þĥöţöš åñđ ṽîđéöš ~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_Details" xml:space="preserve">
+    <value>[.ĵšöñ ƒîļéš ŵîţĥ ţĥéîŕ đéţåîļš ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_SkippedTypes" xml:space="preserve">
+    <value>[Šķîþþéđ: ƒîļé ţýþéš ÞĥöţöŔéçûļļ đöéšñ'ţ ûšé ~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_InTrash" xml:space="preserve">
+    <value>[Îñ Ĝööĝļé Þĥöţöš' ţŕåšĥ, šö ñöţ çöûñţéđ åš ķéþţ ~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_OtherProducts" xml:space="preserve">
+    <value>[Ƒîļéš öƒ öţĥéŕ Ĝööĝļé þŕöđûçţš, ñöţ ûšéđ ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Takeout_NoExtension" xml:space="preserve">
+    <value>[ŵîţĥöûţ åñ éẋţéñšîöñ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_one" xml:space="preserve">
+    <value>[{0:N0} ƒîļé ţĥåţ çöûļđñ'ţ ƀé ŕéåđ ŵåš šķîþþéđ. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_other" xml:space="preserve">
+    <value>[{0:N0} ƒîļéš ţĥåţ çöûļđñ'ţ ƀé ŕéåđ ŵéŕé šķîþþéđ. ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Crash_Title" xml:space="preserve">
+    <value>[ÞĥöţöŔéçûļļ çļöšéđ ûñéẋþéçţéđļý ļåšţ ţîɱé ~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>[Å ŕéþöŕţ ĥéļþš ţö ƒîẋ îţ. Ýöû šéé ŵĥåţ'š îñ îţ, åñđ ñöţĥîñĝ îš šéñţ ûñţîļ ýöû šéñđ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_Source" xml:space="preserve">
+    <value>[Ŵĥéŕé åŕé ţĥé þĥöţöš ýöû ķéþţ? ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_SourceExplained" xml:space="preserve">
+    <value>[Ýöûŕ ƀåçķûþš åŕé çöɱþåŕéđ ŵîţĥ ţĥéɱ. Ŵĥåţéṽéŕ ýöû đéļéţéđ ţĥéŕé çåñ ĝö ƒŕöɱ ţĥé ƀåçķûþš ţöö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_Takeout" xml:space="preserve">
+    <value>[Å Ĝööĝļé Ţåķéöûţ éẋþöŕţ ~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_TakeoutExplained" xml:space="preserve">
+    <value>[Ţĥé ƒöļđéŕ ŵîţĥ îţš .žîþ ƒîļéš, öŕ ţĥé öñé ýöû éẋţŕåçţéđ ţĥéɱ ţö. Ñöţĥîñĝ ţö šéļéçţ åñđ ñö šîĝñ-îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_TakeoutZips_one" xml:space="preserve">
+    <value>[Ƒöļđéŕ ƒöûñđ · {0:N0} .žîþ ƒîļé ~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_TakeoutZips_other" xml:space="preserve">
+    <value>[Ƒöļđéŕ ƒöûñđ · {0:N0} .žîþ ƒîļéš ~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_TakeoutExtracted" xml:space="preserve">
+    <value>[Ƒöļđéŕ ƒöûñđ. Îţ'š ŕéåđ ŵĥéñ ýöû šţåŕţ å çļéåñûþ. ~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_TakeoutNotFound" xml:space="preserve">
+    <value>[Ţĥéŕé'š ñö Ĝööĝļé Ţåķéöûţ éẋþöŕţ îñ ţĥîš ƒöļđéŕ. Çĥööšé ţĥé öñé ŵîţĥ îţš .žîþ ƒîļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_FoldersOverlap" xml:space="preserve">
+    <value>[{0} åñđ {1} öṽéŕļåþ, šö þĥöţöš ŵöûļđ ƀé šçåññéđ ţŵîçé. Ŕéɱöṽé öñé öƒ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Shell_FromTakeout" xml:space="preserve">
+    <value>[Ƒŕöɱ å Ĝööĝļé Ţåķéöûţ éẋþöŕţ ~~~~~~~~~~~]</value>
+  </data>
+  <data name="NewCleanup_ChangeTakeoutFolder" xml:space="preserve">
+    <value>[Çĥåñĝé ţĥé Ĝööĝļé Ţåķéöûţ ƒöļđéŕ ~~~~~~~~~~~~]</value>
   </data>
 </root>

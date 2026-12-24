@@ -59,7 +59,7 @@ huge). Process one month at a time.
 
 | Flag | Description |
 |------|-------------|
-| `--takeout <path>` | A [Google Takeout](https://takeout.google.com) export of Google Photos: one of its `.zip` files, read without extracting, or the folder it was extracted to. Repeat it for every `.zip` of the export. |
+| `--takeout <path>` | A [Google Takeout](https://takeout.google.com) export of Google Photos: one of its `.zip` files, read without extracting, the folder with all of them, or the folder it was extracted to. Repeat it for every `.zip`, or give the folder once. |
 
 Picking the photos you kept is the slow part, and Takeout skips it: an export holds every
 photo and video in your Google Photos library, each with a JSON file of its capture time.
@@ -75,8 +75,13 @@ dotnet run --project src/PhotoRecull.Cli -- --path "<Camera Roll folder>" --from
   Google emails you when it's ready, which can take hours for a large library.
 - **What counts as kept:** every item in the export, once: an album's own copy of a photo
   (same Google Photos link) counts once, and items the export marks as in the trash are
-  left out. A `.json` file that can't be read stops the run, naming the file, rather than
-  leave a photo out.
+  left out. Only Google Photos' folder is used: an export can hold other products too.
+- **What was read:** it ends with how many files it analyzed, of which types, and which
+  types it skipped.
+- **What couldn't be read:** a `.zip` that isn't available (a network drive that dropped
+  out, say) or a photo's `.json` that can't be read is listed, and you choose to retry, skip
+  or cancel. Photos in what you skip look deleted from Google Photos, so their copies may be
+  listed for removal. With no one to answer, the run stops.
 - **New:** compare a dry run with `--takeout` against one with a pick, for a month you
   know, before you stage or delete from a Takeout run.
 - **It's a snapshot:** a photo deleted from Google Photos after the export still counts as

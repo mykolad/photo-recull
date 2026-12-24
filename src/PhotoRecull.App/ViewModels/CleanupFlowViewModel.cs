@@ -33,6 +33,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     private CancellationTokenSource? _pickCancellation;
     private CancellationTokenSource? _scanCancellation;
     private CancellationTokenSource? _takeoutCancellation;
+    private GoogleTakeout? _takeout;
     private readonly bool _startWithTakeout;
     private string? _pickerUri;
 
@@ -195,9 +196,20 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
     public string TakeoutHeading => IsChoosingTakeout ? AppText.Strings.Get("Flow_ChooseYourTakeout") : AppText.Strings.Get("Flow_OrUseTakeout");
 
-    public bool IsBrowserWaitVisible => !IsReadingTakeout && !IsChoosingTakeout;
+    // The export was read: what it held, until it's used, read again or cancelled.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsTakeoutReportVisible), nameof(HasTakeoutProblems), nameof(IsTakeoutReadWhole), nameof(IsBrowserWaitVisible), nameof(IsTakeoutChoiceVisible))]
+    public partial TakeoutReportViewModel? TakeoutReport { get; set; }
 
-    public bool IsTakeoutChoiceVisible => !IsReadingTakeout;
+    public bool IsTakeoutReportVisible => TakeoutReport is not null;
+
+    public bool HasTakeoutProblems => TakeoutReport is { HasProblems: true };
+
+    public bool IsTakeoutReadWhole => TakeoutReport is { HasProblems: false };
+
+    public bool IsBrowserWaitVisible => !IsReadingTakeout && !IsChoosingTakeout && !IsTakeoutReportVisible;
+
+    public bool IsTakeoutChoiceVisible => !IsReadingTakeout && !IsTakeoutReportVisible;
 
     public string TakeoutHelp =>
         AppText.Strings.Get("Flow_TakeoutHelp");
@@ -217,7 +229,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         }
         if (IsSavedPickVisible)
             return;
-        if (_startWithTakeout)
+        if (_startWithTakeout && _settings.TakeoutFolder is { } folder)
+            _ = ChooseAndReadTakeoutAsync(() => Task.FromResult<IReadOnlyList<string>>([folder]));
+        else if (_startWithTakeout)
             IsChoosingTakeout = true;
         else
             _ = PickInBrowserAsync();
@@ -264,6 +278,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         _pickCancellation?.Cancel();
         _takeoutCancellation?.Cancel();
         IsReadingTakeout = false;
+        TakeoutReport = null;
         if (_cleanup is not null && AppServices.Database.LoadPick(_cleanup.Id) is not null)
         {
             IsSavedPickVisible = true;
@@ -303,6 +318,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         _takeoutCancellation?.Cancel();
         IsReadingTakeout = false;
         IsChoosingTakeout = false;
+        TakeoutReport = null;
         _pickCancellation?.Cancel();
         var cancellation = _pickCancellation = new CancellationTokenSource();
         PickError = null;
@@ -412,40 +428,33 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             }
             return;
         }
-        await ReadTakeoutAsync(paths, cancellation);
+        _takeout = new GoogleTakeout(paths);
+        await ReadTakeoutAsync(_takeout, cancellation);
     }
 
-    // Every photo in the export counts as kept, as if it had been picked, so the export's
-    // capture times are saved as the cleanup's pick, all of them: the range can still
-    // change, and a photo whose time zone is guessed is matched against any of them.
-    // A failure leaves the export choice showing, with the error and the way back to the
-    // Photos Picker.
-    private async Task ReadTakeoutAsync(IReadOnlyList<string> paths, CancellationTokenSource cancellation)
+    // Shows what the export held before it's used. What couldn't be read is only left out
+    // when the user says so: its photos would look deleted from Google Photos. The first
+    // read reads everything, a retry only what had a problem.
+    private async Task ReadTakeoutAsync(GoogleTakeout takeout, CancellationTokenSource cancellation)
     {
+        TakeoutReport = null;
         IsReadingTakeout = true;
         try
         {
-            var read = await Task.Run(() => GoogleTakeout.ReadCaptureTimes(paths, cancellation.Token), cancellation.Token);
+            var read = await Task.Run(() => takeout.Read(cancellation.Token), cancellation.Token);
             if (cancellation.IsCancellationRequested)
                 return;
-            if (read.Timestamps.Count == 0)
-            {
+            if (read.Timestamps.Count == 0 && read.Problems.Count == 0)
                 PickError = AppText.Strings.Get("Flow_TakeoutEmpty");
-                return;
-            }
-            if (await SavePickAsync(read.Timestamps))
-                ShellPage.Current?.ShowToast(
-                    AppText.Strings.Plural("Toast_TakeoutRead", read.Timestamps.Count));
+            else
+                TakeoutReport = new TakeoutReportViewModel(read);
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
         {
         }
-        catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException)
+        catch (FileNotFoundException ex)
         {
-            // Cancellation is only seen between files, so a read already cancelled (by a
-            // new export, the Photos Picker or Cancel) can still fail: that's no longer
-            // this screen's error.
-            if (_takeoutCancellation == cancellation && !cancellation.IsCancellationRequested)
+            if (!cancellation.IsCancellationRequested)
                 PickError = AppText.Strings.Format("Flow_CantReadTakeout", ex.Message);
         }
         finally
@@ -453,6 +462,37 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             if (_takeoutCancellation == cancellation)
                 IsReadingTakeout = false;
         }
+    }
+
+    [RelayCommand]
+    private async Task RetryTakeoutAsync()
+    {
+        if (IsActing || _takeout is null || _takeoutCancellation is not { IsCancellationRequested: false } cancellation)
+            return;
+        await ReadTakeoutAsync(_takeout, cancellation);
+    }
+
+    // Every photo in the export counts as kept, as if it had been picked, so the export's
+    // capture times are saved as the cleanup's pick, all of them: the range can still
+    // change, and a photo whose time zone is guessed is matched against any of them.
+    [RelayCommand]
+    private async Task UseTakeoutAsync()
+    {
+        if (IsActing || TakeoutReport is not { Read: var read })
+            return;
+        if (read.Timestamps.Count == 0)
+        {
+            TakeoutReport = null;
+            PickError = AppText.Strings.Get("Flow_TakeoutEmpty");
+            return;
+        }
+        if (!await SavePickAsync(read.Timestamps))
+            return;
+        TakeoutReport = null;
+        var toast = AppText.Strings.Plural("Toast_TakeoutRead", read.Timestamps.Count);
+        if (read.Problems.Count > 0)
+            toast += " " + AppText.Strings.Plural("Toast_TakeoutSkipped", read.Problems.Count);
+        ShellPage.Current?.ShowToast(toast);
     }
 
     // The pick and the cleanup details that describe it are saved in one

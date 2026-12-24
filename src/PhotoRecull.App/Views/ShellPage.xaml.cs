@@ -100,7 +100,8 @@ public sealed partial class ShellPage : Page
         var settings = AppServices.Database.LoadSettings();
         var rows = new List<ConnectedServiceRow>
         {
-            new("", "Google Photos", AppServices.Google.IsSignedIn ? AppText.Strings.Get("Settings_SignedInTitle") : AppText.Strings.Get("Shell_SignInWhenPicking")),
+            new("", "Google Photos", AppServices.Google.IsSignedIn ? AppText.Strings.Get("Settings_SignedInTitle")
+                : settings.TakeoutFolder is not null ? AppText.Strings.Get("Shell_FromTakeout") : AppText.Strings.Get("Shell_SignInWhenPicking")),
         };
         rows.AddRange(settings.Targets.Select((t, index) =>
             new ConnectedServiceRow(TargetGlyph(t), t.Name, FolderNameOf(t.FolderPath), t.FolderPath, index)));

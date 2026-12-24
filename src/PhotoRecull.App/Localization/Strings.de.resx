@@ -91,7 +91,7 @@
     <value>Wo werden Ihre iPhone-Fotos noch gesichert?</value>
   </data>
   <data name="Setup_FirstTargetExplained" xml:space="preserve">
-    <value>PhotoRecull entfernt Fotos aus diesem Ordner. Weitere Ordner können Sie später in den Einstellungen hinzufügen.</value>
+    <value>PhotoRecull entfernt Fotos aus diesen Ordnern. Fügen Sie alle hinzu, die Sie haben; später ändern Sie sie in den Einstellungen.</value>
   </data>
   <data name="Setup_Finish" xml:space="preserve">
     <value>Einrichtung abschließen</value>
@@ -1617,12 +1617,6 @@
   <data name="Setup_FoundOnThisPc" xml:space="preserve">
     <value>Auf diesem PC gefunden</value>
   </data>
-  <data name="Setup_AnotherFolder" xml:space="preserve">
-    <value>Ein anderer Ordner</value>
-  </data>
-  <data name="Setup_AnotherFolderExplained" xml:space="preserve">
-    <value>Ein NAS wie Synology oder jeder Ordner, den der Explorer öffnen kann</value>
-  </data>
   <data name="Setup_DeveloperBuild" xml:space="preserve">
     <value>Entwicklerversion</value>
   </data>
@@ -1636,7 +1630,7 @@
     <value>Ändern…</value>
   </data>
   <data name="Setup_MoreInSettings" xml:space="preserve">
-    <value>Welche Kameras bereinigt werden und weitere Ordner finden Sie in den Einstellungen.</value>
+    <value>Welche Kameras bereinigt werden, steht in den Einstellungen.</value>
   </data>
   <data name="Settings_SignedInTitle" xml:space="preserve">
     <value>Angemeldet</value>
@@ -1712,5 +1706,98 @@
   </data>
   <data name="Preview_MoveBack" xml:space="preserve">
     <value>Zurück in „Eigene Aufnahmen“ verschieben</value>
+  </data>
+  <data name="Takeout_CouldntRead_one" xml:space="preserve">
+    <value>{0:N0} Datei des Exports konnte nicht gelesen werden</value>
+  </data>
+  <data name="Takeout_CouldntRead_other" xml:space="preserve">
+    <value>{0:N0} Dateien des Exports konnten nicht gelesen werden</value>
+  </data>
+  <data name="Takeout_PhotosFound_one" xml:space="preserve">
+    <value>Der Export enthält {0:N0} Foto oder Video aus Google Fotos</value>
+  </data>
+  <data name="Takeout_PhotosFound_other" xml:space="preserve">
+    <value>Der Export enthält {0:N0} Fotos und Videos aus Google Fotos</value>
+  </data>
+  <data name="Takeout_MoreProblems_one" xml:space="preserve">
+    <value>Und {0:N0} weitere</value>
+  </data>
+  <data name="Takeout_MoreProblems_other" xml:space="preserve">
+    <value>Und {0:N0} weitere</value>
+  </data>
+  <data name="Takeout_SkipWarning" xml:space="preserve">
+    <value>War ein Netzlaufwerk nur kurz nicht erreichbar, versuchen Sie es noch einmal. Wenn Sie diese Dateien überspringen, wirken Fotos darin wie in Google Fotos gelöscht, und ihre Kopien in Ihren Sicherungen können zum Entfernen markiert werden.</value>
+  </data>
+  <data name="Takeout_Retry" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="Takeout_SkipAndContinue" xml:space="preserve">
+    <value>Überspringen und fortfahren</value>
+  </data>
+  <data name="Takeout_FilesAnalyzed" xml:space="preserve">
+    <value>Analysierte Dateien im Google Fotos-Ordner</value>
+  </data>
+  <data name="Takeout_PhotosAndVideos" xml:space="preserve">
+    <value>Fotos und Videos</value>
+  </data>
+  <data name="Takeout_Details" xml:space="preserve">
+    <value>.json-Dateien mit ihren Details</value>
+  </data>
+  <data name="Takeout_SkippedTypes" xml:space="preserve">
+    <value>Übersprungen: Dateitypen, die PhotoRecull nicht verwendet</value>
+  </data>
+  <data name="Takeout_InTrash" xml:space="preserve">
+    <value>Im Papierkorb von Google Fotos, zählen nicht als behalten</value>
+  </data>
+  <data name="Takeout_OtherProducts" xml:space="preserve">
+    <value>Dateien anderer Google-Produkte, nicht verwendet</value>
+  </data>
+  <data name="Takeout_NoExtension" xml:space="preserve">
+    <value>ohne Dateiendung</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_one" xml:space="preserve">
+    <value>{0:N0} nicht lesbare Datei wurde übersprungen.</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_other" xml:space="preserve">
+    <value>{0:N0} nicht lesbare Dateien wurden übersprungen.</value>
+  </data>
+  <data name="Crash_Title" xml:space="preserve">
+    <value>PhotoRecull wurde beim letzten Mal unerwartet beendet</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>Ein Bericht hilft, den Fehler zu beheben. Sie sehen, was er enthält, und nichts wird gesendet, bevor Sie ihn senden.</value>
+  </data>
+  <data name="Setup_Source" xml:space="preserve">
+    <value>Wo sind die Fotos, die Sie behalten haben?</value>
+  </data>
+  <data name="Setup_SourceExplained" xml:space="preserve">
+    <value>Ihre Sicherungen werden damit verglichen. Was Sie dort gelöscht haben, kann auch aus den Sicherungen verschwinden.</value>
+  </data>
+  <data name="Setup_Takeout" xml:space="preserve">
+    <value>Ein Google Takeout-Export</value>
+  </data>
+  <data name="Setup_TakeoutExplained" xml:space="preserve">
+    <value>Der Ordner mit den .zip-Dateien oder der, in den Sie sie entpackt haben. Nichts auszuwählen, keine Anmeldung.</value>
+  </data>
+  <data name="Setup_TakeoutZips_one" xml:space="preserve">
+    <value>Ordner gefunden · {0:N0} .zip-Datei</value>
+  </data>
+  <data name="Setup_TakeoutZips_other" xml:space="preserve">
+    <value>Ordner gefunden · {0:N0} .zip-Dateien</value>
+  </data>
+  <data name="Setup_TakeoutExtracted" xml:space="preserve">
+    <value>Ordner gefunden. Er wird gelesen, wenn Sie eine Bereinigung starten.</value>
+  </data>
+  <data name="Setup_TakeoutNotFound" xml:space="preserve">
+    <value>In diesem Ordner ist kein Google Takeout-Export. Wählen Sie den mit den .zip-Dateien.</value>
+  </data>
+  <data name="Setup_FoldersOverlap" xml:space="preserve">
+    <value>{0} und {1} überschneiden sich, Fotos würden also doppelt gescannt. Entfernen Sie einen der Ordner.</value>
+  </data>
+  <data name="Shell_FromTakeout" xml:space="preserve">
+    <value>Aus einem Google Takeout-Export</value>
+  </data>
+  <data name="NewCleanup_ChangeTakeoutFolder" xml:space="preserve">
+    <value>Google Takeout-Ordner ändern</value>
   </data>
 </root>

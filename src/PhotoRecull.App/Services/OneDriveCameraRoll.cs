@@ -8,8 +8,24 @@ internal static class OneDriveCameraRoll
     public static string FindOrEmpty() =>
         OneDriveFolders()
             .Where(folder => !string.IsNullOrWhiteSpace(folder))
-            .Select(folder => Path.Combine(folder!, "Pictures", "Camera Roll"))
-            .FirstOrDefault(Directory.Exists) ?? "";
+            .Select(folder => CameraRollIn(folder!))
+            .FirstOrDefault(cameraRoll => cameraRoll is not null) ?? "";
+
+    // In Pictures, which OneDrive names in the account's language: "Фотографії\Camera Roll".
+    private static string? CameraRollIn(string oneDriveFolder)
+    {
+        try
+        {
+            return new[] { Path.Combine(oneDriveFolder, "Pictures") }
+                .Concat(Directory.Exists(oneDriveFolder) ? Directory.EnumerateDirectories(oneDriveFolder) : [])
+                .Select(folder => Path.Combine(folder, "Camera Roll"))
+                .FirstOrDefault(Directory.Exists);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
 
     // The personal account first: %OneDrive% can be a work account's folder.
     private static IEnumerable<string?> OneDriveFolders()

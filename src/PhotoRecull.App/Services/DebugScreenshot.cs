@@ -48,8 +48,35 @@ internal static partial class DebugScreenshot
     // PHOTORECULL_DEBUG_OPEN_PAGE=settings | settings:<target index> | history
     public static string? RequestedPage() => Environment.GetEnvironmentVariable("PHOTORECULL_DEBUG_OPEN_PAGE");
 
+    // PHOTORECULL_DEBUG_SETUP=<Takeout folder, or empty>*<backup folder>*<backup folder>... fills
+    // Setup in, without its folder dialogs.
+    public static void FillSetupIfRequested(ViewModels.SetupViewModel setup)
+    {
+        if (Environment.GetEnvironmentVariable("PHOTORECULL_DEBUG_SETUP")?.Split('*') is not [var takeoutFolder, .. var folders])
+            return;
+        if (takeoutFolder.Length > 0)
+        {
+            setup.IsTakeoutChosen = true;
+            _ = setup.UseTakeoutFolderAsync(takeoutFolder);
+        }
+        foreach (var folder in folders)
+            setup.AddFolder(folder);
+    }
+
+    // PHOTORECULL_DEBUG_CRASH=<exception | native>:<seconds> ends the app that way after so
+    // long, to check what its next start says. Windows opens it again only after a minute.
+    public static async void CrashIfRequested()
+    {
+        if (Environment.GetEnvironmentVariable("PHOTORECULL_DEBUG_CRASH")?.Split(':') is not [var kind, var seconds])
+            return;
+        await Task.Delay(TimeSpan.FromSeconds(int.Parse(seconds, System.Globalization.CultureInfo.InvariantCulture)));
+        if (kind == "native")
+            Environment.FailFast(null);
+        throw new InvalidOperationException("Requested by PHOTORECULL_DEBUG_CRASH");
+    }
+
     // PHOTORECULL_DEBUG_OPEN_CLEANUP=<step>:<cleanup id> opens that cleanup's flow
-    // and drives it to the step (waiting | scan | review | review-staying | review-all | review-touch |
+    // and drives it to the step (waiting | takeout-read | takeout-problems | scan | review | review-staying | review-all | review-touch |
     // preview | preview-burst | preview-deciding | preview-stays | preview-kept | done-staged | done-busy | done-deleted | delete-dialog | change-range | purchase | stage | staged | staged-moveback | staged-preview) using its saved pick, without signing in to Google, so each
     // step can be captured.
     public static (string Step, Guid CleanupId)? RequestedCleanupStep()
@@ -65,6 +92,23 @@ internal static partial class DebugScreenshot
             case "waiting":
                 flow.IsSavedPickVisible = false;
                 flow.IsPicking = true;
+                break;
+            case "takeout-read" or "takeout-problems":
+                flow.IsSavedPickVisible = false;
+                flow.IsChoosingTakeout = true;
+                flow.TakeoutReport = new(new Core.TakeoutRead([.. Enumerable.Repeat(DateTimeOffset.UnixEpoch, 12480)], 12600, 120)
+                {
+                    PhotosAndVideos = [new("HEIC", 9140), new("JPG", 2310), new("MOV", 870), new("MP4", 240), new("PNG", 40)],
+                    JsonFiles = 12650,
+                    SkippedTypes = [new("GIF", 12), new("PDF", 2)],
+                    OtherProductsFiles = 1500,
+                    Problems = step == "takeout-read" ? [] :
+                    [
+                        new(@"\\nas\home\Takeout\takeout-20261127T100000Z-003.zip", "The specified network name is no longer available.", IsWholeSource: true),
+                        .. Enumerable.Range(1, 6).Select(n => new Core.TakeoutProblem(
+                            $"takeout-20261127T100000Z-001.zip › Takeout/Google Photos/Photos from 2026/IMG_482{n}.HEIC.json", "It isn't valid JSON.", IsWholeSource: false)),
+                    ],
+                });
                 break;
             case "scan":
                 flow.ShowScanStartingForCapture();

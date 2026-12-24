@@ -33,11 +33,12 @@ public static partial class Program
                 return 0;
         }
 
+        CrashNotice.StartSession();
         mainInstance.Activated += (_, _) => App.BringMainWindowToFront();
         Application.Start(initialization =>
         {
             SynchronizationContext.SetSynchronizationContext(
-                new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread()));
+                new CrashRecordingContext(new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread())));
             _ = new App();
         });
         return 0;

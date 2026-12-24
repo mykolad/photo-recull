@@ -392,8 +392,7 @@ public sealed partial class StagedTileViewModel(
     StagedPhoto photo, PhotoFile? read, bool showTimeInUtc, ReviewTileLayout layout,
     Action<StagedTileViewModel> moveBack, Action<StagedTileViewModel> openPreview) : PreviewedPhoto
 {
-    private bool _thumbnailRequested;
-    private ImageSource? _thumbnail;
+    private TileThumbnail? _thumbnail;
 
     public StagedPhoto Photo { get; } = photo;
     public override DateTimeOffset? TakenAt => read?.Timestamp;
@@ -434,23 +433,8 @@ public sealed partial class StagedTileViewModel(
         }
     }
 
-    // Decoded when the tile is first laid out, like the Review timeline's tiles.
-    public override ImageSource? Thumbnail
-    {
-        get
-        {
-            if (!_thumbnailRequested)
-            {
-                _thumbnailRequested = true;
-                _ = LoadThumbnailAsync();
-            }
-            return _thumbnail;
-        }
-        protected set => SetProperty(ref _thumbnail, value);
-    }
-
-    private async Task LoadThumbnailAsync() =>
-        Thumbnail = await Thumbnails.LoadAsync(Photo.StagedPath, ReviewTileViewModel.TileThumbnailPixels);
+    public override ImageSource? Thumbnail =>
+        (_thumbnail ??= new TileThumbnail(Photo.StagedPath, () => OnPropertyChanged(nameof(Thumbnail)))).Image;
 
     [RelayCommand]
     private void MoveBack() => moveBack(this);

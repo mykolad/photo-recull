@@ -117,8 +117,8 @@
     <comment>Setup, heading of step 1.</comment>
   </data>
   <data name="Setup_FirstTargetExplained" xml:space="preserve">
-    <value>PhotoRecull removes photos from this folder. You can add more folders later in Settings.</value>
-    <comment>Setup, under the heading of step 1.</comment>
+    <value>PhotoRecull removes photos from these folders. Add every one you have; you can change them later in Settings.</value>
+    <comment>Setup, under the heading of step 2.</comment>
   </data>
   <data name="Setup_Finish" xml:space="preserve">
     <value>Finish setup</value>
@@ -2152,14 +2152,6 @@
     <value>Found on this PC</value>
     <comment>Green pill on the OneDrive choice in Setup.</comment>
   </data>
-  <data name="Setup_AnotherFolder" xml:space="preserve">
-    <value>Another folder</value>
-    <comment>Setup choice: any folder other than OneDrive's Camera Roll.</comment>
-  </data>
-  <data name="Setup_AnotherFolderExplained" xml:space="preserve">
-    <value>A NAS such as Synology, or any folder File Explorer can open</value>
-    <comment>Setup, under "Another folder".</comment>
-  </data>
   <data name="Setup_DeveloperBuild" xml:space="preserve">
     <value>Developer build</value>
     <comment>Tag on the row for a developer's own Google credentials; never in the Store build.</comment>
@@ -2177,7 +2169,7 @@
     <comment>Button that chooses another credentials.json. Developer builds only.</comment>
   </data>
   <data name="Setup_MoreInSettings" xml:space="preserve">
-    <value>Which cameras to clean up, and more folders, are in Settings.</value>
+    <value>Which cameras to clean up is in Settings.</value>
     <comment>Hint beside Finish setup.</comment>
   </data>
   <data name="Settings_SignedInTitle" xml:space="preserve">
@@ -2279,5 +2271,129 @@
   <data name="Preview_MoveBack" xml:space="preserve">
     <value>Move back to Camera Roll</value>
     <comment>Button in the preview of a photo in the review folder: puts the photo back where it was.</comment>
+  </data>
+  <data name="Takeout_CouldntRead_one" xml:space="preserve">
+    <value>{0:N0} file of the export couldn't be read</value>
+    <comment>Heading when parts of a Google Takeout export couldn't be read; they're listed below. {0}: how many.</comment>
+  </data>
+  <data name="Takeout_CouldntRead_other" xml:space="preserve">
+    <value>{0:N0} files of the export couldn't be read</value>
+    <comment>Heading when parts of a Google Takeout export couldn't be read; they're listed below. {0}: how many.</comment>
+  </data>
+  <data name="Takeout_PhotosFound_one" xml:space="preserve">
+    <value>The export has {0:N0} photo or video from Google Photos</value>
+    <comment>Heading after a Google Takeout export was read whole. {0}: how many photos and videos it has.</comment>
+  </data>
+  <data name="Takeout_PhotosFound_other" xml:space="preserve">
+    <value>The export has {0:N0} photos and videos from Google Photos</value>
+    <comment>Heading after a Google Takeout export was read whole. {0}: how many photos and videos it has.</comment>
+  </data>
+  <data name="Takeout_MoreProblems_one" xml:space="preserve">
+    <value>And {0:N0} more</value>
+    <comment>Under a list of files that couldn't be read. {0}: how many more there are than the ones listed.</comment>
+  </data>
+  <data name="Takeout_MoreProblems_other" xml:space="preserve">
+    <value>And {0:N0} more</value>
+    <comment>Under a list of files that couldn't be read. {0}: how many more there are than the ones listed.</comment>
+  </data>
+  <data name="Takeout_SkipWarning" xml:space="preserve">
+    <value>If a network drive dropped out for a moment, try again. If you skip these files, any photos in them look deleted from Google Photos, so their copies in your backups can be marked to remove.</value>
+    <comment>Warning above the buttons 'Try again' and 'Skip and continue', when parts of a Google Takeout export couldn't be read.</comment>
+  </data>
+  <data name="Takeout_Retry" xml:space="preserve">
+    <value>Try again</value>
+    <comment>Button: read again the files of a Google Takeout export that couldn't be read.</comment>
+  </data>
+  <data name="Takeout_SkipAndContinue" xml:space="preserve">
+    <value>Skip and continue</value>
+    <comment>Button: go on without the files of a Google Takeout export that couldn't be read.</comment>
+  </data>
+  <data name="Takeout_FilesAnalyzed" xml:space="preserve">
+    <value>Files analyzed in the Google Photos folder</value>
+    <comment>Label in a summary of a Google Takeout export; a number follows below it.</comment>
+  </data>
+  <data name="Takeout_PhotosAndVideos" xml:space="preserve">
+    <value>Photos and videos</value>
+    <comment>Label in that summary; below it how many of each type, such as '5,012 HEIC · 830 MOV'.</comment>
+  </data>
+  <data name="Takeout_Details" xml:space="preserve">
+    <value>.json files with their details</value>
+    <comment>Label in that summary; a number follows below it. Takeout writes a .json file next to each photo.</comment>
+  </data>
+  <data name="Takeout_SkippedTypes" xml:space="preserve">
+    <value>Skipped: file types PhotoRecull doesn't use</value>
+    <comment>Label in that summary; below it how many of each type, such as '3 HTML · 1 PDF'.</comment>
+  </data>
+  <data name="Takeout_InTrash" xml:space="preserve">
+    <value>In Google Photos' trash, so not counted as kept</value>
+    <comment>Label in that summary; a number follows below it.</comment>
+  </data>
+  <data name="Takeout_OtherProducts" xml:space="preserve">
+    <value>Files of other Google products, not used</value>
+    <comment>Label in that summary; a number follows below it. An export can hold other Google products' data too, such as Maps.</comment>
+  </data>
+  <data name="Takeout_NoExtension" xml:space="preserve">
+    <value>without an extension</value>
+    <comment>After a number, in a list of file types: files whose name has no extension.</comment>
+  </data>
+  <data name="Toast_TakeoutSkipped_one" xml:space="preserve">
+    <value>{0:N0} file that couldn't be read was skipped.</value>
+    <comment>Added to the notification after reading a Takeout export. {0}: how many files were skipped because they couldn't be read.</comment>
+  </data>
+  <data name="Toast_TakeoutSkipped_other" xml:space="preserve">
+    <value>{0:N0} files that couldn't be read were skipped.</value>
+    <comment>Added to the notification after reading a Takeout export. {0}: how many files were skipped because they couldn't be read.</comment>
+  </data>
+  <data name="Crash_Title" xml:space="preserve">
+    <value>PhotoRecull closed unexpectedly last time</value>
+    <comment>Title of a message at the top of the window, when the app crashed the last time it ran.</comment>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>A report helps to fix it. You see what's in it, and nothing is sent until you send it.</value>
+    <comment>Under that title, next to the button 'Report a problem'.</comment>
+  </data>
+  <data name="Setup_Source" xml:space="preserve">
+    <value>Where are the photos you kept?</value>
+    <comment>Setup, heading of step 1: the source, Google Photos or a Google Takeout export of it.</comment>
+  </data>
+  <data name="Setup_SourceExplained" xml:space="preserve">
+    <value>Your backups are compared with them. Whatever you deleted there can go from the backups too.</value>
+    <comment>Setup, under the heading of step 1.</comment>
+  </data>
+  <data name="Setup_Takeout" xml:space="preserve">
+    <value>A Google Takeout export</value>
+    <comment>Setup choice: use a downloaded export of the whole Google Photos library. Keep 'Google Takeout' as it is.</comment>
+  </data>
+  <data name="Setup_TakeoutExplained" xml:space="preserve">
+    <value>The folder with its .zip files, or the one you extracted them to. Nothing to select and no sign-in.</value>
+    <comment>Setup, under "A Google Takeout export".</comment>
+  </data>
+  <data name="Setup_TakeoutZips_one" xml:space="preserve">
+    <value>Folder found · {0:N0} .zip file</value>
+    <comment>Setup, under the chosen Takeout folder. {0}: how many .zip files are in it.</comment>
+  </data>
+  <data name="Setup_TakeoutZips_other" xml:space="preserve">
+    <value>Folder found · {0:N0} .zip files</value>
+    <comment>Setup, under the chosen Takeout folder. {0}: how many .zip files are in it.</comment>
+  </data>
+  <data name="Setup_TakeoutExtracted" xml:space="preserve">
+    <value>Folder found. It's read when you start a cleanup.</value>
+    <comment>Setup, under the chosen Takeout folder, when it has no .zip files but may hold an extracted export.</comment>
+  </data>
+  <data name="Setup_TakeoutNotFound" xml:space="preserve">
+    <value>There's no Google Takeout export in this folder. Choose the one with its .zip files.</value>
+    <comment>Setup, under a chosen folder with nothing in it that could be an export.</comment>
+  </data>
+  <data name="Setup_FoldersOverlap" xml:space="preserve">
+    <value>{0} and {1} overlap, so photos would be scanned twice. Remove one of them.</value>
+    <comment>Setup, when a chosen backup folder is inside another, or the same. {0}, {1}: the folders' paths.</comment>
+  </data>
+  <data name="Shell_FromTakeout" xml:space="preserve">
+    <value>From a Google Takeout export</value>
+    <comment>Sidebar, under Google Photos, when new cleanups read a Google Takeout export instead of signing in.</comment>
+  </data>
+  <data name="NewCleanup_ChangeTakeoutFolder" xml:space="preserve">
+    <value>Change the Google Takeout folder</value>
+    <comment>New cleanup dialog: the name for screen readers of the button that chooses another folder with a Google Takeout export.</comment>
   </data>
 </root>

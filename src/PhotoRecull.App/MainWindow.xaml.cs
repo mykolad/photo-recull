@@ -19,13 +19,16 @@ public sealed partial class MainWindow : Window
         InitializeComponent();
         // The content only: the title bar stays where Windows draws the window's buttons.
         if (AppLanguage.IsRightToLeft)
-            RootFrame.FlowDirection = FlowDirection.RightToLeft;
+            RootFrame.FlowDirection = CrashInfoBar.FlowDirection = FlowDirection.RightToLeft;
 
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
         AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico"));
         SizeToDesignSize();
         AppWindow.Closing += OnClosing;
+        Closed += (_, _) => CrashNotice.EndSession();
+        CrashNotice.WatchForEndOfWindowsSession(Handle);
+        _ = ShowCrashNoticeAsync();
 
 #if DEBUG
         DebugScreenshot.CaptureIfRequested(this, RootGrid);
@@ -65,6 +68,15 @@ public sealed partial class MainWindow : Window
         }
         _isCloseConfirmed = true;
         Close();
+    }
+
+    private async Task ShowCrashNoticeAsync() =>
+        CrashInfoBar.IsOpen = await CrashNotice.LastCrash is not null;
+
+    private async void OnReportCrashClick(object sender, RoutedEventArgs e)
+    {
+        CrashInfoBar.IsOpen = false;
+        await ReportProblemDialog.ShowAsync(Content.XamlRoot);
     }
 
     public void ShowStartPage(string? toastMessage = null)

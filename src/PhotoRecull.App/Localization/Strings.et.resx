@@ -91,7 +91,7 @@
     <value>Kuhu teie iPhone'i fotod veel varundatakse?</value>
   </data>
   <data name="Setup_FirstTargetExplained" xml:space="preserve">
-    <value>PhotoRecull eemaldab fotod sellest kaustast. Kaustu saate hiljem seadetes juurde lisada.</value>
+    <value>PhotoRecull eemaldab fotod nendest kaustadest. Lisage kõik, mis teil on; hiljem saate neid muuta seadetes.</value>
   </data>
   <data name="Setup_Finish" xml:space="preserve">
     <value>Lõpeta häälestus</value>
@@ -1617,12 +1617,6 @@
   <data name="Setup_FoundOnThisPc" xml:space="preserve">
     <value>Leitud sellest arvutist</value>
   </data>
-  <data name="Setup_AnotherFolder" xml:space="preserve">
-    <value>Mõni muu kaust</value>
-  </data>
-  <data name="Setup_AnotherFolderExplained" xml:space="preserve">
-    <value>NAS, näiteks Synology, või mis tahes kaust, mille File Explorer saab avada</value>
-  </data>
   <data name="Setup_DeveloperBuild" xml:space="preserve">
     <value>Arendajaversioon</value>
   </data>
@@ -1636,7 +1630,7 @@
     <value>Muuda…</value>
   </data>
   <data name="Setup_MoreInSettings" xml:space="preserve">
-    <value>Puhastatavad kaamerad ja lisakaustad leiate seadetest.</value>
+    <value>Milliste kaamerate fotosid puhastada, saab valida seadetes.</value>
   </data>
   <data name="Settings_SignedInTitle" xml:space="preserve">
     <value>Sisse logitud</value>
@@ -1712,5 +1706,98 @@
   </data>
   <data name="Preview_MoveBack" xml:space="preserve">
     <value>Teisalda tagasi kaamerarulli</value>
+  </data>
+  <data name="Takeout_CouldntRead_one" xml:space="preserve">
+    <value>{0:N0} ekspordi faili ei saanud lugeda</value>
+  </data>
+  <data name="Takeout_CouldntRead_other" xml:space="preserve">
+    <value>{0:N0} ekspordi faili ei saanud lugeda</value>
+  </data>
+  <data name="Takeout_PhotosFound_one" xml:space="preserve">
+    <value>Ekspordis on {0:N0} foto või video Google Photosist</value>
+  </data>
+  <data name="Takeout_PhotosFound_other" xml:space="preserve">
+    <value>Ekspordis on {0:N0} fotot ja videot Google Photosist</value>
+  </data>
+  <data name="Takeout_MoreProblems_one" xml:space="preserve">
+    <value>Ja veel {0:N0}</value>
+  </data>
+  <data name="Takeout_MoreProblems_other" xml:space="preserve">
+    <value>Ja veel {0:N0}</value>
+  </data>
+  <data name="Takeout_SkipWarning" xml:space="preserve">
+    <value>Kui võrguketas kadus vaid hetkeks, proovige uuesti. Kui jätate need failid vahele, paistavad neis olevad fotod Google Photosist kustutatuna ja nende koopiad teie varukoopiates võidakse märkida eemaldamiseks.</value>
+  </data>
+  <data name="Takeout_Retry" xml:space="preserve">
+    <value>Proovi uuesti</value>
+  </data>
+  <data name="Takeout_SkipAndContinue" xml:space="preserve">
+    <value>Jäta vahele ja jätka</value>
+  </data>
+  <data name="Takeout_FilesAnalyzed" xml:space="preserve">
+    <value>Google Photosi kaustas analüüsitud failid</value>
+  </data>
+  <data name="Takeout_PhotosAndVideos" xml:space="preserve">
+    <value>Fotod ja videod</value>
+  </data>
+  <data name="Takeout_Details" xml:space="preserve">
+    <value>.json-failid nende andmetega</value>
+  </data>
+  <data name="Takeout_SkippedTypes" xml:space="preserve">
+    <value>Vahele jäetud: failitüübid, mida PhotoRecull ei kasuta</value>
+  </data>
+  <data name="Takeout_InTrash" xml:space="preserve">
+    <value>Google Photosi prügikastis, seega ei loeta alles jäetuks</value>
+  </data>
+  <data name="Takeout_OtherProducts" xml:space="preserve">
+    <value>Teiste Google'i toodete failid, ei kasutata</value>
+  </data>
+  <data name="Takeout_NoExtension" xml:space="preserve">
+    <value>laiendita</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_one" xml:space="preserve">
+    <value>{0:N0} fail, mida ei saanud lugeda, jäeti vahele.</value>
+  </data>
+  <data name="Toast_TakeoutSkipped_other" xml:space="preserve">
+    <value>{0:N0} faili, mida ei saanud lugeda, jäeti vahele.</value>
+  </data>
+  <data name="Crash_Title" xml:space="preserve">
+    <value>PhotoRecull sulgus eelmisel korral ootamatult</value>
+  </data>
+  <data name="Crash_Message" xml:space="preserve">
+    <value>Teade aitab vea parandada. Näete, mida see sisaldab, ja midagi ei saadeta enne, kui selle ise saadate.</value>
+  </data>
+  <data name="Setup_Source" xml:space="preserve">
+    <value>Kus on fotod, mille alles jätsite?</value>
+  </data>
+  <data name="Setup_SourceExplained" xml:space="preserve">
+    <value>Teie varukoopiaid võrreldakse nendega. Mille seal kustutasite, võib ka varukoopiatest eemaldada.</value>
+  </data>
+  <data name="Setup_Takeout" xml:space="preserve">
+    <value>Google Takeouti eksport</value>
+  </data>
+  <data name="Setup_TakeoutExplained" xml:space="preserve">
+    <value>Kaust .zip-failidega või see, kuhu need lahti pakkisite. Midagi pole vaja valida ega sisse logida.</value>
+  </data>
+  <data name="Setup_TakeoutZips_one" xml:space="preserve">
+    <value>Kaust leitud · {0:N0} .zip-fail</value>
+  </data>
+  <data name="Setup_TakeoutZips_other" xml:space="preserve">
+    <value>Kaust leitud · {0:N0} .zip-faili</value>
+  </data>
+  <data name="Setup_TakeoutExtracted" xml:space="preserve">
+    <value>Kaust leitud. Seda loetakse, kui alustate puhastust.</value>
+  </data>
+  <data name="Setup_TakeoutNotFound" xml:space="preserve">
+    <value>Selles kaustas pole Google Takeouti eksporti. Valige kaust, kus on .zip-failid.</value>
+  </data>
+  <data name="Setup_FoldersOverlap" xml:space="preserve">
+    <value>{0} ja {1} kattuvad, seega skannitaks fotosid kaks korda. Eemaldage üks neist.</value>
+  </data>
+  <data name="Shell_FromTakeout" xml:space="preserve">
+    <value>Google Takeouti ekspordist</value>
+  </data>
+  <data name="NewCleanup_ChangeTakeoutFolder" xml:space="preserve">
+    <value>Muuda Google Takeouti kausta</value>
   </data>
 </root>

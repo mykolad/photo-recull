@@ -83,6 +83,11 @@ public sealed partial class CleanupFlowPage : Page
             if (ViewModel.IsDoneStep)
                 PopDoneBadge();
         }
+        // The Cancel button that had focus went with the progress ring. Once laid out: a
+        // button just shown can't take it yet.
+        if (e.PropertyName == nameof(CleanupFlowViewModel.TakeoutReport) && ViewModel.IsTakeoutReportVisible)
+            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+                (ViewModel.HasTakeoutProblems ? RetryTakeoutButton : UseTakeoutButton).Focus(FocusState.Programmatic));
         if (e.PropertyName == nameof(CleanupFlowViewModel.ShowsYearSoFar) && ViewModel.YearSoFar is { } yearSoFar)
             YearSoFarChart.Show(yearSoFar.Bars, ViewModel.ThisCleanupsBar);
         if (e.PropertyName == nameof(CleanupFlowViewModel.FreedBytes))

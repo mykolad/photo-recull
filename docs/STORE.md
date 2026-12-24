@@ -188,7 +188,13 @@ account where a step stages or deletes. A failure here is a fix before publishin
 smaller can be a follow-up issue.
 
 **Setup and sign-in**
-- [ ] A fresh install starts at Setup; adding a target (OneDrive, a NAS folder) works.
+- [ ] A fresh install starts at Setup. The source comes first: Google Photos, where signing
+      in can wait, or a folder with a Google Takeout export (its `.zip` files, or extracted).
+- [ ] Then the backup folders: OneDrive's Camera Roll is offered when it's on this PC, and
+      several folders can be added and removed. **Finish setup** needs one at least, all of
+      them found, and none inside another.
+- [ ] With a Takeout folder chosen in Setup, New cleanup starts on *Use a Google Takeout
+      export* and reads that folder at once; **Change…** there chooses another.
 - [ ] Google sign-in shows PhotoRecull's verified name and logo, with no "unverified app"
       warning. Settings › Sign out, then signing in again, works.
 - [ ] Each entry under *Connected* in the sidebar opens Settings at that item, from Library
@@ -210,19 +216,34 @@ smaller can be a follow-up issue.
       downloaded; others, and videos, stay online-only.
 - [ ] Continue and Run again reuse the saved pick; Pick again replaces it.
 
+**After a crash**
+- [ ] End PhotoRecull in Task Manager and start it: it says it closed unexpectedly, and
+      **Report a problem** shows the crash in the details. Closed normally (also during a
+      scan or while Review loads pictures), or after Windows
+      restarts or the app is updated, it says nothing.
+- [ ] After a crash more than a minute after its start, Windows opens the app again.
+
 **A cleanup with a Google Takeout export** (see #63 for checking the export itself)
 - [ ] New cleanup › *Use a Google Takeout export*: no browser opens; **Choose export** ›
-      *.zip files* reads every chosen `.zip`, and the toast gives the number of photos.
+      *.zip files* reads every chosen `.zip`, then says how many files of which type it
+      analyzed and skipped. **Continue** saves the pick, and the toast gives the number of
+      photos.
 - [ ] The same with *the folder it was extracted to*.
 - [ ] While it reads, **Cancel** stops it and goes back (or to the saved pick).
-- [ ] A broken export (a `.zip` that isn't Takeout's, a damaged `.json`) shows an error and
-      saves nothing; *Select in Google Photos instead* opens the picker.
+- [ ] With a `.zip` on a network drive that's disconnected, or a damaged photo `.json`, it
+      lists what couldn't be read and saves nothing. **Try again** reads only those once the
+      drive is back; **Skip and continue** goes on and the toast says how many were skipped;
+      **Cancel** goes back.
+- [ ] An export with other Google products (Maps, Fit) reads without a problem.
+- [ ] An export without Google Photos shows an error and saves nothing; *Select in Google
+      Photos instead* opens the picker.
 - [ ] From the browser's picker screen, *Or use a Google Takeout export* stops waiting for
       the browser and reads the export.
 - [ ] A saved pick's screen offers **Use a Google Takeout export** too.
 - [ ] The range: a first cleanup suggests the whole library; a later one starts after the
       last cleanup. A range of a year or more scans and reviews at a usable speed (note how
-      long, and the number of photos).
+      long, and the number of photos). Scrolling *All* from top to bottom, with photos and
+      videos, never ends the app, and Task Manager shows it well under 1 GB afterwards.
 - [ ] For a month you know, the candidates match those of a pick of the same month.
 
 **Stage, delete, history**

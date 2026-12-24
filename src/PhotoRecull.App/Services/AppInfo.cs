@@ -18,7 +18,7 @@ internal static class AppInfo
     /// </summary>
     public static string Version { get; } = ReadVersion();
 
-    public static ProblemReport CreateProblemReport()
+    public static async Task<ProblemReport> CreateProblemReportAsync()
     {
         var targets = AppServices.Database.LoadSettings().Targets
             .Select(t => (Location(t.FolderPath), t.PhotoFilter))
@@ -28,7 +28,10 @@ internal static class AppInfo
             IsStoreBuild,
             ProblemReport.WindowsVersionText(Environment.OSVersion.Version),
             DisplayLanguage.Culture.Name,
-            targets);
+            targets)
+        {
+            LastCrash = await CrashNotice.LastCrash,
+        };
     }
 
     private static TargetLocation Location(string folderPath) =>
