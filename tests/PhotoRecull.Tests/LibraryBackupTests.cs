@@ -119,6 +119,28 @@ public sealed class LibraryBackupTests : IDisposable
     }
 
     [Fact]
+    public void TheLibraryNotChosen_IsKeptThroughLaterRestores()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        second.AddCleanup(2);
+        second.Backup.Save();
+        first.AddCleanup(1);
+        Assert.Equal(LibraryBackupStatus.BothChanged, first.Backup.Check().Status);
+        first.Backup.Restore(isChosen: true);
+
+        second.AddCleanup(3);
+        second.Backup.Save();
+        Assert.Equal(LibraryBackupStatus.ReadyToRestore, first.Backup.Check().Status);
+        first.Backup.Restore();
+
+        Assert.Equal([1], new AppStateDatabase(first.Backup.LibraryNotChosenPath).LoadCleanups().Select(c => c.From.Month));
+        Assert.Equal([2, 3], first.Months);
+    }
+
+    [Fact]
     public void ALibraryNotSetUp_NeverTakesABackupsPlace()
     {
         new Pc(_root, "first").SetUp().TurnOn().Backup.Save();

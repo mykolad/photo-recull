@@ -67,7 +67,8 @@ public sealed partial class SetupViewModel : ObservableObject
         IsRestoring = true;
         GooglePhotos.SignInCancelCommand.Execute(null);
         await AppServices.Backup.TurnOnAsync(_foundBackupFolder!);
-        if (await LibraryBackupDialogs.RestoreAsync(App.MainWindow.Content.XamlRoot) is { } restored)
+        // If that failed, the folder in use can still be an earlier one.
+        if (AppServices.Backup.Folder == _foundBackupFolder && await LibraryBackupDialogs.RestoreAsync(App.MainWindow.Content.XamlRoot) is { } restored)
         {
             App.MainWindow.ShowShell(restored);
             return;

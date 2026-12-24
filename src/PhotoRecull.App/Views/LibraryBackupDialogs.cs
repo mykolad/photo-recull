@@ -27,12 +27,12 @@ internal static class LibraryBackupDialogs
                     return null;
             }
         }
-        return await RestoreAsync(xamlRoot);
+        return await RestoreAsync(xamlRoot, isChosen: asks);
     }
 
-    public static async Task<string?> RestoreAsync(XamlRoot xamlRoot)
+    public static async Task<string?> RestoreAsync(XamlRoot xamlRoot, bool isChosen = false)
     {
-        if (await AppServices.Backup.RestoreAsync() is not { } backup)
+        if (await AppServices.Backup.RestoreAsync(isChosen) is not { } backup)
             return null;
         await AskForMissingFoldersAsync(xamlRoot);
         return AppText.Strings.Format("Toast_LibraryRestored", backup.ComputerName, LibraryBackupService.TimeText(backup.SavedAt));

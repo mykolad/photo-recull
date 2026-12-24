@@ -30,6 +30,8 @@ public enum LibraryBackupStatus
     NeedsNewerApp,
     FolderMissing,
     Damaged,
+    // The last try failed, so nothing is known that could be acted on.
+    Unknown,
 }
 
 public sealed record LibraryBackupCheck(LibraryBackupStatus Status, LibraryBackupInfo? Backup = null);
@@ -53,6 +55,10 @@ public sealed class LibraryBackup(
     public static string SuggestedFolderIn(string oneDriveFolder) => Path.Combine(oneDriveFolder, "Apps", "PhotoRecull");
 
     public string LibraryBeforeRestorePath => Path.Combine(_dataFolder, "photorecull.before-restore.db");
+
+    // The one the user didn't choose, kept until they choose again: a backup taken without
+    // asking doesn't replace it.
+    public string LibraryNotChosenPath => Path.Combine(_dataFolder, "photorecull.not-chosen.db");
 
     public static bool ExistsIn(string folder) => File.Exists(Path.Combine(folder, FileName));
 
@@ -193,8 +199,8 @@ public sealed class LibraryBackup(
     private const string DamagedRevision = "damaged";
 
     // Replaces this PC's library with the backup, keeping its own sign-in. The library
-    // replaced stays in the data folder.
-    public LibraryBackupInfo Restore()
+    // replaced stays in the data folder. isChosen: the user chose the backup over this library.
+    public LibraryBackupInfo Restore(bool isChosen = false)
     {
         lock (_working)
         {
@@ -221,8 +227,9 @@ public sealed class LibraryBackup(
                 using var destination = Open(library.DatabasePath);
                 if (library.LoadSettings().SetupCompletedAt is not null)
                 {
-                    File.Delete(LibraryBeforeRestorePath);
-                    Execute(destination, "VACUUM INTO $path", ("$path", LibraryBeforeRestorePath));
+                    using var replaced = new TemporaryFile(_dataFolder);
+                    Execute(destination, "VACUUM INTO $path", ("$path", replaced.Path));
+                    File.Copy(replaced.Path, isChosen ? LibraryNotChosenPath : LibraryBeforeRestorePath, overwrite: true);
                 }
                 source.BackupDatabase(destination);
             }

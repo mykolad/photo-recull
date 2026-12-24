@@ -11,6 +11,9 @@ internal sealed class LibraryBackupService
 {
     private static readonly TimeSpan CheckInterval = TimeSpan.FromSeconds(20);
 
+    // Within a minute, as Settings says, however busy the library is.
+    private const int MostChecksBeforeSaving = 3;
+
     private readonly LibraryBackup _backup;
     private readonly ThisPcFile _thisPc;
     private bool _isKeepingSaved;
@@ -76,9 +79,9 @@ internal sealed class LibraryBackupService
         await RunAsync(_backup.Delete);
 
     // The backup now used here, or null if it couldn't be: Failure says why.
-    public async Task<LibraryBackupInfo?> RestoreAsync()
+    public async Task<LibraryBackupInfo?> RestoreAsync(bool isChosen)
     {
-        var check = await RunAsync(() => new(LibraryBackupStatus.UpToDate, _backup.Restore()));
+        var check = await RunAsync(() => new(LibraryBackupStatus.UpToDate, _backup.Restore(isChosen)));
         return Failure is null ? check.Backup : null;
     }
 
@@ -109,6 +112,8 @@ internal sealed class LibraryBackupService
         }
         catch (Exception ex) when (IsExpected(ex))
         {
+            // An earlier check may be of another folder.
+            LastCheck = new(LibraryBackupStatus.Unknown);
             Failure = ex.Message;
         }
         Changed?.Invoke(this, EventArgs.Empty);
@@ -126,6 +131,7 @@ internal sealed class LibraryBackupService
         _isKeepingSaved = true;
         var last = default(Stamp);
         var settled = default(Stamp);
+        int checksWithChanges = 0;
         while (true)
         {
             await Task.Delay(CheckInterval);
@@ -136,8 +142,14 @@ internal sealed class LibraryBackupService
                 continue;
             bool isStill = now == last;
             last = now;
-            if (!isStill || now == settled)
+            if (now == settled && Failure is null)
+            {
+                checksWithChanges = 0;
                 continue;
+            }
+            if (!isStill && ++checksWithChanges < MostChecksBeforeSaving)
+                continue;
+            checksWithChanges = 0;
             var check = await SaveAsync();
             // A folder that's back, empty, looks the same as before: it's tried each time.
             if (Failure is null && check.Status is not (LibraryBackupStatus.ReadyToSave or LibraryBackupStatus.FolderMissing))
