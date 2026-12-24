@@ -813,10 +813,10 @@
             x:Name="PreviewOverlay"
             TabFocusNavigation="Cycle"
             Grid.RowSpan="2"
-            Background="{ThemeResource SmokeFillColorDefaultBrush}"
+            Background="{ThemeResource PreviewScrim}"
             Visibility="{x:Bind ViewModel.Review.IsPreviewOpen, Mode=OneWay, FallbackValue=Collapsed}">
             <Border
-                Margin="40,24"
+                Margin="18"
                 CornerRadius="8"
                 Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
                 BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
@@ -824,12 +824,57 @@
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="320" />
+                        <ColumnDefinition Width="340" />
                     </Grid.ColumnDefinitions>
-                    <Grid Background="Black" CornerRadius="8,0,0,8">
-                        <Image Source="{x:Bind ViewModel.Review.PreviewImage, Mode=OneWay}" Stretch="Uniform" />
+                    <Grid Background="{ThemeResource PreviewPhotoBackground}" CornerRadius="8,0,0,8">
+                        <!-- The arrows are light on the dark photo area in both themes. In theme
+                             dictionaries, so a switch to a contrast theme picks its colors. -->
+                        <Grid.Resources>
+                            <ResourceDictionary>
+                                <ResourceDictionary.ThemeDictionaries>
+                                <ResourceDictionary x:Key="Light">
+                                <SolidColorBrush x:Key="ButtonBackground" Color="#E0FFFFFF" />
+                                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FFFFFFFF" />
+                                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#E0FFFFFF" />
+                                <SolidColorBrush x:Key="ButtonForeground" Color="#1A1A1A" />
+                                <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#000000" />
+                                <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#1A1A1A" />
+                                <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent" />
+                                <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
+                                <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
+                                </ResourceDictionary>
+                                <ResourceDictionary x:Key="Dark">
+                                <SolidColorBrush x:Key="ButtonBackground" Color="#E0FFFFFF" />
+                                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FFFFFFFF" />
+                                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#E0FFFFFF" />
+                                <SolidColorBrush x:Key="ButtonForeground" Color="#1A1A1A" />
+                                <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#000000" />
+                                <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#1A1A1A" />
+                                <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent" />
+                                <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
+                                <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
+                                </ResourceDictionary>
+                                <ResourceDictionary x:Key="HighContrast">
+                                <SolidColorBrush x:Key="ButtonBackground" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="{ThemeResource SystemColorHighlightColor}" />
+                                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="{ThemeResource SystemColorButtonFaceColor}" />
+                                <SolidColorBrush x:Key="ButtonForeground" Color="{ThemeResource SystemColorButtonTextColor}" />
+                                <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                                <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{ThemeResource SystemColorButtonTextColor}" />
+                                <SolidColorBrush x:Key="ButtonBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                                <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="{ThemeResource SystemColorWindowTextColor}" />
+                                <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="{ThemeResource SystemColorWindowTextColor}" />
+                                </ResourceDictionary>
+                                </ResourceDictionary.ThemeDictionaries>
+                            </ResourceDictionary>
+                        </Grid.Resources>
+                        <Image Margin="64,24,64,48" Source="{x:Bind ViewModel.Review.PreviewImage, Mode=OneWay}" Stretch="Uniform" />
                         <Button
-                            Margin="12"
+                            Margin="16"
+                            Width="36"
+                            Height="36"
+                            Padding="0"
+                            CornerRadius="18"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Center"
                             Command="{x:Bind ViewModel.Review.ShowPreviousPreviewCommand, Mode=OneWay}"
@@ -838,7 +883,11 @@
                             <FontIcon Glyph="&#xE76B;" FontSize="14" />
                         </Button>
                         <Button
-                            Margin="12"
+                            Margin="16"
+                            Width="36"
+                            Height="36"
+                            Padding="0"
+                            CornerRadius="18"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
                             Command="{x:Bind ViewModel.Review.ShowNextPreviewCommand, Mode=OneWay}"
@@ -846,22 +895,49 @@
                             AutomationProperties.Name="{l:Loc Key=Preview_Next}">
                             <FontIcon Glyph="&#xE76C;" FontSize="14" />
                         </Button>
+                        <TextBlock
+                            Margin="16,0,16,16"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource PreviewHintForeground}"
+                            Text="{x:Bind ViewModel.Review.PreviewKeysHint, Mode=OneWay}" />
                     </Grid>
-                    <Grid Grid.Column="1" Padding="20" RowSpacing="12">
+                    <Grid Grid.Column="1" Padding="20" RowSpacing="16">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <StackPanel Spacing="4">
-                            <Grid>
+                        <StackPanel Spacing="6">
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Border
+                                    VerticalAlignment="Center"
+                                    Padding="8,2,8,3"
+                                    CornerRadius="10"
+                                    BorderThickness="1"
+                                    BorderBrush="{ThemeResource PreviewPillBorder}"
+                                    Background="{x:Bind views:XamlFunctions.PreviewPillBackground(ViewModel.Review.PreviewTile.StatusPill), Mode=OneWay}">
+                                    <TextBlock
+                                        FontSize="12"
+                                        FontWeight="SemiBold"
+                                        Text="{x:Bind ViewModel.Review.PreviewTile.StatusPillText, Mode=OneWay}"
+                                        Foreground="{x:Bind views:XamlFunctions.PreviewPillForeground(ViewModel.Review.PreviewTile.StatusPill), Mode=OneWay}" />
+                                </Border>
                                 <TextBlock
-                                    Text="{x:Bind ViewModel.Review.PreviewStatusText, Mode=OneWay}"
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
                                     Style="{StaticResource CaptionTextBlockStyle}"
-                                    Foreground="{x:Bind views:XamlFunctions.PreviewStatusBrush(ViewModel.Review.IsPreviewMarkedToRemove), Mode=OneWay}" />
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Text="{x:Bind ViewModel.Review.PreviewPositionText, Mode=OneWay}" />
                                 <Button
                                     x:Name="ClosePreviewButton"
-                                    HorizontalAlignment="Right"
+                                    Grid.Column="2"
                                     Width="28"
                                     Height="28"
                                     Padding="0"
@@ -873,42 +949,92 @@
                             </Grid>
                             <TextBlock
                                 Text="{x:Bind ViewModel.Review.PreviewTile.FileName, Mode=OneWay}"
-                                FontSize="16"
+                                FontSize="15"
                                 FontWeight="SemiBold"
                                 TextWrapping="Wrap" />
-                            <TextBlock Text="{x:Bind ViewModel.Review.PreviewPositionText, Mode=OneWay}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                            <TextBlock
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="{x:Bind ViewModel.Review.PreviewTile.LocalTimeText, Mode=OneWay}" />
                         </StackPanel>
-                        <StackPanel Grid.Row="1" Spacing="10">
-                            <StackPanel>
-                                <TextBlock Text="{l:Loc Key=Preview_LocalTime}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
-                                <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.LocalTimeText, Mode=OneWay}" />
+                        <ScrollViewer Grid.Row="1" Margin="0,0,-12,0" Padding="0,0,12,0">
+                            <StackPanel Spacing="16">
+                                <Border
+                                    Padding="12"
+                                    CornerRadius="6"
+                                    BorderThickness="1"
+                                    BorderBrush="{ThemeResource PreviewPillBorder}"
+                                    Background="{x:Bind views:XamlFunctions.PreviewWhyBackground(ViewModel.Review.PreviewTile.StatusPill), Mode=OneWay}">
+                                    <StackPanel Spacing="8">
+                                        <TextBlock
+                                            FontSize="11"
+                                            FontWeight="SemiBold"
+                                            CharacterSpacing="80"
+                                            Text="{x:Bind ViewModel.Review.PreviewWhyHeading, Mode=OneWay}"
+                                            Foreground="{x:Bind views:XamlFunctions.PreviewPillForeground(ViewModel.Review.PreviewTile.StatusPill), Mode=OneWay}" />
+                                        <TextBlock TextWrapping="Wrap" Text="{x:Bind ViewModel.Review.PreviewTile.WhyText, Mode=OneWay}" />
+                                        <Button
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Left"
+                                            Padding="6"
+                                            Visibility="{x:Bind ViewModel.Review.PreviewTile.HasDecidingPhoto, Mode=OneWay, FallbackValue=Collapsed}"
+                                            Command="{x:Bind ViewModel.Review.ShowDecidingPhotoCommand, Mode=OneWay}"
+                                            AutomationProperties.Name="{x:Bind ViewModel.Review.PreviewTile.DecidingPhotoTitle, Mode=OneWay}"
+                                            AutomationProperties.HelpText="{x:Bind ViewModel.Review.PreviewTile.DecidingPhotoDetail, Mode=OneWay}">
+                                            <Grid ColumnSpacing="10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="72" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Border Width="72" Height="54" CornerRadius="4" Background="{ThemeResource PreviewPhotoBackground}">
+                                                    <Image Stretch="UniformToFill" Source="{x:Bind ViewModel.Review.PreviewTile.DecidingPhoto.Thumbnail, Mode=OneWay}" />
+                                                </Border>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                                                    <TextBlock TextWrapping="Wrap" Text="{x:Bind ViewModel.Review.PreviewTile.DecidingPhotoTitle, Mode=OneWay}" />
+                                                    <TextBlock
+                                                        TextWrapping="Wrap"
+                                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                        Text="{x:Bind ViewModel.Review.PreviewTile.DecidingPhotoDetail, Mode=OneWay}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Button>
+                                    </StackPanel>
+                                </Border>
+                                <StackPanel Spacing="10">
+                                    <StackPanel>
+                                        <TextBlock Text="{l:Loc Key=Preview_LocalTime}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                        <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.LocalTimeText, Mode=OneWay}" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="UTC" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                        <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.UtcTimeText, Mode=OneWay}" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="{l:Loc Key=Preview_TimeFrom}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                        <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.TimeSourceLabel, Mode=OneWay}" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="{l:Loc Key=Preview_TypeAndSize}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                        <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.TypeAndSizeText, Mode=OneWay}" />
+                                    </StackPanel>
+                                    <StackPanel Visibility="{x:Bind ViewModel.Review.PreviewTile.IsInBurst, Mode=OneWay, FallbackValue=Collapsed}">
+                                        <TextBlock Text="{l:Loc Key=Preview_Burst}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                        <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.BurstPositionText, Mode=OneWay}" />
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="{l:Loc Key=Preview_Files}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
+                                        <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.CopiesText, Mode=OneWay}" TextWrapping="Wrap" FontSize="12" />
+                                    </StackPanel>
+                                </StackPanel>
                             </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="UTC" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
-                                <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.UtcTimeText, Mode=OneWay}" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{l:Loc Key=Preview_TimeFrom}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
-                                <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.TimeSourceLabel, Mode=OneWay}" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{l:Loc Key=Preview_TypeAndSize}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
-                                <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.TypeAndSizeText, Mode=OneWay}" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{l:Loc Key=Preview_Burst}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
-                                <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.BurstPositionText, Mode=OneWay}" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{l:Loc Key=Preview_Files}" Style="{StaticResource SecondaryCaptionTextBlockStyle}" />
-                                <TextBlock Text="{x:Bind ViewModel.Review.PreviewTile.CopiesText, Mode=OneWay}" TextWrapping="Wrap" FontSize="12" />
-                            </StackPanel>
-                        </StackPanel>
+                        </ScrollViewer>
                         <StackPanel Grid.Row="2" Spacing="8">
                             <Button
                                 HorizontalAlignment="Stretch"
+                                Style="{StaticResource AccentButtonStyle}"
                                 Command="{x:Bind ViewModel.Review.ToggleKeepInPreviewCommand, Mode=OneWay}"
-                                Visibility="{x:Bind ViewModel.Review.PreviewTile.CanBeKept, Mode=OneWay}"
+                                Visibility="{x:Bind ViewModel.Review.PreviewTile.CanBeKept, Mode=OneWay, FallbackValue=Collapsed}"
                                 Content="{x:Bind views:XamlFunctions.PreviewKeepText(ViewModel.Review.PreviewTile.IsKept), Mode=OneWay}" />
                             <Button
                                 HorizontalAlignment="Stretch"

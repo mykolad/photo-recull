@@ -56,8 +56,21 @@ public static class XamlFunctions
 
     public static double PhotoOpacity(bool isDimmed, double dimmedOpacity) => isDimmed ? dimmedOpacity : 1;
 
-    public static Brush PreviewStatusBrush(bool isMarkedToRemove) =>
-        ThemeBrush(isMarkedToRemove ? "SystemFillColorCriticalBrush" : "TextFillColorSecondaryBrush");
+    // The preview's status pill and its Why box share a tint: red for a photo that
+    // goes, green for one that stays, grey for a skipped one. Named apart from Library's
+    // pill helpers: x:Bind picks an overload by the number of arguments, not their type.
+    public static Brush PreviewPillBackground(ReviewPill pill) => ThemeBrush(PillTint(pill) + "Background");
+
+    public static Brush PreviewPillForeground(ReviewPill pill) => ThemeBrush(PillTint(pill) + "Foreground");
+
+    public static Brush PreviewWhyBackground(ReviewPill pill) => ThemeBrush(PillTint(pill).Replace("Pill", "Why") + "Background");
+
+    private static string PillTint(ReviewPill pill) => pill switch
+    {
+        ReviewPill.ToRemove => "PillRemove",
+        ReviewPill.Skipped => "PillNeutral",
+        _ => "PillStay",
+    };
 
     public static Brush KeepButtonBackground(bool isKept) =>
         ThemeBrush(isKept ? "PillDoneBackground" : "ControlFillColorDefaultBrush");

@@ -33,7 +33,8 @@ public sealed partial class ReviewViewModel : ObservableObject
         IEnumerable<ReviewCopy> Copies(ReviewTileKind kind, Func<MatchResult, List<PhotoFile>> photos) =>
             scanResults
                 .Zip(targets)
-                .SelectMany(pair => photos(pair.First.Match).Select(photo => new ReviewCopy(photo, pair.Second, kind)));
+                .SelectMany(pair => photos(pair.First.Match).Select(photo => new ReviewCopy(photo, pair.Second, kind,
+                    pair.First.Match.TimeApart.TryGetValue(photo, out var apart) ? apart : null)));
 
         // A photo on several targets is one tile; matched and unmatched copies are
         // grouped together, since one target can keep a photo another removes.
@@ -61,7 +62,11 @@ public sealed partial class ReviewViewModel : ObservableObject
         var closestKept = new ClosestKept<ReviewTileViewModel>(
             _timeline.Where(t => t.Kind == ReviewTileKind.Match || t.StaysSomewhere || t.IsKept), t => t.Photo.Timestamp, TimeZoneInfo.Local);
         foreach (var candidate in _candidates)
-            candidate.ClosestKeptOffset = candidate.Photo.Timestamp is { } taken ? closestKept.Find(taken)?.Offset : null;
+        {
+            var found = candidate.Photo.Timestamp is { } taken ? closestKept.Find(taken) : null;
+            candidate.ClosestKept = found?.Photo;
+            candidate.ClosestKeptOffset = found?.Offset;
+        }
     }
 
     // ---------------------------------------------------------------- checks before acting
@@ -295,11 +300,14 @@ public sealed partial class ReviewViewModel : ObservableObject
             {
                 var frames = group.Frames.Select(p => tileByPhoto[p]).ToList();
                 var shown = group.Shown.Select(p => tileByPhoto[p]).ToList();
+                var keptFrame = group.IsBurst ? KeptFrame(frames) : null;
                 for (int i = 0; i < frames.Count; i++)
                 {
                     // Frames are newest first; they're numbered by capture time.
                     frames[i].BurstFrame = group.IsBurst ? frames.Count - i : 0;
                     frames[i].BurstFrames = group.IsBurst ? frames.Count : 0;
+                    frames[i].BurstSpanSeconds = group.SpanSeconds;
+                    frames[i].BurstKeptFrame = keptFrame;
                     frames[i].BurstPositionText = group.IsBurst
                         ? AppText.Strings.Format("Preview_BurstFrame", frames.Count - i, frames.Count, group.SpanSeconds)
                         : AppText.Strings.Get("Preview_NotABurst");
@@ -337,11 +345,14 @@ public sealed partial class ReviewViewModel : ObservableObject
     // first, if there are several) is why the others go.
     private static string BurstLabel(List<ReviewTileViewModel> newestFirst, int spanSeconds)
     {
-        var kept = newestFirst.LastOrDefault(f => f.StaysSomewhere);
+        var kept = KeptFrame(newestFirst);
         return kept is null
             ? AppText.Strings.Plural("Review_BurstLabel", newestFirst.Count, spanSeconds)
             : AppText.Strings.Plural("Review_BurstLabelKept", newestFirst.Count, spanSeconds, kept.BurstFrame);
     }
+
+    private static ReviewTileViewModel? KeptFrame(List<ReviewTileViewModel> newestFirst) =>
+        newestFirst.LastOrDefault(f => f.StaysSomewhere);
 
     // ---------------------------------------------------------------- keep overrides
 
@@ -443,16 +454,12 @@ public sealed partial class ReviewViewModel : ObservableObject
     [ObservableProperty]
     public partial Microsoft.UI.Xaml.Media.ImageSource? PreviewImage { get; set; }
 
-    public string PreviewStatusText => PreviewTile?.Mark switch
-    {
-        ReviewMark.ToRemove when PreviewTile.Copies.Any(c => c.Kind == ReviewTileKind.Match) => PreviewTile.MarkText,
-        ReviewMark.ToRemove => AppText.Strings.Get("Preview_ToRemove"),
-        ReviewMark.KeptByYou => AppText.Strings.Get("Preview_KeptByYou"),
-        _ when PreviewTile?.Kind == ReviewTileKind.Skipped => AppText.Strings.Format("Preview_Skipped", PreviewTile.MarkText),
-        _ => AppText.Strings.Get("Preview_Stays"),
-    };
+    public string PreviewWhyHeading { get; } = AppText.Strings.Get("Preview_Why").ToUpper(DisplayLanguage.Culture);
 
-    public bool IsPreviewMarkedToRemove => PreviewTile?.IsMarkedToRemove == true;
+    // Under the photo; K only does something for a photo that can be kept.
+    public string PreviewKeysHint => PreviewTile?.CanBeKept == true
+        ? AppText.Strings.Get("Preview_KeysHint")
+        : AppText.Strings.Get("Preview_KeysHintNoKeep");
 
     // The arrows walk through what the timeline shows, frames of collapsed
     // bursts included, in timeline order.
@@ -475,8 +482,6 @@ public sealed partial class ReviewViewModel : ObservableObject
         if (PreviewTile is { CanBeKept: true } tile)
         {
             ToggleKeep(tile);
-            OnPropertyChanged(nameof(PreviewStatusText));
-            OnPropertyChanged(nameof(IsPreviewMarkedToRemove));
         }
     }
 
@@ -487,6 +492,18 @@ public sealed partial class ReviewViewModel : ObservableObject
 
     [RelayCommand]
     private void ShowInFolderInPreview() => PreviewTile?.ShowInFolderCommand.Execute(null);
+
+    // The photo that decided this one, to compare. It may be hidden by the filter
+    // (a frame in your pick, under To remove), so All shows it.
+    [RelayCommand]
+    private void ShowDecidingPhoto()
+    {
+        if (PreviewTile?.DecidingPhoto is not { } deciding)
+            return;
+        if (!_shownInOrder.Contains(deciding))
+            ShowFilter(ReviewFilter.All);
+        ShowPreview(deciding);
+    }
 
     private void MovePreview(int step)
     {
@@ -500,9 +517,8 @@ public sealed partial class ReviewViewModel : ObservableObject
     {
         PreviewTile = tile;
         PreviewImage = tile.Thumbnail;
-        OnPropertyChanged(nameof(PreviewStatusText));
-        OnPropertyChanged(nameof(IsPreviewMarkedToRemove));
         OnPropertyChanged(nameof(PreviewPositionText));
+        OnPropertyChanged(nameof(PreviewKeysHint));
         var fullSize = await Thumbnails.LoadAsync(tile.FullPath, ReviewTileViewModel.PreviewPixels);
         if (PreviewTile == tile && fullSize is not null)
             PreviewImage = fullSize;
