@@ -144,4 +144,7 @@
   <data name="Suggest_FromLastCleanup" xml:space="preserve">
     <value>Ab der letzten Bereinigung</value>
   </data>
+  <data name="Suggest_UpToToday" xml:space="preserve">
+    <value>Bis heute</value>
+  </data>
 </root>

@@ -188,4 +188,8 @@
     <value>From last cleanup</value>
     <comment>Suggested date range: from the day after the previous cleanup.</comment>
   </data>
+  <data name="Suggest_UpToToday" xml:space="preserve">
+    <value>Up to today</value>
+    <comment>Suggested date range: from the first day of the earliest picked photo's month to today.</comment>
+  </data>
 </root>

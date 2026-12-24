@@ -32,6 +32,8 @@
                     <SolidColorBrush x:Key="PillStagedBackground" Color="#FFF4CE" />
                     <SolidColorBrush x:Key="PillDoneForeground" Color="#0E6B0E" />
                     <SolidColorBrush x:Key="PillDoneBackground" Color="#DFF6DD" />
+
+                    <SolidColorBrush x:Key="TintedTileBorderBrush" Color="Transparent" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="CleanupDoneBrush" Color="#6CCB5F" />
@@ -55,6 +57,8 @@
                     <SolidColorBrush x:Key="PillStagedBackground" Color="#433519" />
                     <SolidColorBrush x:Key="PillDoneForeground" Color="#6CCB5F" />
                     <SolidColorBrush x:Key="PillDoneBackground" Color="#393D1B" />
+
+                    <SolidColorBrush x:Key="TintedTileBorderBrush" Color="Transparent" />
                 </ResourceDictionary>
                 <!-- Contrast themes: states are told apart by their labels, so use the system's contrast colors. -->
                 <ResourceDictionary x:Key="HighContrast">
@@ -79,6 +83,9 @@
                     <SolidColorBrush x:Key="PillStagedBackground" Color="{ThemeResource SystemColorWindowColor}" />
                     <SolidColorBrush x:Key="PillDoneForeground" Color="{ThemeResource SystemColorWindowTextColor}" />
                     <SolidColorBrush x:Key="PillDoneBackground" Color="{ThemeResource SystemColorWindowColor}" />
+
+                    <!-- Tints don't show in a contrast theme, so a tinted tile gets an outline instead. -->
+                    <SolidColorBrush x:Key="TintedTileBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
 
@@ -87,6 +94,15 @@
                 <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
                 <Setter Property="CornerRadius" Value="8" />
+            </Style>
+
+            <!-- A tip or stat tile inside a card. -->
+            <Style x:Key="TipTileStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorSecondaryBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource TintedTileBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="6" />
+                <Setter Property="Padding" Value="12,10" />
             </Style>
 
             <Style x:Key="PageTitleTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource TitleTextBlockStyle}">

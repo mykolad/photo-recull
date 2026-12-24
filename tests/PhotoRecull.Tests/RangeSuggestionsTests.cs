@@ -15,18 +15,36 @@ public class RangeSuggestionsTests
 
         Assert.Equal(
         [
-            new RangeSuggestion("Whole months", new(2026, 8, 1), new(2026, 9, 30)),
-            new RangeSuggestion("Picked photos only", new(2026, 8, 2), new(2026, 9, 25)),
-            new RangeSuggestion("From last cleanup", new(2026, 8, 1), new(2026, 9, 25)),
+            new RangeSuggestion(RangeSuggestionKind.WholeMonths, "Whole months", new(2026, 8, 1), new(2026, 9, 30)),
+            new RangeSuggestion(RangeSuggestionKind.PickedPhotosOnly, "Picked photos only", new(2026, 8, 2), new(2026, 9, 25)),
+            new RangeSuggestion(RangeSuggestionKind.FromLastCleanup, "From last cleanup", new(2026, 8, 1), new(2026, 9, 25)),
+            new RangeSuggestion(RangeSuggestionKind.UpToToday, "Up to today", new(2026, 8, 1), Today),
         ], suggestions);
     }
 
     [Fact]
-    public void NoPreviousCleanup_OnlyWholeMonthsAndPickedPhotos()
+    public void NoPreviousCleanup_NoFromLastCleanup()
     {
         var suggestions = RangeSuggestions.For(new(2026, 8, 2), new(2026, 9, 25), new CleanupNeighbors(null, null), Today);
 
-        Assert.Equal(["Whole months", "Picked photos only"], suggestions.Select(s => s.Label));
+        Assert.Equal(["Whole months", "Picked photos only", "Up to today"], suggestions.Select(s => s.Label));
+    }
+
+    [Fact]
+    public void UpToToday_IsLeftOutWhenWholeMonthsAlreadyEndsToday()
+    {
+        var suggestions = RangeSuggestions.For(new(2026, 10, 2), new(2026, 10, 20), new CleanupNeighbors(null, null), Today);
+
+        Assert.DoesNotContain(suggestions, s => s.Kind == RangeSuggestionKind.UpToToday);
+    }
+
+    [Fact]
+    public void UpToToday_StopsTheDayBeforeTheNextCleanup()
+    {
+        var upToToday = RangeSuggestions.For(new(2026, 8, 2), new(2026, 8, 20),
+            new CleanupNeighbors(null, NextCleanupStart: new(2026, 9, 10)), Today).Single(s => s.Kind == RangeSuggestionKind.UpToToday);
+
+        Assert.Equal(new DateOnly(2026, 9, 9), upToToday.To);
     }
 
     [Fact]
@@ -54,11 +72,15 @@ public class RangeSuggestionsTests
     public void DuplicateRanges_AreShownOnce()
     {
         // The pick covers whole months and starts the day after the previous cleanup,
-        // so all three suggestions are the same range.
+        // so the first three suggestions are the same range.
         var neighbors = new CleanupNeighbors(PreviousCleanupEnd: new(2026, 7, 31), NextCleanupStart: null);
 
         var suggestions = RangeSuggestions.For(new(2026, 8, 1), new(2026, 8, 31), neighbors, Today);
 
-        Assert.Equal(new RangeSuggestion("Whole months", new(2026, 8, 1), new(2026, 8, 31)), Assert.Single(suggestions));
+        Assert.Equal(
+        [
+            new RangeSuggestion(RangeSuggestionKind.WholeMonths, "Whole months", new(2026, 8, 1), new(2026, 8, 31)),
+            new RangeSuggestion(RangeSuggestionKind.UpToToday, "Up to today", new(2026, 8, 1), Today),
+        ], suggestions);
     }
 }

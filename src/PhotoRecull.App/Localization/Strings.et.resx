@@ -19,7 +19,7 @@
     <value>Ajalugu</value>
   </data>
   <data name="Shell_Connected" xml:space="preserve">
-    <value>Ühendatud</value>
+    <value>Allikad</value>
   </data>
   <data name="CloseDuringRun_Title" xml:space="preserve">
     <value>Fotosid alles teisaldatakse või kustutatakse</value>
@@ -106,7 +106,7 @@
     <value>Sulge</value>
   </data>
   <data name="Setup_FirstTarget" xml:space="preserve">
-    <value>Esimene sihtkoht</value>
+    <value>Varukoopiakaust</value>
   </data>
   <data name="Setup_FirstTargetExplained" xml:space="preserve">
     <value>Kuhu veel teie iPhone'i fotode varukoopiad lähevad: OneDrive, NAS (nt Synology) või mis tahes kaust. Rohkem saate lisada sätetes.</value>
@@ -130,7 +130,7 @@
     <value>Logi sisse</value>
   </data>
   <data name="Settings_Targets" xml:space="preserve">
-    <value>Sihtkohad</value>
+    <value>Varukoopiakaustad</value>
   </data>
   <data name="Settings_TargetsExplained" xml:space="preserve">
     <value>Kaustad, kuhu teie iPhone'i fotode varukoopiad lähevad, ükskõik mis rakendus need sinna paneb: OneDrive'i kaamerarull, NAS või mis tahes kaust, mida failihaldur avada saab. Uus puhastus saab neid kõiki skannida.</value>
@@ -208,10 +208,10 @@
     <value>Valmis</value>
   </data>
   <data name="Status_Staged" xml:space="preserve">
-    <value>Kõrvale pandud</value>
+    <value>Ülevaatuskaustas</value>
   </data>
   <data name="Status_ReadyToAct" xml:space="preserve">
-    <value>Tegutsemiseks valmis</value>
+    <value>Puhastamiseks valmis</value>
   </data>
   <data name="Status_Picked" xml:space="preserve">
     <value>Valitud</value>
@@ -442,7 +442,7 @@
     <value>Kõrvale pandud, ootab kustutamist: {0:N0}</value>
   </data>
   <data name="Library_ReviewStaged" xml:space="preserve">
-    <value>Vaata kõrvale pandud üle</value>
+    <value>Vaata üle ja kustuta</value>
   </data>
   <data name="Library_RemovedAndFreed" xml:space="preserve">
     <value>Eemaldatud: {0:N0} · Vabastatud: {1}</value>
@@ -517,7 +517,7 @@
     <value>Allikas · Pole sisse logitud</value>
   </data>
   <data name="Shell_TargetPath" xml:space="preserve">
-    <value>Sihtkoht · {0}</value>
+    <value>Varukoopiakaust · {0}</value>
   </data>
   <data name="NewCleanup_StartAfterLast" xml:space="preserve">
     <value>Teie viimane puhastus lõpeb {0}. Alustage fotovalijas alates {1}.</value>
@@ -577,7 +577,7 @@
     <value>Ava brauser uuesti</value>
   </data>
   <data name="Flow_ChooseExport" xml:space="preserve">
-    <value>Vali eksport</value>
+    <value>Kasuta Takeouti eksporti…</value>
   </data>
   <data name="Flow_SelectInGooglePhotos" xml:space="preserve">
     <value>Vali hoopis Google Photoses</value>
@@ -585,32 +585,14 @@
   <data name="Flow_RangeTitle" xml:space="preserve">
     <value>Puhastatav ajavahemik</value>
   </data>
-  <data name="Flow_RangeExplained" xml:space="preserve">
-    <value>Teie sihtkohtades selle vahemiku fotod, mida teie valikus pole, saavad eemaldamise kandidaatideks. Soovitus tuleb teie valikust. Vajadusel muutke seda.</value>
-  </data>
   <data name="Flow_From" xml:space="preserve">
     <value>Alates</value>
   </data>
   <data name="Flow_To" xml:space="preserve">
     <value>Kuni</value>
   </data>
-  <data name="Flow_Suggestions" xml:space="preserve">
-    <value>Soovitused</value>
-  </data>
-  <data name="Flow_ScanTargets" xml:space="preserve">
-    <value>Skanni sihtkohad</value>
-  </data>
   <data name="Flow_ScanExplained" xml:space="preserve">
-    <value>Pildistamise ajad loetakse failinimedest ja EXIF-ist ning vastendatakse siis teie valikuga üks ühele (±2 s).</value>
-  </data>
-  <data name="Scan_PhotoFilesFound" xml:space="preserve">
-    <value>Leitud fotofaile</value>
-  </data>
-  <data name="Scan_Skipped" xml:space="preserve">
-    <value>Vahele jäetud</value>
-  </data>
-  <data name="Flow_ReviewResults" xml:space="preserve">
-    <value>Vaata tulemused üle</value>
+    <value>Pildistamise ajad loetakse failinimedest ja EXIF-ist ning iga foto vastendatakse allesjäetuga 2 sekundi täpsusega.</value>
   </data>
   <data name="Result_FailedLabel" xml:space="preserve">
     <value>Nurjus</value>
@@ -676,10 +658,10 @@
     <value>Märgi valmis</value>
   </data>
   <data name="Review_Delete" xml:space="preserve">
-    <value>Kustuta…</value>
+    <value>Kustuta kohe…</value>
   </data>
   <data name="Review_StageCandidates" xml:space="preserve">
-    <value>Pane kandidaadid kõrvale…</value>
+    <value>Teisalda ülevaatuskausta…</value>
   </data>
   <data name="Preview_PreviousTooltip" xml:space="preserve">
     <value>Eelmine (←)</value>
@@ -771,20 +753,11 @@
   <data name="Flow_SelectEveryKeptPhotoFrom" xml:space="preserve">
     <value>Valige iga foto vahemikust {0}, mille Google Photoses alles jätsite, ja klõpsake siis brauseris nuppu „Valmis”.</value>
   </data>
-  <data name="Flow_PickerHelpRange" xml:space="preserve">
-    <value>Fotovalijal pole kuupäevafiltrit. Kerige vahemikuni {0} ja valige iga alles jäetud foto ja video.</value>
-  </data>
-  <data name="Flow_PickerHelp" xml:space="preserve">
-    <value>Fotovalijal pole kuupäevafiltrit. PhotoRecull pakub valitu põhjal ajavahemiku.</value>
-  </data>
-  <data name="Flow_PickerHelpAfterLast" xml:space="preserve">
-    <value>Fotovalijal pole kuupäevafiltrit. Teie viimane puhastus lõpeb {0}, nii et alustage järgmisest päevast. PhotoRecull pakub valitu põhjal ajavahemiku.</value>
-  </data>
   <data name="Flow_ChooseYourTakeout" xml:space="preserve">
     <value>Valige oma Google Takeouti eksport</value>
   </data>
   <data name="Flow_OrUseTakeout" xml:space="preserve">
-    <value>Või kasutage Google Takeouti eksporti</value>
+    <value>Ei soovi sadu fotosid valida?</value>
   </data>
   <data name="Flow_TakeoutHelp" xml:space="preserve">
     <value>Google Photose Google Takeouti eksport sisaldab iga alles jäetud fotot, nii et midagi pole vaja valida. Looge see aadressil takeout.google.com (Google Photos, .zip) ja valige siis kõik selle .zip-failid või kaust, kuhu need lahti pakkisite.</value>
@@ -826,13 +799,10 @@
     <value>Valikut ei saanud salvestada: {0}</value>
   </data>
   <data name="Flow_PhotosPicked_one" xml:space="preserve">
-    <value>{0:N0} foto valitud.</value>
+    <value>{0:N0} foto valitud</value>
   </data>
   <data name="Flow_PhotosPicked_other" xml:space="preserve">
-    <value>{0:N0} fotot valitud.</value>
-  </data>
-  <data name="Flow_PickedEarliestLatest" xml:space="preserve">
-    <value>Varaseim on kuupäevast {0}, hiliseim kuupäevast {1}. Salvestatakse ainult pildistamise ajad.</value>
+    <value>{0:N0} fotot valitud</value>
   </data>
   <data name="Flow_OnlyCaptureTimesSaved" xml:space="preserve">
     <value>Salvestatakse ainult pildistamise ajad.</value>
@@ -841,7 +811,7 @@
     <value>Valige alguskuupäev, mis on lõppkuupäevaga sama või varasem.</value>
   </data>
   <data name="Flow_DaysOutsidePick" xml:space="preserve">
-    <value>Teie valikus pole fotosid nende päevade kohta: {0}. Kõik teie sihtkohtades nendest päevadest märgitakse eemaldamiseks. Kui jätsite tollest ajast fotosid alles, valige uuesti ja lisage need.</value>
+    <value>Teie valikus pole fotosid nende päevade kohta: {0}. Kõik teie varukoopiakaustades nendest päevadest märgitakse eemaldamiseks. Kui jätsite tollest ajast fotosid alles, valige uuesti ja lisage need.</value>
   </data>
   <data name="Flow_OverlapsCleanups_one" xml:space="preserve">
     <value>Kattub teie puhastusega {1}. Seal juba käsitletud fotod skannitakse uuesti.</value>
@@ -851,15 +821,6 @@
   </data>
   <data name="Flow_PickedPhotosLeftOut" xml:space="preserve">
     <value>Mõned valitud fotod jäävad sellest vahemikust välja. Neid eiratakse ja nende päevade faile ei puudutata.</value>
-  </data>
-  <data name="Scan_Complete" xml:space="preserve">
-    <value>Skannimine on valmis</value>
-  </data>
-  <data name="Scan_Scanning_one" xml:space="preserve">
-    <value>Skannin {0:N0} sihtkohta…</value>
-  </data>
-  <data name="Scan_Scanning_other" xml:space="preserve">
-    <value>Skannin {0:N0} sihtkohta…</value>
   </data>
   <data name="Scan_Failed" xml:space="preserve">
     <value>Skannimine nurjus: {0}</value>
@@ -877,13 +838,13 @@
     <value>{0:N0} faili kustutatud.</value>
   </data>
   <data name="Result_SomeFailed_one" xml:space="preserve">
-    <value>{0:N0} faili puhul nurjus. {1} jääb kogus olekusse „Tegutsemiseks valmis”, nii et saate seda kohe või hiljem uuesti proovida.</value>
+    <value>{0:N0} faili puhul nurjus. {1} jääb kogus olekusse „Puhastamiseks valmis”, nii et saate seda kohe või hiljem uuesti proovida.</value>
   </data>
   <data name="Result_SomeFailed_other" xml:space="preserve">
-    <value>{0:N0} faili puhul nurjus. {1} jääb kogus olekusse „Tegutsemiseks valmis”, nii et saate neid kohe või hiljem uuesti proovida.</value>
+    <value>{0:N0} faili puhul nurjus. {1} jääb kogus olekusse „Puhastamiseks valmis”, nii et saate neid kohe või hiljem uuesti proovida.</value>
   </data>
   <data name="Result_NowStaged" xml:space="preserve">
-    <value>{0} on nüüd kogus märgitud olekuga „Kõrvale pandud”.</value>
+    <value>{0} on nüüd kogus olekus „Ülevaatuskaustas”.</value>
   </data>
   <data name="Result_NowDone" xml:space="preserve">
     <value>{0} on nüüd kogus märgitud olekuga „Valmis”.</value>
@@ -912,26 +873,8 @@
   <data name="Result_MarkedDone" xml:space="preserve">
     <value>{0} on nüüd kogus märgitud olekuga „Valmis”. Faile ei teisaldatud ega kustutatud.</value>
   </data>
-  <data name="Scan_IphonePhotosInRange" xml:space="preserve">
-    <value>iPhone'i fotod vahemikus</value>
-  </data>
-  <data name="Scan_PhonePhotosInRange" xml:space="preserve">
-    <value>Telefonifotod vahemikus</value>
-  </data>
-  <data name="Scan_PhotosInRange" xml:space="preserve">
-    <value>Fotod vahemikus</value>
-  </data>
-  <data name="Scan_Starting" xml:space="preserve">
-    <value>Alustan…</value>
-  </data>
   <data name="Scan_Percent" xml:space="preserve">
     <value>{0:0}%</value>
-  </data>
-  <data name="Scan_Reading" xml:space="preserve">
-    <value>Loen …\{0}</value>
-  </data>
-  <data name="Scan_Matched" xml:space="preserve">
-    <value>Vastendatud pildistamise aja järgi, üks ühele ±2 s piires</value>
   </data>
   <data name="Review_TimelineExplained" xml:space="preserve">
     <value>Uusimad eespool. Fotod, millel pole Google Photoses vastet, on tuhmid ja märgitud eemaldamiseks. Sarjad on virnas: klõpsake sarja, et näha selle kaadreid.</value>
@@ -1188,20 +1131,8 @@
   <data name="Step_Pick" xml:space="preserve">
     <value>Valik</value>
   </data>
-  <data name="Step_Range" xml:space="preserve">
-    <value>Vahemik</value>
-  </data>
-  <data name="Step_Scan" xml:space="preserve">
-    <value>Skannimine</value>
-  </data>
   <data name="Step_Review" xml:space="preserve">
     <value>Ülevaatus</value>
-  </data>
-  <data name="Step_Confirm" xml:space="preserve">
-    <value>Kinnitus</value>
-  </data>
-  <data name="Step_Result" xml:space="preserve">
-    <value>Tulemus</value>
   </data>
   <data name="Step_Spoken" xml:space="preserve">
     <value>Samm {0}/{1}: {2}</value>
@@ -1271,5 +1202,122 @@
   </data>
   <data name="Report_NoMailAppExplained" xml:space="preserve">
     <value>Kopeerige aadress ja andmed e-kirja mis tahes e-posti rakenduses või veebisaidil.</value>
+  </data>
+  <data name="Step_Done" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="Flow_SelectFromOnward" xml:space="preserve">
+    <value>Valige iga foto alates {0}, mille alles jätsite, ja klõpsake siis brauseris nuppu „Valmis”.</value>
+  </data>
+  <data name="Flow_TipStartAt" xml:space="preserve">
+    <value>Alustage kuupäevast {0}</value>
+  </data>
+  <data name="Flow_TipStartAtRange" xml:space="preserve">
+    <value>See puhastus hõlmab vahemikku {0}. Valijal pole kuupäevafiltrit, seega kerige sinna.</value>
+  </data>
+  <data name="Flow_TipStartAfterLast" xml:space="preserve">
+    <value>Teie viimane puhastus lõppes kuupäeval {0}. Valijal pole kuupäevafiltrit, seega kerige sinna.</value>
+  </data>
+  <data name="Flow_TipStartAnywhere" xml:space="preserve">
+    <value>Alustage ükskõik kust</value>
+  </data>
+  <data name="Flow_TipStartAnywhereText" xml:space="preserve">
+    <value>Valijal pole kuupäevafiltrit. Kerige vanimate fotodeni, mida soovite puhastada.</value>
+  </data>
+  <data name="Flow_TipSelectKept" xml:space="preserve">
+    <value>Valige, mis alles jäi</value>
+  </data>
+  <data name="Flow_TipSelectKeptText" xml:space="preserve">
+    <value>Ka videod. Kõik, mida te ei vali, loetakse kustutatuks.</value>
+  </data>
+  <data name="Flow_TipStopAt" xml:space="preserve">
+    <value>Lõpetage kuupäeval {0}</value>
+  </data>
+  <data name="Flow_TipStopAtText" xml:space="preserve">
+    <value>Teiste päevade valitud fotosid ei arvestata.</value>
+  </data>
+  <data name="Flow_TipStopAnywhere" xml:space="preserve">
+    <value>Lõpetage, kus soovite</value>
+  </data>
+  <data name="Flow_TipStopAnywhereText" xml:space="preserve">
+    <value>PhotoRecull leiab kuupäevad teie valiku põhjal.</value>
+  </data>
+  <data name="Flow_PickedDaysOnlyCaptureTimes" xml:space="preserve">
+    <value>{0} · salvestatakse ainult pildistamise ajad</value>
+  </data>
+  <data name="Flow_CantReachFolder" xml:space="preserve">
+    <value>Asukohta {0} ei leita. Kontrollige, kas ketas on ühendatud, ja proovige uuesti.</value>
+  </data>
+  <data name="Flow_TryAgain" xml:space="preserve">
+    <value>Proovi uuesti</value>
+  </data>
+  <data name="Flow_NoPhotosInRange" xml:space="preserve">
+    <value>Asukohas {0} pole fotosid vahemikust {1}, seega pole midagi puhastada.</value>
+  </data>
+  <data name="Flow_ChangeRange" xml:space="preserve">
+    <value>Muuda vahemikku</value>
+  </data>
+  <data name="Scan_RowStarting" xml:space="preserve">
+    <value>Skannin asukohta {0}…</value>
+  </data>
+  <data name="Scan_RowScanning_one" xml:space="preserve">
+    <value>Skannin asukohta {1}… {2:N0}/{0:N0} fotost</value>
+  </data>
+  <data name="Scan_RowScanning_other" xml:space="preserve">
+    <value>Skannin asukohta {1}… {2:N0}/{0:N0} fotost</value>
+  </data>
+  <data name="Scan_RowDone_one" xml:space="preserve">
+    <value>{1}: vahemikus {0:N0} foto</value>
+  </data>
+  <data name="Scan_RowDone_other" xml:space="preserve">
+    <value>{1}: vahemikus {0:N0} fotot</value>
+  </data>
+  <data name="Range_Apply" xml:space="preserve">
+    <value>Rakenda</value>
+  </data>
+  <data name="Range_Explained" xml:space="preserve">
+    <value>Asukoha {0} fotod selles vahemikus, mida teie valikus pole, eemaldatakse. Teie valik hõlmab vahemikku {1}.</value>
+  </data>
+  <data name="Range_WholeMonthsExplained" xml:space="preserve">
+    <value>Soovitus: kuud, mida teie valik hõlmab</value>
+  </data>
+  <data name="Range_PickedPhotosOnlyExplained" xml:space="preserve">
+    <value>Ainult päevad esimese ja viimase valitud foto vahel</value>
+  </data>
+  <data name="Range_FromLastCleanupExplained" xml:space="preserve">
+    <value>Viimasele puhastusele järgnevast päevast viimase valitud fotoni</value>
+  </data>
+  <data name="Range_UpToTodayExplained" xml:space="preserve">
+    <value>Teie valikus pole fotosid pärast kuupäeva {0}. Asukoha {1} fotod vahemikust {2} eemaldataks.</value>
+  </data>
+  <data name="Range_ExactDates" xml:space="preserve">
+    <value>Täpsed kuupäevad</value>
+  </data>
+  <data name="Range_ExactDatesExplained" xml:space="preserve">
+    <value>Valige ise esimene ja viimane päev</value>
+  </data>
+  <data name="Review_GapDaysOr" xml:space="preserve">
+    <value>{0} või {1}</value>
+  </data>
+  <data name="Review_GapWillRemove_one" xml:space="preserve">
+    <value>Teie valikus pole fotosid päevadest {1}. Asukohast {2} eemaldatakse neist päevadest {0:N0} foto. Kui jätsite selle alles, valige uuesti ja lisage see.</value>
+  </data>
+  <data name="Review_GapWillRemove_other" xml:space="preserve">
+    <value>Teie valikus pole fotosid päevadest {1}. Asukohast {2} eemaldatakse neist päevadest {0:N0} fotot. Kui jätsite mõne alles, valige uuesti ja lisage need.</value>
+  </data>
+  <data name="Review_NoneMatch_one" xml:space="preserve">
+    <value>Ükski foto asukohas {1} ei vasta teie valikule, seega eemaldataks sealt {0:N0} foto. Kontrollige, kas valisite õigest kontost ja õigetest kuupäevadest.</value>
+  </data>
+  <data name="Review_NoneMatch_other" xml:space="preserve">
+    <value>Ükski foto asukohas {1} ei vasta teie valikule, seega eemaldataks kõik {0:N0}. Kontrollige, kas valisite õigest kontost ja õigetest kuupäevadest.</value>
+  </data>
+  <data name="Review_CheckedRemoveAnyway" xml:space="preserve">
+    <value>Kontrollisin, eemalda siiski</value>
+  </data>
+  <data name="Review_MostRemoved" xml:space="preserve">
+    <value>See eemaldaks {0:P0} asukoha {1} fotodest nendest päevadest, tavalisest rohkem. Veenduge, et teie valik sisaldab kõike, mis alles jäi.</value>
+  </data>
+  <data name="Review_GapNothingExtra" xml:space="preserve">
+    <value>Teie valikus pole fotosid päevadest {0}. Nende päevade fotosid asukohast {1} ei eemaldata.</value>
   </data>
 </root>

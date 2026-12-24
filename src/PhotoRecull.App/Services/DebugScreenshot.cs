@@ -32,7 +32,10 @@ internal static partial class DebugScreenshot
             await GrowToContentHeightAsync(window, handle, root);
             HideFocusRectangle(root);
             await Task.Delay(TimeSpan.FromSeconds(0.5));
-            await SaveWindowPngAsync(handle, outputPath);
+            if (Environment.GetEnvironmentVariable("PHOTORECULL_CAPTURE_XAML") == "1")
+                await SaveXamlPngAsync(root, handle, outputPath);
+            else
+                await SaveWindowPngAsync(handle, outputPath);
             window.Close();
         };
     }
@@ -42,8 +45,8 @@ internal static partial class DebugScreenshot
     public static string? RequestedPage() => Environment.GetEnvironmentVariable("PHOTORECULL_DEBUG_OPEN_PAGE");
 
     // PHOTORECULL_DEBUG_OPEN_CLEANUP=<step>:<cleanup id> opens that cleanup's flow
-    // and drives it to the step (waiting | range | scan | review | review-expanded |
-    // preview | purchase | stage | staged | staged-moveback) using its saved pick, without signing in to Google, so each
+    // and drives it to the step (waiting | scan | review | review-expanded |
+    // preview | change-range | purchase | stage | staged | staged-moveback) using its saved pick, without signing in to Google, so each
     // step can be captured.
     public static (string Step, Guid CleanupId)? RequestedCleanupStep()
     {
@@ -59,17 +62,11 @@ internal static partial class DebugScreenshot
                 flow.IsSavedPickVisible = false;
                 flow.IsPicking = true;
                 break;
-            case "range":
-                await flow.ContinueFromSavedPickCommand.ExecuteAsync(null);
-                break;
             case "scan":
-                await flow.ContinueFromSavedPickCommand.ExecuteAsync(null);
-                await flow.ScanTargetsCommand.ExecuteAsync(null);
+                flow.ShowScanStartingForCapture();
                 break;
-            case "review" or "review-expanded" or "preview" or "purchase" or "stage":
+            case "review" or "review-expanded" or "preview" or "purchase" or "stage" or "change-range":
                 await flow.ContinueFromSavedPickCommand.ExecuteAsync(null);
-                await flow.ScanTargetsCommand.ExecuteAsync(null);
-                flow.ReviewResultsCommand.Execute(null);
                 var stacks = flow.Review?.Days.SelectMany(d => d.Stacks).ToList() ?? [];
                 if (step == "review-expanded" && stacks.FirstOrDefault(s => s.IsBurst) is { } burst)
                     burst.ToggleExpandedCommand.Execute(null);
@@ -232,10 +229,67 @@ internal static partial class DebugScreenshot
         }
         for (var alpha = 3; alpha < pixels.Length; alpha += 4)
             pixels[alpha] = 255;
+        await SavePngAsync(pixels, width, height, GetDpiForWindow(handle), outputPath);
+    }
 
+    // PHOTORECULL_CAPTURE_XAML=1 renders the page's XAML instead: Windows draws no window
+    // while the PC is locked, so PrintWindow would save a blank one. The caption buttons
+    // and Mica are missing, and what's see-through goes onto the window's base colour.
+    // Open popups, such as a dialog and the dimming behind it, are drawn over the page.
+    private static async Task SaveXamlPngAsync(FrameworkElement root, IntPtr handle, string outputPath)
+    {
+        var page = new Microsoft.UI.Xaml.Media.Imaging.RenderTargetBitmap();
+        await page.RenderAsync(root);
+        var pixels = DataReaderBytes(await page.GetPixelsAsync());
+        var scale = root.XamlRoot.RasterizationScale;
+        foreach (var popup in VisualTreeHelper.GetOpenPopupsForXamlRoot(root.XamlRoot).Reverse())
+        {
+            if (popup.Child is not FrameworkElement child || child.ActualWidth < 1 || child.ActualHeight < 1)
+                continue;
+            var layer = new Microsoft.UI.Xaml.Media.Imaging.RenderTargetBitmap();
+            await layer.RenderAsync(child);
+            var at = child.TransformToVisual(root).TransformPoint(default);
+            DrawOver(pixels, page.PixelWidth, page.PixelHeight, DataReaderBytes(await layer.GetPixelsAsync()),
+                layer.PixelWidth, layer.PixelHeight, (int)(at.X * scale), (int)(at.Y * scale));
+        }
+        var background = root.ActualTheme == ElementTheme.Dark ? (R: 0x20, G: 0x20, B: 0x20) : (R: 0xF3, G: 0xF3, B: 0xF3);
+        for (var i = 0; i < pixels.Length; i += 4)
+        {
+            // Premultiplied: the colour already carries its alpha.
+            int transparency = 255 - pixels[i + 3];
+            pixels[i] = (byte)(pixels[i] + background.B * transparency / 255);
+            pixels[i + 1] = (byte)(pixels[i + 1] + background.G * transparency / 255);
+            pixels[i + 2] = (byte)(pixels[i + 2] + background.R * transparency / 255);
+            pixels[i + 3] = 255;
+        }
+        await SavePngAsync(pixels, page.PixelWidth, page.PixelHeight, GetDpiForWindow(handle), outputPath);
+    }
+
+    // Premultiplied "over": the layer's colour plus what shows through it.
+    private static void DrawOver(byte[] pixels, int width, int height, byte[] layer, int layerWidth, int layerHeight, int left, int top)
+    {
+        for (var y = Math.Max(0, top); y < Math.Min(height, top + layerHeight); y++)
+            for (var x = Math.Max(0, left); x < Math.Min(width, left + layerWidth); x++)
+            {
+                int to = (y * width + x) * 4, from = ((y - top) * layerWidth + (x - left)) * 4;
+                int showsThrough = 255 - layer[from + 3];
+                for (var c = 0; c < 4; c++)
+                    pixels[to + c] = (byte)(layer[from + c] + pixels[to + c] * showsThrough / 255);
+            }
+    }
+
+    private static byte[] DataReaderBytes(IBuffer buffer)
+    {
+        var bytes = new byte[buffer.Length];
+        using var reader = DataReader.FromBuffer(buffer);
+        reader.ReadBytes(bytes);
+        return bytes;
+    }
+
+    private static async Task SavePngAsync(byte[] pixels, int width, int height, uint dpi, string outputPath)
+    {
         using var stream = new InMemoryRandomAccessStream();
         var encoder = await BitmapEncoder.CreateAsync(BitmapEncoder.PngEncoderId, stream);
-        var dpi = GetDpiForWindow(handle);
         encoder.SetPixelData(BitmapPixelFormat.Bgra8, BitmapAlphaMode.Ignore, (uint)width, (uint)height, dpi, dpi, pixels);
         await encoder.FlushAsync();
 

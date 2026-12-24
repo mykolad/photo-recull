@@ -14,13 +14,13 @@ namespace PhotoRecull.App.ViewModels;
 
 public enum CleanupFlowStep
 {
+    // Picking, then the scan, which runs on the Pick page and opens Review when it ends.
     Pick,
-    Range,
-    Scan,
     Review,
-    Confirm,
-    Result,
+    Done,
 }
+
+public sealed record PickTip(string Title, string Text);
 
 public sealed partial class CleanupFlowViewModel : ObservableObject
 {
@@ -55,14 +55,12 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     public string SignInBrowserName { get; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsPickStep), nameof(IsRangeStep), nameof(IsScanStep), nameof(IsReviewStep), nameof(IsResultStep), nameof(CanDiscard))]
+    [NotifyPropertyChangedFor(nameof(IsPickStep), nameof(IsReviewStep), nameof(IsDoneStep), nameof(CanDiscard))]
     public partial CleanupFlowStep Step { get; set; }
 
     public bool IsPickStep => Step == CleanupFlowStep.Pick;
-    public bool IsRangeStep => Step == CleanupFlowStep.Range;
-    public bool IsScanStep => Step == CleanupFlowStep.Scan;
-    public bool IsReviewStep => Step is CleanupFlowStep.Review or CleanupFlowStep.Confirm;
-    public bool IsResultStep => Step == CleanupFlowStep.Result;
+    public bool IsReviewStep => Step == CleanupFlowStep.Review;
+    public bool IsDoneStep => Step == CleanupFlowStep.Done;
 
     public string Title => _cleanup is null ? AppText.Strings.Get("Library_NewCleanup") : DateRangeLabel.Format(_cleanup.From, _cleanup.To);
 
@@ -80,7 +78,12 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(IsWaitingForPickerVisible))]
     public partial bool IsSavedPickVisible { get; set; }
 
-    public bool IsWaitingForPickerVisible => !IsSavedPickVisible;
+    // Once a pick is saved the page shows it and the scan, in place of the picker.
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsWaitingForPickerVisible), nameof(IsScanRunning))]
+    public partial bool IsScanStarted { get; set; }
+
+    public bool IsWaitingForPickerVisible => !IsSavedPickVisible && !IsScanStarted;
 
     [ObservableProperty]
     public partial int SavedPickChoiceIndex { get; set; }
@@ -97,22 +100,43 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
     public string WaitingCaption => AppText.Strings.Format("Flow_WaitingForPicker", SignInBrowserName);
 
-    public string WaitingHeadline => _cleanup is null
-        ? AppText.Strings.Get("Flow_SelectEveryKeptPhoto")
-        : AppText.Strings.Format("Flow_SelectEveryKeptPhotoFrom", DateRangeLabel.Format(_cleanup.From, _cleanup.To));
+    // A new cleanup starts where the last one ended: the picker has no date filter, so
+    // the page says where to scroll to.
+    private static DateOnly? PreviousCleanupEnd => CleanupNeighbors.For(AllCleanups(), null).PreviousCleanupEnd;
 
-    public string WaitingHelp
-    {
-        get
-        {
-            if (_cleanup is not null)
-                return AppText.Strings.Format("Flow_PickerHelpRange", DateRangeLabel.Format(_cleanup.From, _cleanup.To));
-            var previousEnd = CleanupNeighbors.For(AllCleanups(), null).PreviousCleanupEnd;
-            return previousEnd is { } end
-                ? AppText.Strings.Format("Flow_PickerHelpAfterLast", DateRangeLabel.FormatDay(end))
-                : AppText.Strings.Get("Flow_PickerHelp");
-        }
-    }
+    public string WaitingHeadline => _cleanup is not null
+        ? AppText.Strings.Format("Flow_SelectEveryKeptPhotoFrom", DateRangeLabel.Format(_cleanup.From, _cleanup.To))
+        : PreviousCleanupEnd is { } end
+            ? AppText.Strings.Format("Flow_SelectFromOnward", DateRangeLabel.FormatDay(end.AddDays(1)))
+            : AppText.Strings.Get("Flow_SelectEveryKeptPhoto");
+
+    // Three short tips beside the wait: where to start, what to select, where to stop.
+    public IReadOnlyList<PickTip> PickTips =>
+    [
+        new(StartTipTitle, StartTipText),
+        new(AppText.Strings.Get("Flow_TipSelectKept"), AppText.Strings.Get("Flow_TipSelectKeptText")),
+        new(StopTipTitle, StopTipText),
+    ];
+
+    private string StartTipTitle => _cleanup is not null
+        ? AppText.Strings.Format("Flow_TipStartAt", DateRangeLabel.FormatDay(_cleanup.From))
+        : PreviousCleanupEnd is { } end
+            ? AppText.Strings.Format("Flow_TipStartAt", DateRangeLabel.FormatDay(end.AddDays(1)))
+            : AppText.Strings.Get("Flow_TipStartAnywhere");
+
+    private string StartTipText => _cleanup is not null
+        ? AppText.Strings.Format("Flow_TipStartAtRange", DateRangeLabel.Format(_cleanup.From, _cleanup.To))
+        : PreviousCleanupEnd is { } end
+            ? AppText.Strings.Format("Flow_TipStartAfterLast", DateRangeLabel.FormatDay(end))
+            : AppText.Strings.Get("Flow_TipStartAnywhereText");
+
+    private string StopTipTitle => _cleanup is not null
+        ? AppText.Strings.Format("Flow_TipStopAt", DateRangeLabel.FormatDay(_cleanup.To))
+        : AppText.Strings.Get("Flow_TipStopAnywhere");
+
+    private string StopTipText => _cleanup is not null
+        ? AppText.Strings.Get("Flow_TipStopAtText")
+        : AppText.Strings.Get("Flow_TipStopAnywhereText");
 
     [ObservableProperty]
     public partial string? PickError { get; set; }
@@ -188,8 +212,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         if (_cleanup is { State: CleanupState.ReadyToAct } cleanup && AppServices.Database.LoadPick(cleanup.Id) is { } savedPick)
         {
             _pickedTimestamps = savedPick.Timestamps;
-            SetDraftRange(cleanup.From, cleanup.To);
-            _ = ScanThenReviewAsync();
+            _ = ScanThenReviewAsync(cleanup.From, cleanup.To);
             return;
         }
         if (IsSavedPickVisible)
@@ -200,10 +223,16 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             _ = PickInBrowserAsync();
     }
 
-    private async Task ScanThenReviewAsync()
+    // A scan that finds nothing in the range stays on the Pick page and says so: there's
+    // nothing to review.
+    private async Task ScanThenReviewAsync(DateOnly from, DateOnly to)
     {
-        await ScanTargetsAsync();
-        if (IsScanComplete)
+        await ScanTargetsAsync(from, to);
+        if (!IsScanComplete)
+            return;
+        if (ScanResults.Sum(r => r.MatchablePhotosInRange + r.Match.Skipped.Count) == 0)
+            NoPhotosInRangeMessage = AppText.Strings.Format("Flow_NoPhotosInRange", TargetsLine, Title);
+        else
             ShowReview();
     }
 
@@ -223,7 +252,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             return;
         }
         _pickedTimestamps = savedPick.Timestamps;
-        ShowRange(_cleanup.From, _cleanup.To);
+        await ScanThenReviewAsync(_cleanup.From, _cleanup.To);
     }
 
     [RelayCommand]
@@ -257,8 +286,10 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanPickAgain))]
     private async Task PickAgainAsync()
     {
+        _scanCancellation?.Cancel();
         Step = CleanupFlowStep.Pick;
         IsSavedPickVisible = false;
+        IsScanStarted = false;
         await PickInBrowserAsync();
     }
 
@@ -276,6 +307,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         var cancellation = _pickCancellation = new CancellationTokenSource();
         PickError = null;
         ReauthenticatingMessage = null;
+        // The range may have changed since the page was first shown (Change range).
+        OnPropertyChanged(nameof(WaitingHeadline));
+        OnPropertyChanged(nameof(PickTips));
         IsPicking = true;
 
         try
@@ -399,8 +433,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                 PickError = AppText.Strings.Get("Flow_TakeoutEmpty");
                 return;
             }
-            await SavePickAsync(read.Timestamps);
-            if (Step == CleanupFlowStep.Range)
+            if (await SavePickAsync(read.Timestamps))
                 ShellPage.Current?.ShowToast(
                     AppText.Strings.Plural("Toast_TakeoutRead", read.Timestamps.Count));
         }
@@ -425,7 +458,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     // The pick and the cleanup details that describe it are saved in one
     // transaction, and only then replace what this flow shows. The transaction runs
     // off the UI thread: a Google Takeout export is a whole library, a row per photo.
-    private async Task SavePickAsync(List<DateTimeOffset> timestamps)
+    // A new cleanup takes the first suggested range (whole months); Change range in
+    // Review picks another. Then the scan starts, and Review opens when it ends.
+    private async Task<bool> SavePickAsync(List<DateTimeOffset> timestamps)
     {
         var pickedDays = timestamps.Select(t => DateRangeFilter.CaptureDay(t, TimeZoneInfo.Local)).ToList();
         var earliest = pickedDays.Min();
@@ -437,7 +472,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         {
             var neighbors = CleanupNeighbors.For(AllCleanups(), null);
             var suggested = RangeSuggestions.For(earliest, latest, neighbors, Today).FirstOrDefault()
-                ?? new RangeSuggestion("", earliest, latest);
+                ?? new RangeSuggestion(RangeSuggestionKind.PickedPhotosOnly, "", earliest, latest);
             pickedCleanup = new Cleanup(Guid.NewGuid(), suggested.From, suggested.To, CleanupState.Picked,
                 timestamps.Count, now, now) { Targets = Targets.ToList() };
         }
@@ -463,7 +498,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         catch (SqliteException ex)
         {
             PickError = AppText.Strings.Format("Flow_CantSavePick", ex.Message);
-            return;
+            return false;
         }
         finally
         {
@@ -474,121 +509,45 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         OnPropertyChanged(nameof(SavedPickTitle));
         OnPropertyChanged(nameof(SavedPickDetail));
         OnPropertyChanged(nameof(WaitingHeadline));
-        OnPropertyChanged(nameof(WaitingHelp));
-        ShowRange(_cleanup.From, _cleanup.To);
+        OnPropertyChanged(nameof(PickTips));
+        OnPropertyChanged(nameof(CanChangeRange));
+        NotifyTitleChanged();
+        _ = ScanThenReviewAsync(_cleanup.From, _cleanup.To);
+        return true;
     }
 
-    // ---------------------------------------------------------------- Range
-
-    public ObservableCollection<RangeSuggestionChipViewModel> Suggestions { get; } = [];
+    // ---------------------------------------------------------------- Change range
 
     public string PickedSummaryTitle => AppText.Strings.Plural("Flow_PhotosPicked", _pickedTimestamps.Count);
 
     public string PickedSummaryMessage => _cleanup is { EarliestPickedDay: { } earliest, LatestPickedDay: { } latest }
-        ? AppText.Strings.Format("Flow_PickedEarliestLatest", DateRangeLabel.FormatDay(earliest), DateRangeLabel.FormatDay(latest))
+        ? AppText.Strings.Format("Flow_PickedDaysOnlyCaptureTimes", DateRangeLabel.Format(earliest, latest))
         : AppText.Strings.Get("Flow_OnlyCaptureTimesSaved");
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsRangeValid))]
-    public partial DateTimeOffset? RangeFrom { get; set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsRangeValid))]
-    public partial DateTimeOffset? RangeTo { get; set; }
-
-    public bool IsRangeValid => DraftRange() is not null;
-
-    [ObservableProperty]
-    public partial string? DaysOutsidePickWarning { get; set; }
-
-    [ObservableProperty]
-    public partial string? OverlapWarning { get; set; }
-
-    [ObservableProperty]
-    public partial string? PickedPhotosLeftOutNote { get; set; }
-
-    [ObservableProperty]
-    public partial string? RangeError { get; set; }
 
     public DateOnly? EarliestPickedDay => _cleanup?.EarliestPickedDay;
 
     public DateOnly? LatestPickedDay => _cleanup?.LatestPickedDay;
 
-    public event EventHandler? RangeChanged;
+    public (DateOnly From, DateOnly To)? CurrentRange => _cleanup is null ? null : (_cleanup.From, _cleanup.To);
 
-    private void ShowRange(DateOnly from, DateOnly to)
+    public bool CanChangeRange => _cleanup is { EarliestPickedDay: not null } && !IsActing;
+
+    public IReadOnlyList<RangeSuggestion> SuggestedRanges() =>
+        _cleanup is { EarliestPickedDay: { } earliest, LatestPickedDay: { } latest }
+            ? RangeSuggestions.For(earliest, latest, CleanupNeighbors.For(AllCleanups(), _cleanup), Today)
+            : [];
+
+    public IReadOnlyList<Cleanup> OverlappingCleanups(DateOnly from, DateOnly to) =>
+        RangeChecks.OverlappingCleanups(AllCleanups(), _cleanup?.Id, from, to);
+
+    // Scans again with the same pick. Keeps are saved per file, so they still apply.
+    public Task ChangeRangeAsync(DateOnly from, DateOnly to)
     {
-        Suggestions.Clear();
-        if (_cleanup is { EarliestPickedDay: { } earliest, LatestPickedDay: { } latest })
-        {
-            var neighbors = CleanupNeighbors.For(AllCleanups(), _cleanup);
-            foreach (var suggestion in RangeSuggestions.For(earliest, latest, neighbors, Today))
-                Suggestions.Add(new RangeSuggestionChipViewModel(suggestion, s => SetDraftRange(s.From, s.To)));
-        }
-        OnPropertyChanged(nameof(PickedSummaryTitle));
-        OnPropertyChanged(nameof(PickedSummaryMessage));
-        NotifyTitleChanged();
-        SetDraftRange(from, to);
-        Step = CleanupFlowStep.Range;
-    }
-
-    // Both ends change together, so the checks run once on the new range rather
-    // than in between, when only one end has moved and the range can look invalid.
-    private void SetDraftRange(DateOnly from, DateOnly to)
-    {
-        _isSettingBothRangeEnds = true;
-        RangeFrom = new DateTimeOffset(from.ToDateTime(TimeOnly.MinValue));
-        RangeTo = new DateTimeOffset(to.ToDateTime(TimeOnly.MinValue));
-        _isSettingBothRangeEnds = false;
-        UpdateRangeChecks();
-    }
-
-    private bool _isSettingBothRangeEnds;
-
-    partial void OnRangeFromChanged(DateTimeOffset? value)
-    {
-        if (!_isSettingBothRangeEnds)
-            UpdateRangeChecks();
-    }
-
-    partial void OnRangeToChanged(DateTimeOffset? value)
-    {
-        if (!_isSettingBothRangeEnds)
-            UpdateRangeChecks();
-    }
-
-    public (DateOnly From, DateOnly To)? DraftRange()
-    {
-        if (RangeFrom is not { } from || RangeTo is not { } to)
-            return null;
-        var (fromDay, toDay) = (DateOnly.FromDateTime(from.Date), DateOnly.FromDateTime(to.Date));
-        return fromDay <= toDay ? (fromDay, toDay) : null;
-    }
-
-    private void UpdateRangeChecks()
-    {
-        var draft = DraftRange();
-        RangeError = draft is null ? AppText.Strings.Get("Flow_RangeInvalid") : null;
-        foreach (var chip in Suggestions)
-            chip.IsSelected = draft is { } d && chip.Suggestion.From == d.From && chip.Suggestion.To == d.To;
-
-        DaysOutsidePickWarning = OverlapWarning = PickedPhotosLeftOutNote = null;
-        if (draft is { } range && _cleanup is { EarliestPickedDay: { } earliest, LatestPickedDay: { } latest })
-        {
-            var daysOutside = RangeChecks.DaysOutsideThePick(range.From, range.To, earliest, latest);
-            if (daysOutside.Count > 0)
-                DaysOutsidePickWarning = AppText.Strings.Format("Flow_DaysOutsidePick",
-                    string.Join(", ", daysOutside.Select(days => DateRangeLabel.Format(days.From, days.To))));
-
-            var overlapping = RangeChecks.OverlappingCleanups(AllCleanups(), _cleanup.Id, range.From, range.To);
-            if (overlapping.Count > 0)
-                OverlapWarning = AppText.Strings.Plural("Flow_OverlapsCleanups", overlapping.Count,
-                    string.Join(", ", overlapping.Select(c => DateRangeLabel.Format(c.From, c.To))));
-
-            if (RangeChecks.LeavesSomePickedPhotosOutside(range.From, range.To, earliest, latest))
-                PickedPhotosLeftOutNote = AppText.Strings.Get("Flow_PickedPhotosLeftOut");
-        }
-        RangeChanged?.Invoke(this, EventArgs.Empty);
+        if (_cleanup is null || from > to)
+            return Task.CompletedTask;
+        Review = null;
+        Step = CleanupFlowStep.Pick;
+        return ScanThenReviewAsync(from, to);
     }
 
     // ---------------------------------------------------------------- Scan
@@ -596,30 +555,31 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     public ObservableCollection<TargetScanRowViewModel> ScanRows { get; } = [];
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ScanTitle), nameof(CanDiscard))]
+    [NotifyPropertyChangedFor(nameof(CanDiscard), nameof(IsScanRunning))]
     public partial bool IsScanComplete { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanDiscard), nameof(IsScanRunning))]
     public partial string? ScanError { get; set; }
 
-    public string ScanTitle => IsScanComplete
-        ? AppText.Strings.Get("Scan_Complete")
-        : AppText.Strings.Plural("Scan_Scanning", Targets.Count);
+    [ObservableProperty]
+    public partial string? NoPhotosInRangeMessage { get; set; }
+
+    public bool IsScanRunning => IsScanStarted && !IsScanComplete && ScanError is null;
 
     public IReadOnlyList<TargetScanResult> ScanResults { get; private set; } = [];
 
-    [RelayCommand]
-    private async Task ScanTargetsAsync()
+    private async Task ScanTargetsAsync(DateOnly from, DateOnly to)
     {
-        if (_cleanup is null || DraftRange() is not { } range)
+        if (_cleanup is null)
             return;
 
         // Until this scan succeeds, results from an earlier scan (maybe of other
         // dates) no longer describe the cleanup.
         _cleanup = _cleanup with
         {
-            From = range.From,
-            To = range.To,
+            From = from,
+            To = to,
             State = CleanupState.Picked,
             ToRemoveCount = null,
             LastActivityAt = DateTimeOffset.Now,
@@ -629,12 +589,18 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
         _scanCancellation?.Cancel();
         var cancellation = _scanCancellation = new CancellationTokenSource();
-        ScanRows.Clear();
-        foreach (var target in Targets)
-            ScanRows.Add(new TargetScanRowViewModel(target));
-        IsScanComplete = false;
-        ScanError = null;
-        Step = CleanupFlowStep.Scan;
+        PrepareScanRows();
+
+        // A folder that isn't there (a network drive offline, OneDrive not running, a USB
+        // drive unplugged) is named, rather than failing with the system's message.
+        var unreachable = await Task.Run(() => Targets.FirstOrDefault(t => !Directory.Exists(t.FolderPath)));
+        if (cancellation.IsCancellationRequested)
+            return;
+        if (unreachable is not null)
+        {
+            ScanError = AppText.Strings.Format("Flow_CantReachFolder", unreachable.FolderPath);
+            return;
+        }
 
         try
         {
@@ -646,7 +612,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                 return Task.Run(() =>
                 {
                     var result = CleanupScanner.ScanAndMatch(SyncTargets.Create(row.Target), picked,
-                        range.From, range.To, TimeZoneInfo.Local, progress, cancellation.Token);
+                        from, to, TimeZoneInfo.Local, progress, cancellation.Token);
                     _uiThread.TryEnqueue(() => row.ShowResult(result));
                     return result;
                 }, cancellation.Token);
@@ -677,17 +643,37 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         IsScanComplete = true;
     }
 
-    [RelayCommand]
-    private void CancelScan()
+    // The picked card with a row per backup folder, before the first file is read.
+    public void PrepareScanRows()
     {
-        _scanCancellation?.Cancel();
-        Step = CleanupFlowStep.Range;
+        ScanRows.Clear();
+        foreach (var target in Targets)
+            ScanRows.Add(new TargetScanRowViewModel(target));
+        IsSavedPickVisible = false;
+        IsScanStarted = true;
+        IsScanComplete = false;
+        ScanError = null;
+        NoPhotosInRangeMessage = null;
+        OnPropertyChanged(nameof(PickedSummaryTitle));
+        OnPropertyChanged(nameof(PickedSummaryMessage));
+        OnPropertyChanged(nameof(CanDiscard));
     }
 
-    [RelayCommand]
-    private void ReviewResults() => ShowReview();
+#if DEBUG
+    // The picked card as a scan of the saved pick starts; no file is read, so it stays.
+    public void ShowScanStartingForCapture()
+    {
+        if (_cleanup is not null && AppServices.Database.LoadPick(_cleanup.Id) is { } savedPick)
+            _pickedTimestamps = savedPick.Timestamps;
+        PrepareScanRows();
+    }
+#endif
 
-    // ---------------------------------------------------------------- Review, Confirm, Result
+    [RelayCommand]
+    private Task RetryScanAsync() =>
+        _cleanup is null ? Task.CompletedTask : ScanThenReviewAsync(_cleanup.From, _cleanup.To);
+
+    // ---------------------------------------------------------------- Review, Done
 
     [ObservableProperty]
     public partial ReviewViewModel? Review { get; set; }
@@ -696,13 +682,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     {
         if (_cleanup is null)
             return;
-        Review = new ReviewViewModel(_cleanup, ScanResults, Targets);
+        Review = new ReviewViewModel(_cleanup, ScanResults, Targets, TargetsLine);
         Step = CleanupFlowStep.Review;
     }
-
-    public void BeginConfirm() => Step = CleanupFlowStep.Confirm;
-
-    public void CancelConfirm() => Step = CleanupFlowStep.Review;
 
     public string? DefaultStageFolderFor(TargetSettings target) =>
         SyncTargets.DefaultStageFolders(Targets, _cleanup!.From, _cleanup.To).GetValueOrDefault(target);
@@ -887,6 +869,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             Review.IsActionRunning = value;
         ShellPage.Current?.SetNavigationLocked(value);
         OnPropertyChanged(nameof(CanDiscard));
+        OnPropertyChanged(nameof(CanChangeRange));
     }
 
     public ObservableCollection<ResultTargetRow> ResultTargets { get; } = [];
@@ -939,7 +922,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             ResultFailures.Add(new ResultFailureRow(failure.Photo.FileName, target.Name, failure.Reason));
 
         NotifyTitleChanged();
-        Step = CleanupFlowStep.Result;
+        Step = CleanupFlowStep.Done;
     }
 
     [RelayCommand(CanExecute = nameof(CanLeave))]
@@ -967,7 +950,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         ResultFailures.Clear();
         _lastFailures = [];
         NotifyTitleChanged();
-        Step = CleanupFlowStep.Result;
+        Step = CleanupFlowStep.Done;
     }
 
     [RelayCommand(CanExecute = nameof(CanLeave))]
@@ -980,9 +963,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     // Not while a pick or a scan is running: either would save the cleanup again
     // when it finishes. Not once files were moved or deleted (see CanBeDiscarded).
     public bool CanDiscard => _cleanup is { CanBeDiscarded: true } && !IsActing
-        && (Step is CleanupFlowStep.Range or CleanupFlowStep.Review
-            || (Step == CleanupFlowStep.Pick && !IsPicking && !IsReadingTakeout)
-            || (Step == CleanupFlowStep.Scan && IsScanComplete));
+        && (Step == CleanupFlowStep.Review
+            || (Step == CleanupFlowStep.Pick && !IsPicking && !IsReadingTakeout && !IsScanRunning));
 
     public bool Discard()
     {

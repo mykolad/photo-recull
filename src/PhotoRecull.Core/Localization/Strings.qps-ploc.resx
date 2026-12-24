@@ -144,4 +144,7 @@
   <data name="Suggest_FromLastCleanup" xml:space="preserve">
     <value>[Ƒŕöɱ ļåšţ çļéåñûþ ~~~~~~~~~~]</value>
   </data>
+  <data name="Suggest_UpToToday" xml:space="preserve">
+    <value>[Ûþ ţö ţöđåý ~~~~~~]</value>
+  </data>
 </root>
