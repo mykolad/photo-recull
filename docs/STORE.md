@@ -208,6 +208,8 @@ smaller can be a follow-up issue.
       the region's first day of the week.
 - [ ] In Library, clicking anywhere on a cleanup's card opens it; **Discard** asks first.
 - [ ] Scan, then Review: bursts are stacked, Live Photos go with their video, **Keep** works.
+- [ ] Review opens on *All*, with *In your pick* only on burst frames; *To remove* shows only
+      photos that go. After **Keep**, a photo is under *Staying*, where it can be undone.
 - [ ] After a scan, Review shows *Preparing thumbnails* with a thin bar; meanwhile scrolling
       works, and once it's done, photos show at once. Leaving Review or closing the app
       midway works, and it goes on from there the next time.

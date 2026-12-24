@@ -1468,29 +1468,9 @@
     <value>{0} · {1}</value>
     <comment>Review day header: {0} is how many go ("4 to remove"), {1} how many stay ("4 staying").</comment>
   </data>
-  <data name="Review_ReasonKeptByYou" xml:space="preserve">
-    <value>you kept it</value>
-    <comment>Reason under a photo the person kept by hand.</comment>
-  </data>
-  <data name="Review_ReasonMatches" xml:space="preserve">
-    <value>matches your pick</value>
-    <comment>Reason under a photo that stays because it matches one picked in Google Photos.</comment>
-  </data>
   <data name="Review_ReasonFrame" xml:space="preserve">
     <value>Frame {0} of {1}</value>
     <comment>Reason under a photo in a burst. {0} is the frame's number by capture time, {1} the burst's frame count.</comment>
-  </data>
-  <data name="Review_ReasonNoneKeptThatDay" xml:space="preserve">
-    <value>nothing kept that day</value>
-    <comment>Reason under a photo to remove when no photo from that day stays.</comment>
-  </data>
-  <data name="Review_ReasonKeptEarlier" xml:space="preserve">
-    <value>kept one {0} earlier</value>
-    <comment>Reason under a photo to remove: the closest photo that stays was taken {0} earlier, such as "2 min 37 s".</comment>
-  </data>
-  <data name="Review_ReasonKeptLater" xml:space="preserve">
-    <value>kept one {0} later</value>
-    <comment>Reason under a photo to remove: the closest photo that stays was taken {0} later, such as "2 min 37 s".</comment>
   </data>
   <data name="Review_UndoKeep" xml:space="preserve">
     <value>Undo keep</value>

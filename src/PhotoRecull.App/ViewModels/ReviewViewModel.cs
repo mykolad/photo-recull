@@ -53,7 +53,6 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         FindClosestKept();
         var settings = AppServices.Database.LoadSettings();
         ShowTimesInUtc = settings.ShowCaptureTimesInUtc;
-        Filter = settings.ReviewFilter;
         RefreshChecks();
         ShowTab(ReviewTab.Timeline);
     }
@@ -275,9 +274,10 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
 
     public bool HasNothingShown => Days.Count == 0;
 
-    // Kept photos stay in To remove, so Keep can be undone there; this says what that means.
-    public bool HasKeptEveryPhoto => !IsSkippedTab && Filter == ReviewFilter.ToRemove
-        && _candidates.Count > 0 && _candidates.All(t => t.IsKept);
+    // Photos just kept are still in To remove, to undo, until it's opened again.
+    public bool HasKeptEveryPhoto => IsToRemoveFilter && !HasNothingShown && IsEveryCandidateKept;
+
+    private bool IsEveryCandidateKept => _candidates.Count > 0 && _candidates.All(t => t.IsKept);
 
     public string KeptEveryPhotoText => AppText.Strings.Get("Review_KeptEveryPhoto");
 
@@ -286,6 +286,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         (ReviewTab.Skipped, _) => AppText.Strings.Get("Review_NothingSkipped"),
         (_, ReviewFilter.ToRemove) when _candidates.Count == 0 =>
             AppText.Strings.Format("Review_AlreadyMatches", _targetsLine, DateRangeLabel.Format(_cleanup.From, _cleanup.To)),
+        (_, ReviewFilter.ToRemove) => KeptEveryPhotoText,
         (_, ReviewFilter.Staying) => AppText.Strings.Get("Review_AllToRemove"),
         _ => AppText.Strings.Get("Review_NoPhotos"),
     };
@@ -303,7 +304,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     {
         ShowTimesInUtc = !ShowTimesInUtc;
         AppServices.Database.SaveSettings(AppServices.Database.LoadSettings() with { ShowCaptureTimesInUtc = ShowTimesInUtc });
-        ShowTab(SelectedTab);
+        ShowTab(SelectedTab, keepsWhatIsShown: true);
     }
 
     private static string LocalUtcOffset
@@ -328,11 +329,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     {
         if (filter == Filter && !IsSkippedTab)
             return;
-        if (filter != Filter)
-        {
-            Filter = filter;
-            AppServices.Database.SaveSettings(AppServices.Database.LoadSettings() with { ReviewFilter = Filter });
-        }
+        Filter = filter;
         ShowTab(ReviewTab.Timeline);
     }
 
@@ -341,8 +338,11 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     [RelayCommand]
     private void ShowSkipped() => ShowTab(ReviewTab.Skipped);
 
-    private void ShowTab(ReviewTab tab)
+    // keepsWhatIsShown: a photo just kept under To remove stays there, to undo, until the
+    // view is changed.
+    private void ShowTab(ReviewTab tab, bool keepsWhatIsShown = false)
     {
+        var shownBefore = keepsWhatIsShown ? _shownInOrder.ToHashSet() : null;
         SelectedTab = tab;
         var tiles = tab == ReviewTab.Timeline ? _timeline : _skipped;
         var filter = tab == ReviewTab.Timeline ? Filter : ReviewFilter.All;
@@ -357,10 +357,12 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         var tileByPhoto = tiles.ToDictionary<ReviewTileViewModel, PhotoFile>(t => t.Photo, ReferenceEqualityComparer.Instance);
         var zone = ShowTimesInUtc ? TimeZoneInfo.Utc : TimeZoneInfo.Local;
 
+        bool IsShown(PhotoFile photo) => shownBefore?.Contains(tileByPhoto[photo]) ?? ReviewTimeline.IsShown(tileByPhoto[photo].Mark, filter);
+
         Days.Clear();
         _dayOfTile.Clear();
         var shownInOrder = new List<ReviewTileViewModel>();
-        foreach (var day in ReviewTimeline.NewestFirst(tiles.Select(t => t.Photo), p => tileByPhoto[p].Mark, filter, zone))
+        foreach (var day in ReviewTimeline.NewestFirst(tiles.Select(t => t.Photo), IsShown, zone))
         {
             var segments = new List<ReviewSegmentViewModel>();
             var run = new List<ReviewTileViewModel>();
@@ -389,10 +391,13 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
                 if (run.Count > 0)
                     segments.Add(new ReviewSegmentViewModel(null, run, Layout));
                 run = [];
-                segments.Add(new ReviewSegmentViewModel(BurstLabel(frames, group.SpanSeconds), shown, Layout));
+                segments.Add(new ReviewSegmentViewModel(BurstLabel(frames, group.SpanSeconds, namesKeptFrame: filter == ReviewFilter.All), shown, Layout));
             }
             if (run.Count > 0)
                 segments.Add(new ReviewSegmentViewModel(null, run, Layout));
+
+            foreach (var segment in segments)
+                segment.MakeRoomForDetails();
 
             var dayLabel = day.Day is { } d
                 ? d.ToDateTime(TimeOnly.MinValue).ToString(AppText.Strings.Get("Pattern_ReviewDay"), DisplayLanguage.Culture)
@@ -410,10 +415,10 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     }
 
     // "Burst · 4 frames in 2 s · you kept frame 2": the frame in Google Photos (the
-    // first, if there are several) is why the others go.
-    private static string BurstLabel(List<ReviewTileViewModel> newestFirst, int spanSeconds)
+    // first, if there are several) is why the others go. Only All shows it with them.
+    private static string BurstLabel(List<ReviewTileViewModel> newestFirst, int spanSeconds, bool namesKeptFrame)
     {
-        var kept = KeptFrame(newestFirst);
+        var kept = namesKeptFrame ? KeptFrame(newestFirst) : null;
         return kept is null
             ? AppText.Strings.Plural("Review_BurstLabel", newestFirst.Count, spanSeconds)
             : AppText.Strings.Plural("Review_BurstLabelKept", newestFirst.Count, spanSeconds, kept.BurstFrame);
@@ -490,7 +495,10 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         foreach (var copy in tile.IsKept ? tile.CandidateCopies : tile.Copies)
             AppServices.Database.SetPhotoKept(_cleanup.Id, copy.Photo.Path, tile.IsKept);
         if (_dayOfTile.TryGetValue(tile, out var day))
+        {
             day.Refresh();
+            day.Segments.FirstOrDefault(s => s.Tiles.Contains(tile))?.MakeRoomForDetails();
+        }
         foreach (var changed in (string[])[nameof(Headline), nameof(SummaryText), nameof(ToRemoveCountText), nameof(StayingCountText),
             nameof(ToRemoveFilterName), nameof(StayingFilterName), nameof(MoveButtonText)])
             OnPropertyChanged(changed);
@@ -534,7 +542,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
 
     protected override void ActOn(PreviewedPhoto photo) => ToggleKeep((ReviewTileViewModel)photo);
 
-    // A frame in your pick is hidden under To remove.
+    // Photos that stay are hidden under To remove.
     protected override void ShowEveryPhoto() => ShowFilter(ReviewFilter.All);
 }
 

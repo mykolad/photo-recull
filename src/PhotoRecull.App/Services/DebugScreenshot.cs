@@ -76,7 +76,7 @@ internal static partial class DebugScreenshot
     }
 
     // PHOTORECULL_DEBUG_OPEN_CLEANUP=<step>:<cleanup id> opens that cleanup's flow
-    // and drives it to the step (waiting | takeout-read | takeout-problems | scan | review | review-staying | review-all | review-touch |
+    // and drives it to the step (waiting | takeout-read | takeout-problems | scan | review | review-to-remove | review-staying | review-all | review-touch |
     // preview | preview-burst | preview-deciding | preview-stays | preview-kept | done-staged | done-busy | done-deleted | delete-dialog | change-range | purchase | stage | staged | staged-moveback | staged-preview) using its saved pick, without signing in to Google, so each
     // step can be captured.
     public static (string Step, Guid CleanupId)? RequestedCleanupStep()
@@ -113,14 +113,13 @@ internal static partial class DebugScreenshot
             case "scan":
                 flow.ShowScanStartingForCapture();
                 break;
-            case "review" or "review-staying" or "review-all" or "review-touch" or "preview" or "preview-burst" or "preview-deciding" or "preview-stays" or "preview-kept" or "done-staged" or "done-busy" or "done-deleted" or "delete-dialog" or "purchase" or "stage" or "change-range":
+            case "review" or "review-to-remove" or "review-staying" or "review-all" or "review-touch" or "preview" or "preview-burst" or "preview-deciding" or "preview-stays" or "preview-kept" or "done-staged" or "done-busy" or "done-deleted" or "delete-dialog" or "purchase" or "stage" or "change-range":
                 await flow.ContinueFromSavedPickCommand.ExecuteAsync(null);
                 if (step == "review-staying")
                     flow.Review?.ShowFilter(Core.Library.ReviewFilter.Staying);
                 if (step is "review-all" or "preview-stays")
                     flow.Review?.ShowFilter(Core.Library.ReviewFilter.All);
-                // The filter is saved, so one left on Staying would hide the photos that go.
-                if (step is "preview" or "preview-burst" or "preview-deciding" or "preview-kept")
+                if (step is "review-to-remove" or "preview" or "preview-burst" or "preview-deciding" or "preview-kept")
                     flow.Review?.ShowFilter(Core.Library.ReviewFilter.ToRemove);
                 var tiles = flow.Review?.Days.SelectMany(d => d.Segments).SelectMany(s => s.Tiles).ToList() ?? [];
                 // A photo that goes, a burst frame that goes, one that stays, and one kept by hand.

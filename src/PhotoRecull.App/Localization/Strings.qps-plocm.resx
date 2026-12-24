@@ -1104,23 +1104,8 @@
   <data name="Review_DayCounts" xml:space="preserve">
     <value>[{0} · {1} ~~~]</value>
   </data>
-  <data name="Review_ReasonKeptByYou" xml:space="preserve">
-    <value>[ýöû ķéþţ îţ ~~~~~~]</value>
-  </data>
-  <data name="Review_ReasonMatches" xml:space="preserve">
-    <value>[ɱåţçĥéš ýöûŕ þîçķ ~~~~~~~~~~]</value>
-  </data>
   <data name="Review_ReasonFrame" xml:space="preserve">
     <value>[Ƒŕåɱé {0} öƒ {1} ~~~~~~~~~~]</value>
-  </data>
-  <data name="Review_ReasonNoneKeptThatDay" xml:space="preserve">
-    <value>[ñöţĥîñĝ ķéþţ ţĥåţ đåý ~~~~~~~~]</value>
-  </data>
-  <data name="Review_ReasonKeptEarlier" xml:space="preserve">
-    <value>[ķéþţ öñé {0} éåŕļîéŕ ~~~~~~~~~~]</value>
-  </data>
-  <data name="Review_ReasonKeptLater" xml:space="preserve">
-    <value>[ķéþţ öñé {0} ļåţéŕ ~~~~~~~~~]</value>
   </data>
   <data name="Review_UndoKeep" xml:space="preserve">
     <value>[Ûñđö ķééþ ~~~~~~~~~]</value>

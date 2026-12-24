@@ -57,13 +57,13 @@ public class ReviewTimelineTests
     }
 
     [Fact]
-    public void ToRemove_ShowsCandidates_IncludingThoseKeptByHand_AndBurstsWhole()
+    public void ToRemove_ShowsOnlyPhotosThatGo_WithoutABurstsStayingFrame()
     {
         var day = ReviewTimeline.NewestFirst(AllPhotos, MarkOf, ReviewFilter.ToRemove, Utc).Single();
 
-        Assert.Collection(day.Stacks,
-            s => Assert.Equal([KeptByHand], s.Shown),
-            s => Assert.Equal([BurstNewest, BurstMiddle, BurstOldest], s.Shown));
+        var burst = Assert.Single(day.Stacks);
+        Assert.Equal([BurstNewest, BurstMiddle, BurstOldest], burst.Frames);
+        Assert.Equal([BurstNewest, BurstOldest], burst.Shown);
     }
 
     [Fact]

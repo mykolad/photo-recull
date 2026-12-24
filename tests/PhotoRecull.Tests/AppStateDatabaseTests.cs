@@ -110,7 +110,6 @@ public class AppStateDatabaseTests : IDisposable
             Targets = [new TargetSettings("OneDrive", @"C:\Users\me\OneDrive\Pictures\Camera Roll")],
             TakeoutFolder = @"\\nas\home\Takeout",
             ShowCaptureTimesInUtc = true,
-            ReviewFilter = ReviewFilter.Staying,
             SetupCompletedAt = new DateTimeOffset(2026, 10, 28, 9, 0, 0, TimeSpan.FromHours(2)),
         };
 
@@ -121,7 +120,6 @@ public class AppStateDatabaseTests : IDisposable
         Assert.Equal(saved.Targets, loaded.Targets);
         Assert.Equal(saved.TakeoutFolder, loaded.TakeoutFolder);
         Assert.True(loaded.ShowCaptureTimesInUtc);
-        Assert.Equal(ReviewFilter.Staying, loaded.ReviewFilter);
         Assert.Null(loaded.DeveloperCredentialsPath);
         Assert.Equal(saved.SetupCompletedAt, loaded.SetupCompletedAt);
     }

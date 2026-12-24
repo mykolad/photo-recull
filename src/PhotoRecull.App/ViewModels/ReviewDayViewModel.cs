@@ -33,6 +33,14 @@ public sealed class ReviewSegmentViewModel(string? burstLabel, List<ReviewTileVi
     public bool IsBurst => burstLabel is not null;
     public List<ReviewTileViewModel> Tiles { get; } = tiles;
     public ReviewTileLayout Layout { get; } = layout;
+
+    // Again after a Keep or Undo, which can give a photo a detail or take it away.
+    public void MakeRoomForDetails()
+    {
+        bool hasDetails = Tiles.Any(t => t.Detail.Length > 0);
+        foreach (var tile in Tiles)
+            tile.HasRoomForDetail = hasDetails;
+    }
 }
 
 public sealed partial class ReviewDayViewModel : ObservableObject
