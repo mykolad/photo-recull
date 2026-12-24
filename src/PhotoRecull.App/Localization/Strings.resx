@@ -2128,10 +2128,6 @@
     <value>Change…</value>
     <comment>Button that chooses another credentials.json. Developer builds only.</comment>
   </data>
-  <data name="Setup_MoreInSettings" xml:space="preserve">
-    <value>Which cameras to clean up is in Settings.</value>
-    <comment>Hint beside Finish setup.</comment>
-  </data>
   <data name="Settings_SignedInTitle" xml:space="preserve">
     <value>Signed in</value>
     <comment>Google Photos is signed in: Settings, Setup and the sidebar.</comment>
@@ -2559,5 +2555,9 @@
   <data name="Toast_BackupFolderChanged" xml:space="preserve">
     <value>Saved in the new folder. The copy in {0} stays there.</value>
     <comment>Message after the folder of the library's copy was changed. {0}: the folder it was in.</comment>
+  </data>
+  <data name="Setup_CamerasInReview" xml:space="preserve">
+    <value>Which cameras' photos to clean up is chosen in Review.</value>
+    <comment>Setup, next to the Finish button. Review is the step of a cleanup where its photos are looked through.</comment>
   </data>
 </root>

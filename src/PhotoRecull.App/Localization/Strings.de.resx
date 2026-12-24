@@ -1599,9 +1599,6 @@
   <data name="Setup_ChangeCredentials" xml:space="preserve">
     <value>Ändern…</value>
   </data>
-  <data name="Setup_MoreInSettings" xml:space="preserve">
-    <value>Welche Kameras bereinigt werden, steht in den Einstellungen.</value>
-  </data>
   <data name="Settings_SignedInTitle" xml:space="preserve">
     <value>Angemeldet</value>
   </data>
@@ -1922,5 +1919,8 @@
   </data>
   <data name="Toast_BackupFolderChanged" xml:space="preserve">
     <value>Im neuen Ordner gespeichert. Die Kopie in {0} bleibt dort.</value>
+  </data>
+  <data name="Setup_CamerasInReview" xml:space="preserve">
+    <value>Welche Kameras bereinigt werden, wählen Sie bei der Prüfung.</value>
   </data>
 </root>

@@ -1599,9 +1599,6 @@
   <data name="Setup_ChangeCredentials" xml:space="preserve">
     <value>[Çĥåñĝé… ~~~~~~~]</value>
   </data>
-  <data name="Setup_MoreInSettings" xml:space="preserve">
-    <value>[Ŵĥîçĥ çåɱéŕåš ţö çļéåñ ûþ îš îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~]</value>
-  </data>
   <data name="Settings_SignedInTitle" xml:space="preserve">
     <value>[Šîĝñéđ îñ ~~~~~~~~~]</value>
   </data>
@@ -1922,5 +1919,8 @@
   </data>
   <data name="Toast_BackupFolderChanged" xml:space="preserve">
     <value>[Šåṽéđ îñ ţĥé ñéŵ ƒöļđéŕ. Ţĥé çöþý îñ {0} šţåýš ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Setup_CamerasInReview" xml:space="preserve">
+    <value>[Ŵĥîçĥ çåɱéŕåš' þĥöţöš ţö çļéåñ ûþ îš çĥöšéñ îñ Ŕéṽîéŵ. ~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
 </root>
