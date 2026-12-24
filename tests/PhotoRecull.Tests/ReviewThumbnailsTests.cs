@@ -54,4 +54,23 @@ public sealed class ReviewThumbnailsTests : IDisposable
         Assert.True(new ReviewThumbnails(Thumbnails, underReview).Has(photo));
         Assert.False(new ReviewThumbnails(Thumbnails, done).Has(photo));
     }
+
+    [Fact]
+    public void OneStillBeingDrawn_WhenTheyreDeleted_IsntSavedAfterwards()
+    {
+        var (underReview, discarded) = (Guid.NewGuid(), Guid.NewGuid());
+        var photo = Photo("photo");
+        var ofUnderReview = new ReviewThumbnails(Thumbnails, underReview);
+        var ofDiscarded = new ReviewThumbnails(Thumbnails, discarded);
+
+        ReviewThumbnails.DeleteAllExcept(Thumbnails, new HashSet<Guid> { underReview });
+        ofUnderReview.Save(photo, [1]);
+        ofDiscarded.Save(photo, [2]);
+
+        Assert.True(ofUnderReview.Has(photo));
+        Assert.False(ofDiscarded.Has(photo));
+        var openedAgain = new ReviewThumbnails(Thumbnails, discarded);
+        openedAgain.Save(photo, [3]);
+        Assert.True(openedAgain.Has(photo));
+    }
 }
