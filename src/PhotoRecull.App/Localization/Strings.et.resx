@@ -1104,23 +1104,8 @@
   <data name="Review_DayCounts" xml:space="preserve">
     <value>{0} · {1}</value>
   </data>
-  <data name="Review_ReasonKeptByYou" xml:space="preserve">
-    <value>jätsite alles</value>
-  </data>
-  <data name="Review_ReasonMatches" xml:space="preserve">
-    <value>vastab teie valikule</value>
-  </data>
   <data name="Review_ReasonFrame" xml:space="preserve">
     <value>Kaader {0}/{1}</value>
-  </data>
-  <data name="Review_ReasonNoneKeptThatDay" xml:space="preserve">
-    <value>sel päeval ei jäetud midagi alles</value>
-  </data>
-  <data name="Review_ReasonKeptEarlier" xml:space="preserve">
-    <value>{0} varem jäeti üks alles</value>
-  </data>
-  <data name="Review_ReasonKeptLater" xml:space="preserve">
-    <value>{0} hiljem jäeti üks alles</value>
   </data>
   <data name="Review_UndoKeep" xml:space="preserve">
     <value>Võta „Jäta alles” tagasi</value>

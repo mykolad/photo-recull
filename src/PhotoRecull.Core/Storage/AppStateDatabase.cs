@@ -50,9 +50,6 @@ public sealed class AppStateDatabase
                 : [],
             TakeoutFolder = values.GetValueOrDefault(nameof(AppSettings.TakeoutFolder)),
             ShowCaptureTimesInUtc = values.GetValueOrDefault(nameof(AppSettings.ShowCaptureTimesInUtc)) == "true",
-            ReviewFilter = Enum.TryParse<ReviewFilter>(values.GetValueOrDefault(nameof(AppSettings.ReviewFilter)), out var filter)
-                ? filter
-                : ReviewFilter.ToRemove,
             DeveloperCredentialsPath = values.GetValueOrDefault(nameof(AppSettings.DeveloperCredentialsPath)),
             SetupCompletedAt = values.TryGetValue(nameof(AppSettings.SetupCompletedAt), out var completed)
                 ? DateTimeOffset.Parse(completed, CultureInfo.InvariantCulture)
@@ -68,7 +65,6 @@ public sealed class AppStateDatabase
         SetOrRemoveSetting(transaction, nameof(AppSettings.Targets), JsonSerializer.Serialize(settings.Targets, JsonOptions));
         SetOrRemoveSetting(transaction, nameof(AppSettings.TakeoutFolder), settings.TakeoutFolder);
         SetOrRemoveSetting(transaction, nameof(AppSettings.ShowCaptureTimesInUtc), settings.ShowCaptureTimesInUtc ? "true" : "false");
-        SetOrRemoveSetting(transaction, nameof(AppSettings.ReviewFilter), settings.ReviewFilter.ToString());
         SetOrRemoveSetting(transaction, nameof(AppSettings.DeveloperCredentialsPath), settings.DeveloperCredentialsPath);
         SetOrRemoveSetting(transaction, nameof(AppSettings.SetupCompletedAt),
             settings.SetupCompletedAt?.ToString("O", CultureInfo.InvariantCulture));

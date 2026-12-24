@@ -629,6 +629,20 @@
                             <StackPanel Orientation="Horizontal" Spacing="2">
                                 <RadioButton
                                     GroupName="ReviewFilter"
+                                    Tag="All"
+                                    Style="{StaticResource SegmentRadioButtonStyle}"
+                                    IsChecked="{x:Bind ViewModel.Review.IsAllFilter, Mode=OneWay}"
+                                    Checked="OnReviewFilterChecked"
+                                    AutomationProperties.Name="{x:Bind ViewModel.Review.AllFilterName, Mode=OneWay}">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Text="{l:Loc Key=Review_FilterAll}" />
+                                        <Border Style="{StaticResource CountBadgeStyle}">
+                                            <TextBlock Text="{x:Bind ViewModel.Review.AllCountText, Mode=OneWay}" FontSize="11" Foreground="{ThemeResource CountBadgeForeground}" />
+                                        </Border>
+                                    </StackPanel>
+                                </RadioButton>
+                                <RadioButton
+                                    GroupName="ReviewFilter"
                                     Tag="ToRemove"
                                     Style="{StaticResource SegmentRadioButtonStyle}"
                                     IsChecked="{x:Bind ViewModel.Review.IsToRemoveFilter, Mode=OneWay}"
@@ -652,20 +666,6 @@
                                         <TextBlock Text="{l:Loc Key=Review_FilterStaying}" />
                                         <Border Style="{StaticResource CountBadgeStyle}">
                                             <TextBlock Text="{x:Bind ViewModel.Review.StayingCountText, Mode=OneWay}" FontSize="11" Foreground="{ThemeResource CountBadgeForeground}" />
-                                        </Border>
-                                    </StackPanel>
-                                </RadioButton>
-                                <RadioButton
-                                    GroupName="ReviewFilter"
-                                    Tag="All"
-                                    Style="{StaticResource SegmentRadioButtonStyle}"
-                                    IsChecked="{x:Bind ViewModel.Review.IsAllFilter, Mode=OneWay}"
-                                    Checked="OnReviewFilterChecked"
-                                    AutomationProperties.Name="{x:Bind ViewModel.Review.AllFilterName, Mode=OneWay}">
-                                    <StackPanel Orientation="Horizontal" Spacing="6">
-                                        <TextBlock Text="{l:Loc Key=Review_FilterAll}" />
-                                        <Border Style="{StaticResource CountBadgeStyle}">
-                                            <TextBlock Text="{x:Bind ViewModel.Review.AllCountText, Mode=OneWay}" FontSize="11" Foreground="{ThemeResource CountBadgeForeground}" />
                                         </Border>
                                     </StackPanel>
                                 </RadioButton>
@@ -866,7 +866,7 @@
                                                                             <Border Style="{StaticResource PhotoChipStyle}" Background="{ThemeResource PillDoneBackground}" Visibility="{x:Bind IsKept, Mode=OneWay}">
                                                                                 <TextBlock Text="{l:Loc Key=Review_KeptBadge}" FontSize="11" Foreground="{ThemeResource PillDoneForeground}" />
                                                                             </Border>
-                                                                            <Border Style="{StaticResource PhotoChipStyle}" Background="{ThemeResource PillDoneBackground}" Visibility="{x:Bind IsBurstFrameInYourPick}">
+                                                                            <Border Style="{StaticResource PhotoChipStyle}" Background="{ThemeResource PillDoneBackground}" Visibility="{x:Bind IsBurstFrameInYourPick, Mode=OneWay}">
                                                                                 <TextBlock Text="{l:Loc Key=Review_InYourPickBadge}" FontSize="11" Foreground="{ThemeResource PillDoneForeground}" />
                                                                             </Border>
                                                                             <Border Style="{StaticResource PhotoChipStyle}" Background="{ThemeResource PhotoChipDarkBackground}" Visibility="{x:Bind IsDimmed, Mode=OneWay}">
@@ -914,13 +914,14 @@
                                                                     <!-- Two lines at most and the same height on every tile, so a row lines up. -->
                                                                     <TextBlock
                                                                         Height="32"
-                                                                        Text="{x:Bind Reason, Mode=OneWay}"
+                                                                        Text="{x:Bind Detail, Mode=OneWay}"
+                                                                        Visibility="{x:Bind HasRoomForDetail, Mode=OneWay}"
                                                                         FontSize="12"
                                                                         TextWrapping="Wrap"
                                                                         MaxLines="2"
                                                                         TextTrimming="CharacterEllipsis"
                                                                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                                        ToolTipService.ToolTip="{x:Bind Reason, Mode=OneWay}" />
+                                                                        ToolTipService.ToolTip="{x:Bind Detail, Mode=OneWay}" />
                                                                 </StackPanel>
                                                             </DataTemplate>
                                                         </ItemsRepeater.ItemTemplate>

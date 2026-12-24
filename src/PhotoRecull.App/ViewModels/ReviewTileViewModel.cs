@@ -98,7 +98,7 @@ public sealed partial class ReviewTileViewModel : PreviewedPhoto
     public int BurstSpanSeconds { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Reason), nameof(AutomationName), nameof(DecidingPhotoDetail))]
+    [NotifyPropertyChangedFor(nameof(DecidingPhotoDetail))]
     public partial TimeSpan? ClosestKeptOffset { get; set; }
 
     // The photo that decided this one: the burst's frame in Google Photos, or else the
@@ -110,25 +110,24 @@ public sealed partial class ReviewTileViewModel : PreviewedPhoto
     [NotifyPropertyChangedFor(nameof(WhyText), nameof(DecidingPhoto), nameof(HasDecidingPhoto), nameof(DecidingPhotoTitle), nameof(DecidingPhotoDetail))]
     public partial ReviewTileViewModel? ClosestKept { get; set; }
 
-    // The frame of a burst that's in Google Photos: why the others go.
-    public bool IsBurstFrameInYourPick => BurstFrames > 0 && StaysSomewhere;
+    // The frame of a burst that's in Google Photos: why the others go. Only the All view
+    // shows them side by side.
+    public bool IsBurstFrameInYourPick => IsInAllView && BurstFrames > 0 && StaysSomewhere;
 
-    // Why the photo stays or goes, under its time.
-    public string Reason => Kind == ReviewTileKind.Skipped
+    // Under the time, only what the photo's badges don't say. The preview explains the rest.
+    public string Detail => Kind == ReviewTileKind.Skipped
         ? PhotoMatcher.WhySkipped(Copies[0].Photo, Copies[0].Target.PhotoFilter)
         : Mark switch
         {
-            ReviewMark.KeptByYou => AppText.Strings.Get("Review_ReasonKeptByYou"),
             ReviewMark.ToRemove when StaysSomewhere => MarkText,
             _ when BurstFrames > 0 => AppText.Strings.Format("Review_ReasonFrame", BurstFrame, BurstFrames),
-            ReviewMark.Stays => AppText.Strings.Get("Review_ReasonMatches"),
-            _ => ClosestKeptOffset switch
-            {
-                null => AppText.Strings.Get("Review_ReasonNoneKeptThatDay"),
-                { } offset when offset < TimeSpan.Zero => AppText.Strings.Format("Review_ReasonKeptEarlier", DurationText.Format(offset)),
-                { } offset => AppText.Strings.Format("Review_ReasonKeptLater", DurationText.Format(offset)),
-            },
+            _ => "",
         };
+
+    // Set when grouped: tiles that share rows are equally high, so a detail on one makes
+    // room for it on all of them.
+    [ObservableProperty]
+    public partial bool HasRoomForDetail { get; set; }
 
     // ---------------------------------------------------------------- preview's Why
 
@@ -191,7 +190,7 @@ public sealed partial class ReviewTileViewModel : PreviewedPhoto
 
     // In the All view, photos that go are dimmed among the ones that stay.
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsDimmed))]
+    [NotifyPropertyChangedFor(nameof(IsDimmed), nameof(IsBurstFrameInYourPick))]
     public partial bool IsInAllView { get; set; }
 
     public bool IsDimmed => IsInAllView && IsMarkedToRemove;
@@ -204,12 +203,12 @@ public sealed partial class ReviewTileViewModel : PreviewedPhoto
     [ObservableProperty]
     public partial bool IsFocusWithin { get; set; }
 
-    public string AutomationName => $"{TimeLine}, {MarkText}, {Reason}";
+    public string AutomationName => string.Join(", ", ((string[])[TimeLine, MarkText, Detail]).Where(t => t.Length > 0).Distinct());
 
     public override long SizeBytes => Photo.SizeBytes;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(KeepButtonText), nameof(Mark), nameof(IsMarkedToRemove), nameof(MarkText), nameof(Reason), nameof(IsDimmed), nameof(AutomationName), nameof(FilesText), nameof(ActionText), nameof(CopyMarksText),
+    [NotifyPropertyChangedFor(nameof(KeepButtonText), nameof(Mark), nameof(IsMarkedToRemove), nameof(MarkText), nameof(Detail), nameof(IsDimmed), nameof(AutomationName), nameof(FilesText), nameof(ActionText), nameof(CopyMarksText),
         nameof(StatusPill), nameof(StatusPillText), nameof(WhyText), nameof(DecidingPhoto), nameof(HasDecidingPhoto), nameof(DecidingPhotoTitle), nameof(DecidingPhotoDetail))]
     public partial bool IsKept { get; set; }
 

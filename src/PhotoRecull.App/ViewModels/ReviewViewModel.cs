@@ -53,7 +53,6 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         FindClosestKept();
         var settings = AppServices.Database.LoadSettings();
         ShowTimesInUtc = settings.ShowCaptureTimesInUtc;
-        Filter = settings.ReviewFilter;
         RefreshChecks();
         ShowTab(ReviewTab.Timeline);
     }
@@ -275,9 +274,10 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
 
     public bool HasNothingShown => Days.Count == 0;
 
-    // Kept photos stay in To remove, so Keep can be undone there; this says what that means.
-    public bool HasKeptEveryPhoto => !IsSkippedTab && Filter == ReviewFilter.ToRemove
-        && _candidates.Count > 0 && _candidates.All(t => t.IsKept);
+    // Photos just kept are still in To remove, to undo, until it's opened again.
+    public bool HasKeptEveryPhoto => IsToRemoveFilter && !HasNothingShown && IsEveryCandidateKept;
+
+    private bool IsEveryCandidateKept => _candidates.Count > 0 && _candidates.All(t => t.IsKept);
 
     public string KeptEveryPhotoText => AppText.Strings.Get("Review_KeptEveryPhoto");
 
@@ -286,6 +286,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         (ReviewTab.Skipped, _) => AppText.Strings.Get("Review_NothingSkipped"),
         (_, ReviewFilter.ToRemove) when _candidates.Count == 0 =>
             AppText.Strings.Format("Review_AlreadyMatches", _targetsLine, DateRangeLabel.Format(_cleanup.From, _cleanup.To)),
+        (_, ReviewFilter.ToRemove) => KeptEveryPhotoText,
         (_, ReviewFilter.Staying) => AppText.Strings.Get("Review_AllToRemove"),
         _ => AppText.Strings.Get("Review_NoPhotos"),
     };
@@ -328,11 +329,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     {
         if (filter == Filter && !IsSkippedTab)
             return;
-        if (filter != Filter)
-        {
-            Filter = filter;
-            AppServices.Database.SaveSettings(AppServices.Database.LoadSettings() with { ReviewFilter = Filter });
-        }
+        Filter = filter;
         ShowTab(ReviewTab.Timeline);
     }
 
@@ -389,10 +386,17 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
                 if (run.Count > 0)
                     segments.Add(new ReviewSegmentViewModel(null, run, Layout));
                 run = [];
-                segments.Add(new ReviewSegmentViewModel(BurstLabel(frames, group.SpanSeconds), shown, Layout));
+                segments.Add(new ReviewSegmentViewModel(BurstLabel(frames, group.SpanSeconds, namesKeptFrame: filter == ReviewFilter.All), shown, Layout));
             }
             if (run.Count > 0)
                 segments.Add(new ReviewSegmentViewModel(null, run, Layout));
+
+            foreach (var segment in segments)
+            {
+                bool hasDetails = segment.Tiles.Any(t => t.Detail.Length > 0);
+                foreach (var tile in segment.Tiles)
+                    tile.HasRoomForDetail = hasDetails;
+            }
 
             var dayLabel = day.Day is { } d
                 ? d.ToDateTime(TimeOnly.MinValue).ToString(AppText.Strings.Get("Pattern_ReviewDay"), DisplayLanguage.Culture)
@@ -410,10 +414,10 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     }
 
     // "Burst · 4 frames in 2 s · you kept frame 2": the frame in Google Photos (the
-    // first, if there are several) is why the others go.
-    private static string BurstLabel(List<ReviewTileViewModel> newestFirst, int spanSeconds)
+    // first, if there are several) is why the others go. Only All shows it with them.
+    private static string BurstLabel(List<ReviewTileViewModel> newestFirst, int spanSeconds, bool namesKeptFrame)
     {
-        var kept = KeptFrame(newestFirst);
+        var kept = namesKeptFrame ? KeptFrame(newestFirst) : null;
         return kept is null
             ? AppText.Strings.Plural("Review_BurstLabel", newestFirst.Count, spanSeconds)
             : AppText.Strings.Plural("Review_BurstLabelKept", newestFirst.Count, spanSeconds, kept.BurstFrame);
@@ -534,7 +538,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
 
     protected override void ActOn(PreviewedPhoto photo) => ToggleKeep((ReviewTileViewModel)photo);
 
-    // A frame in your pick is hidden under To remove.
+    // Photos that stay are hidden under To remove.
     protected override void ShowEveryPhoto() => ShowFilter(ReviewFilter.All);
 }
 

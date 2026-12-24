@@ -1104,23 +1104,8 @@
   <data name="Review_DayCounts" xml:space="preserve">
     <value>{0} · {1}</value>
   </data>
-  <data name="Review_ReasonKeptByYou" xml:space="preserve">
-    <value>von Ihnen behalten</value>
-  </data>
-  <data name="Review_ReasonMatches" xml:space="preserve">
-    <value>passt zu Ihrer Auswahl</value>
-  </data>
   <data name="Review_ReasonFrame" xml:space="preserve">
     <value>Bild {0} von {1}</value>
-  </data>
-  <data name="Review_ReasonNoneKeptThatDay" xml:space="preserve">
-    <value>an dem Tag nichts behalten</value>
-  </data>
-  <data name="Review_ReasonKeptEarlier" xml:space="preserve">
-    <value>eines {0} früher behalten</value>
-  </data>
-  <data name="Review_ReasonKeptLater" xml:space="preserve">
-    <value>eines {0} später behalten</value>
   </data>
   <data name="Review_UndoKeep" xml:space="preserve">
     <value>Behalten rückgängig</value>
