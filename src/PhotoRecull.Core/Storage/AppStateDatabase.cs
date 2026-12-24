@@ -251,6 +251,49 @@ public sealed class AppStateDatabase
         transaction.Commit();
     }
 
+    // Replaces the cleanup's counts: a scan again counts every day of its range anew.
+    public void SaveDayCounts(Guid cleanupId, IReadOnlyDictionary<DateOnly, int> counts)
+    {
+        using var connection = Open();
+        using var transaction = connection.BeginTransaction();
+        using (var delete = connection.CreateCommand())
+        {
+            delete.Transaction = transaction;
+            delete.CommandText = "DELETE FROM cleanup_day_counts WHERE cleanup_id = $cleanupId";
+            delete.Parameters.AddWithValue("$cleanupId", cleanupId.ToString());
+            delete.ExecuteNonQuery();
+        }
+        using var insert = connection.CreateCommand();
+        insert.Transaction = transaction;
+        insert.CommandText = "INSERT INTO cleanup_day_counts (cleanup_id, day, photos) VALUES ($cleanupId, $day, $photos)";
+        foreach (var (day, photos) in counts)
+        {
+            insert.Parameters.Clear();
+            insert.Parameters.AddWithValue("$cleanupId", cleanupId.ToString());
+            insert.Parameters.AddWithValue("$day", day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+            insert.Parameters.AddWithValue("$photos", photos);
+            insert.ExecuteNonQuery();
+        }
+        transaction.Commit();
+    }
+
+    public Dictionary<Guid, Dictionary<DateOnly, int>> LoadDayCounts()
+    {
+        using var connection = Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT cleanup_id, day, photos FROM cleanup_day_counts";
+        using var reader = command.ExecuteReader();
+        var counts = new Dictionary<Guid, Dictionary<DateOnly, int>>();
+        while (reader.Read())
+        {
+            var cleanupId = Guid.Parse(reader.GetString(0));
+            if (!counts.TryGetValue(cleanupId, out var days))
+                counts[cleanupId] = days = [];
+            days[DateOnly.ParseExact(reader.GetString(1), "yyyy-MM-dd", CultureInfo.InvariantCulture)] = reader.GetInt32(2);
+        }
+        return counts;
+    }
+
     public Dictionary<Guid, List<string>> LoadCoverPaths()
     {
         using var connection = Open();
@@ -822,6 +865,14 @@ public sealed class AppStateDatabase
         -- Which photo of its act each file is, so a crash's runs count photos too.
         ALTER TABLE run_files ADD COLUMN photo INTEGER;
         ALTER TABLE run_files ADD COLUMN photo_copies INTEGER;
+        """,
+        """
+        -- Photos per day of each cleanup's range, counted by its scan, for Photos by day.
+        CREATE TABLE cleanup_day_counts (
+            cleanup_id TEXT NOT NULL REFERENCES cleanups(id) ON DELETE CASCADE,
+            day        TEXT NOT NULL,
+            photos     INTEGER NOT NULL,
+            PRIMARY KEY (cleanup_id, day));
         """,
     ];
 

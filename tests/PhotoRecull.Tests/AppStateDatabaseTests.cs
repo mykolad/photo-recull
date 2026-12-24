@@ -54,6 +54,22 @@ public class AppStateDatabaseTests : IDisposable
     }
 
     [Fact]
+    public void DayCounts_AreReplacedByTheNextScan_AndGoWithTheCleanup()
+    {
+        var database = new AppStateDatabase(DatabasePath);
+        var cleanup = CleanupFor(new(2026, 10, 1), new(2026, 10, 2));
+        database.SaveCleanup(cleanup);
+
+        database.SaveDayCounts(cleanup.Id, new Dictionary<DateOnly, int> { [new(2026, 10, 1)] = 4, [new(2026, 10, 2)] = 9 });
+        database.SaveDayCounts(cleanup.Id, new Dictionary<DateOnly, int> { [new(2026, 10, 1)] = 5, [new(2026, 10, 2)] = 0 });
+
+        Assert.Equal(new Dictionary<DateOnly, int> { [new(2026, 10, 1)] = 5, [new(2026, 10, 2)] = 0 },
+            new AppStateDatabase(DatabasePath).LoadDayCounts()[cleanup.Id]);
+        Assert.True(database.DiscardCleanup(cleanup.Id));
+        Assert.Empty(database.LoadDayCounts());
+    }
+
+    [Fact]
     public void Settings_SurviveReopeningTheDatabase()
     {
         var saved = new AppSettings

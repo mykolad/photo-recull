@@ -641,6 +641,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         };
         SaveCleanup();
         AppServices.Database.SaveCoverPaths(_cleanup.Id, CoverPhotos.Pick(OnePerPhoto(ScanResults.SelectMany(r => r.Match.Matched.Select(p => (Photo: p, r.Target))))));
+        // Matched and candidates: the photos in range the scan read, no folder read again.
+        AppServices.Database.SaveDayCounts(_cleanup.Id, DayCounts.Of(
+            ScanResults.Select(r => r.Match.Matched.Concat(r.Match.Unmatched)), _cleanup.From, _cleanup.To, TimeZoneInfo.Local));
         IsScanComplete = true;
     }
 
