@@ -46,13 +46,17 @@ internal static class Thumbnails
     public static async Task<ImageSource?> LoadForTileAsync(string path, int longestSidePixels, DroppableWork request, ReviewThumbnails? saved) =>
         await EncodeAsync(path, longestSidePixels, request, saved) is { } encoded ? await ToImageAsync(encoded) : null;
 
+    // Windows' HEIC decoder starts many threads for each photo and frees them late: four at
+    // once are little faster than two, and take half as much memory again.
+    private const int PreparedAtOnce = 2;
+
     // Saves the thumbnails a review will show, in the order given, whenever no tile on screen
     // waits for its own. Done is reported for each, made or not.
     public static async Task PrepareAsync(
         IReadOnlyList<string> paths, int longestSidePixels, ReviewThumbnails saved, IProgress<int> done, CancellationToken cancellationToken)
     {
         int doneCount = 0;
-        await Parallel.ForEachAsync(paths, new ParallelOptions { MaxDegreeOfParallelism = DecodeQueue.AtOnce, CancellationToken = cancellationToken },
+        await Parallel.ForEachAsync(paths, new ParallelOptions { MaxDegreeOfParallelism = PreparedAtOnce, CancellationToken = cancellationToken },
             async (path, _) =>
             {
                 await DecodeQueue.RunInBackgroundAsync(async () =>

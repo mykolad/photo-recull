@@ -24,8 +24,6 @@ public sealed class NewestFirstQueue(int atOnce, int maxDroppableWaiting)
     private readonly Queue<TaskCompletionSource> _background = [];
     private int _running;
 
-    public int AtOnce => atOnce;
-
     /// <summary>Throws <see cref="OperationCanceledException"/> for work that was dropped.</summary>
     public Task<T> RunAsync<T>(Func<Task<T>> work, DroppableWork? droppable = null) =>
         RunInTurnAsync(WaitForTurnAsync(droppable), work);

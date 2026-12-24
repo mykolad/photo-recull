@@ -83,7 +83,9 @@ PhotoRecull protects Google user data with these security measures:
 
 PhotoRecull reads the folders you point it to: file names and photo metadata such as capture
 time and camera make and model. It creates thumbnails for a review report saved on your
-computer. It moves or deletes files only when you explicitly choose to stage or delete them.
+computer. The Windows app also keeps thumbnails there: a few for each cleanup's cover, and
+those of a cleanup under review until it's finished or discarded. **Settings** can clear
+them at any time. PhotoRecull moves or deletes files only when you explicitly choose to stage or delete them.
 
 ## Microsoft Store purchases
 

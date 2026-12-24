@@ -208,6 +208,11 @@ smaller can be a follow-up issue.
       the region's first day of the week.
 - [ ] In Library, clicking anywhere on a cleanup's card opens it; **Discard** asks first.
 - [ ] Scan, then Review: bursts are stacked, Live Photos go with their video, **Keep** works.
+- [ ] After a scan, Review shows *Preparing thumbnails* with a thin bar; meanwhile scrolling
+      works, and once it's done, photos show at once. Leaving Review or closing the app
+      midway works, and it goes on from there the next time.
+- [ ] Once a cleanup is finished or discarded, its folder in `thumbnails\review` in the app's
+      data folder is gone after opening Library.
 - [ ] Scrolled down in Review, opening and stacking a burst keeps the timeline in place.
 - [ ] A card's folder button, and F in the preview, open File Explorer with the photo
       selected, for a OneDrive photo and a NAS photo.
