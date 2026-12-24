@@ -1468,7 +1468,7 @@
     <value>Miniaturansichten</value>
   </data>
   <data name="Settings_ThumbnailCacheSize" xml:space="preserve">
-    <value>Kleine Kopien einiger Fotos pro Bereinigung für Bibliothek und Verlauf, die auch nach dem Löschen der Fotos bleiben. Belegt {0}.</value>
+    <value>Kleine Kopien einiger Fotos pro Bereinigung für Bibliothek und Verlauf, die auch nach dem Löschen der Fotos bleiben, und aller Fotos einer noch nicht abgeschlossenen Bereinigung. Belegt {0}.</value>
   </data>
   <data name="Settings_ClearCache" xml:space="preserve">
     <value>Cache leeren</value>
@@ -1808,5 +1808,8 @@
   </data>
   <data name="Review_ReadTakeoutAgain" xml:space="preserve">
     <value>Google Takeout erneut lesen</value>
+  </data>
+  <data name="Review_PreparingThumbnails" xml:space="preserve">
+    <value>Miniaturansichten werden vorbereitet: {0:N0} von {1:N0}</value>
   </data>
 </root>

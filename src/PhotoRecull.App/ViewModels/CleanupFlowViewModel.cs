@@ -776,6 +776,12 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [ObservableProperty]
     public partial ReviewViewModel? Review { get; set; }
 
+    partial void OnReviewChanged(ReviewViewModel? oldValue, ReviewViewModel? newValue)
+    {
+        _ = oldValue?.StopPreparingThumbnailsAsync();
+        newValue?.PrepareThumbnails();
+    }
+
     private void ShowReview()
     {
         if (_cleanup is null)
@@ -844,6 +850,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         {
             if (!continuesLastRun)
                 StartDone(Review!.PhotosToActOn);
+            if (Review is { } review)
+                await review.StopPreparingThumbnailsAsync();
             await ActAndShowResultAsync(action, stageFolders, photos);
             // Only when every failure is a busy file: any other failure leaves the
             // cleanup to retry by hand, and the busy ones with it.
@@ -1302,6 +1310,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         _pickCancellation?.Cancel();
         _takeoutCancellation?.Cancel();
         _scanCancellation?.Cancel();
+        _ = Review?.StopPreparingThumbnailsAsync();
     }
 
     // ---------------------------------------------------------------- helpers

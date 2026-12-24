@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml.Media;
 using PhotoRecull.Core;
+using PhotoRecull.Core.Library;
 
 namespace PhotoRecull.App.Services;
 
@@ -8,7 +9,7 @@ namespace PhotoRecull.App.Services;
 // Only the last few hundred shown are held, or scrolling through a whole library would
 // hold all of it; one let go is loaded again when its tile is next laid out. Used on the
 // UI thread only.
-internal sealed class TileThumbnail(string path, Action loaded)
+internal sealed class TileThumbnail(string path, Action loaded, ReviewThumbnails? saved = null)
 {
     public const int LongestSidePixels = 320;
 
@@ -57,7 +58,7 @@ internal sealed class TileThumbnail(string path, Action loaded)
     {
         _isWantedAgain = false;
         _loading = new DroppableWork();
-        var image = await Thumbnails.LoadForTileAsync(path, LongestSidePixels, _loading);
+        var image = await Thumbnails.LoadForTileAsync(path, LongestSidePixels, _loading, saved);
         _loading = null;
         if (image is null)
         {

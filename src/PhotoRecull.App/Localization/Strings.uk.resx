@@ -1828,7 +1828,7 @@
     <value>Мініатюри</value>
   </data>
   <data name="Settings_ThumbnailCacheSize" xml:space="preserve">
-    <value>Маленькі копії кількох фото з кожного очищення для бібліотеки та історії; залишаються навіть після видалення фото. Займають {0}.</value>
+    <value>Маленькі копії кількох фото з кожного очищення для бібліотеки та історії, які залишаються навіть після видалення фото, а також усіх фото з незавершеного очищення. Займають {0}.</value>
   </data>
   <data name="Settings_ClearCache" xml:space="preserve">
     <value>Очистити кеш</value>
@@ -2222,5 +2222,8 @@
   </data>
   <data name="Review_ReadTakeoutAgain" xml:space="preserve">
     <value>Прочитати Google Takeout ще раз</value>
+  </data>
+  <data name="Review_PreparingThumbnails" xml:space="preserve">
+    <value>Підготовка мініатюр: {0:N0} з {1:N0}</value>
   </data>
 </root>

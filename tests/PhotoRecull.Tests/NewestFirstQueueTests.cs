@@ -71,6 +71,23 @@ public class NewestFirstQueueTests
     }
 
     [Fact]
+    public async Task BackgroundWork_WaitsForEverythingElse()
+    {
+        var queue = new NewestFirstQueue(atOnce: 1, maxDroppableWaiting: 10);
+        var first = queue.RunAsync(HoldTheOnlyTurn);
+        Task[] waiting =
+        [
+            queue.RunInBackgroundAsync(Work("background 1")), queue.RunInBackgroundAsync(Work("background 2")),
+            queue.RunAsync(Work("shown"), new DroppableWork()),
+        ];
+
+        _firstMayEnd.SetResult();
+        await Task.WhenAll([first, .. waiting]);
+
+        Assert.Equal(["shown", "background 1", "background 2"], _ran);
+    }
+
+    [Fact]
     public async Task FailedWork_GivesItsTurnUp()
     {
         var queue = new NewestFirstQueue(atOnce: 1, maxDroppableWaiting: 10);

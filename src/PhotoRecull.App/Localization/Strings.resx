@@ -1953,8 +1953,8 @@
     <comment>Row in Settings with the size of the small pictures kept on this PC, and Clear cache.</comment>
   </data>
   <data name="Settings_ThumbnailCacheSize" xml:space="preserve">
-    <value>Small copies of a few photos per cleanup, for Library and History, kept even after the photos are deleted. Using {0}.</value>
-    <comment>{0}: a size.</comment>
+    <value>Small copies of a few photos per cleanup, for Library and History, kept even after the photos are deleted, and of every photo in a cleanup you haven't finished. Using {0}.</value>
+    <comment>Settings, under Thumbnails. {0}: a size, e.g. 12 MB.</comment>
   </data>
   <data name="Settings_ClearCache" xml:space="preserve">
     <value>Clear cache</value>
@@ -2407,5 +2407,9 @@
   <data name="Review_ReadTakeoutAgain" xml:space="preserve">
     <value>Read Google Takeout again</value>
     <comment>Review's menu: reads the same Google Takeout export again, in place of the saved pick.</comment>
+  </data>
+  <data name="Review_PreparingThumbnails" xml:space="preserve">
+    <value>Preparing thumbnails: {0:N0} of {1:N0}</value>
+    <comment>Review, while thumbnails are made ahead of scrolling. {0}: how many are ready, {1}: how many in all.</comment>
   </data>
 </root>
