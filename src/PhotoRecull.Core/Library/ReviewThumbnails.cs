@@ -69,26 +69,44 @@ public sealed class ReviewThumbnails
         }
     }
 
-    /// <summary>Cleanups no longer under review don't need theirs.</summary>
-    public static void DeleteAllExcept(string folder, IReadOnlySet<Guid> cleanupsUnderReview)
+    /// <summary>
+    /// Cleanups no longer under review don't need theirs. Which are is read only once no review
+    /// can open or save, so one opened since the caller last looked keeps its own.
+    /// </summary>
+    public static void DeleteAllExcept(string folder, Func<IReadOnlySet<Guid>> readCleanupsUnderReview)
     {
         lock (WriteLock)
         {
+            var cleanupsUnderReview = readCleanupsUnderReview();
             foreach (var key in Deletions.Keys.Where(k => k.Folder == folder && !cleanupsUnderReview.Contains(k.CleanupId)).ToList())
                 Deletions[key]++;
+            // Only renamed here: deleting thousands of files would keep a review from opening.
+            ForEachFolderIn(folder, ofCleanup =>
+            {
+                if (Guid.TryParseExact(Path.GetFileName(ofCleanup), "N", out var id) && !cleanupsUnderReview.Contains(id))
+                    Directory.Move(ofCleanup, $"{ofCleanup}.{Guid.NewGuid():N}{ToDeleteSuffix}");
+            });
+        }
+        ForEachFolderIn(folder, ofCleanup =>
+        {
+            if (ofCleanup.EndsWith(ToDeleteSuffix, StringComparison.Ordinal))
+                Directory.Delete(ofCleanup, recursive: true);
+        });
+    }
+
+    private const string ToDeleteSuffix = ".deleted";
+
+    // One in use is left for the next time.
+    private static void ForEachFolderIn(string folder, Action<string> act)
+    {
+        foreach (var inside in Directory.Exists(folder) ? Directory.GetDirectories(folder) : [])
+        {
             try
             {
-                if (!Directory.Exists(folder))
-                    return;
-                foreach (var ofCleanup in Directory.GetDirectories(folder))
-                {
-                    if (Guid.TryParseExact(Path.GetFileName(ofCleanup), "N", out var id) && !cleanupsUnderReview.Contains(id))
-                        Directory.Delete(ofCleanup, recursive: true);
-                }
+                act(inside);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                // What's left goes the next time.
             }
         }
     }
