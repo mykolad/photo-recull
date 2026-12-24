@@ -15,7 +15,7 @@ namespace PhotoRecull.App.ViewModels;
 public sealed partial class ReviewViewModel : PhotoPreviewViewModel
 {
     private readonly Cleanup _cleanup;
-    private readonly IReadOnlyDictionary<PhotoFilter, int> _photosPerCameras;
+    private readonly PhotosPerCameras _photosPerCameras;
     private readonly HashSet<string> _keptPaths;
     private readonly List<ReviewTileViewModel> _candidates;
     private readonly List<ReviewTileViewModel> _timeline;
@@ -26,7 +26,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     private readonly ReviewThumbnails _thumbnails;
 
     public ReviewViewModel(
-        Cleanup cleanup, IReadOnlyList<TargetScanResult> scanResults, IReadOnlyDictionary<PhotoFilter, int> photosPerCameras,
+        Cleanup cleanup, IReadOnlyList<TargetScanResult> scanResults, PhotosPerCameras photosPerCameras,
         IReadOnlyList<TargetSettings> targets, string targetsLine)
     {
         _photosPerCameras = photosPerCameras;
@@ -280,7 +280,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     public bool ShowsEverything => _cleanup.Cameras == PhotoFilter.All;
 
     private string ChoiceText(PhotoFilter cameras) =>
-        AppText.Strings.Format("Review_CamerasWithCount", NameOf(cameras), _photosPerCameras[cameras]);
+        AppText.Strings.Format("Review_CamerasWithCount", NameOf(cameras), _photosPerCameras.CountFor(cameras));
 
     private static string NameOf(PhotoFilter cameras) => cameras switch
     {
@@ -314,7 +314,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     public string NothingShownText => (SelectedTab, Filter) switch
     {
         (ReviewTab.Skipped, _) => AppText.Strings.Get("Review_NothingSkipped"),
-        _ when _timeline.Count == 0 && _photosPerCameras[PhotoFilter.All] > 0 => AppText.Strings.Get("Review_NoPhotosFromCameras"),
+        _ when _timeline.Count == 0 && _photosPerCameras.CountFor(PhotoFilter.All) > 0 => AppText.Strings.Get("Review_NoPhotosFromCameras"),
         (_, ReviewFilter.ToRemove) when _candidates.Count == 0 =>
             AppText.Strings.Format("Review_AlreadyMatches", _targetsLine, DateRangeLabel.Format(_cleanup.From, _cleanup.To)),
         (_, ReviewFilter.ToRemove) => KeptEveryPhotoText,
@@ -523,8 +523,12 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         tile.IsKept = !tile.IsKept;
         // Undo clears every copy, matched ones too: a copy kept earlier and matched
         // now would otherwise bring the Keep back if a later scan leaves it unmatched.
-        foreach (var copy in tile.IsKept ? tile.CandidateCopies : tile.Copies)
-            AppServices.Database.SetPhotoKept(_cleanup.Id, copy.Photo.Path, tile.IsKept);
+        // So would a copy that only another choice of cameras shows.
+        var paths = tile.IsKept
+            ? tile.CandidateCopies.Select(c => c.Photo.Path)
+            : _photosPerCameras.EveryCopyOf(tile.Copies.Select(c => c.Photo.Path));
+        foreach (var path in paths)
+            AppServices.Database.SetPhotoKept(_cleanup.Id, path, tile.IsKept);
         if (_dayOfTile.TryGetValue(tile, out var day))
         {
             day.Refresh();
