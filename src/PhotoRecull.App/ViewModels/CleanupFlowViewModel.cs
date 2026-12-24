@@ -758,9 +758,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
     // From each choice's own match, as Review shows it: copies of one photo can say different
     // cameras, such as an edited one that lost them.
-    private Dictionary<PhotoFilter, int> CountPhotosPerCameras() =>
-        Enum.GetValues<PhotoFilter>().ToDictionary(cameras => cameras, cameras => OnePerPhoto(_scans.Select(s => s.For(cameras))
-            .SelectMany(r => r.Match.Matched.Concat(r.Match.Unmatched).Select(p => (Photo: p, r.Target)))).Count());
+    private PhotosPerCameras FindPhotosPerCameras() =>
+        new(cameras => CopiesOfEachPhoto(_scans.Select(s => s.For(cameras))
+            .SelectMany(r => r.Match.Unmatched.Concat(r.Match.Matched).Select(p => (Photo: p, r.Target)))));
 
     // The picked card with a row per backup folder, before the first file is read.
     public void PrepareScanRows()
@@ -824,7 +824,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     {
         if (_cleanup is null)
             return;
-        Review = new ReviewViewModel(_cleanup, ScanResults, CountPhotosPerCameras(), Targets, TargetsLine);
+        Review = new ReviewViewModel(_cleanup, ScanResults, FindPhotosPerCameras(), Targets, TargetsLine);
         Review.ToRemoveChanged += (_, _) => SaveWhatReviewRemoves();
         SaveWhatReviewRemoves();
         Step = CleanupFlowStep.Review;
@@ -1135,7 +1135,10 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
     // A photo matched on several backups is one photo, as in Review.
     private static IEnumerable<PhotoFile> OnePerPhoto(IEnumerable<(PhotoFile Photo, ISyncTarget Target)> matched) =>
-        TargetCopies.Group(matched.ToList(), m => m.Photo, m => m.Target).Select(copies => copies[0].Photo);
+        CopiesOfEachPhoto(matched).Select(copies => copies[0]);
+
+    private static IReadOnlyList<IReadOnlyList<PhotoFile>> CopiesOfEachPhoto(IEnumerable<(PhotoFile Photo, ISyncTarget Target)> photos) =>
+        TargetCopies.Group(photos.ToList(), p => p.Photo, p => p.Target).Select(copies => copies.Select(c => c.Photo).ToList()).ToList();
 
     [ObservableProperty]
     public partial string FreedOnText { get; set; } = "";
