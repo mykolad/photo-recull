@@ -37,7 +37,7 @@
     <value>Eelmisel korral katkes kõrvalepanek või kustutamine. Ajalugu näitab, mis tehti; ülejäänu lõpetamiseks avage see puhastus.</value>
   </data>
   <data name="Purchase_Title" xml:space="preserve">
-    <value>Ostke PhotoRecull, et puhastamist jätkata</value>
+    <value>Ostke PhotoRecull, et see puhastus lõpetada</value>
   </data>
   <data name="Purchase_Buy" xml:space="preserve">
     <value>Osta</value>
@@ -48,14 +48,8 @@
   <data name="Purchase_NotNow" xml:space="preserve">
     <value>Mitte praegu</value>
   </data>
-  <data name="Purchase_Trial" xml:space="preserve">
-    <value>Tasuta prooviversioon paneb kõrvale ja kustutab ühes puhastuses.</value>
-  </data>
-  <data name="Purchase_TrialUsedOn" xml:space="preserve">
-    <value>Tasuta prooviversioon paneb kõrvale ja kustutab ühes puhastuses ning olete selle kasutanud perioodil {0}.</value>
-  </data>
   <data name="Purchase_WhatBuyingDoes" xml:space="preserve">
-    <value>Ostke PhotoRecull üks kord, et panna kõrvale ja kustutada selles ning igas järgmises puhastuses. See on teie oma igas arvutis, kuhu logite sisse sama Microsofti kontoga. Valimine, skannimine ja ülevaatus jäävad tasuta ning ostmata ei teisaldata ega kustutata midagi rohkem.</value>
+    <value>Üks ost katab nüüdsest iga puhastuse, igas arvutis, kuhu logite sisse oma Microsofti kontoga. Valimine, skannimine ja ülevaatus jäävad tasuta ning ostmata ei teisaldata ega kustutata midagi.</value>
   </data>
   <data name="Purchase_OpenSource" xml:space="preserve">
     <value>PhotoRecull on avatud lähtekoodiga: ostes toetate selle arendamist.</value>
@@ -1643,5 +1637,32 @@
   </data>
   <data name="Staged_WaitingWhere_other" xml:space="preserve">
     <value>ootavad ülevaatuskaustas</value>
+  </data>
+  <data name="Purchase_YourFreeCleanup" xml:space="preserve">
+    <value>Teie tasuta puhastus</value>
+  </data>
+  <data name="Purchase_ThisOne" xml:space="preserve">
+    <value>See puhastus</value>
+  </data>
+  <data name="Purchase_Freed" xml:space="preserve">
+    <value>{0} vabastatud</value>
+  </data>
+  <data name="Purchase_ToFree" xml:space="preserve">
+    <value>{0} vabastada</value>
+  </data>
+  <data name="Purchase_BuyAndContinue" xml:space="preserve">
+    <value>Osta ja jätka</value>
+  </data>
+  <data name="Purchase_BuyForPriceAndContinue" xml:space="preserve">
+    <value>Osta hinnaga {0} ja jätka</value>
+  </data>
+  <data name="Done_TrialTitle" xml:space="preserve">
+    <value>See oli teie tasuta puhastus</value>
+  </data>
+  <data name="Done_Trial" xml:space="preserve">
+    <value>Teisaldamine ja kustutamine vahemikus {0} on tasuta. Järgmiste puhastuste jaoks maksab PhotoRecull ühekordselt {1}, ilma tellimuseta.</value>
+  </data>
+  <data name="Done_TrialNoPrice" xml:space="preserve">
+    <value>Teisaldamine ja kustutamine vahemikus {0} on tasuta. Järgmiste puhastuste jaoks ostke PhotoRecull ühe korra, ilma tellimuseta.</value>
   </data>
 </root>
