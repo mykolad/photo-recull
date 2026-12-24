@@ -628,6 +628,7 @@
                         <DropDownButton
                             Height="32"
                             Content="{x:Bind ViewModel.Review.CamerasText, Mode=OneWay}"
+                            IsEnabled="{x:Bind views:XamlFunctions.Not(ViewModel.IsActing), Mode=OneWay}"
                             ToolTipService.ToolTip="{l:Loc Key=Review_CamerasTooltip}"
                             AutomationProperties.Name="{x:Bind ViewModel.Review.CamerasAutomationName, Mode=OneWay}">
                             <DropDownButton.Flyout>
