@@ -69,29 +69,17 @@
   <data name="Setup_Title" xml:space="preserve">
     <value>Налаштування PhotoRecull</value>
   </data>
-  <data name="App_Tagline" xml:space="preserve">
-    <value>Повторюйте відбір із Google Фото на інших своїх копіях.</value>
-  </data>
   <data name="Setup_GooglePhotosExplained" xml:space="preserve">
-    <value>PhotoRecull лише читає з Google. Залишені фото ви вибираєте у вікні вибору фото Google.</value>
-  </data>
-  <data name="Setup_CredentialsFile" xml:space="preserve">
-    <value>Файл облікових даних OAuth (збірка для розробників)</value>
+    <value>PhotoRecull лише читає дані з Google. Ви вибираєте залишені фото у вікні вибору Google Фото, а входите, коли робите це вперше.</value>
   </data>
   <data name="Common_Browse" xml:space="preserve">
     <value>Огляд…</value>
-  </data>
-  <data name="Setup_CredentialsFileHint" xml:space="preserve">
-    <value>credentials.json із вашого проєкту Google Cloud.</value>
   </data>
   <data name="Setup_SetupGuide" xml:space="preserve">
     <value>Посібник із налаштування</value>
   </data>
   <data name="Common_SignInBrowser" xml:space="preserve">
-    <value>Браузер для входу</value>
-  </data>
-  <data name="Common_SignInBrowserHint" xml:space="preserve">
-    <value>Де відкриваються вхід у Google і вікно вибору фото.</value>
+    <value>Браузер для входу та вибору фото</value>
   </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Скасувати</value>
@@ -100,10 +88,10 @@
     <value>Закрити</value>
   </data>
   <data name="Setup_FirstTarget" xml:space="preserve">
-    <value>Папка резервних копій</value>
+    <value>Де ще зберігаються резервні копії ваших фото з iPhone?</value>
   </data>
   <data name="Setup_FirstTargetExplained" xml:space="preserve">
-    <value>Де ще зберігаються резервні копії ваших фото з iPhone: OneDrive, NAS на кшталт Synology або будь-яка папка. Інші можна додати в Параметрах.</value>
+    <value>PhotoRecull видаляє фото з цієї папки. Інші папки можна додати пізніше в налаштуваннях.</value>
   </data>
   <data name="Setup_Finish" xml:space="preserve">
     <value>Завершити налаштування</value>
@@ -111,17 +99,11 @@
   <data name="Settings_Title" xml:space="preserve">
     <value>Параметри</value>
   </data>
-  <data name="Settings_Source" xml:space="preserve">
-    <value>Джерело</value>
-  </data>
-  <data name="Settings_SourceExplained" xml:space="preserve">
-    <value>Де ви вибираєте залишені фото.</value>
-  </data>
   <data name="Settings_SignOut" xml:space="preserve">
     <value>Вийти</value>
   </data>
   <data name="Settings_SignIn" xml:space="preserve">
-    <value>Увійти</value>
+    <value>Увійти зараз</value>
   </data>
   <data name="Settings_Targets" xml:space="preserve">
     <value>Папки резервних копій</value>
@@ -133,19 +115,7 @@
     <value>Вилучити</value>
   </data>
   <data name="Settings_AddFolder" xml:space="preserve">
-    <value>Додати папку</value>
-  </data>
-  <data name="Settings_StoreCopy" xml:space="preserve">
-    <value>Ваша копія з Microsoft Store.</value>
-  </data>
-  <data name="Settings_AppVersion" xml:space="preserve">
-    <value>PhotoRecull {0}</value>
-  </data>
-  <data name="Settings_StoreBuild" xml:space="preserve">
-    <value>З Microsoft Store</value>
-  </data>
-  <data name="Settings_OpenSourceBuild" xml:space="preserve">
-    <value>Версія з відкритим кодом</value>
+    <value>Додати папку (NAS, Synology, будь-яка папка)</value>
   </data>
   <data name="Settings_ReportProblem" xml:space="preserve">
     <value>Повідомити про проблему</value>
@@ -166,7 +136,7 @@
     <value>Фото для очищення</value>
   </data>
   <data name="Target_PhotosIphone" xml:space="preserve">
-    <value>Фото з iPhone (рекомендовано)</value>
+    <value>Лише фото з iPhone (рекомендовано)</value>
   </data>
   <data name="Target_PhotosPhones" xml:space="preserve">
     <value>Фото з iPhone та Android</value>
@@ -252,23 +222,11 @@
   <data name="SignIn_FinishInBrowser" xml:space="preserve">
     <value>Завершіть вхід у Google у {0}.</value>
   </data>
-  <data name="Setup_ConnectedToGoogle" xml:space="preserve">
-    <value>Під’єднано до Google.</value>
-  </data>
-  <data name="Setup_SignInToOpenPicker" xml:space="preserve">
-    <value>Увійдіть у Google, щоб PhotoRecull міг відкрити вікно вибору фото.</value>
-  </data>
   <data name="SignIn_WaitingForGoogle" xml:space="preserve">
     <value>Очікування Google…</value>
   </data>
-  <data name="SignIn_WithGoogle" xml:space="preserve">
-    <value>Увійти через Google</value>
-  </data>
   <data name="Setup_NotAnOAuthClientFile" xml:space="preserve">
     <value>Це не файл клієнта OAuth. Завантажте JSON клієнта Desktop app із Google Cloud Console.</value>
-  </data>
-  <data name="Setup_ChooseCredentialsFile" xml:space="preserve">
-    <value>Виберіть завантажений credentials.json.</value>
   </data>
   <data name="Setup_CredentialsFileNotFound" xml:space="preserve">
     <value>Файл не знайдено. Виберіть завантажений credentials.json.</value>
@@ -283,13 +241,13 @@
     <value>PhotoRecull зараз не може увійти в Google. Справа не у вашому обліковому записі: повідомте про проблему, щоб її виправили.</value>
   </data>
   <data name="Toast_SetupComplete" xml:space="preserve">
-    <value>Налаштування завершено. Почніть перше очищення.</value>
+    <value>Усе готово. Почніть перше очищення, коли забажаєте.</value>
   </data>
   <data name="Settings_SignedIn" xml:space="preserve">
-    <value>Вхід виконано. Вийдіть, щоб вибирати фото з іншого облікового запису Google.</value>
+    <value>Вийдіть, щоб вибирати фото з іншого облікового запису Google.</value>
   </data>
   <data name="Settings_NotSignedIn" xml:space="preserve">
-    <value>Вхід не виконано. Увійдіть тут, або вас попросять увійти, коли ви вибиратимете фото наступного разу.</value>
+    <value>Це нормально: ви ввійдете, коли наступного разу вибиратимете фото.</value>
   </data>
   <data name="Settings_TargetOverlaps" xml:space="preserve">
     <value>Не збережено: ця папка перетинається з папкою «{0}», тож її фото сканувалися б двічі.</value>
@@ -301,7 +259,7 @@
     <value>Використовується {0}, доки не знайдено нову папку.</value>
   </data>
   <data name="Settings_TargetSavedLast" xml:space="preserve">
-    <value>Збережено. Очищенню потрібна ціль, тож ця лишається, доки ви не додасте іншу.</value>
+    <value>Збережено. Для очищення потрібна папка резервних копій, тому ця залишиться, доки ви не додасте іншу.</value>
   </data>
   <data name="Settings_TargetSaved" xml:space="preserve">
     <value>Збережено. Нові очищення можуть її використовувати.</value>
@@ -343,19 +301,16 @@
     <value>файлів: {0:N0}, папок: {1:N0}</value>
   </data>
   <data name="License_Purchased" xml:space="preserve">
-    <value>Придбано</value>
-  </data>
-  <data name="License_FreeTrial" xml:space="preserve">
-    <value>Безкоштовна пробна версія</value>
+    <value>PhotoRecull ваш</value>
   </data>
   <data name="License_PurchasedExplained" xml:space="preserve">
-    <value>Дякуємо за придбання PhotoRecull. Кожне очищення може відкладати й видаляти.</value>
+    <value>Усі очищення на кожному ПК, де ви входите з обліковим записом Microsoft. Дякуємо!</value>
   </data>
   <data name="License_FreeCleanupIs" xml:space="preserve">
-    <value>Ваше безкоштовне очищення — {0}. Придбайте PhotoRecull, щоб відкладати й видаляти в кожному очищенні; вибір, сканування й перегляд лишаються безкоштовними.</value>
+    <value>Ваше безкоштовне очищення: {0}. Придбайте один раз, щоб переміщувати й видаляти в кожному очищенні.</value>
   </data>
   <data name="License_TrialExplained" xml:space="preserve">
-    <value>Вибір, сканування й перегляд безкоштовні. Відкладення й видалення безкоштовні в одному очищенні: у першому, де ви відкладете чи видалите.</value>
+    <value>Вибір, сканування й перегляд завжди безкоштовні. Переміщення й видалення безкоштовні під час першого очищення.</value>
   </data>
   <data name="SignIn_SystemDefaultNamed" xml:space="preserve">
     <value>За замовчуванням ({0})</value>
@@ -489,15 +444,6 @@
   <data name="Toast_StageFolderGone" xml:space="preserve">
     <value>Папки відкладених уже немає.</value>
   </data>
-  <data name="Shell_SourceSignedIn" xml:space="preserve">
-    <value>Джерело · Вхід виконано</value>
-  </data>
-  <data name="Shell_SourceNotSignedIn" xml:space="preserve">
-    <value>Джерело · Вхід не виконано</value>
-  </data>
-  <data name="Shell_TargetPath" xml:space="preserve">
-    <value>Папка резервних копій · {0}</value>
-  </data>
   <data name="NewCleanup_StartAfterLast" xml:space="preserve">
     <value>Ваше останнє очищення закінчується {0}. У вікні вибору починайте з {1}.</value>
   </data>
@@ -509,12 +455,6 @@
   </data>
   <data name="History_RemoveText" xml:space="preserve">
     <value>{0}, {1}. PhotoRecull забуде цей запис; жодні файли не повертаються й не видаляються.</value>
-  </data>
-  <data name="Common_Connected" xml:space="preserve">
-    <value>Під’єднано</value>
-  </data>
-  <data name="Common_NotConnected" xml:space="preserve">
-    <value>Не під’єднано</value>
   </data>
   <data name="Flow_UseSavedPick" xml:space="preserve">
     <value>Використати збережену вибірку</value>
@@ -1930,10 +1870,10 @@
     <value>Відкрити папку перегляду</value>
   </data>
   <data name="Settings_ThumbnailCache" xml:space="preserve">
-    <value>Мініатюри обкладинок</value>
+    <value>Мініатюри</value>
   </data>
   <data name="Settings_ThumbnailCacheSize" xml:space="preserve">
-    <value>Бібліотека зберігає маленькі копії кількох фото кожного очищення, навіть після їх видалення. Займає {0}.</value>
+    <value>Маленькі копії кількох фото з кожного очищення для бібліотеки та історії; залишаються навіть після видалення фото. Займають {0}.</value>
   </data>
   <data name="Settings_ClearCache" xml:space="preserve">
     <value>Очистити кеш</value>
@@ -2096,5 +2036,77 @@
   </data>
   <data name="Done_YearSoFar" xml:space="preserve">
     <value>{0} рік досі</value>
+  </data>
+  <data name="Setup_Subtitle" xml:space="preserve">
+    <value>Фото, які ви видаляєте в Google Фото, зникають і з ваших інших резервних копій.</value>
+  </data>
+  <data name="Setup_OneDriveCameraRoll" xml:space="preserve">
+    <value>OneDrive: Альбом камери</value>
+  </data>
+  <data name="Setup_FoundOnThisPc" xml:space="preserve">
+    <value>Знайдено на цьому ПК</value>
+  </data>
+  <data name="Setup_AnotherFolder" xml:space="preserve">
+    <value>Інша папка</value>
+  </data>
+  <data name="Setup_AnotherFolderExplained" xml:space="preserve">
+    <value>NAS, наприклад Synology, або будь-яка папка, яку відкриває Провідник</value>
+  </data>
+  <data name="Setup_DeveloperBuild" xml:space="preserve">
+    <value>Збірка розробника</value>
+  </data>
+  <data name="Setup_CredentialsSummary" xml:space="preserve">
+    <value>Облікові дані OAuth: {0}</value>
+  </data>
+  <data name="Setup_NoCredentials" xml:space="preserve">
+    <value>не вибрано</value>
+  </data>
+  <data name="Setup_ChangeCredentials" xml:space="preserve">
+    <value>Змінити…</value>
+  </data>
+  <data name="Setup_MoreInSettings" xml:space="preserve">
+    <value>Вибір камер для очищення та інші папки — у налаштуваннях.</value>
+  </data>
+  <data name="Settings_SignedInTitle" xml:space="preserve">
+    <value>Вхід виконано</value>
+  </data>
+  <data name="Settings_NotSignedInTitle" xml:space="preserve">
+    <value>Вхід не виконано</value>
+  </data>
+  <data name="Settings_Edit" xml:space="preserve">
+    <value>Редагувати</value>
+  </data>
+  <data name="Settings_DoneEditing" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Settings_FolderWithSubfolders" xml:space="preserve">
+    <value>{0} · разом із вкладеними папками</value>
+  </data>
+  <data name="Settings_OtherCameras" xml:space="preserve">
+    <value>Фото з інших камер</value>
+  </data>
+  <data name="Settings_PhotosDiffer" xml:space="preserve">
+    <value>Різні для кожної папки</value>
+  </data>
+  <data name="Settings_VersionOpenSource" xml:space="preserve">
+    <value>Версія {0} · відкритий код</value>
+  </data>
+  <data name="Settings_VersionStore" xml:space="preserve">
+    <value>Версія {0} · з Microsoft Store</value>
+  </data>
+  <data name="License_FreeAvailable" xml:space="preserve">
+    <value>Безкоштовне очищення доступне</value>
+  </data>
+  <data name="License_FreeUsed" xml:space="preserve">
+    <value>Безкоштовне очищення використано</value>
+  </data>
+  <data name="License_FreeCleanupWas" xml:space="preserve">
+    <value>Ваше безкоштовне очищення: {0} (звільнено {1}). Придбайте один раз, щоб переміщувати й видаляти в кожному очищенні.</value>
+  </data>
+  <data name="Shell_SignInWhenPicking" xml:space="preserve">
+    <value>Вхід під час вибору фото</value>
+  </data>
+  <data name="Shell_NotReachable" xml:space="preserve">
+    <value>Недоступна</value>
   </data>
 </root>

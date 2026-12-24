@@ -14,7 +14,11 @@ public static class XamlFunctions
 
     public static Visibility CollapsedWhenTrue(bool value) => value ? Visibility.Collapsed : Visibility.Visible;
 
-    public static string ConnectionLabel(bool isConnected) => isConnected ? AppText.Strings.Get("Common_Connected") : AppText.Strings.Get("Common_NotConnected");
+    public static Brush ChoiceCardBorder(bool isChosen) =>
+        ThemeBrush(isChosen ? "AccentFillColorDefaultBrush" : "CardStrokeColorDefaultBrush");
+
+    public static Brush ChoiceCardBackground(bool isChosen) =>
+        ThemeBrush(isChosen ? "ChosenCardBackground" : "CardBackgroundFillColorDefaultBrush");
 
     public static Brush ValidationResultBrush(bool isValid, bool isChecking) =>
         ThemeBrush(isChecking ? "TextFillColorSecondaryBrush"

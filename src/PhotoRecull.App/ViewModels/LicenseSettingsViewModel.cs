@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml.Controls;
 using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.App.Views;
+using PhotoRecull.Core;
 using PhotoRecull.Core.Library;
 
 namespace PhotoRecull.App.ViewModels;
@@ -30,13 +31,17 @@ public sealed partial class LicenseSettingsViewModel : ObservableObject
     [ObservableProperty]
     public partial string BuyButtonText { get; set; } = AppText.Strings.Get("Purchase_Buy");
 
-    public string Title => IsPurchased ? AppText.Strings.Get("License_Purchased") : AppText.Strings.Get("License_FreeTrial");
+    public string Title =>
+        IsPurchased ? AppText.Strings.Get("License_Purchased")
+        : StoreLicense.FreeCleanup() is null ? AppText.Strings.Get("License_FreeAvailable")
+        : AppText.Strings.Get("License_FreeUsed");
 
     public string StatusText =>
         IsPurchased ? AppText.Strings.Get("License_PurchasedExplained")
-        : StoreLicense.FreeCleanup() is { } free
-            ? AppText.Strings.Format("License_FreeCleanupIs", DateRangeLabel.Format(free.From, free.To))
-            : AppText.Strings.Get("License_TrialExplained");
+        : StoreLicense.FreeCleanup() is not { } free ? AppText.Strings.Get("License_TrialExplained")
+        : free is { State: CleanupState.Done, FreedBytes: > 0 }
+            ? AppText.Strings.Format("License_FreeCleanupWas", DateRangeLabel.Format(free.From, free.To), FileSizeText.Format(free.FreedBytes))
+            : AppText.Strings.Format("License_FreeCleanupIs", DateRangeLabel.Format(free.From, free.To));
 
     public bool IsBuyVisible => !IsPurchased;
 

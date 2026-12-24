@@ -88,37 +88,21 @@
     <value>Set up PhotoRecull</value>
     <comment>Heading of the first-run setup page.</comment>
   </data>
-  <data name="App_Tagline" xml:space="preserve">
-    <value>Repeat your Google Photos culls on your other copies.</value>
-    <comment>The app's one-line description, under the setup page's heading. A 'cull' is deleting the photos you don't want; 'copies' are backups elsewhere.</comment>
-  </data>
   <data name="Setup_GooglePhotosExplained" xml:space="preserve">
-    <value>PhotoRecull only reads from Google. You pick the photos you kept in Google's Photos Picker.</value>
-    <comment>Setup page, under 'Google Photos'. 'Photos Picker' is Google's own window for choosing photos: use Google's name for it in this language if it has one.</comment>
-  </data>
-  <data name="Setup_CredentialsFile" xml:space="preserve">
-    <value>OAuth credentials file (developer build)</value>
-    <comment>Setup page, only in builds from source: label of the field for a Google OAuth credentials file. Developer wording is fine.</comment>
+    <value>PhotoRecull only reads from Google. You select the photos you kept in Google's Photos Picker, and sign in the first time you do.</value>
+    <comment>Setup, step 2: signing in now is optional.</comment>
   </data>
   <data name="Common_Browse" xml:space="preserve">
     <value>Browse…</value>
     <comment>Button that opens a file or folder chooser.</comment>
-  </data>
-  <data name="Setup_CredentialsFileHint" xml:space="preserve">
-    <value>credentials.json from your Google Cloud project.</value>
-    <comment>Setup page, only in builds from source: under the credentials file field. Keep 'credentials.json' and 'Google Cloud' as they are.</comment>
   </data>
   <data name="Setup_SetupGuide" xml:space="preserve">
     <value>Setup guide</value>
     <comment>Link to the website's guide for setting up Google sign-in in builds from source.</comment>
   </data>
   <data name="Common_SignInBrowser" xml:space="preserve">
-    <value>Sign-in browser</value>
-    <comment>Label of the setting for which web browser opens Google sign-in. Also the dropdown's name for screen readers.</comment>
-  </data>
-  <data name="Common_SignInBrowserHint" xml:space="preserve">
-    <value>Where Google sign-in and the Photos Picker open.</value>
-    <comment>Under the 'Sign-in browser' setting. 'Photos Picker' is Google's window for choosing photos.</comment>
+    <value>Browser for sign-in and the Photos Picker</value>
+    <comment>Label of the browser choice in Settings.</comment>
   </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>Cancel</value>
@@ -129,12 +113,12 @@
     <comment>Button that closes a dialog without doing anything else.</comment>
   </data>
   <data name="Setup_FirstTarget" xml:space="preserve">
-    <value>Backup folder</value>
-    <comment>Setup: heading of the first folder to remove photos from.</comment>
+    <value>Where else are your iPhone photos backed up?</value>
+    <comment>Setup, heading of step 1.</comment>
   </data>
   <data name="Setup_FirstTargetExplained" xml:space="preserve">
-    <value>Where else your iPhone photos are backed up: OneDrive, a NAS such as Synology, or any folder. You can add more in Settings.</value>
-    <comment>Setup page, under 'First target'. 'Settings' is the name of the Settings page.</comment>
+    <value>PhotoRecull removes photos from this folder. You can add more folders later in Settings.</value>
+    <comment>Setup, under the heading of step 1.</comment>
   </data>
   <data name="Setup_Finish" xml:space="preserve">
     <value>Finish setup</value>
@@ -144,21 +128,13 @@
     <value>Settings</value>
     <comment>Heading of the Settings page, and the name Windows apps use for it.</comment>
   </data>
-  <data name="Settings_Source" xml:space="preserve">
-    <value>Source</value>
-    <comment>Settings page: heading of the section about where the kept photos come from (Google Photos).</comment>
-  </data>
-  <data name="Settings_SourceExplained" xml:space="preserve">
-    <value>Where you pick the photos you kept.</value>
-    <comment>Settings page, under 'Source'.</comment>
-  </data>
   <data name="Settings_SignOut" xml:space="preserve">
     <value>Sign out</value>
     <comment>Button: signs out of the Google account.</comment>
   </data>
   <data name="Settings_SignIn" xml:space="preserve">
-    <value>Sign in</value>
-    <comment>Button: signs in to a Google account.</comment>
+    <value>Sign in now</value>
+    <comment>Button: signs in to Google. Optional.</comment>
   </data>
   <data name="Settings_Targets" xml:space="preserve">
     <value>Backup folders</value>
@@ -173,24 +149,8 @@
     <comment>Button next to a backup folder in Settings: removes it from PhotoRecull's list. Nothing on disk is touched.</comment>
   </data>
   <data name="Settings_AddFolder" xml:space="preserve">
-    <value>Add folder</value>
-    <comment>Button in Settings: adds another backup folder.</comment>
-  </data>
-  <data name="Settings_StoreCopy" xml:space="preserve">
-    <value>Your copy from the Microsoft Store.</value>
-    <comment>Settings page, under 'PhotoRecull': this section is about the copy bought or tried from the Microsoft Store.</comment>
-  </data>
-  <data name="Settings_AppVersion" xml:space="preserve">
-    <value>PhotoRecull {0}</value>
-    <comment>Settings page, the About card's title. {0} is the app's version number, such as 1.0.0.</comment>
-  </data>
-  <data name="Settings_StoreBuild" xml:space="preserve">
-    <value>From the Microsoft Store</value>
-    <comment>Settings page, under the version: this copy is the Microsoft Store app.</comment>
-  </data>
-  <data name="Settings_OpenSourceBuild" xml:space="preserve">
-    <value>Open-source build</value>
-    <comment>Settings page, under the version: this copy was built from the open-source code, not installed from the Store.</comment>
+    <value>Add a folder (NAS, Synology, any folder)</value>
+    <comment>Button in Settings.</comment>
   </data>
   <data name="Settings_ReportProblem" xml:space="preserve">
     <value>Report a problem</value>
@@ -217,8 +177,8 @@
     <comment>Label above the choice of which photos in this backup folder a cleanup considers.</comment>
   </data>
   <data name="Target_PhotosIphone" xml:space="preserve">
-    <value>iPhone photos (recommended)</value>
-    <comment>Choice: only photos taken with an iPhone.</comment>
+    <value>iPhone photos only (recommended)</value>
+    <comment>Camera choice.</comment>
   </data>
   <data name="Target_PhotosPhones" xml:space="preserve">
     <value>iPhone and Android photos</value>
@@ -332,29 +292,13 @@
     <value>Finish signing in to Google in {0}.</value>
     <comment>While waiting for Google sign-in. {0}: the browser, such as 'Chrome' or 'your browser' (SignIn_YourBrowser).</comment>
   </data>
-  <data name="Setup_ConnectedToGoogle" xml:space="preserve">
-    <value>Connected to Google.</value>
-    <comment>Setup page, once signed in to Google.</comment>
-  </data>
-  <data name="Setup_SignInToOpenPicker" xml:space="preserve">
-    <value>Sign in to Google to allow PhotoRecull to open the Photos Picker.</value>
-    <comment>Setup page, before signing in. 'Photos Picker' is Google's window for choosing photos.</comment>
-  </data>
   <data name="SignIn_WaitingForGoogle" xml:space="preserve">
     <value>Waiting for Google…</value>
     <comment>Sign-in button's text while the browser is open for Google sign-in.</comment>
   </data>
-  <data name="SignIn_WithGoogle" xml:space="preserve">
-    <value>Sign in with Google</value>
-    <comment>Setup page button: opens Google sign-in in the browser. Google's own wording for this button in the language is best.</comment>
-  </data>
   <data name="Setup_NotAnOAuthClientFile" xml:space="preserve">
     <value>This isn't an OAuth client file. Download the Desktop app client's JSON from Google Cloud Console.</value>
     <comment>Builds from source only: the chosen credentials file isn't valid. Keep 'OAuth', 'Desktop app' and 'Google Cloud Console' as Google names them.</comment>
-  </data>
-  <data name="Setup_ChooseCredentialsFile" xml:space="preserve">
-    <value>Choose the credentials.json you downloaded.</value>
-    <comment>Builds from source only: sign-in was pressed before choosing the credentials file.</comment>
   </data>
   <data name="Setup_CredentialsFileNotFound" xml:space="preserve">
     <value>File not found. Choose the credentials.json you downloaded.</value>
@@ -373,16 +317,16 @@
     <comment>Error in Settings, Setup and the pick step when Google doesn't accept PhotoRecull itself, so signing in again won't help. Asks the user to use Report a problem.</comment>
   </data>
   <data name="Toast_SetupComplete" xml:space="preserve">
-    <value>Setup complete. Start your first cleanup.</value>
-    <comment>Notification after finishing setup.</comment>
+    <value>All set. Start your first cleanup whenever you like.</value>
+    <comment>Toast after Setup.</comment>
   </data>
   <data name="Settings_SignedIn" xml:space="preserve">
-    <value>Signed in. Sign out to pick photos from another Google account.</value>
-    <comment>Settings › Source, when signed in to Google.</comment>
+    <value>Sign out to pick photos from another Google account.</value>
+    <comment>Under "Signed in".</comment>
   </data>
   <data name="Settings_NotSignedIn" xml:space="preserve">
-    <value>Not signed in. Sign in here, or you'll be asked the next time you pick photos.</value>
-    <comment>Settings › Source, when not signed in.</comment>
+    <value>That's fine: you'll sign in the next time you pick photos.</value>
+    <comment>Under "Not signed in".</comment>
   </data>
   <data name="Settings_TargetOverlaps" xml:space="preserve">
     <value>Not saved: this folder overlaps {0}'s, so its photos would be scanned twice.</value>
@@ -397,8 +341,8 @@
     <comment>Settings, after a backup folder's path was changed to one that doesn't exist yet. {0}: the old path.</comment>
   </data>
   <data name="Settings_TargetSavedLast" xml:space="preserve">
-    <value>Saved. A cleanup needs a target, so this one stays until you add another.</value>
-    <comment>Settings, under the only backup folder: it can't be removed.</comment>
+    <value>Saved. A cleanup needs a backup folder, so this one stays until you add another.</value>
+    <comment>Why the only backup folder can't be removed.</comment>
   </data>
   <data name="Settings_TargetSaved" xml:space="preserve">
     <value>Saved. New cleanups can use it.</value>
@@ -453,24 +397,20 @@
     <comment>Same, when it also has subfolders.</comment>
   </data>
   <data name="License_Purchased" xml:space="preserve">
-    <value>Purchased</value>
-    <comment>Settings › PhotoRecull: the licence's state once bought.</comment>
-  </data>
-  <data name="License_FreeTrial" xml:space="preserve">
-    <value>Free trial</value>
-    <comment>Settings › PhotoRecull: the licence's state before buying.</comment>
+    <value>PhotoRecull is yours</value>
+    <comment>License row title, once bought.</comment>
   </data>
   <data name="License_PurchasedExplained" xml:space="preserve">
-    <value>Thank you for buying PhotoRecull. Every cleanup can stage and delete.</value>
-    <comment>Settings › PhotoRecull, once bought.</comment>
+    <value>Every cleanup, on every PC you sign in to with your Microsoft account. Thank you!</value>
+    <comment>License row, once bought.</comment>
   </data>
   <data name="License_FreeCleanupIs" xml:space="preserve">
-    <value>Your free cleanup is {0}. Buy PhotoRecull to stage and delete in every cleanup; picking, scanning and review stay free.</value>
-    <comment>Settings › PhotoRecull, in the trial after the free cleanup was used. {0}: its dates.</comment>
+    <value>Your free cleanup is {0}. Buy once to move and delete in every cleanup.</value>
+    <comment>{0}: the cleanup's dates, e.g. 1 Oct – 31 Oct 2026.</comment>
   </data>
   <data name="License_TrialExplained" xml:space="preserve">
-    <value>Picking, scanning and review are free. Staging and deleting are free in one cleanup: the first one you stage or delete in.</value>
-    <comment>Settings › PhotoRecull, in the trial before any stage or delete.</comment>
+    <value>Picking, scanning and review are always free. Moving and deleting are free in your first cleanup.</value>
+    <comment>License row before anything was moved or deleted.</comment>
   </data>
   <data name="SignIn_SystemDefaultNamed" xml:space="preserve">
     <value>System default ({0})</value>
@@ -608,18 +548,6 @@
     <value>The stage folder isn't there any more.</value>
     <comment>Notification when 'Open folder' is pressed on a History entry whose review folder was deleted.</comment>
   </data>
-  <data name="Shell_SourceSignedIn" xml:space="preserve">
-    <value>Source · Signed in</value>
-    <comment>Navigation pane, under Google Photos: it's where kept photos come from, and signed in.</comment>
-  </data>
-  <data name="Shell_SourceNotSignedIn" xml:space="preserve">
-    <value>Source · Not signed in</value>
-    <comment>Navigation pane, under Google Photos, when not signed in.</comment>
-  </data>
-  <data name="Shell_TargetPath" xml:space="preserve">
-    <value>Backup folder · {0}</value>
-    <comment>Navigation pane tooltip of a backup folder. {0} is its path.</comment>
-  </data>
   <data name="NewCleanup_StartAfterLast" xml:space="preserve">
     <value>Your last cleanup ends on {0}. In the picker, start from {1}.</value>
     <comment>New cleanup dialog. {0}: the last cleanup's end date, {1}: the next day. 'The picker' is Google's Photos Picker.</comment>
@@ -635,14 +563,6 @@
   <data name="History_RemoveText" xml:space="preserve">
     <value>{0}, {1}. PhotoRecull forgets this entry; no files are moved back or deleted.</value>
     <comment>Text of that dialog. {0}: the entry's title, e.g. 'Staged 12 photos', {1}: when it ran.</comment>
-  </data>
-  <data name="Common_Connected" xml:space="preserve">
-    <value>Connected</value>
-    <comment>Setup page, next to Google Photos: signed in.</comment>
-  </data>
-  <data name="Common_NotConnected" xml:space="preserve">
-    <value>Not connected</value>
-    <comment>Setup page, next to Google Photos: not signed in yet.</comment>
   </data>
   <data name="Flow_UseSavedPick" xml:space="preserve">
     <value>Use saved pick</value>
@@ -2065,12 +1985,12 @@
     <comment>Button on Library's review-folder warning.</comment>
   </data>
   <data name="Settings_ThumbnailCache" xml:space="preserve">
-    <value>Cover thumbnails</value>
-    <comment>Settings card about the thumbnails Library's cleanup cards show.</comment>
+    <value>Thumbnails</value>
+    <comment>Row in Settings with the size of the small pictures kept on this PC, and Clear cache.</comment>
   </data>
   <data name="Settings_ThumbnailCacheSize" xml:space="preserve">
-    <value>Library keeps small copies of a few photos per cleanup, even after they're deleted. Using {0}.</value>
-    <comment>{0}: a size, e.g. '1.2 MB'.</comment>
+    <value>Small copies of a few photos per cleanup, for Library and History, kept even after the photos are deleted. Using {0}.</value>
+    <comment>{0}: a size.</comment>
   </data>
   <data name="Settings_ClearCache" xml:space="preserve">
     <value>Clear cache</value>
@@ -2255,5 +2175,101 @@
   <data name="Done_YearSoFar" xml:space="preserve">
     <value>{0} so far</value>
     <comment>Done screen card eyebrow, shown in capitals. {0}: the year, e.g. 2026.</comment>
+  </data>
+  <data name="Setup_Subtitle" xml:space="preserve">
+    <value>Photos you delete in Google Photos, removed from your other backups too.</value>
+    <comment>Setup, under the title.</comment>
+  </data>
+  <data name="Setup_OneDriveCameraRoll" xml:space="preserve">
+    <value>OneDrive Camera Roll</value>
+    <comment>Setup choice: OneDrive's Camera Roll folder, found on this PC.</comment>
+  </data>
+  <data name="Setup_FoundOnThisPc" xml:space="preserve">
+    <value>Found on this PC</value>
+    <comment>Green pill on the OneDrive choice in Setup.</comment>
+  </data>
+  <data name="Setup_AnotherFolder" xml:space="preserve">
+    <value>Another folder</value>
+    <comment>Setup choice: any folder other than OneDrive's Camera Roll.</comment>
+  </data>
+  <data name="Setup_AnotherFolderExplained" xml:space="preserve">
+    <value>A NAS such as Synology, or any folder File Explorer can open</value>
+    <comment>Setup, under "Another folder".</comment>
+  </data>
+  <data name="Setup_DeveloperBuild" xml:space="preserve">
+    <value>Developer build</value>
+    <comment>Tag on the row for a developer's own Google credentials; never in the Store build.</comment>
+  </data>
+  <data name="Setup_CredentialsSummary" xml:space="preserve">
+    <value>OAuth credentials: {0}</value>
+    <comment>Developer builds only. {0}: a file name, e.g. credentials.json, or "none chosen".</comment>
+  </data>
+  <data name="Setup_NoCredentials" xml:space="preserve">
+    <value>none chosen</value>
+    <comment>After "OAuth credentials: ", when no file was chosen yet.</comment>
+  </data>
+  <data name="Setup_ChangeCredentials" xml:space="preserve">
+    <value>Change…</value>
+    <comment>Button that chooses another credentials.json. Developer builds only.</comment>
+  </data>
+  <data name="Setup_MoreInSettings" xml:space="preserve">
+    <value>Which cameras to clean up, and more folders, are in Settings.</value>
+    <comment>Hint beside Finish setup.</comment>
+  </data>
+  <data name="Settings_SignedInTitle" xml:space="preserve">
+    <value>Signed in</value>
+    <comment>Google Photos is signed in: Settings, Setup and the sidebar.</comment>
+  </data>
+  <data name="Settings_NotSignedInTitle" xml:space="preserve">
+    <value>Not signed in</value>
+    <comment>Title of the Google Photos row in Settings.</comment>
+  </data>
+  <data name="Settings_Edit" xml:space="preserve">
+    <value>Edit</value>
+    <comment>Button that opens a backup folder's name and path.</comment>
+  </data>
+  <data name="Settings_DoneEditing" xml:space="preserve">
+    <value>Done</value>
+    <comment>Button that closes a backup folder's name and path; changes are already saved.</comment>
+  </data>
+  <data name="Settings_FolderWithSubfolders" xml:space="preserve">
+    <value>{0} · subfolders included</value>
+    <comment>{0}: a folder's path.</comment>
+  </data>
+  <data name="Settings_OtherCameras" xml:space="preserve">
+    <value>Photos from other cameras</value>
+    <comment>Expander in Settings with the choice of cameras to clean up.</comment>
+  </data>
+  <data name="Settings_PhotosDiffer" xml:space="preserve">
+    <value>Different for each folder</value>
+    <comment>Summary of the camera choice when folders were saved with different ones.</comment>
+  </data>
+  <data name="Settings_VersionOpenSource" xml:space="preserve">
+    <value>Version {0} · open source</value>
+    <comment>{0}: a version number.</comment>
+  </data>
+  <data name="Settings_VersionStore" xml:space="preserve">
+    <value>Version {0} · from the Microsoft Store</value>
+    <comment>{0}: a version number.</comment>
+  </data>
+  <data name="License_FreeAvailable" xml:space="preserve">
+    <value>Free cleanup available</value>
+    <comment>License row title before anything was moved or deleted.</comment>
+  </data>
+  <data name="License_FreeUsed" xml:space="preserve">
+    <value>Free cleanup used</value>
+    <comment>License row title once photos were moved or deleted in one cleanup.</comment>
+  </data>
+  <data name="License_FreeCleanupWas" xml:space="preserve">
+    <value>Your free cleanup was {0} ({1} freed). Buy once to move and delete in every cleanup.</value>
+    <comment>{0}: the cleanup's dates. {1}: a size, e.g. 163 MB.</comment>
+  </data>
+  <data name="Shell_SignInWhenPicking" xml:space="preserve">
+    <value>You sign in when you pick</value>
+    <comment>Sidebar, under Google Photos, when not signed in.</comment>
+  </data>
+  <data name="Shell_NotReachable" xml:space="preserve">
+    <value>Not reachable</value>
+    <comment>Sidebar, under a backup folder whose drive or NAS can't be found.</comment>
   </data>
 </root>

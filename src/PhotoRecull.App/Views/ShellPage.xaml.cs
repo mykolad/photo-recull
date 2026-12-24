@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using PhotoRecull.App.Localization;
@@ -9,7 +10,33 @@ using PhotoRecull.Core.Settings;
 namespace PhotoRecull.App.Views;
 
 // TargetIndex is the target's place in the settings, or null for Google Photos.
-public sealed record ConnectedServiceRow(string Glyph, string Name, string Detail, int? TargetIndex);
+public sealed partial class ConnectedServiceRow(string glyph, string name, string detail, string? folderPath = null, int? targetIndex = null)
+    : ObservableObject
+{
+    public string Glyph => glyph;
+
+    public string Name => name;
+
+    public string? FolderPath => folderPath;
+
+    public int? TargetIndex => targetIndex;
+
+    public string ToolTip => folderPath ?? detail;
+
+    public string Detail => IsNotReachable ? AppText.Strings.Get("Shell_NotReachable") : detail;
+
+    public string AutomationName => $"{Name}, {Detail}";
+
+    public int LatestCheck { get; set; }
+
+    // Neither this nor IsNotReachable until the folder has been looked for.
+    [ObservableProperty]
+    public partial bool IsReachable { get; set; }
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Detail), nameof(AutomationName))]
+    public partial bool IsNotReachable { get; set; }
+}
 
 public sealed partial class ShellPage : Page
 {
@@ -67,11 +94,36 @@ public sealed partial class ShellPage : Page
         var settings = AppServices.Database.LoadSettings();
         var rows = new List<ConnectedServiceRow>
         {
-            new("", "Google Photos", AppServices.Google.IsSignedIn ? AppText.Strings.Get("Shell_SourceSignedIn") : AppText.Strings.Get("Shell_SourceNotSignedIn"), TargetIndex: null),
+            new("", "Google Photos", AppServices.Google.IsSignedIn ? AppText.Strings.Get("Settings_SignedInTitle") : AppText.Strings.Get("Shell_SignInWhenPicking")),
         };
         rows.AddRange(settings.Targets.Select((t, index) =>
-            new ConnectedServiceRow(TargetGlyph(t), t.Name, AppText.Strings.Format("Shell_TargetPath", t.FolderPath), index)));
+            new ConnectedServiceRow(TargetGlyph(t), t.Name, FolderNameOf(t.FolderPath), t.FolderPath, index)));
         ConnectedServicesList.ItemsSource = rows;
+        CheckFolders();
+    }
+
+    private static string FolderNameOf(string folderPath) =>
+        Path.GetFileName(Path.TrimEndingDirectorySeparator(folderPath)) is { Length: > 0 } name ? name : folderPath;
+
+    private void OnContentFrameNavigated(object sender, Microsoft.UI.Xaml.Navigation.NavigationEventArgs e) => CheckFolders();
+
+    // Again on each page, so a NAS or drive that comes and goes is shown as it is.
+    private void CheckFolders()
+    {
+        foreach (var row in (ConnectedServicesList.ItemsSource as List<ConnectedServiceRow> ?? []).Where(row => row.FolderPath is not null))
+            _ = CheckFolderAsync(row);
+    }
+
+    // A network folder that's gone can take a while to say so.
+    private static async Task CheckFolderAsync(ConnectedServiceRow row)
+    {
+        int check = ++row.LatestCheck;
+        bool exists = await Task.Run(() => Directory.Exists(row.FolderPath));
+        // A slower, earlier check mustn't replace a newer answer.
+        if (check != row.LatestCheck)
+            return;
+        row.IsReachable = exists;
+        row.IsNotReachable = !exists;
     }
 
     // OneDrive's cloud for a folder it syncs, a NAS for a network folder, a folder otherwise.

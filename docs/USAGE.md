@@ -211,7 +211,7 @@ NAS's API.
   maker in EXIF (Google, Samsung, Xiaomi, OnePlus and others), or, without one, by the
   names their camera apps give (`PXL_…`, `IMG_20260411_103333.jpg`). By default other
   cameras' files are skipped; `--cameras phones` adds Android phones, and `--cameras all`
-  every camera. In the app, each folder has the same choice under "Photos to clean up".
+  every camera. In the app, Settings has the same choice for every folder under "Photos from other cameras".
 - Capture time is normalized to UTC: OneDrive filenames encode UTC directly; EXIF times
   use `DateTimeOriginal` + `OffsetTimeOriginal` + `SubSecTimeOriginal`; videos use the
   time recording started (Apple's `creationdate`). Videos without it, and files without
