@@ -64,7 +64,7 @@ internal static class Thumbnails
                     if (!cancellationToken.IsCancellationRequested)
                         await PrepareOneAsync(path, longestSidePixels, saved);
                     return true;
-                });
+                }, cancellationToken);
                 done.Report(Interlocked.Increment(ref doneCount));
             });
     }
@@ -76,7 +76,7 @@ internal static class Thumbnails
             var file = new FileInfo(path);
             // One only in the cloud would be downloaded: that waits until it's scrolled to.
             if (file.Exists && ThumbnailCache.IsOnThisPc(file) && !saved.Has(file)
-                && await DecodeAsync(path, longestSidePixels) is { } encoded)
+                && await DecodeAsync(path, longestSidePixels) is { } encoded && !IsPlayerIcon(encoded))
                 saved.Save(file, encoded);
         }
         catch (Exception)
@@ -139,7 +139,9 @@ internal static class Thumbnails
             encoded = await DecodeAsync(path, longestSidePixels);
             if (encoded is null)
                 return null;
-            saved?.Save(file, encoded);
+            // The video's own picture may come later: once it's downloaded, or a codec installed.
+            if (!IsPlayerIcon(encoded))
+                saved?.Save(file, encoded);
         }
         lock (EncodedCache)
         {
