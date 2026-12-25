@@ -81,10 +81,10 @@ public sealed class StagePathOwners
         !_newestRunOf.TryGetValue(FileActions.ComparablePath(path), out var newestOnPc)
             || !newestOnPc.TryGetValue("", out long newestHere) || runIds.Contains(newestHere);
 
-    // Whether a run of another cleanup put a file there since, in the same place.
-    public bool IsSuperseded(CleanupRun run, string path, IReadOnlySet<long> runIds) =>
+    // Whether another run put a file there since, in the same place.
+    public bool IsSuperseded(CleanupRun run, string path) =>
         _newestRunOf.TryGetValue(FileActions.ComparablePath(path), out var newestOnPc)
-            && newestOnPc.TryGetValue(PcOf(run), out long newest) && !runIds.Contains(newest);
+            && newestOnPc.TryGetValue(PcOf(run), out long newest) && newest != run.Id;
 
     // Whether another PC than the run's has a file at that path too.
     public bool IsClaimedElsewhere(CleanupRun run, string path) =>
@@ -250,14 +250,15 @@ public static class StagedPhotos
     private static List<StagedPhoto> FromRecordedPhotos(
         List<(CleanupRun Run, List<RunFile> Files)> runs, IReadOnlySet<long> ownRuns, StagePathOwners owners, HashSet<string> unreachable)
     {
-        // By PC too: a photo and a video only go together where they were moved together.
+        // By the PC that moved them too, wherever to: its photo can be another one than the
+        // one at the same original path on another PC.
         var byOriginal = new Dictionary<(string PathKey, string Pc), RecordedPhoto>();
         var stagedAt = new Dictionary<string, DateTimeOffset>(StringComparer.OrdinalIgnoreCase);
         foreach (var (run, files) in runs.OrderBy(r => r.Run.RanAt).ThenBy(r => r.Run.Id))
         {
             foreach (var file in files)
             {
-                var key = (file.Path.ToUpperInvariant(), StagePathOwners.PcOf(run));
+                var key = (file.Path.ToUpperInvariant(), run.RanOnThisPc ? "" : run.ComputerId);
                 if (!byOriginal.TryGetValue(key, out var photo))
                     byOriginal[key] = photo = new RecordedPhoto(run.Target, file.Path);
                 photo.VideoPath ??= file.VideoPath;
@@ -273,7 +274,7 @@ public static class StagedPhotos
 
         PathCheck CheckOwn(StagedFile staged)
         {
-            if (owners.IsSuperseded(staged.Run, staged.Path, ownRuns))
+            if (owners.IsSuperseded(staged.Run, staged.Path))
                 return PathCheck.Missing;
             var check = staged.Run.IsDestinationKnownHere ? CheckHere(staged)
                 // Whatever is at that path here.

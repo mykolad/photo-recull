@@ -273,8 +273,10 @@ public class StagedPhotosTests : IDisposable
         Assert.Equal(1 - listed, inventory.UnreachableFolders.Count);
     }
 
-    [Fact]
-    public void StillStaged_DoesntPairAPhotoWithAnotherPcsVideo()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void StillStaged_DoesntPairAPhotoWithAnotherPcsVideo(bool isReviewFolderShared)
     {
         // The other PC's photo is gone, and its video is on a drive that's here now.
         var otherVideo = FileAt(Path.Combine(Stage, "other", "IMG_1.MOV"));
@@ -282,7 +284,7 @@ public class StagedPhotosTests : IDisposable
         {
             VideoBytes = new FileInfo(otherVideo).Length,
         };
-        var onAnotherPc = RecordedStageRun(0) with { Id = 1, RanOnThisPc = false, IsDestinationKnownHere = false, ComputerId = "another" };
+        var onAnotherPc = RecordedStageRun(0) with { Id = 1, RanOnThisPc = false, IsDestinationKnownHere = isReviewFolderShared, ComputerId = "another" };
         var still = FileAt(InStage("IMG_1.HEIC"));
         var here = RecordedStageRun(1) with { Id = 2 };
 
@@ -291,6 +293,16 @@ public class StagedPhotosTests : IDisposable
 
         Assert.Equal([(still, null), (otherVideo, null)],
             photos.Select(p => (p.StagedPath, p.StagedVideoPath)).OrderBy(p => p.StagedPath == otherVideo));
+    }
+
+    [Fact]
+    public void StillStaged_ListsAFileInASharedFolderOnce_WhenTwoPcsMovedItThere()
+    {
+        var staged = FileAt(InStage("IMG_1.HEIC"));
+        var file = new RunFile(InTarget("IMG_1.HEIC"), staged, null, null, true, null, 10);
+        var onAnotherPc = RecordedStageRun(0) with { Id = 1, RanOnThisPc = false, ComputerId = "another" };
+
+        Assert.Single(StagedPhotos.StillStaged([(onAnotherPc, [file]), (RecordedStageRun(1) with { Id = 2 }, [file])]).Photos);
     }
 
     [Fact]
