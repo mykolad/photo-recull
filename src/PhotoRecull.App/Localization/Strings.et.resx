@@ -670,7 +670,7 @@
     <value>Midagi ei jäetud vahele.</value>
   </data>
   <data name="Review_AllToRemove" xml:space="preserve">
-    <value>Iga foto selles vahemikus on märgitud eemaldamiseks. Nende ülevaatamiseks kuvage kõik fotod.</value>
+    <value>Kõik näidatu on märgitud eemaldamiseks. Selle ülevaatamiseks valige „Kõik“.</value>
   </data>
   <data name="Review_NoPhotos" xml:space="preserve">
     <value>Selles vahemikus pole fotosid.</value>
@@ -1006,7 +1006,7 @@
     <value>Kontrollisin, eemalda siiski</value>
   </data>
   <data name="Review_MostRemoved" xml:space="preserve">
-    <value>See eemaldaks {0:P0} asukoha {1} fotodest nendest päevadest, tavalisest rohkem. Veenduge, et teie valik sisaldab kõike, mis alles jäi.</value>
+    <value>See eemaldaks {0:P0} kõigest, mida siin asukohast {1} näidatakse, tavalisest rohkem. Veenduge, et teie valik sisaldab kõike, mis alles jäi.</value>
   </data>
   <data name="Review_FilterToRemove" xml:space="preserve">
     <value>Eemaldada</value>
@@ -1105,7 +1105,7 @@
     <value>{0} vastab juba sellele, mille jätsite Google Photoses alles vahemikus {1}.</value>
   </data>
   <data name="Review_KeptEveryPhoto" xml:space="preserve">
-    <value>Jätsite iga foto alles. Midagi ei eemaldata.</value>
+    <value>Jätsite kõik alles. Midagi ei eemaldata.</value>
   </data>
   <data name="Review_BurstLabel_one" xml:space="preserve">
     <value>Sari · {0:N0} kaader {1} s jooksul</value>
@@ -1135,13 +1135,13 @@
     <value>Asukohast {0} ei lahku midagi.</value>
   </data>
   <data name="Review_GooglePhotosUnchanged" xml:space="preserve">
-    <value>Google Photost ei muudeta. Vajutage „Jäta alles” igal fotol, mille unustasite valida.</value>
+    <value>Google Photost ei muudeta. Vajutage „Jäta alles” kõigel, mille unustasite valida.</value>
   </data>
   <data name="Review_GooglePhotosUnchangedKept_one" xml:space="preserve">
-    <value>Google Photost ei muudeta. {0:N0} teie alles jäetud. Vajutage „Jäta alles” igal fotol, mille unustasite valida.</value>
+    <value>Google Photost ei muudeta. {0:N0} teie alles jäetud. Vajutage „Jäta alles” kõigel, mille unustasite valida.</value>
   </data>
   <data name="Review_GooglePhotosUnchangedKept_other" xml:space="preserve">
-    <value>Google Photost ei muudeta. {0:N0} teie alles jäetud. Vajutage „Jäta alles” igal fotol, mille unustasite valida.</value>
+    <value>Google Photost ei muudeta. {0:N0} teie alles jäetud. Vajutage „Jäta alles” kõigel, mille unustasite valida.</value>
   </data>
   <data name="Review_MoveToReviewFolder_one" xml:space="preserve">
     <value>Teisalda {0:N0} ülevaatuskausta…</value>
@@ -2003,5 +2003,53 @@
   </data>
   <data name="Review_VideosLeaveTargets_other" xml:space="preserve">
     <value>{0:N0} videot · {1} lahkuvad asukohast {2}</value>
+  </data>
+  <data name="Stage_VideosTitle_one" xml:space="preserve">
+    <value>Kas teisaldada {0:N0} video ülevaatuskausta?</value>
+  </data>
+  <data name="Stage_VideosTitle_other" xml:space="preserve">
+    <value>Kas teisaldada {0:N0} videot ülevaatuskausta?</value>
+  </data>
+  <data name="Stage_VideosButton_one" xml:space="preserve">
+    <value>Teisalda {0:N0} video</value>
+  </data>
+  <data name="Stage_VideosButton_other" xml:space="preserve">
+    <value>Teisalda {0:N0} videot</value>
+  </data>
+  <data name="Delete_VideosTitleFrom_one" xml:space="preserve">
+    <value>Kas kustutada {0:N0} video asukohast {1}?</value>
+  </data>
+  <data name="Delete_VideosTitleFrom_other" xml:space="preserve">
+    <value>Kas kustutada {0:N0} videot asukohast {1}?</value>
+  </data>
+  <data name="Delete_VideosButton_one" xml:space="preserve">
+    <value>Kustuta {0:N0} video</value>
+  </data>
+  <data name="Delete_VideosButton_other" xml:space="preserve">
+    <value>Kustuta {0:N0} videot</value>
+  </data>
+  <data name="Delete_KeptVideosStay_one" xml:space="preserve">
+    <value>{0:N0} video, mille alles jätsite, jääb alles.</value>
+  </data>
+  <data name="Delete_KeptVideosStay_other" xml:space="preserve">
+    <value>{0:N0} videot, mille alles jätsite, jäävad alles.</value>
+  </data>
+  <data name="Review_NoVideosMatch_one" xml:space="preserve">
+    <value>Miski asukohas {1} ei vasta teie valikule, seega eemaldataks sealt {0:N0} video. Kontrollige, kas valisite õigest kontost ja õigetest kuupäevadest.</value>
+  </data>
+  <data name="Review_NoVideosMatch_other" xml:space="preserve">
+    <value>Miski asukohas {1} ei vasta teie valikule, seega eemaldataks sealt kõik {0:N0} videot. Kontrollige, kas valisite õigest kontost ja õigetest kuupäevadest.</value>
+  </data>
+  <data name="Review_VideosLeaveTargetsWithFiles_one" xml:space="preserve">
+    <value>{0:N0} video ({3:N0} faili) · {1} lahkuvad asukohast {2}</value>
+  </data>
+  <data name="Review_VideosLeaveTargetsWithFiles_other" xml:space="preserve">
+    <value>{0:N0} videot ({3:N0} faili) · {1} lahkuvad asukohast {2}</value>
+  </data>
+  <data name="Review_PhotosAlreadyMatch" xml:space="preserve">
+    <value>Fotod asukohas {0} vastavad juba sellele, mille jätsite Google Photoses alles vahemikus {1}. Videoid ei näidata.</value>
+  </data>
+  <data name="Review_VideosAlreadyMatch" xml:space="preserve">
+    <value>Videod asukohas {0} vastavad juba sellele, mille jätsite Google Photoses alles vahemikus {1}. Fotosid ei näidata.</value>
   </data>
 </root>

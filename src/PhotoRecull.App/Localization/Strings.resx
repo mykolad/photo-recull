@@ -889,7 +889,7 @@
     <comment>Review's Skipped tab, when empty.</comment>
   </data>
   <data name="Review_AllToRemove" xml:space="preserve">
-    <value>Every photo in this range is marked to remove. Show all photos to review them.</value>
+    <value>Everything shown is marked to remove. Choose “All” to review it.</value>
     <comment>Review, hiding photos to remove, when all are.</comment>
   </data>
   <data name="Review_NoPhotos" xml:space="preserve">
@@ -1337,7 +1337,7 @@
     <comment>Review: check box under the error that nothing matched. Moving and deleting stay off until it's ticked.</comment>
   </data>
   <data name="Review_MostRemoved" xml:space="preserve">
-    <value>This would remove {0:P0} of the photos on {1} from these dates, more than usual. Make sure your pick includes everything you kept.</value>
+    <value>This would remove {0:P0} of what's shown here from {1}, more than usual. Make sure your pick includes everything you kept.</value>
     <comment>Review warning. {0} is the share of photos to remove, as a percentage; {1} the backup folder names.</comment>
   </data>
   <data name="Review_FilterToRemove" xml:space="preserve">
@@ -1469,7 +1469,7 @@
     <comment>Review, in place of the photos when nothing would be removed. {0} is the backup folders, {1} the date range.</comment>
   </data>
   <data name="Review_KeptEveryPhoto" xml:space="preserve">
-    <value>You kept every photo. Nothing will be removed.</value>
+    <value>You kept everything. Nothing will be removed.</value>
     <comment>Review, To remove filter, when every photo to remove was kept by hand.</comment>
   </data>
   <data name="Review_BurstLabel_one" xml:space="preserve">
@@ -1509,15 +1509,15 @@
     <comment>Review command bar when nothing would be moved or deleted. {0} is the backup folders.</comment>
   </data>
   <data name="Review_GooglePhotosUnchanged" xml:space="preserve">
-    <value>Google Photos isn't changed. Press Keep on any photo you forgot to pick.</value>
+    <value>Google Photos isn't changed. Press Keep on anything you forgot to pick.</value>
     <comment>Review command bar, under the count.</comment>
   </data>
   <data name="Review_GooglePhotosUnchangedKept_one" xml:space="preserve">
-    <value>Google Photos isn't changed. {0:N0} kept by you. Press Keep on any photo you forgot to pick.</value>
+    <value>Google Photos isn't changed. {0:N0} kept by you. Press Keep on anything you forgot to pick.</value>
     <comment>Review command bar, under the count, once photos were kept by hand.</comment>
   </data>
   <data name="Review_GooglePhotosUnchangedKept_other" xml:space="preserve">
-    <value>Google Photos isn't changed. {0:N0} kept by you. Press Keep on any photo you forgot to pick.</value>
+    <value>Google Photos isn't changed. {0:N0} kept by you. Press Keep on anything you forgot to pick.</value>
     <comment>Review command bar, under the count, once photos were kept by hand.</comment>
   </data>
   <data name="Review_MoveToReviewFolder_one" xml:space="preserve">
@@ -2667,5 +2667,69 @@
   <data name="Review_VideosLeaveTargets_other" xml:space="preserve">
     <value>{0:N0} videos · {1} leave {2}</value>
     <comment>Review command bar when only videos are shown. {1} is their size, {2} the backup folders, such as "OneDrive".</comment>
+  </data>
+  <data name="Stage_VideosTitle_one" xml:space="preserve">
+    <value>Move {0:N0} video to the review folder?</value>
+    <comment>Title of the dialog that moves videos to the review folder.</comment>
+  </data>
+  <data name="Stage_VideosTitle_other" xml:space="preserve">
+    <value>Move {0:N0} videos to the review folder?</value>
+    <comment>Title of the dialog that moves videos to the review folder.</comment>
+  </data>
+  <data name="Stage_VideosButton_one" xml:space="preserve">
+    <value>Move {0:N0} video</value>
+    <comment>Button of the dialog that moves videos to the review folder.</comment>
+  </data>
+  <data name="Stage_VideosButton_other" xml:space="preserve">
+    <value>Move {0:N0} videos</value>
+    <comment>Button of the dialog that moves videos to the review folder.</comment>
+  </data>
+  <data name="Delete_VideosTitleFrom_one" xml:space="preserve">
+    <value>Delete {0:N0} video from {1}?</value>
+    <comment>Title of the dialog that deletes videos. {1} is the backup folders, such as "OneDrive, NAS".</comment>
+  </data>
+  <data name="Delete_VideosTitleFrom_other" xml:space="preserve">
+    <value>Delete {0:N0} videos from {1}?</value>
+    <comment>Title of the dialog that deletes videos. {1} is the backup folders, such as "OneDrive, NAS".</comment>
+  </data>
+  <data name="Delete_VideosButton_one" xml:space="preserve">
+    <value>Delete {0:N0} video</value>
+    <comment>Button that deletes the videos.</comment>
+  </data>
+  <data name="Delete_VideosButton_other" xml:space="preserve">
+    <value>Delete {0:N0} videos</value>
+    <comment>Button that deletes the videos.</comment>
+  </data>
+  <data name="Delete_KeptVideosStay_one" xml:space="preserve">
+    <value>{0:N0} video you kept stays.</value>
+    <comment>In the dialog that deletes videos: the ones the user pressed Keep on.</comment>
+  </data>
+  <data name="Delete_KeptVideosStay_other" xml:space="preserve">
+    <value>{0:N0} videos you kept stay.</value>
+    <comment>In the dialog that deletes videos: the ones the user pressed Keep on.</comment>
+  </data>
+  <data name="Review_NoVideosMatch_one" xml:space="preserve">
+    <value>Nothing on {1} matches your pick, so the {0:N0} video there would be removed. Check that you picked from the right account and dates.</value>
+    <comment>Review warning when only videos are shown and nothing matched. {0} is how many videos would be removed, {1} the backup folders.</comment>
+  </data>
+  <data name="Review_NoVideosMatch_other" xml:space="preserve">
+    <value>Nothing on {1} matches your pick, so all {0:N0} videos there would be removed. Check that you picked from the right account and dates.</value>
+    <comment>Review warning when only videos are shown and nothing matched. {0} is how many videos would be removed, {1} the backup folders.</comment>
+  </data>
+  <data name="Review_VideosLeaveTargetsWithFiles_one" xml:space="preserve">
+    <value>{0:N0} video ({3:N0} files) · {1} leave {2}</value>
+    <comment>Review command bar when only videos are shown and some are on several backup folders. {1} is their size, {2} the backup folders, {3} the number of files (always 2 or more).</comment>
+  </data>
+  <data name="Review_VideosLeaveTargetsWithFiles_other" xml:space="preserve">
+    <value>{0:N0} videos ({3:N0} files) · {1} leave {2}</value>
+    <comment>Review command bar when only videos are shown and some are on several backup folders. {1} is their size, {2} the backup folders, {3} the number of files (always 2 or more).</comment>
+  </data>
+  <data name="Review_PhotosAlreadyMatch" xml:space="preserve">
+    <value>The photos on {0} already match what you kept in Google Photos for {1}. Videos aren't shown.</value>
+    <comment>Review, when only photos are shown and none is to remove. {0} is the backup folders, {1} the dates.</comment>
+  </data>
+  <data name="Review_VideosAlreadyMatch" xml:space="preserve">
+    <value>The videos on {0} already match what you kept in Google Photos for {1}. Photos aren't shown.</value>
+    <comment>Review, when only videos are shown and none is to remove. {0} is the backup folders, {1} the dates.</comment>
   </data>
 </root>

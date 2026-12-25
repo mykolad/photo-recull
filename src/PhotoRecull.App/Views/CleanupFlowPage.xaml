@@ -635,186 +635,190 @@
                             Visibility="{x:Bind ViewModel.Review.IsPreparingShown, Mode=OneWay}" />
                     </StackPanel>
                     <StackPanel x:Name="ReviewFilterBar" Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                        <DropDownButton
-                            Height="32"
-                            IsEnabled="{x:Bind views:XamlFunctions.Not(ViewModel.IsActing), Mode=OneWay}"
-                            ToolTipService.ToolTip="{l:Loc Key=Review_CamerasTooltip}"
-                            AutomationProperties.Name="{x:Bind ViewModel.Review.CamerasAutomationName, Mode=OneWay}">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="{x:Bind ViewModel.Review.CamerasGlyph, Mode=OneWay}" FontSize="16" />
-                                <TextBlock Text="{x:Bind ViewModel.Review.CamerasText, Mode=OneWay}" />
-                            </StackPanel>
-                            <DropDownButton.Flyout>
-                                <MenuFlyout Placement="BottomEdgeAlignedLeft">
-                                    <RadioMenuFlyoutItem
-                                        GroupName="ReviewCameras"
-                                        Text="{x:Bind ViewModel.Review.PhonesChoice, Mode=OneWay}"
-                                        IsChecked="{x:Bind ViewModel.Review.ShowsPhones, Mode=OneWay}"
-                                        Command="{x:Bind ViewModel.ShowCamerasCommand}"
-                                        CommandParameter="Phones">
-                                        <RadioMenuFlyoutItem.Icon>
-                                            <FontIcon Glyph="&#xE8EA;" />
-                                        </RadioMenuFlyoutItem.Icon>
-                                    </RadioMenuFlyoutItem>
-                                    <RadioMenuFlyoutItem
-                                        GroupName="ReviewCameras"
-                                        Text="{x:Bind ViewModel.Review.IphoneChoice, Mode=OneWay}"
-                                        IsChecked="{x:Bind ViewModel.Review.ShowsIphone, Mode=OneWay}"
-                                        Command="{x:Bind ViewModel.ShowCamerasCommand}"
-                                        CommandParameter="IphoneOnly">
-                                        <RadioMenuFlyoutItem.Icon>
-                                            <FontIcon Glyph="&#xE8EA;" />
-                                        </RadioMenuFlyoutItem.Icon>
-                                    </RadioMenuFlyoutItem>
-                                    <RadioMenuFlyoutItem
-                                        GroupName="ReviewCameras"
-                                        Text="{x:Bind ViewModel.Review.AndroidChoice, Mode=OneWay}"
-                                        IsChecked="{x:Bind ViewModel.Review.ShowsAndroid, Mode=OneWay}"
-                                        Command="{x:Bind ViewModel.ShowCamerasCommand}"
-                                        CommandParameter="AndroidOnly">
-                                        <RadioMenuFlyoutItem.Icon>
-                                            <FontIcon Glyph="&#xE8EA;" />
-                                        </RadioMenuFlyoutItem.Icon>
-                                    </RadioMenuFlyoutItem>
-                                    <RadioMenuFlyoutItem
-                                        GroupName="ReviewCameras"
-                                        Text="{x:Bind ViewModel.Review.EverythingChoice, Mode=OneWay}"
-                                        IsChecked="{x:Bind ViewModel.Review.ShowsEverything, Mode=OneWay}"
-                                        Command="{x:Bind ViewModel.ShowCamerasCommand}"
-                                        CommandParameter="All">
-                                        <RadioMenuFlyoutItem.Icon>
-                                            <FontIcon Glyph="&#xE722;" />
-                                        </RadioMenuFlyoutItem.Icon>
-                                    </RadioMenuFlyoutItem>
-                                </MenuFlyout>
-                            </DropDownButton.Flyout>
-                        </DropDownButton>
-                        <DropDownButton
-                            Height="32"
-                            IsEnabled="{x:Bind views:XamlFunctions.Not(ViewModel.IsActing), Mode=OneWay}"
-                            ToolTipService.ToolTip="{l:Loc Key=Review_MediaTooltip}"
-                            AutomationProperties.Name="{x:Bind ViewModel.Review.MediaAutomationName, Mode=OneWay}">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="{x:Bind ViewModel.Review.MediaGlyph, Mode=OneWay}" FontSize="16" />
-                                <TextBlock Text="{x:Bind ViewModel.Review.MediaText, Mode=OneWay}" />
-                            </StackPanel>
-                            <DropDownButton.Flyout>
-                                <MenuFlyout Placement="BottomEdgeAlignedLeft">
-                                    <RadioMenuFlyoutItem
-                                        GroupName="ReviewMedia"
-                                        Text="{x:Bind ViewModel.Review.PhotosAndVideosChoice, Mode=OneWay}"
-                                        IsChecked="{x:Bind ViewModel.Review.ShowsPhotosAndVideos, Mode=OneWay}"
-                                        Command="{x:Bind ViewModel.ShowMediaCommand}"
-                                        CommandParameter="PhotosAndVideos">
-                                        <RadioMenuFlyoutItem.Icon>
-                                            <FontIcon Glyph="&#xE7AA;" />
-                                        </RadioMenuFlyoutItem.Icon>
-                                    </RadioMenuFlyoutItem>
-                                    <RadioMenuFlyoutItem
-                                        GroupName="ReviewMedia"
-                                        Text="{x:Bind ViewModel.Review.PhotosChoice, Mode=OneWay}"
-                                        IsChecked="{x:Bind ViewModel.Review.ShowsPhotosOnly, Mode=OneWay}"
-                                        Command="{x:Bind ViewModel.ShowMediaCommand}"
-                                        CommandParameter="Photos">
-                                        <RadioMenuFlyoutItem.Icon>
-                                            <FontIcon Glyph="&#xE91B;" />
-                                        </RadioMenuFlyoutItem.Icon>
-                                    </RadioMenuFlyoutItem>
-                                    <RadioMenuFlyoutItem
-                                        GroupName="ReviewMedia"
-                                        Text="{x:Bind ViewModel.Review.VideosChoice, Mode=OneWay}"
-                                        IsChecked="{x:Bind ViewModel.Review.ShowsVideosOnly, Mode=OneWay}"
-                                        Command="{x:Bind ViewModel.ShowMediaCommand}"
-                                        CommandParameter="Videos">
-                                        <RadioMenuFlyoutItem.Icon>
-                                            <FontIcon Glyph="&#xE714;" />
-                                        </RadioMenuFlyoutItem.Icon>
-                                    </RadioMenuFlyoutItem>
-                                </MenuFlyout>
-                            </DropDownButton.Flyout>
-                        </DropDownButton>
-                        <Border Style="{StaticResource SegmentTrackStyle}">
-                            <StackPanel Orientation="Horizontal" Spacing="2">
-                                <RadioButton
-                                    GroupName="ReviewFilter"
-                                    Tag="All"
-                                    Style="{StaticResource SegmentRadioButtonStyle}"
-                                    IsChecked="{x:Bind ViewModel.Review.IsAllFilter, Mode=OneWay}"
-                                    Checked="OnReviewFilterChecked"
-                                    AutomationProperties.Name="{x:Bind ViewModel.Review.AllFilterName, Mode=OneWay}">
-                                    <StackPanel Orientation="Horizontal" Spacing="6">
-                                        <TextBlock Text="{l:Loc Key=Review_FilterAll}" />
-                                        <Border Style="{StaticResource CountBadgeStyle}">
-                                            <TextBlock Text="{x:Bind ViewModel.Review.AllCountText, Mode=OneWay}" FontSize="11" Foreground="{ThemeResource CountBadgeForeground}" />
-                                        </Border>
-                                    </StackPanel>
-                                </RadioButton>
-                                <RadioButton
-                                    GroupName="ReviewFilter"
-                                    Tag="ToRemove"
-                                    Style="{StaticResource SegmentRadioButtonStyle}"
-                                    IsChecked="{x:Bind ViewModel.Review.IsToRemoveFilter, Mode=OneWay}"
-                                    Checked="OnReviewFilterChecked"
-                                    AutomationProperties.Name="{x:Bind ViewModel.Review.ToRemoveFilterName, Mode=OneWay}">
-                                    <StackPanel Orientation="Horizontal" Spacing="6">
-                                        <TextBlock Text="{l:Loc Key=Review_FilterToRemove}" />
-                                        <Border Style="{StaticResource CountBadgeStyle}" Background="{ThemeResource RemovalBadgeBackground}">
-                                            <TextBlock Text="{x:Bind ViewModel.Review.ToRemoveCountText, Mode=OneWay}" FontSize="11" Foreground="{ThemeResource RemovalBadgeForeground}" />
-                                        </Border>
-                                    </StackPanel>
-                                </RadioButton>
-                                <RadioButton
-                                    GroupName="ReviewFilter"
-                                    Tag="Staying"
-                                    Style="{StaticResource SegmentRadioButtonStyle}"
-                                    IsChecked="{x:Bind ViewModel.Review.IsStayingFilter, Mode=OneWay}"
-                                    Checked="OnReviewFilterChecked"
-                                    AutomationProperties.Name="{x:Bind ViewModel.Review.StayingFilterName, Mode=OneWay}">
-                                    <StackPanel Orientation="Horizontal" Spacing="6">
-                                        <TextBlock Text="{l:Loc Key=Review_FilterStaying}" />
-                                        <Border Style="{StaticResource CountBadgeStyle}">
-                                            <TextBlock Text="{x:Bind ViewModel.Review.StayingCountText, Mode=OneWay}" FontSize="11" Foreground="{ThemeResource CountBadgeForeground}" />
-                                        </Border>
-                                    </StackPanel>
-                                </RadioButton>
-                            </StackPanel>
-                        </Border>
-                        <Button
-                            Width="36"
-                            Height="32"
-                            Padding="0"
-                            ToolTipService.ToolTip="{l:Loc Key=Review_MoreOptions}"
-                            AutomationProperties.Name="{l:Loc Key=Review_MoreOptions}">
-                            <FontIcon Glyph="&#xE712;" FontSize="16" />
-                            <Button.Flyout>
-                                <MenuFlyout Placement="BottomEdgeAlignedRight">
-                                    <MenuFlyoutItem Text="{x:Bind ViewModel.Review.TimesMenuText, Mode=OneWay}" Command="{x:Bind ViewModel.Review.ToggleTimesCommand, Mode=OneWay}">
-                                        <MenuFlyoutItem.Icon>
-                                            <FontIcon Glyph="&#xE823;" />
-                                        </MenuFlyoutItem.Icon>
-                                    </MenuFlyoutItem>
-                                    <MenuFlyoutItem Text="{l:Loc Key=Review_ExportCsv}" Command="{x:Bind ViewModel.Review.ExportCandidatesCommand, Mode=OneWay}">
-                                        <MenuFlyoutItem.Icon>
-                                            <FontIcon Glyph="&#xE896;" />
-                                        </MenuFlyoutItem.Icon>
-                                    </MenuFlyoutItem>
-                                    <MenuFlyoutSeparator />
-                                    <MenuFlyoutItem
-                                        Text="{l:Loc Key=Review_ReadTakeoutAgain}"
-                                        Command="{x:Bind ViewModel.PickAgainCommand}"
-                                        Visibility="{x:Bind ViewModel.IsPickFromTakeout, Mode=OneWay}">
-                                        <MenuFlyoutItem.Icon>
-                                            <FontIcon Glyph="&#xE72C;" />
-                                        </MenuFlyoutItem.Icon>
-                                    </MenuFlyoutItem>
-                                    <MenuFlyoutItem Text="{l:Loc Key=Review_PickAgainInGooglePhotos}" Command="{x:Bind ViewModel.PickInGooglePhotosCommand}">
-                                        <MenuFlyoutItem.Icon>
-                                            <FontIcon Glyph="&#xE72C;" />
-                                        </MenuFlyoutItem.Icon>
-                                    </MenuFlyoutItem>
-                                </MenuFlyout>
-                            </Button.Flyout>
-                        </Button>
+                        <StackPanel Orientation="Horizontal" Spacing="8" SizeChanged="OnReviewChoicesSizeChanged">
+                            <DropDownButton
+                                Height="32"
+                                IsEnabled="{x:Bind views:XamlFunctions.Not(ViewModel.IsActing), Mode=OneWay}"
+                                ToolTipService.ToolTip="{l:Loc Key=Review_CamerasTooltip}"
+                                AutomationProperties.Name="{x:Bind ViewModel.Review.CamerasAutomationName, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="{x:Bind ViewModel.Review.CamerasGlyph, Mode=OneWay}" FontSize="16" />
+                                    <TextBlock Text="{x:Bind ViewModel.Review.CamerasText, Mode=OneWay}" />
+                                </StackPanel>
+                                <DropDownButton.Flyout>
+                                    <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                                        <RadioMenuFlyoutItem
+                                            GroupName="ReviewCameras"
+                                            Text="{x:Bind ViewModel.Review.PhonesChoice, Mode=OneWay}"
+                                            IsChecked="{x:Bind ViewModel.Review.ShowsPhones, Mode=OneWay}"
+                                            Command="{x:Bind ViewModel.ShowCamerasCommand}"
+                                            CommandParameter="Phones">
+                                            <RadioMenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE8EA;" />
+                                            </RadioMenuFlyoutItem.Icon>
+                                        </RadioMenuFlyoutItem>
+                                        <RadioMenuFlyoutItem
+                                            GroupName="ReviewCameras"
+                                            Text="{x:Bind ViewModel.Review.IphoneChoice, Mode=OneWay}"
+                                            IsChecked="{x:Bind ViewModel.Review.ShowsIphone, Mode=OneWay}"
+                                            Command="{x:Bind ViewModel.ShowCamerasCommand}"
+                                            CommandParameter="IphoneOnly">
+                                            <RadioMenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE8EA;" />
+                                            </RadioMenuFlyoutItem.Icon>
+                                        </RadioMenuFlyoutItem>
+                                        <RadioMenuFlyoutItem
+                                            GroupName="ReviewCameras"
+                                            Text="{x:Bind ViewModel.Review.AndroidChoice, Mode=OneWay}"
+                                            IsChecked="{x:Bind ViewModel.Review.ShowsAndroid, Mode=OneWay}"
+                                            Command="{x:Bind ViewModel.ShowCamerasCommand}"
+                                            CommandParameter="AndroidOnly">
+                                            <RadioMenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE8EA;" />
+                                            </RadioMenuFlyoutItem.Icon>
+                                        </RadioMenuFlyoutItem>
+                                        <RadioMenuFlyoutItem
+                                            GroupName="ReviewCameras"
+                                            Text="{x:Bind ViewModel.Review.EverythingChoice, Mode=OneWay}"
+                                            IsChecked="{x:Bind ViewModel.Review.ShowsEverything, Mode=OneWay}"
+                                            Command="{x:Bind ViewModel.ShowCamerasCommand}"
+                                            CommandParameter="All">
+                                            <RadioMenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE722;" />
+                                            </RadioMenuFlyoutItem.Icon>
+                                        </RadioMenuFlyoutItem>
+                                    </MenuFlyout>
+                                </DropDownButton.Flyout>
+                            </DropDownButton>
+                            <DropDownButton
+                                Height="32"
+                                IsEnabled="{x:Bind views:XamlFunctions.Not(ViewModel.IsActing), Mode=OneWay}"
+                                ToolTipService.ToolTip="{l:Loc Key=Review_MediaTooltip}"
+                                AutomationProperties.Name="{x:Bind ViewModel.Review.MediaAutomationName, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="{x:Bind ViewModel.Review.MediaGlyph, Mode=OneWay}" FontSize="16" />
+                                    <TextBlock Text="{x:Bind ViewModel.Review.MediaText, Mode=OneWay}" />
+                                </StackPanel>
+                                <DropDownButton.Flyout>
+                                    <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                                        <RadioMenuFlyoutItem
+                                            GroupName="ReviewMedia"
+                                            Text="{x:Bind ViewModel.Review.PhotosAndVideosChoice, Mode=OneWay}"
+                                            IsChecked="{x:Bind ViewModel.Review.ShowsPhotosAndVideos, Mode=OneWay}"
+                                            Command="{x:Bind ViewModel.ShowMediaCommand}"
+                                            CommandParameter="PhotosAndVideos">
+                                            <RadioMenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE7AA;" />
+                                            </RadioMenuFlyoutItem.Icon>
+                                        </RadioMenuFlyoutItem>
+                                        <RadioMenuFlyoutItem
+                                            GroupName="ReviewMedia"
+                                            Text="{x:Bind ViewModel.Review.PhotosChoice, Mode=OneWay}"
+                                            IsChecked="{x:Bind ViewModel.Review.ShowsPhotosOnly, Mode=OneWay}"
+                                            Command="{x:Bind ViewModel.ShowMediaCommand}"
+                                            CommandParameter="Photos">
+                                            <RadioMenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE91B;" />
+                                            </RadioMenuFlyoutItem.Icon>
+                                        </RadioMenuFlyoutItem>
+                                        <RadioMenuFlyoutItem
+                                            GroupName="ReviewMedia"
+                                            Text="{x:Bind ViewModel.Review.VideosChoice, Mode=OneWay}"
+                                            IsChecked="{x:Bind ViewModel.Review.ShowsVideosOnly, Mode=OneWay}"
+                                            Command="{x:Bind ViewModel.ShowMediaCommand}"
+                                            CommandParameter="Videos">
+                                            <RadioMenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE714;" />
+                                            </RadioMenuFlyoutItem.Icon>
+                                        </RadioMenuFlyoutItem>
+                                    </MenuFlyout>
+                                </DropDownButton.Flyout>
+                            </DropDownButton>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Border Style="{StaticResource SegmentTrackStyle}">
+                                <StackPanel Orientation="Horizontal" Spacing="2">
+                                    <RadioButton
+                                        GroupName="ReviewFilter"
+                                        Tag="All"
+                                        Style="{StaticResource SegmentRadioButtonStyle}"
+                                        IsChecked="{x:Bind ViewModel.Review.IsAllFilter, Mode=OneWay}"
+                                        Checked="OnReviewFilterChecked"
+                                        AutomationProperties.Name="{x:Bind ViewModel.Review.AllFilterName, Mode=OneWay}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="{l:Loc Key=Review_FilterAll}" />
+                                            <Border Style="{StaticResource CountBadgeStyle}">
+                                                <TextBlock Text="{x:Bind ViewModel.Review.AllCountText, Mode=OneWay}" FontSize="11" Foreground="{ThemeResource CountBadgeForeground}" />
+                                            </Border>
+                                        </StackPanel>
+                                    </RadioButton>
+                                    <RadioButton
+                                        GroupName="ReviewFilter"
+                                        Tag="ToRemove"
+                                        Style="{StaticResource SegmentRadioButtonStyle}"
+                                        IsChecked="{x:Bind ViewModel.Review.IsToRemoveFilter, Mode=OneWay}"
+                                        Checked="OnReviewFilterChecked"
+                                        AutomationProperties.Name="{x:Bind ViewModel.Review.ToRemoveFilterName, Mode=OneWay}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="{l:Loc Key=Review_FilterToRemove}" />
+                                            <Border Style="{StaticResource CountBadgeStyle}" Background="{ThemeResource RemovalBadgeBackground}">
+                                                <TextBlock Text="{x:Bind ViewModel.Review.ToRemoveCountText, Mode=OneWay}" FontSize="11" Foreground="{ThemeResource RemovalBadgeForeground}" />
+                                            </Border>
+                                        </StackPanel>
+                                    </RadioButton>
+                                    <RadioButton
+                                        GroupName="ReviewFilter"
+                                        Tag="Staying"
+                                        Style="{StaticResource SegmentRadioButtonStyle}"
+                                        IsChecked="{x:Bind ViewModel.Review.IsStayingFilter, Mode=OneWay}"
+                                        Checked="OnReviewFilterChecked"
+                                        AutomationProperties.Name="{x:Bind ViewModel.Review.StayingFilterName, Mode=OneWay}">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="{l:Loc Key=Review_FilterStaying}" />
+                                            <Border Style="{StaticResource CountBadgeStyle}">
+                                                <TextBlock Text="{x:Bind ViewModel.Review.StayingCountText, Mode=OneWay}" FontSize="11" Foreground="{ThemeResource CountBadgeForeground}" />
+                                            </Border>
+                                        </StackPanel>
+                                    </RadioButton>
+                                </StackPanel>
+                            </Border>
+                            <Button
+                                Width="36"
+                                Height="32"
+                                Padding="0"
+                                ToolTipService.ToolTip="{l:Loc Key=Review_MoreOptions}"
+                                AutomationProperties.Name="{l:Loc Key=Review_MoreOptions}">
+                                <FontIcon Glyph="&#xE712;" FontSize="16" />
+                                <Button.Flyout>
+                                    <MenuFlyout Placement="BottomEdgeAlignedRight">
+                                        <MenuFlyoutItem Text="{x:Bind ViewModel.Review.TimesMenuText, Mode=OneWay}" Command="{x:Bind ViewModel.Review.ToggleTimesCommand, Mode=OneWay}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE823;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="{l:Loc Key=Review_ExportCsv}" Command="{x:Bind ViewModel.Review.ExportCandidatesCommand, Mode=OneWay}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE896;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutSeparator />
+                                        <MenuFlyoutItem
+                                            Text="{l:Loc Key=Review_ReadTakeoutAgain}"
+                                            Command="{x:Bind ViewModel.PickAgainCommand}"
+                                            Visibility="{x:Bind ViewModel.IsPickFromTakeout, Mode=OneWay}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE72C;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="{l:Loc Key=Review_PickAgainInGooglePhotos}" Command="{x:Bind ViewModel.PickInGooglePhotosCommand}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE72C;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
+                        </StackPanel>
                     </StackPanel>
                 </Grid>
                 <TextBlock

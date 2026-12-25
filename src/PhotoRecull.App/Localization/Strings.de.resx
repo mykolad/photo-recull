@@ -670,7 +670,7 @@
     <value>Nichts wurde übersprungen.</value>
   </data>
   <data name="Review_AllToRemove" xml:space="preserve">
-    <value>Jedes Foto in diesem Zeitraum ist zum Entfernen markiert. Zeigen Sie alle Fotos an, um sie zu prüfen.</value>
+    <value>Alles Angezeigte ist zum Entfernen markiert. Wählen Sie „Alle“, um es zu prüfen.</value>
   </data>
   <data name="Review_NoPhotos" xml:space="preserve">
     <value>Keine Fotos in diesem Zeitraum.</value>
@@ -1006,7 +1006,7 @@
     <value>Geprüft, trotzdem entfernen</value>
   </data>
   <data name="Review_MostRemoved" xml:space="preserve">
-    <value>Damit würden {0:P0} der Fotos auf {1} aus diesem Zeitraum entfernt, mehr als üblich. Prüfen Sie, ob Ihre Auswahl alles enthält, was Sie behalten haben.</value>
+    <value>Damit würden {0:P0} von allem, was hier von {1} angezeigt wird, entfernt, mehr als üblich. Prüfen Sie, ob Ihre Auswahl alles enthält, was Sie behalten haben.</value>
   </data>
   <data name="Review_FilterToRemove" xml:space="preserve">
     <value>Zu entfernen</value>
@@ -1105,7 +1105,7 @@
     <value>{0} stimmt für {1} bereits mit dem überein, was Sie in Google Fotos behalten haben.</value>
   </data>
   <data name="Review_KeptEveryPhoto" xml:space="preserve">
-    <value>Sie haben jedes Foto behalten. Es wird nichts entfernt.</value>
+    <value>Sie haben alles behalten. Es wird nichts entfernt.</value>
   </data>
   <data name="Review_BurstLabel_one" xml:space="preserve">
     <value>Serie · {0:N0} Bild in {1} s</value>
@@ -1135,13 +1135,13 @@
     <value>Von {0} wird nichts entfernt.</value>
   </data>
   <data name="Review_GooglePhotosUnchanged" xml:space="preserve">
-    <value>Google Fotos wird nicht geändert. Klicken Sie bei jedem Foto, das Sie vergessen haben auszuwählen, auf „Behalten“.</value>
+    <value>Google Fotos wird nicht geändert. Klicken Sie bei allem, was Sie vergessen haben auszuwählen, auf „Behalten“.</value>
   </data>
   <data name="Review_GooglePhotosUnchangedKept_one" xml:space="preserve">
-    <value>Google Fotos wird nicht geändert. {0:N0} von Ihnen behalten. Klicken Sie bei jedem Foto, das Sie vergessen haben auszuwählen, auf „Behalten“.</value>
+    <value>Google Fotos wird nicht geändert. {0:N0} von Ihnen behalten. Klicken Sie bei allem, was Sie vergessen haben auszuwählen, auf „Behalten“.</value>
   </data>
   <data name="Review_GooglePhotosUnchangedKept_other" xml:space="preserve">
-    <value>Google Fotos wird nicht geändert. {0:N0} von Ihnen behalten. Klicken Sie bei jedem Foto, das Sie vergessen haben auszuwählen, auf „Behalten“.</value>
+    <value>Google Fotos wird nicht geändert. {0:N0} von Ihnen behalten. Klicken Sie bei allem, was Sie vergessen haben auszuwählen, auf „Behalten“.</value>
   </data>
   <data name="Review_MoveToReviewFolder_one" xml:space="preserve">
     <value>{0:N0} in den Prüfordner verschieben…</value>
@@ -2003,5 +2003,53 @@
   </data>
   <data name="Review_VideosLeaveTargets_other" xml:space="preserve">
     <value>{0:N0} Videos · {1} werden von {2} entfernt</value>
+  </data>
+  <data name="Stage_VideosTitle_one" xml:space="preserve">
+    <value>{0:N0} Video in den Prüfordner verschieben?</value>
+  </data>
+  <data name="Stage_VideosTitle_other" xml:space="preserve">
+    <value>{0:N0} Videos in den Prüfordner verschieben?</value>
+  </data>
+  <data name="Stage_VideosButton_one" xml:space="preserve">
+    <value>{0:N0} Video verschieben</value>
+  </data>
+  <data name="Stage_VideosButton_other" xml:space="preserve">
+    <value>{0:N0} Videos verschieben</value>
+  </data>
+  <data name="Delete_VideosTitleFrom_one" xml:space="preserve">
+    <value>{0:N0} Video von {1} löschen?</value>
+  </data>
+  <data name="Delete_VideosTitleFrom_other" xml:space="preserve">
+    <value>{0:N0} Videos von {1} löschen?</value>
+  </data>
+  <data name="Delete_VideosButton_one" xml:space="preserve">
+    <value>{0:N0} Video löschen</value>
+  </data>
+  <data name="Delete_VideosButton_other" xml:space="preserve">
+    <value>{0:N0} Videos löschen</value>
+  </data>
+  <data name="Delete_KeptVideosStay_one" xml:space="preserve">
+    <value>{0:N0} Video, das Sie behalten haben, bleibt.</value>
+  </data>
+  <data name="Delete_KeptVideosStay_other" xml:space="preserve">
+    <value>{0:N0} Videos, die Sie behalten haben, bleiben.</value>
+  </data>
+  <data name="Review_NoVideosMatch_one" xml:space="preserve">
+    <value>Nichts auf {1} passt zu Ihrer Auswahl, das {0:N0} Video dort würde also entfernt. Prüfen Sie, ob Sie im richtigen Konto und Zeitraum ausgewählt haben.</value>
+  </data>
+  <data name="Review_NoVideosMatch_other" xml:space="preserve">
+    <value>Nichts auf {1} passt zu Ihrer Auswahl, alle {0:N0} Videos dort würden also entfernt. Prüfen Sie, ob Sie im richtigen Konto und Zeitraum ausgewählt haben.</value>
+  </data>
+  <data name="Review_VideosLeaveTargetsWithFiles_one" xml:space="preserve">
+    <value>{0:N0} Video ({3:N0} Dateien) · {1} werden von {2} entfernt</value>
+  </data>
+  <data name="Review_VideosLeaveTargetsWithFiles_other" xml:space="preserve">
+    <value>{0:N0} Videos ({3:N0} Dateien) · {1} werden von {2} entfernt</value>
+  </data>
+  <data name="Review_PhotosAlreadyMatch" xml:space="preserve">
+    <value>Die Fotos auf {0} stimmen für {1} bereits mit dem überein, was Sie in Google Fotos behalten haben. Videos werden nicht angezeigt.</value>
+  </data>
+  <data name="Review_VideosAlreadyMatch" xml:space="preserve">
+    <value>Die Videos auf {0} stimmen für {1} bereits mit dem überein, was Sie in Google Fotos behalten haben. Fotos werden nicht angezeigt.</value>
   </data>
 </root>

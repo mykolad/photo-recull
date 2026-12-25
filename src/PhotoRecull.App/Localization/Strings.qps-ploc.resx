@@ -670,7 +670,7 @@
     <value>[Ñöţĥîñĝ ŵåš šķîþþéđ. ~~~~~~~~~~~~]</value>
   </data>
   <data name="Review_AllToRemove" xml:space="preserve">
-    <value>[Éṽéŕý þĥöţö îñ ţĥîš ŕåñĝé îš ɱåŕķéđ ţö ŕéɱöṽé. Šĥöŵ åļļ þĥöţöš ţö ŕéṽîéŵ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Éṽéŕýţĥîñĝ šĥöŵñ îš ɱåŕķéđ ţö ŕéɱöṽé. Çĥööšé “Åļļ” ţö ŕéṽîéŵ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Review_NoPhotos" xml:space="preserve">
     <value>[Ñö þĥöţöš îñ ţĥîš ŕåñĝé. ~~~~~~~~~]</value>
@@ -1006,7 +1006,7 @@
     <value>[Î çĥéçķéđ, ŕéɱöṽé ţĥéɱ åñýŵåý ~~~~~~~~~~~]</value>
   </data>
   <data name="Review_MostRemoved" xml:space="preserve">
-    <value>[Ţĥîš ŵöûļđ ŕéɱöṽé {0:P0} öƒ ţĥé þĥöţöš öñ {1} ƒŕöɱ ţĥéšé đåţéš, ɱöŕé ţĥåñ ûšûåļ. Ṁåķé šûŕé ýöûŕ þîçķ îñçļûđéš éṽéŕýţĥîñĝ ýöû ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ţĥîš ŵöûļđ ŕéɱöṽé {0:P0} öƒ ŵĥåţ'š šĥöŵñ ĥéŕé ƒŕöɱ {1}, ɱöŕé ţĥåñ ûšûåļ. Ṁåķé šûŕé ýöûŕ þîçķ îñçļûđéš éṽéŕýţĥîñĝ ýöû ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Review_FilterToRemove" xml:space="preserve">
     <value>[Ţö ŕéɱöṽé ~~~~~~~~~]</value>
@@ -1105,7 +1105,7 @@
     <value>[{0} åļŕéåđý ɱåţçĥéš ŵĥåţ ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš ƒöŕ {1}. ~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Review_KeptEveryPhoto" xml:space="preserve">
-    <value>[Ýöû ķéþţ éṽéŕý þĥöţö. Ñöţĥîñĝ ŵîļļ ƀé ŕéɱöṽéđ. ~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ýöû ķéþţ éṽéŕýţĥîñĝ. Ñöţĥîñĝ ŵîļļ ƀé ŕéɱöṽéđ. ~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Review_BurstLabel_one" xml:space="preserve">
     <value>[Ɓûŕšţ · {0:N0} ƒŕåɱé îñ {1} š ~~~~~~~~~~~~]</value>
@@ -1135,13 +1135,13 @@
     <value>[Ñöţĥîñĝ ļéåṽéš {0}. ~~~~~~~~~]</value>
   </data>
   <data name="Review_GooglePhotosUnchanged" xml:space="preserve">
-    <value>[Ĝööĝļé Þĥöţöš îšñ'ţ çĥåñĝéđ. Þŕéšš Ķééþ öñ åñý þĥöţö ýöû ƒöŕĝöţ ţö þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ĝööĝļé Þĥöţöš îšñ'ţ çĥåñĝéđ. Þŕéšš Ķééþ öñ åñýţĥîñĝ ýöû ƒöŕĝöţ ţö þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Review_GooglePhotosUnchangedKept_one" xml:space="preserve">
-    <value>[Ĝööĝļé Þĥöţöš îšñ'ţ çĥåñĝéđ. {0:N0} ķéþţ ƀý ýöû. Þŕéšš Ķééþ öñ åñý þĥöţö ýöû ƒöŕĝöţ ţö þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ĝööĝļé Þĥöţöš îšñ'ţ çĥåñĝéđ. {0:N0} ķéþţ ƀý ýöû. Þŕéšš Ķééþ öñ åñýţĥîñĝ ýöû ƒöŕĝöţ ţö þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Review_GooglePhotosUnchangedKept_other" xml:space="preserve">
-    <value>[Ĝööĝļé Þĥöţöš îšñ'ţ çĥåñĝéđ. {0:N0} ķéþţ ƀý ýöû. Þŕéšš Ķééþ öñ åñý þĥöţö ýöû ƒöŕĝöţ ţö þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Ĝööĝļé Þĥöţöš îšñ'ţ çĥåñĝéđ. {0:N0} ķéþţ ƀý ýöû. Þŕéšš Ķééþ öñ åñýţĥîñĝ ýöû ƒöŕĝöţ ţö þîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Review_MoveToReviewFolder_one" xml:space="preserve">
     <value>[Ṁöṽé {0:N0} ţö ŕéṽîéŵ ƒöļđéŕ… ~~~~~~~~~]</value>
@@ -2003,5 +2003,53 @@
   </data>
   <data name="Review_VideosLeaveTargets_other" xml:space="preserve">
     <value>[{0:N0} ṽîđéöš · {1} ļéåṽé {2} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Stage_VideosTitle_one" xml:space="preserve">
+    <value>[Ṁöṽé {0:N0} ṽîđéö ţö ţĥé ŕéṽîéŵ ƒöļđéŕ? ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Stage_VideosTitle_other" xml:space="preserve">
+    <value>[Ṁöṽé {0:N0} ṽîđéöš ţö ţĥé ŕéṽîéŵ ƒöļđéŕ? ~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Stage_VideosButton_one" xml:space="preserve">
+    <value>[Ṁöṽé {0:N0} ṽîđéö ~~~~~~]</value>
+  </data>
+  <data name="Stage_VideosButton_other" xml:space="preserve">
+    <value>[Ṁöṽé {0:N0} ṽîđéöš ~~~~~~~]</value>
+  </data>
+  <data name="Delete_VideosTitleFrom_one" xml:space="preserve">
+    <value>[Đéļéţé {0:N0} ṽîđéö ƒŕöɱ {1}? ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Delete_VideosTitleFrom_other" xml:space="preserve">
+    <value>[Đéļéţé {0:N0} ṽîđéöš ƒŕöɱ {1}? ~~~~~~~~]</value>
+  </data>
+  <data name="Delete_VideosButton_one" xml:space="preserve">
+    <value>[Đéļéţé {0:N0} ṽîđéö ~~~~~~~]</value>
+  </data>
+  <data name="Delete_VideosButton_other" xml:space="preserve">
+    <value>[Đéļéţé {0:N0} ṽîđéöš ~~~~~~~~]</value>
+  </data>
+  <data name="Delete_KeptVideosStay_one" xml:space="preserve">
+    <value>[{0:N0} ṽîđéö ýöû ķéþţ šţåýš. ~~~~~~~~]</value>
+  </data>
+  <data name="Delete_KeptVideosStay_other" xml:space="preserve">
+    <value>[{0:N0} ṽîđéöš ýöû ķéþţ šţåý. ~~~~~~~~]</value>
+  </data>
+  <data name="Review_NoVideosMatch_one" xml:space="preserve">
+    <value>[Ñöţĥîñĝ öñ {1} ɱåţçĥéš ýöûŕ þîçķ, šö ţĥé {0:N0} ṽîđéö ţĥéŕé ŵöûļđ ƀé ŕéɱöṽéđ. Çĥéçķ ţĥåţ ýöû þîçķéđ ƒŕöɱ ţĥé ŕîĝĥţ åççöûñţ åñđ đåţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_NoVideosMatch_other" xml:space="preserve">
+    <value>[Ñöţĥîñĝ öñ {1} ɱåţçĥéš ýöûŕ þîçķ, šö åļļ {0:N0} ṽîđéöš ţĥéŕé ŵöûļđ ƀé ŕéɱöṽéđ. Çĥéçķ ţĥåţ ýöû þîçķéđ ƒŕöɱ ţĥé ŕîĝĥţ åççöûñţ åñđ đåţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_VideosLeaveTargetsWithFiles_one" xml:space="preserve">
+    <value>[{0:N0} ṽîđéö ({3:N0} ƒîļéš) · {1} ļéåṽé {2} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_VideosLeaveTargetsWithFiles_other" xml:space="preserve">
+    <value>[{0:N0} ṽîđéöš ({3:N0} ƒîļéš) · {1} ļéåṽé {2} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_PhotosAlreadyMatch" xml:space="preserve">
+    <value>[Ţĥé þĥöţöš öñ {0} åļŕéåđý ɱåţçĥ ŵĥåţ ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš ƒöŕ {1}. Ṽîđéöš åŕéñ'ţ šĥöŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_VideosAlreadyMatch" xml:space="preserve">
+    <value>[Ţĥé ṽîđéöš öñ {0} åļŕéåđý ɱåţçĥ ŵĥåţ ýöû ķéþţ îñ Ĝööĝļé Þĥöţöš ƒöŕ {1}. Þĥöţöš åŕéñ'ţ šĥöŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
 </root>

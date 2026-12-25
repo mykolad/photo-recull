@@ -67,8 +67,10 @@ internal sealed class StageDialog
         var perTarget = flow.CandidatesPerTarget();
         // Photos, as Review counts them: a photo on two backups is one photo, two files.
         int total = flow.Review?.PhotosToActOn.Count ?? perTarget.Sum(t => t.Count);
-        _dialog = ConfirmDialogContent.Create(xamlRoot, AppText.Strings.Plural("Stage_Title", total));
-        _dialog.PrimaryButtonText = AppText.Strings.Plural("Stage_Button", total);
+        bool areVideos = flow.Review is { ShowsVideosOnly: true };
+        _dialog = ConfirmDialogContent.Create(xamlRoot,
+            areVideos ? AppText.Strings.Plural("Stage_VideosTitle", total) : AppText.Strings.Plural("Stage_Title", total));
+        _dialog.PrimaryButtonText = areVideos ? AppText.Strings.Plural("Stage_VideosButton", total) : AppText.Strings.Plural("Stage_Button", total);
         _dialog.CloseButtonText = AppText.Strings.Get("Common_Cancel");
         _dialog.DefaultButton = ContentDialogButton.Primary;
 
@@ -169,15 +171,18 @@ internal sealed class DeleteDialog
         // One per photo, as the title counts them, not one per copy on each backup.
         var thumbnails = flow.Review?.PhotosToActOn.Select(p => p.ThumbnailPath).ToList() ?? [];
         return new DeleteDialog(xamlRoot, total, thumbnails, keptByUserCount, nasRecycleBins, offersReviewFolder: true,
-            perTarget.Select(t => new DeleteTarget(t.Target, t.Count, t.Bytes, !CleanupFlowViewModel.DeletesGoToRecycleBin(t.Target))).ToList());
+            perTarget.Select(t => new DeleteTarget(t.Target, t.Count, t.Bytes, !CleanupFlowViewModel.DeletesGoToRecycleBin(t.Target))).ToList(),
+            areVideos: flow.Review is { ShowsVideosOnly: true });
     }
 
     public DeleteDialog(
         XamlRoot xamlRoot, int total, IReadOnlyList<string> thumbnailPaths, int keptByUserCount,
-        IReadOnlyDictionary<TargetSettings, string?> nasRecycleBins, bool offersReviewFolder, IReadOnlyList<DeleteTarget> perTarget)
+        IReadOnlyDictionary<TargetSettings, string?> nasRecycleBins, bool offersReviewFolder, IReadOnlyList<DeleteTarget> perTarget,
+        bool areVideos = false)
     {
         var targetNames = string.Join(", ", perTarget.Select(t => t.Target.Name));
-        _dialog = ConfirmDialogContent.Create(xamlRoot, AppText.Strings.Plural("Delete_TitleFrom", total, targetNames));
+        _dialog = ConfirmDialogContent.Create(xamlRoot, areVideos
+            ? AppText.Strings.Plural("Delete_VideosTitleFrom", total, targetNames) : AppText.Strings.Plural("Delete_TitleFrom", total, targetNames));
         if (offersReviewFolder)
             _dialog.SecondaryButtonText = AppText.Strings.Get("Delete_UseReviewFolder");
         _dialog.CloseButtonText = AppText.Strings.Get("Common_Cancel");
@@ -207,7 +212,7 @@ internal sealed class DeleteDialog
         }
         var note = new List<string>();
         if (keptByUserCount > 0)
-            note.Add(AppText.Strings.Plural("Delete_KeptStay", keptByUserCount));
+            note.Add(areVideos ? AppText.Strings.Plural("Delete_KeptVideosStay", keptByUserCount) : AppText.Strings.Plural("Delete_KeptStay", keptByUserCount));
         note.Add(AppText.Strings.Get("Delete_GooglePhotosUnchanged"));
         if (permanentTargets.Count == 0)
             note.Add(AppText.Strings.Get("Delete_CanRestore"));
@@ -236,7 +241,7 @@ internal sealed class DeleteDialog
         else
         {
             // The dialog's accent button, in red: the default action deletes.
-            _dialog.PrimaryButtonText = AppText.Strings.Plural("Delete_Button", total);
+            _dialog.PrimaryButtonText = areVideos ? AppText.Strings.Plural("Delete_VideosButton", total) : AppText.Strings.Plural("Delete_Button", total);
             _dialog.DefaultButton = ContentDialogButton.Primary;
             DangerAccent.ApplyTo(_dialog.Resources);
             _dialog.PrimaryButtonClick += (_, _) => _choice = DeleteChoice.Delete;
