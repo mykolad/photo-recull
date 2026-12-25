@@ -208,7 +208,15 @@ public sealed class LibraryBackup(
                 }
                 source.BackupDatabase(destination);
             }
-            thisPc.Update(p => p.WithBackup(backup, FingerprintOf(library.DatabasePath)));
+            try
+            {
+                thisPc.Update(p => p.WithBackup(backup, FingerprintOf(library.DatabasePath)));
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SqliteException)
+            {
+                // The library is replaced all the same, and callers have to know that. Without
+                // the note, the next check at worst asks which library to use.
+            }
             return backup;
         }
     }

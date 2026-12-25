@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+
 namespace PhotoRecull.Core.Storage;
 
 /// <summary>Replaces a file that OneDrive can replace too, at any moment.</summary>
@@ -27,12 +29,22 @@ public static class WatchedFile
             return expected is null;
         }
         var replaced = path + ".replaced.tmp";
-        var ours = revisionIn(made);
+        var ours = HashOf(made);
         File.Replace(made, path, replaced);
-        var found = revisionIn(replaced);
-        if (found != expected)
+        bool isExpected;
+        try
         {
-            PutBack(path, replaced, found, ours, revisionIn, keepAs);
+            isExpected = revisionIn(replaced) == expected;
+        }
+        catch
+        {
+            // Not known to be the one seen, on a full disk, say: it goes back too.
+            PutBack(path, replaced, ours, keepAs);
+            throw;
+        }
+        if (!isExpected)
+        {
+            PutBack(path, replaced, ours, keepAs);
             return false;
         }
         if (keepsReplaced)
@@ -42,32 +54,41 @@ public static class WatchedFile
         return true;
     }
 
-    private static void PutBack(string path, string toPutBack, string revision, string lastPutThere, Func<string, string> revisionIn, string keepAs)
+    private static void PutBack(string path, string toPutBack, string lastPutThere, string keepAs)
     {
         var aside = path + ".returned.tmp";
         while (true)
         {
+            // Whichever of the two is in hand when something fails is kept.
+            var inHand = toPutBack;
             try
             {
+                var puttingBack = HashOf(toPutBack);
                 Swap(toPutBack, path, aside);
+                if (!File.Exists(aside))
+                    return;
+                inHand = aside;
+                if (HashOf(aside) == lastPutThere)
+                {
+                    File.Delete(aside);
+                    return;
+                }
+                // A newer one came in meanwhile, so that's the one that belongs there.
+                (toPutBack, aside) = (aside, toPutBack);
+                lastPutThere = puttingBack;
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                File.Move(toPutBack, keepAs, overwrite: true);
+                File.Move(inHand, keepAs, overwrite: true);
                 throw;
             }
-            if (!File.Exists(aside))
-                return;
-            var found = revisionIn(aside);
-            if (found == lastPutThere)
-            {
-                File.Delete(aside);
-                return;
-            }
-            // A newer one came in meanwhile, so that's the one that belongs there.
-            (toPutBack, aside) = (aside, toPutBack);
-            (lastPutThere, revision) = (revision, found);
         }
+    }
+
+    private static string HashOf(string path)
+    {
+        using var stream = File.OpenRead(path);
+        return Convert.ToHexString(SHA256.HashData(stream));
     }
 
     // OneDrive can hold the file for a moment, or have taken it away.

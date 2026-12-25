@@ -348,6 +348,20 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.Equal(2, first.Backup.Find(first.BackupFolder)!.Cleanups);
     }
 
+    [Fact]
+    public void ARestoreThatCantBeNoted_IsStillARestore()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        first.AddCleanup(1);
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        // In the way of the file it's written to first.
+        Directory.CreateDirectory(Path.Combine(second.DataFolder, "this-pc.json.new"));
+
+        Assert.NotNull(second.Backup.Restore());
+        Assert.Equal([1], second.Months);
+    }
+
     // Emptied and missing look the same from here: only the PC that moved the photos knows.
     [Fact]
     public void AReviewFolderOfAnotherPc_IsNotTakenForAnEmptiedOne()

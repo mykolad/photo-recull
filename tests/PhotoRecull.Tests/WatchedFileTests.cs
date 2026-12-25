@@ -41,7 +41,7 @@ public sealed class WatchedFileTests : IDisposable
 
     [Theory]
     [InlineData("second")]
-    [InlineData("third", "second", "third")]
+    [InlineData("third", "third")]
     public void TheNewestThatCameInUnseen_Stays(string staying, params string[] arrivals)
     {
         File.WriteAllText(Backup, "second");
@@ -49,6 +49,19 @@ public sealed class WatchedFileTests : IDisposable
         Assert.False(Replace("seen", arrivals: arrivals));
 
         Assert.Equal(staying, File.ReadAllText(Backup));
+        Assert.Single(Directory.GetFiles(_folder));
+    }
+
+    [Fact]
+    public void OneThatCantBeRead_GoesBack()
+    {
+        File.WriteAllText(Backup, "unseen");
+        var made = Backup + ".tmp";
+        File.WriteAllText(made, "ours");
+
+        Assert.Throws<IOException>(() => WatchedFile.TryReplace(Backup, made, "seen", _ => throw new IOException("Disk full"), keepsReplaced: false, Kept));
+
+        Assert.Equal("unseen", File.ReadAllText(Backup));
         Assert.Single(Directory.GetFiles(_folder));
     }
 
