@@ -176,17 +176,15 @@ public sealed class GoogleTakeout
         };
     }
 
-    // Only sources with photos tell: another product's export can be of another day.
-    private DateTimeOffset? CompleteUntil(Predicate<string> isPhotosFolder)
-    {
-        var sources = _sources
+    // Only sources with photos tell: another product's export can be of another day. Without
+    // dates, parts of one export look the same as separate exports, so the earliest counts
+    // there too: too early a day only leaves photos alone.
+    private DateTimeOffset? CompleteUntil(Predicate<string> isPhotosFolder) =>
+        _sources
             .Select(s => (ExportedAt: ExportTimeIn(Path.GetFileName(s.FullPath)),
                 LastPhoto: s.Contents!.Sidecars.Where(c => IsPhotoWithTime(c, isPhotosFolder)).Max(c => c.TakenAt)))
             .Where(s => s.LastPhoto is not null)
-            .ToList();
-        var lastPhotoOfUndated = sources.Where(s => s.ExportedAt is null).Max(s => s.LastPhoto);
-        return sources.Select(s => s.ExportedAt).Append(lastPhotoOfUndated).Min();
-    }
+            .Min(s => s.ExportedAt ?? s.LastPhoto);
 
     private static bool IsPhotoWithTime(Sidecar sidecar, Predicate<string> isPhotosFolder) =>
         sidecar.TakenAt is not null && (sidecar.ProductFolder == RightInTakeout || isPhotosFolder(sidecar.ProductFolder));
