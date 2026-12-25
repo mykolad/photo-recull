@@ -2628,4 +2628,7 @@
   <data name="Result_StillInReviewFolder" xml:space="preserve">
     <value>Те, що ви перемістили раніше, досі в папці для перегляду. Відкрийте {0} у Бібліотеці, щоб переглянути це й видалити.</value>
   </data>
+  <data name="Result_CantCheckReviewFolder" xml:space="preserve">
+    <value>Не вдалося відкрити папку для перегляду {0}, тож переміщене раніше, можливо, досі чекає там. Відкрийте {1} у Бібліотеці, коли папка стане доступною.</value>
+  </data>
 </root>

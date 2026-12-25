@@ -2094,4 +2094,7 @@
   <data name="Result_StillInReviewFolder" xml:space="preserve">
     <value>Was Sie zuvor verschoben haben, ist noch im Prüfordner. Öffnen Sie {0} in der Bibliothek, um es anzusehen und zu löschen.</value>
   </data>
+  <data name="Result_CantCheckReviewFolder" xml:space="preserve">
+    <value>Der Prüfordner {0} konnte nicht geöffnet werden, daher wartet dort vielleicht noch, was Sie zuvor verschoben haben. Öffnen Sie {1} in der Bibliothek, sobald der Ordner verfügbar ist.</value>
+  </data>
 </root>

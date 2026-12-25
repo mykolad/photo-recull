@@ -1361,24 +1361,25 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [RelayCommand]
     private async Task MarkAsDoneAsync()
     {
-        if (_cleanup is not { Id: var id })
+        if (_cleanup is not { Id: var id, HasEverRun: var hasEverRun })
             return;
         // Photos moved before, say when the rest couldn't be, still wait to be deleted. A
         // review folder on a network can be slow to answer.
-        bool arePhotosStillStaged;
+        StagedInventory? staged;
         IsActing = true;
         try
         {
-            arePhotosStillStaged = await Task.Run(() => !StagedPhotos.Load(AppServices.Database, id).IsVerifiedEmpty);
+            staged = hasEverRun ? await Task.Run(() => StagedPhotos.Load(AppServices.Database, id)) : null;
         }
         finally
         {
             IsActing = false;
         }
+        bool mayBeStaged = staged is { IsVerifiedEmpty: false };
         _cleanup = _cleanup with
         {
-            State = arePhotosStillStaged ? CleanupState.Staged : CleanupState.Done,
-            StagedCount = arePhotosStillStaged ? _cleanup.StagedCount : 0,
+            State = mayBeStaged ? CleanupState.Staged : CleanupState.Done,
+            StagedCount = mayBeStaged ? _cleanup.StagedCount : 0,
             ToRemoveCount = 0,
             ToRemoveBytes = 0,
             KeptByUserCount = Review?.KeptByUserCount ?? _cleanup.KeptByUserCount,
@@ -1387,9 +1388,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         SaveCleanup();
         ResultAction = null;
         ResultTitle = AppText.Strings.Get("Result_NothingToRemove");
-        ResultMessage = arePhotosStillStaged
-            ? AppText.Strings.Format("Result_StillInReviewFolder", Title)
-            : AppText.Strings.Format("Result_MarkedDone", Title);
+        ResultMessage = !mayBeStaged ? AppText.Strings.Format("Result_MarkedDone", Title)
+            : staged!.Photos.Count > 0 ? AppText.Strings.Format("Result_StillInReviewFolder", Title)
+            : AppText.Strings.Format("Result_CantCheckReviewFolder", string.Join(", ", staged.UnreachableFolders), Title);
         ResultHasFailures = false;
         FreedBytes = 0;
         DonePhotos.Clear();

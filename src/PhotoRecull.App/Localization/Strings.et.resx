@@ -2094,4 +2094,7 @@
   <data name="Result_StillInReviewFolder" xml:space="preserve">
     <value>Varem teisaldatu on endiselt ülevaatuskaustas. Avage kogus {0}, et see üle vaadata ja kustutada.</value>
   </data>
+  <data name="Result_CantCheckReviewFolder" xml:space="preserve">
+    <value>Ülevaatuskausta {0} ei õnnestunud avada, seega võib varem teisaldatu seal veel oodata. Avage kogus {1}, kui kaust on saadaval.</value>
+  </data>
 </root>
