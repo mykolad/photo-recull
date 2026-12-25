@@ -186,8 +186,9 @@ public class AppStateDatabaseTests : IDisposable
         var cleanup = CleanupFor(new(2026, 8, 1), new(2026, 8, 31));
         string[] paths = [@"D:\Takeout\takeout-001.zip", @"D:\Takeout\takeout-002.zip"];
 
-        database.SavePickWithCleanup(cleanup with { TakeoutPaths = paths }, [DateTimeOffset.UnixEpoch]);
+        database.SavePickWithCleanup(cleanup with { TakeoutPaths = paths, LastDayInExport = new(2026, 12, 9) }, [DateTimeOffset.UnixEpoch]);
         Assert.Equal(paths, Assert.Single(new AppStateDatabase(DatabasePath).LoadCleanups()).TakeoutPaths);
+        Assert.Equal(new(2026, 12, 9), Assert.Single(database.LoadCleanups()).LastDayInExport);
 
         database.SavePickWithCleanup(cleanup with { TakeoutPaths = null }, [DateTimeOffset.UnixEpoch]);
         Assert.Null(Assert.Single(database.LoadCleanups()).TakeoutPaths);

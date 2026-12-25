@@ -202,6 +202,21 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(CanDiscard), nameof(IsBrowserWaitVisible), nameof(IsTakeoutChoiceVisible))]
     public partial bool IsReadingTakeout { get; set; }
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TakeoutPercent), nameof(IsTakeoutSizeUnknown), nameof(TakeoutProgressText))]
+    public partial TakeoutProgress? TakeoutProgress { get; set; }
+
+    public double TakeoutPercent => (TakeoutProgress?.Fraction ?? 0) * 100;
+
+    public bool IsTakeoutSizeUnknown => TakeoutProgress is not { Zips: > 0 };
+
+    public string TakeoutProgressText => TakeoutProgress switch
+    {
+        { Zips: > 0 } progress => AppText.Strings.Plural("Flow_TakeoutZipsRead", progress.Zips, progress.ZipsRead),
+        { FilesLookedAt: > 0 } progress => AppText.Strings.Plural("Flow_TakeoutFilesLookedAt", progress.FilesLookedAt),
+        _ => "",
+    };
+
     // A new cleanup started with "Use a Google Takeout export": the browser's picker isn't
     // opened, and choosing the export comes first.
     [ObservableProperty]
@@ -476,10 +491,16 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     private async Task ReadTakeoutAsync(GoogleTakeout takeout, CancellationTokenSource cancellation)
     {
         TakeoutReport = null;
+        TakeoutProgress = null;
         IsReadingTakeout = true;
         try
         {
-            var read = await Task.Run(() => takeout.Read(cancellation.Token), cancellation.Token);
+            var progress = new Progress<TakeoutProgress>(p =>
+            {
+                if (!cancellation.IsCancellationRequested)
+                    TakeoutProgress = p;
+            });
+            var read = await Task.Run(() => takeout.Read(progress, cancellation.Token), cancellation.Token);
             if (cancellation.IsCancellationRequested)
                 return;
             if (read.Timestamps.Count == 0 && read.Problems.Count == 0)
@@ -524,7 +545,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             PickError = AppText.Strings.Get("Flow_TakeoutEmpty");
             return;
         }
-        if (!await SavePickAsync(read.Timestamps, _takeoutPaths))
+        if (!await SavePickAsync(read.Timestamps, _takeoutPaths, read.LastWholeDay(TimeZoneInfo.Local)))
             return;
         TakeoutReport = null;
         var toast = AppText.Strings.Plural("Toast_TakeoutRead", read.Timestamps.Count);
@@ -538,7 +559,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     // off the UI thread: a Google Takeout export is a whole library, a row per photo.
     // A new cleanup takes the first suggested range (whole months); Change range in
     // Review picks another. Then the scan starts, and Review opens when it ends.
-    private async Task<bool> SavePickAsync(List<DateTimeOffset> timestamps, IReadOnlyList<string>? takeoutPaths)
+    private async Task<bool> SavePickAsync(
+        List<DateTimeOffset> timestamps, IReadOnlyList<string>? takeoutPaths, DateOnly? lastDayInExport = null)
     {
         var pickedDays = timestamps.Select(t => DateRangeFilter.CaptureDay(t, TimeZoneInfo.Local)).ToList();
         var earliest = pickedDays.Min();
@@ -549,8 +571,16 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         if (pickedCleanup is null)
         {
             var neighbors = CleanupNeighbors.For(AllCleanups(), null);
-            var suggested = RangeSuggestions.For(earliest, latest, neighbors, Today).FirstOrDefault()
-                ?? new RangeSuggestion(RangeSuggestionKind.PickedPhotosOnly, "", earliest, latest);
+            if (lastDayInExport < earliest)
+            {
+                PickError = AppText.Strings.Format("Flow_TakeoutHasNoWholeDay", DateRangeLabel.FormatDay(earliest));
+                return false;
+            }
+            if (RangeSuggestions.ToStartWith(earliest, latest, neighbors, Today, lastDayInExport) is not { } suggested)
+            {
+                PickError = AppText.Strings.Format("Flow_TakeoutDaysAlreadyCleaned", DateRangeLabel.FormatDay(lastDayInExport!.Value));
+                return false;
+            }
             pickedCleanup = new Cleanup(Guid.NewGuid(), suggested.From, suggested.To, CleanupState.Picked,
                 timestamps.Count, now, now) { Targets = Targets.ToList() };
         }
@@ -560,6 +590,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             PickedCount = timestamps.Count,
             PickedAt = now,
             TakeoutPaths = takeoutPaths,
+            LastDayInExport = lastDayInExport,
             LastActivityAt = now,
             EarliestPickedDay = earliest,
             LatestPickedDay = latest,
@@ -610,13 +641,15 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
     public DateOnly? LatestPickedDay => _cleanup?.LatestPickedDay;
 
+    public DateOnly? LastComparableDay => _cleanup?.LastComparableDay;
+
     public (DateOnly From, DateOnly To)? CurrentRange => _cleanup is null ? null : (_cleanup.From, _cleanup.To);
 
     public bool CanChangeRange => _cleanup is { EarliestPickedDay: not null } && !IsActing;
 
     public IReadOnlyList<RangeSuggestion> SuggestedRanges() =>
         _cleanup is { EarliestPickedDay: { } earliest, LatestPickedDay: { } latest }
-            ? RangeSuggestions.For(earliest, latest, CleanupNeighbors.For(AllCleanups(), _cleanup), Today)
+            ? RangeSuggestions.For(earliest, latest, CleanupNeighbors.For(AllCleanups(), _cleanup), Today, _cleanup.LastDayInExport)
             : [];
 
     public IReadOnlyList<Cleanup> OverlappingCleanups(DateOnly from, DateOnly to) =>

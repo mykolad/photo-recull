@@ -439,7 +439,7 @@
     <value>Google Takeout-Export wird gelesen</value>
   </data>
   <data name="Flow_ReadingTakeoutExplained" xml:space="preserve">
-    <value>Gelesen wird nur die Aufnahmezeit jedes Fotos, aus der .json-Datei, die Takeout daneben schreibt. Bei einer großen Mediathek kann das ein, zwei Minuten dauern.</value>
+    <value>Gelesen wird nur die Aufnahmezeit jedes Fotos, aus der .json-Datei, die Takeout daneben schreibt. Bei einer großen Mediathek oder einem Netzlaufwerk kann das einige Minuten dauern.</value>
   </data>
   <data name="Flow_ReopenBrowser" xml:space="preserve">
     <value>Browser erneut öffnen</value>
@@ -1922,5 +1922,56 @@
   </data>
   <data name="Setup_CamerasInReview" xml:space="preserve">
     <value>Welche Kameras bereinigt werden, wählen Sie bei der Prüfung.</value>
+  </data>
+  <data name="Flow_TakeoutZipsRead_one" xml:space="preserve">
+    <value>{1:N0} von {0:N0} ZIP-Datei gelesen</value>
+  </data>
+  <data name="Flow_TakeoutZipsRead_other" xml:space="preserve">
+    <value>{1:N0} von {0:N0} ZIP-Dateien gelesen</value>
+  </data>
+  <data name="Flow_TakeoutFilesLookedAt_one" xml:space="preserve">
+    <value>Bisher {0:N0} Datei geprüft</value>
+  </data>
+  <data name="Flow_TakeoutFilesLookedAt_other" xml:space="preserve">
+    <value>Bisher {0:N0} Dateien geprüft</value>
+  </data>
+  <data name="Review_GapWillRemoveTakeout_one" xml:space="preserve">
+    <value>Ihr Google Takeout-Export enthält vielleicht nicht alle Fotos vom {1}. {0:N0} Foto auf {2} von diesen Tagen wird entfernt. Wenn es nach dem Export aufgenommen wurde, ändern Sie den Zeitraum.</value>
+  </data>
+  <data name="Review_GapWillRemoveTakeout_other" xml:space="preserve">
+    <value>Ihr Google Takeout-Export enthält vielleicht nicht alle Fotos vom {1}. {0:N0} Fotos auf {2} von diesen Tagen werden entfernt. Wenn welche nach dem Export aufgenommen wurden, ändern Sie den Zeitraum.</value>
+  </data>
+  <data name="StartEmpty_Title" xml:space="preserve">
+    <value>Mit einer leeren Bibliothek beginnen</value>
+  </data>
+  <data name="StartEmpty_Explained" xml:space="preserve">
+    <value>Öffnet die Einrichtung erneut, ohne Ihre Bereinigungen, den Verlauf und die Einstellungen. Ihre Fotos und die Sicherung der Bibliothek bleiben unberührt.</value>
+  </data>
+  <data name="StartEmpty_Button" xml:space="preserve">
+    <value>Neu beginnen…</value>
+  </data>
+  <data name="StartEmpty_ConfirmTitle" xml:space="preserve">
+    <value>Mit einer leeren Bibliothek beginnen?</value>
+  </data>
+  <data name="StartEmpty_ConfirmText" xml:space="preserve">
+    <value>PhotoRecull vergisst Ihre Bereinigungen, den Verlauf und die Einstellungen auf diesem PC. Fotos, die noch in einem Prüfordner liegen, bleiben dort, werden hier aber nicht mehr angezeigt. Eine vorhandene Sicherung bleibt, und die Einrichtung bietet an, sie wiederherzustellen.</value>
+  </data>
+  <data name="StartEmpty_Confirm" xml:space="preserve">
+    <value>Neu beginnen</value>
+  </data>
+  <data name="StartEmpty_Failed" xml:space="preserve">
+    <value>Neu beginnen war nicht möglich: {0}</value>
+  </data>
+  <data name="Range_UpToTodayTakeoutExplained" xml:space="preserve">
+    <value>Ihr Google Takeout-Export enthält vielleicht nicht alle Fotos nach dem {0}. Fotos auf {1} aus dem Zeitraum {2} würden entfernt, auch behaltene.</value>
+  </data>
+  <data name="Flow_DaysOutsideExport" xml:space="preserve">
+    <value>Ihr Google Takeout-Export enthält vielleicht nicht alle Fotos von diesen Tagen: {0}. Fotos in Ihren Sicherungsordnern, die darin fehlen, werden zum Entfernen markiert, auch behaltene.</value>
+  </data>
+  <data name="Flow_TakeoutHasNoWholeDay" xml:space="preserve">
+    <value>Der Export wurde zu früh nach seinem ersten Foto vom {0} erstellt, um zu erkennen, welche Fotos dieses Tages Sie behalten haben. Erstellen Sie frühestens am Tag danach einen neuen Export. Es wurde nichts gespeichert.</value>
+  </data>
+  <data name="Flow_TakeoutDaysAlreadyCleaned" xml:space="preserve">
+    <value>Ihre Bereinigungen decken die Tage, die dieser Export vollständig enthält, bereits ab, bis {0}. Erstellen Sie für spätere Fotos einen neuen Export, oder öffnen Sie eine dieser Bereinigungen, um diesen Export dort zu lesen. Es wurde nichts gespeichert.</value>
   </data>
 </root>

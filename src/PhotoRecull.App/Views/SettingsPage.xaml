@@ -223,6 +223,30 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE777;" FontSize="24" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{l:Loc Key=StartEmpty_Title}" Style="{StaticResource BodyStrongTextBlockStyle}" TextWrapping="Wrap" />
+                        <TextBlock
+                            Text="{l:Loc Key=StartEmpty_Explained}"
+                            Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button
+                        Grid.Column="2"
+                        VerticalAlignment="Center"
+                        Content="{l:Loc Key=StartEmpty_Button}"
+                        Command="{x:Bind ViewModel.Backup.StartEmptyCommand}"
+                        IsEnabled="{x:Bind ViewModel.Backup.IsIdle, Mode=OneWay}" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <Grid Padding="20,16" ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="32" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
                     <FontIcon Glyph="&#xEB9F;" FontSize="24" />
                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                         <TextBlock Text="{l:Loc Key=Settings_ThumbnailCache}" Style="{StaticResource BodyStrongTextBlockStyle}" />

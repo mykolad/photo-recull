@@ -469,7 +469,7 @@
     <value>Читання експорту Google Takeout</value>
   </data>
   <data name="Flow_ReadingTakeoutExplained" xml:space="preserve">
-    <value>Читається лише час зйомки кожного фото, з файлу .json, який Takeout записує поруч. Велика бібліотека може забрати хвилину-дві.</value>
+    <value>Читається лише час зйомки кожного фото, з файлу .json, який Takeout записує поруч. Велика бібліотека або мережевий диск можуть забрати кілька хвилин.</value>
   </data>
   <data name="Flow_ReopenBrowser" xml:space="preserve">
     <value>Знову відкрити браузер</value>
@@ -2354,5 +2354,74 @@
   </data>
   <data name="Setup_CamerasInReview" xml:space="preserve">
     <value>Фото з яких камер очищати, вибирається під час перегляду.</value>
+  </data>
+  <data name="Flow_TakeoutZipsRead_one" xml:space="preserve">
+    <value>Прочитано {1:N0} з {0:N0} файлу .zip</value>
+  </data>
+  <data name="Flow_TakeoutZipsRead_few" xml:space="preserve">
+    <value>Прочитано {1:N0} з {0:N0} файлів .zip</value>
+  </data>
+  <data name="Flow_TakeoutZipsRead_many" xml:space="preserve">
+    <value>Прочитано {1:N0} з {0:N0} файлів .zip</value>
+  </data>
+  <data name="Flow_TakeoutZipsRead_other" xml:space="preserve">
+    <value>Прочитано {1:N0} з {0:N0} файлу .zip</value>
+  </data>
+  <data name="Flow_TakeoutFilesLookedAt_one" xml:space="preserve">
+    <value>Поки що перевірено {0:N0} файл</value>
+  </data>
+  <data name="Flow_TakeoutFilesLookedAt_few" xml:space="preserve">
+    <value>Поки що перевірено {0:N0} файли</value>
+  </data>
+  <data name="Flow_TakeoutFilesLookedAt_many" xml:space="preserve">
+    <value>Поки що перевірено {0:N0} файлів</value>
+  </data>
+  <data name="Flow_TakeoutFilesLookedAt_other" xml:space="preserve">
+    <value>Поки що перевірено {0:N0} файлу</value>
+  </data>
+  <data name="Review_GapWillRemoveTakeout_one" xml:space="preserve">
+    <value>У вашому експорті Google Takeout можуть бути не всі фото за {1}. {0:N0} фото на {2} за ці дні буде видалено. Якщо його знято вже після експорту, змініть період.</value>
+  </data>
+  <data name="Review_GapWillRemoveTakeout_few" xml:space="preserve">
+    <value>У вашому експорті Google Takeout можуть бути не всі фото за {1}. {0:N0} фото на {2} за ці дні буде видалено. Якщо якісь із них знято вже після експорту, змініть період.</value>
+  </data>
+  <data name="Review_GapWillRemoveTakeout_many" xml:space="preserve">
+    <value>У вашому експорті Google Takeout можуть бути не всі фото за {1}. {0:N0} фото на {2} за ці дні буде видалено. Якщо якісь із них знято вже після експорту, змініть період.</value>
+  </data>
+  <data name="Review_GapWillRemoveTakeout_other" xml:space="preserve">
+    <value>У вашому експорті Google Takeout можуть бути не всі фото за {1}. {0:N0} фото на {2} за ці дні буде видалено. Якщо якісь із них знято вже після експорту, змініть період.</value>
+  </data>
+  <data name="StartEmpty_Title" xml:space="preserve">
+    <value>Почати з порожньої бібліотеки</value>
+  </data>
+  <data name="StartEmpty_Explained" xml:space="preserve">
+    <value>Знову відкриває налаштування з нуля, без ваших очищень, історії та параметрів. Ваші фото й резервна копія бібліотеки залишаться без змін.</value>
+  </data>
+  <data name="StartEmpty_Button" xml:space="preserve">
+    <value>Почати заново…</value>
+  </data>
+  <data name="StartEmpty_ConfirmTitle" xml:space="preserve">
+    <value>Почати з порожньої бібліотеки?</value>
+  </data>
+  <data name="StartEmpty_ConfirmText" xml:space="preserve">
+    <value>PhotoRecull забуде ваші очищення, історію та параметри на цьому ПК. Фото, які ще лежать в папці для перегляду, залишаться там, але тут більше не показуватимуться. Наявна резервна копія залишиться, і під час налаштування її можна буде відновити.</value>
+  </data>
+  <data name="StartEmpty_Confirm" xml:space="preserve">
+    <value>Почати заново</value>
+  </data>
+  <data name="StartEmpty_Failed" xml:space="preserve">
+    <value>Не вдалося почати заново: {0}</value>
+  </data>
+  <data name="Range_UpToTodayTakeoutExplained" xml:space="preserve">
+    <value>У вашому експорті Google Takeout можуть бути не всі фото після {0}. Фото на {1} за {2} буде видалено, навіть ті, які ви залишили.</value>
+  </data>
+  <data name="Flow_DaysOutsideExport" xml:space="preserve">
+    <value>У вашому експорті Google Takeout можуть бути не всі фото за ці дні: {0}. Фото у ваших папках резервних копій, яких у ньому немає, буде позначено до видалення, навіть ті, які ви залишили.</value>
+  </data>
+  <data name="Flow_TakeoutHasNoWholeDay" xml:space="preserve">
+    <value>Експорт створено надто скоро після його першого фото від {0}, тож не видно, які фото того дня ви залишили. Створіть новий експорт наступного дня або пізніше. Нічого не збережено.</value>
+  </data>
+  <data name="Flow_TakeoutDaysAlreadyCleaned" xml:space="preserve">
+    <value>Ваші очищення вже охоплюють дні, які цей експорт містить повністю, до {0}. Створіть новий експорт для пізніших фото або відкрийте одне з тих очищень, щоб прочитати цей експорт там. Нічого не збережено.</value>
   </data>
 </root>

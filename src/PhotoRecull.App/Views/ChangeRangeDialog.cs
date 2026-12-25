@@ -41,7 +41,7 @@ internal sealed class ChangeRangeDialog
         foreach (var suggestion in flow.SuggestedRanges())
             content.Children.Add(Choice(
                 $"{suggestion.Label} · {DateRangeLabel.Format(suggestion.From, suggestion.To)}",
-                Explanation(suggestion, latest, flow.TargetsLine), suggestion));
+                Explanation(suggestion, flow), suggestion));
 
         var exactCard = Choice(AppText.Strings.Get("Range_ExactDates"), AppText.Strings.Get("Range_ExactDatesExplained"), null);
         ((StackPanel)exactCard.Child).Children.Add(_exactDates);
@@ -65,14 +65,22 @@ internal sealed class ChangeRangeDialog
     public async Task<(DateOnly From, DateOnly To)?> ChooseAsync() =>
         await _dialog.ShowAsync() == ContentDialogResult.Primary ? Chosen() : null;
 
-    private static string Explanation(RangeSuggestion suggestion, DateOnly latestPicked, string targets) => suggestion.Kind switch
+    private static string Explanation(RangeSuggestion suggestion, CleanupFlowViewModel flow) => suggestion.Kind switch
     {
         RangeSuggestionKind.WholeMonths => AppText.Strings.Get("Range_WholeMonthsExplained"),
         RangeSuggestionKind.PickedPhotosOnly => AppText.Strings.Get("Range_PickedPhotosOnlyExplained"),
         RangeSuggestionKind.FromLastCleanup => AppText.Strings.Get("Range_FromLastCleanupExplained"),
-        _ => AppText.Strings.Format("Range_UpToTodayExplained", DateRangeLabel.FormatDay(latestPicked), targets,
-            DateRangeLabel.Format(latestPicked.AddDays(1), suggestion.To)),
+        _ => UpToTodayExplanation(suggestion, flow),
     };
+
+    private static string UpToTodayExplanation(RangeSuggestion suggestion, CleanupFlowViewModel flow)
+    {
+        var last = flow.LastComparableDay!.Value;
+        var (lastDay, daysAfter) = (DateRangeLabel.FormatDay(last), DateRangeLabel.Format(last.AddDays(1), suggestion.To));
+        return flow.IsPickFromTakeout
+            ? AppText.Strings.Format("Range_UpToTodayTakeoutExplained", lastDay, flow.TargetsLine, daysAfter)
+            : AppText.Strings.Format("Range_UpToTodayExplained", lastDay, flow.TargetsLine, daysAfter);
+    }
 
     // The whole card can be clicked: the radio button fills it. The exact dates sit under
     // their button, outside it, so a click in a date picker doesn't go to the button.
@@ -139,10 +147,11 @@ internal sealed class ChangeRangeDialog
         // A suggestion's own text says what its days outside the pick mean; exact dates get a note.
         if (exactDatesChosen)
         {
-            var daysOutside = RangeChecks.DaysOutsideThePick(chosenRange.From, chosenRange.To, earliest, latest);
+            var daysOutside = RangeChecks.DaysOutsideThePick(chosenRange.From, chosenRange.To, earliest, _flow.LastComparableDay!.Value);
+            var days = string.Join(", ", daysOutside.Select(d => DateRangeLabel.Format(d.From, d.To)));
             if (daysOutside.Count > 0)
-                AddNote(InfoBarSeverity.Warning, AppText.Strings.Format("Flow_DaysOutsidePick",
-                    string.Join(", ", daysOutside.Select(days => DateRangeLabel.Format(days.From, days.To)))));
+                AddNote(InfoBarSeverity.Warning, _flow.IsPickFromTakeout
+                    ? AppText.Strings.Format("Flow_DaysOutsideExport", days) : AppText.Strings.Format("Flow_DaysOutsidePick", days));
         }
         // Suggestions stop at the neighbouring cleanups, so they can leave picked photos out too.
         if (RangeChecks.LeavesSomePickedPhotosOutside(chosenRange.From, chosenRange.To, earliest, latest))

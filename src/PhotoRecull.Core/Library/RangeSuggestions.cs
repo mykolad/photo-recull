@@ -15,9 +15,10 @@ public sealed record RangeSuggestion(RangeSuggestionKind Kind, string Label, Dat
 public static class RangeSuggestions
 {
     // Every suggestion is kept between the neighboring cleanups and never ends
-    // after today; duplicates and empty ranges are dropped.
+    // after today; duplicates and empty ranges are dropped. None but "Up to today", which
+    // says what it means, goes past the last day a Google Takeout export can tell about.
     public static List<RangeSuggestion> For(
-        DateOnly earliestPickedDay, DateOnly latestPickedDay, CleanupNeighbors neighbors, DateOnly today)
+        DateOnly earliestPickedDay, DateOnly latestPickedDay, CleanupNeighbors neighbors, DateOnly today, DateOnly? lastDayInExport = null)
     {
         DateOnly ClampStart(DateOnly day) =>
             neighbors.EarliestAllowedStart is { } earliest && day < earliest ? earliest : day;
@@ -28,16 +29,18 @@ public static class RangeSuggestions
             return neighbors.LatestAllowedEnd is { } latest && end > latest ? latest : end;
         }
 
+        DateOnly ClampToExport(DateOnly day) => ClampEnd(lastDayInExport is { } last && day > last ? last : day);
+
         var candidates = new List<RangeSuggestion>
         {
             new(RangeSuggestionKind.WholeMonths, CoreText.Strings.Get("Suggest_WholeMonths"),
-                ClampStart(FirstDayOfMonth(earliestPickedDay)), ClampEnd(LastDayOfMonth(latestPickedDay))),
+                ClampStart(FirstDayOfMonth(earliestPickedDay)), ClampToExport(LastDayOfMonth(latestPickedDay))),
             new(RangeSuggestionKind.PickedPhotosOnly, CoreText.Strings.Get("Suggest_PickedPhotosOnly"),
-                ClampStart(earliestPickedDay), ClampEnd(latestPickedDay)),
+                ClampStart(earliestPickedDay), ClampToExport(latestPickedDay)),
         };
         if (neighbors.EarliestAllowedStart is { } dayAfterPreviousCleanup)
             candidates.Add(new(RangeSuggestionKind.FromLastCleanup, CoreText.Strings.Get("Suggest_FromLastCleanup"),
-                dayAfterPreviousCleanup, ClampEnd(latestPickedDay)));
+                dayAfterPreviousCleanup, ClampToExport(latestPickedDay)));
         // Last, as the widest: every day after the pick up to today is in it, with nothing picked.
         candidates.Add(new(RangeSuggestionKind.UpToToday, CoreText.Strings.Get("Suggest_UpToToday"),
             ClampStart(FirstDayOfMonth(earliestPickedDay)), ClampEnd(today)));
@@ -46,6 +49,17 @@ public static class RangeSuggestions
             .Where(s => s.From <= s.To)
             .DistinctBy(s => (s.From, s.To))
             .ToList();
+    }
+
+    // The range a new cleanup starts with. Null for an export with no whole day that isn't in
+    // another cleanup already: going past either is never done unasked.
+    public static RangeSuggestion? ToStartWith(
+        DateOnly earliestPickedDay, DateOnly latestPickedDay, CleanupNeighbors neighbors, DateOnly today, DateOnly? lastDayInExport = null)
+    {
+        var suggestions = For(earliestPickedDay, latestPickedDay, neighbors, today, lastDayInExport);
+        return lastDayInExport is null
+            ? suggestions.FirstOrDefault() ?? new(RangeSuggestionKind.PickedPhotosOnly, "", earliestPickedDay, latestPickedDay)
+            : suggestions.Find(s => s.Kind != RangeSuggestionKind.UpToToday);
     }
 
     private static DateOnly FirstDayOfMonth(DateOnly day) => new(day.Year, day.Month, 1);

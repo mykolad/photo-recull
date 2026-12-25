@@ -107,7 +107,7 @@ public sealed partial class MainWindow : Window
     public void ShowStartPage(string? toastMessage = null)
     {
         if (AppServices.Database.LoadSettings().SetupCompletedAt is null)
-            RootFrame.Navigate(typeof(SetupPage));
+            RootFrame.Loaded += SetUpOnceLoaded;
         else if (AppServices.Backup.IsOn)
             RootFrame.Loaded += ShowOnceLoaded;
         else
@@ -119,7 +119,47 @@ public sealed partial class MainWindow : Window
             RootFrame.Loaded -= ShowOnceLoaded;
             await ShowShellOnceUpToDateAsync(toastMessage);
         }
+
+        async void SetUpOnceLoaded(object sender, RoutedEventArgs e)
+        {
+            RootFrame.Loaded -= SetUpOnceLoaded;
+            await CarryOnFromBackupOrSetUpAsync();
+        }
     }
+
+    // A library backed up before is used at once; Settings has a way to start with an empty
+    // one. Setup still offers a backup that takes too long to read, or that couldn't be used.
+    private async Task CarryOnFromBackupOrSetUpAsync()
+    {
+        CheckingBackupPanel.Visibility = Visibility.Visible;
+        string? problem = null;
+        // All of it is on this PC after this: the rest waits for no OneDrive or network.
+        var fetch = AppServices.Backup.FetchToTakeUnaskedAsync();
+        if (await Task.WhenAny(fetch, Task.Delay(LongestBackupWait)) != fetch)
+        {
+            _ = DisposeOnceFetchedAsync();
+        }
+        else if (await fetch is { } fetched)
+        {
+            using (fetched)
+            {
+                if (await AppServices.Backup.RestoreFetchedAsync(fetched))
+                {
+                    var restored = await LibraryBackupDialogs.FinishRestoringAsync(Content.XamlRoot, fetched.Info);
+                    CheckingBackupPanel.Visibility = Visibility.Collapsed;
+                    ShowShell(restored);
+                    return;
+                }
+            }
+            problem = AppServices.Backup.ProblemText;
+        }
+        CheckingBackupPanel.Visibility = Visibility.Collapsed;
+        ShowSetup(problem);
+
+        async Task DisposeOnceFetchedAsync() => (await fetch)?.Dispose();
+    }
+
+    public void ShowSetup(string? backupProblem = null) => RootFrame.Navigate(typeof(SetupPage), backupProblem);
 
     // Before anything can change the library: another PC may have a newer one. A folder that
     // doesn't answer (OneDrive offline) doesn't keep the app from starting.

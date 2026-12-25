@@ -232,7 +232,7 @@ public class GoogleTakeoutTests : IDisposable
         cancelled.Cancel();
 
         Assert.Throws<OperationCanceledException>(() =>
-            new GoogleTakeout([Path.Combine(_folder, "gone.zip")]).Read(cancelled.Token));
+            new GoogleTakeout([Path.Combine(_folder, "gone.zip")]).Read(cancellationToken: cancelled.Token));
     }
 
     [Fact]
@@ -282,6 +282,64 @@ public class GoogleTakeoutTests : IDisposable
 
         Assert.Equal(2, takeout.Read().Timestamps.Count);
         Assert.Equal(2, takeout.Read().Timestamps.Count);
+    }
+
+    private sealed class Reports : List<TakeoutProgress>, IProgress<TakeoutProgress>
+    {
+        public void Report(TakeoutProgress value) => Add(value);
+    }
+
+    [Fact]
+    public void Progress_CountsTheZipFilesOfAFolder_AndOnRetryOnlyThoseReadAgain()
+    {
+        Zip("takeout-001.zip", ("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken)));
+        Zip("takeout-002.zip", ("Takeout/Google Photos/Photos from 2026/IMG_2.HEIC.json", Sidecar("IMG_2.HEIC", Taken)));
+        var damaged = Write("takeout-003.zip", "not a zip");
+        var takeout = new GoogleTakeout([_folder]);
+        var reports = new Reports();
+
+        takeout.Read(reports);
+
+        Assert.Equal([0, 1, 2, 3], reports.Where(r => r.Zips == 3).Select(r => r.ZipsRead).Distinct());
+        Assert.Equal(1, reports[^1].Fraction);
+        Assert.Equal(reports.Select(r => r.Fraction).Order(), reports.Select(r => r.Fraction));
+
+        File.Delete(damaged);
+        Zip("takeout-003.zip", ("Takeout/Google Photos/Photos from 2026/IMG_3.HEIC.json", Sidecar("IMG_3.HEIC", Taken)));
+        reports.Clear();
+        takeout.Read(reports);
+        Assert.Equal((1, 1), (reports[^1].ZipsRead, reports[^1].Zips));
+    }
+
+    [Theory]
+    // The day of the export isn't whole, nor is that of its last photo when nothing else tells.
+    [InlineData("takeout-20261110T100000Z-001.zip", "2026-11-09")]
+    [InlineData("takeout-20261110T100000Z-3-001.zip", "2026-11-09")]
+    [InlineData("export.zip", "2026-10-24")]
+    [InlineData("takeout-photos-001.zip", "2026-10-24")]
+    public void LastWholeDay_IsBeforeTheExportWasMade(string zipName, string expected)
+    {
+        var zip = Zip(zipName, ("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken)));
+
+        Assert.Equal(DateOnly.Parse(expected, System.Globalization.CultureInfo.InvariantCulture),
+            new GoogleTakeout([zip]).Read().LastWholeDay(TimeZoneInfo.Utc));
+    }
+
+    [Theory]
+    // Another product's later export says nothing about the photos.
+    [InlineData("export.zip", "takeout-20261110T100000Z-001.zip", "Maps", "2026-10-24")]
+    // Of two exports of photos, the earlier one tells, dated or not.
+    [InlineData("export.zip", "takeout-20261110T100000Z-001.zip", "Google Photos", "2026-10-24")]
+    [InlineData("takeout-20261103T100000Z-001.zip", "takeout-20261110T100000Z-001.zip", "Google Photos", "2026-11-02")]
+    [InlineData("export.zip", "later export.zip", "Google Photos", "2026-10-24")]
+    public void LastWholeDay_IsOfTheEarliestExportWithPhotos(string photosZip, string otherZip, string otherProduct, string expected)
+    {
+        var photos = Zip(photosZip, ("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken)));
+        var other = Zip(otherZip, ($"Takeout/{otherProduct}/Photos/IMG_2.HEIC.json",
+            Sidecar("IMG_2.HEIC", Taken.AddDays(9), url: otherProduct == "Maps" ? "" : null)));
+
+        Assert.Equal(DateOnly.Parse(expected, System.Globalization.CultureInfo.InvariantCulture),
+            new GoogleTakeout([photos, other]).Read().LastWholeDay(TimeZoneInfo.Utc));
     }
 
     [Fact]

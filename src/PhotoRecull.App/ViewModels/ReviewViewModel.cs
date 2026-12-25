@@ -160,7 +160,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
 
     private (string? Message, bool IsWarning) DescribeGap(string targetsLine)
     {
-        if (_cleanup is not { EarliestPickedDay: { } earliest, LatestPickedDay: { } latest })
+        if (_cleanup is not { EarliestPickedDay: { } earliest, LastComparableDay: { } latest })
             return (null, false);
         var gaps = RangeChecks.DaysOutsideThePick(_cleanup.From, _cleanup.To, earliest, latest);
         if (gaps.Count == 0)
@@ -175,9 +175,14 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
             && DateRangeFilter.CaptureDay(taken, TimeZoneInfo.Local) is var day
             && gaps.Any(g => day >= g.From && day <= g.To);
         int removedFromGaps = _candidates.Count(t => !t.IsKept && t.CandidateCopies.Any(c => IsInGap(c.Photo)));
+        // An export can hold some of the photos of its last day.
+        if (removedFromGaps == 0 && _cleanup.TakeoutPaths is not null)
+            return (null, false);
         return removedFromGaps == 0
             ? (AppText.Strings.Format("Review_GapNothingExtra", daysText, targetsLine), false)
-            : (AppText.Strings.Plural("Review_GapWillRemove", removedFromGaps, daysText, targetsLine), true);
+            : (_cleanup.TakeoutPaths is null
+                ? AppText.Strings.Plural("Review_GapWillRemove", removedFromGaps, daysText, targetsLine)
+                : AppText.Strings.Plural("Review_GapWillRemoveTakeout", removedFromGaps, daysText, targetsLine), true);
     }
 
     // Nothing matched at all usually means the wrong account or dates were picked, so

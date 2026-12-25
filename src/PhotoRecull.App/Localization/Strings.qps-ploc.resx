@@ -439,7 +439,7 @@
     <value>[Ŕéåđîñĝ ţĥé Ĝööĝļé Ţåķéöûţ éẋþöŕţ ~~~~~~~~~~~~~]</value>
   </data>
   <data name="Flow_ReadingTakeoutExplained" xml:space="preserve">
-    <value>[Öñļý ţĥé çåþţûŕé ţîɱé öƒ éåçĥ þĥöţö îš ŕéåđ, ƒŕöɱ ţĥé .ĵšöñ ƒîļé Ţåķéöûţ ŵŕîţéš ñéẋţ ţö îţ. Å ļåŕĝé ļîƀŕåŕý çåñ ţåķé å ɱîñûţé öŕ ţŵö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+    <value>[Öñļý ţĥé çåþţûŕé ţîɱé öƒ éåçĥ þĥöţö îš ŕéåđ, ƒŕöɱ ţĥé .ĵšöñ ƒîļé Ţåķéöûţ ŵŕîţéš ñéẋţ ţö îţ. Å ļåŕĝé ļîƀŕåŕý, öŕ öñé öñ å ñéţŵöŕķ đŕîṽé, çåñ ţåķé šéṽéŕåļ ɱîñûţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
   <data name="Flow_ReopenBrowser" xml:space="preserve">
     <value>[Ŕéöþéñ ƀŕöŵšéŕ ~~~~~~~~]</value>
@@ -1922,5 +1922,56 @@
   </data>
   <data name="Setup_CamerasInReview" xml:space="preserve">
     <value>[Ŵĥîçĥ çåɱéŕåš' þĥöţöš ţö çļéåñ ûþ îš çĥöšéñ îñ Ŕéṽîéŵ. ~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_TakeoutZipsRead_one" xml:space="preserve">
+    <value>[{1:N0} öƒ {0:N0} .žîþ ƒîļé ŕéåđ ~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_TakeoutZipsRead_other" xml:space="preserve">
+    <value>[{1:N0} öƒ {0:N0} .žîþ ƒîļéš ŕéåđ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_TakeoutFilesLookedAt_one" xml:space="preserve">
+    <value>[{0:N0} ƒîļé çĥéçķéđ šö ƒåŕ ~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_TakeoutFilesLookedAt_other" xml:space="preserve">
+    <value>[{0:N0} ƒîļéš çĥéçķéđ šö ƒåŕ ~~~~~~~~]</value>
+  </data>
+  <data name="Review_GapWillRemoveTakeout_one" xml:space="preserve">
+    <value>[Ýöûŕ Ĝööĝļé Ţåķéöûţ éẋþöŕţ ɱåý ñöţ ĥåṽé éṽéŕý þĥöţö ƒŕöɱ {1}. {0:N0} þĥöţö öñ {2} ƒŕöɱ ţĥöšé đåýš ŵîļļ ƀé ŕéɱöṽéđ. Îƒ îţ ŵåš ţåķéñ åƒţéŕ ţĥé éẋþöŕţ ŵåš ɱåđé, çĥåñĝé ţĥé ŕåñĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_GapWillRemoveTakeout_other" xml:space="preserve">
+    <value>[Ýöûŕ Ĝööĝļé Ţåķéöûţ éẋþöŕţ ɱåý ñöţ ĥåṽé éṽéŕý þĥöţö ƒŕöɱ {1}. {0:N0} þĥöţöš öñ {2} ƒŕöɱ ţĥöšé đåýš ŵîļļ ƀé ŕéɱöṽéđ. Îƒ åñý ŵéŕé ţåķéñ åƒţéŕ ţĥé éẋþöŕţ ŵåš ɱåđé, çĥåñĝé ţĥé ŕåñĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="StartEmpty_Title" xml:space="preserve">
+    <value>[Šţåŕţ ŵîţĥ åñ éɱþţý ļîƀŕåŕý ~~~~~~~~~~]</value>
+  </data>
+  <data name="StartEmpty_Explained" xml:space="preserve">
+    <value>[Öþéñš Šéţûþ åĝåîñ, ŵîţĥöûţ ýöûŕ çļéåñûþš, ĥîšţöŕý åñđ šéţţîñĝš. Ýöûŕ þĥöţöš åñđ ţĥé ļîƀŕåŕý'š ƀåçķûþ åŕéñ'ţ ţöûçĥéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="StartEmpty_Button" xml:space="preserve">
+    <value>[Šţåŕţ öṽéŕ… ~~~~~~]</value>
+  </data>
+  <data name="StartEmpty_ConfirmTitle" xml:space="preserve">
+    <value>[Šţåŕţ ŵîţĥ åñ éɱþţý ļîƀŕåŕý? ~~~~~~~~~~~]</value>
+  </data>
+  <data name="StartEmpty_ConfirmText" xml:space="preserve">
+    <value>[ÞĥöţöŔéçûļļ ƒöŕĝéţš ýöûŕ çļéåñûþš, ĥîšţöŕý åñđ šéţţîñĝš öñ ţĥîš ÞÇ. Þĥöţöš šţîļļ îñ å ŕéṽîéŵ ƒöļđéŕ šţåý ţĥéŕé, ƀûţ ñö ļöñĝéŕ šĥöŵ ĥéŕé. Å ƀåçķûþ ýöû ĥåṽé šţåýš, åñđ Šéţûþ öƒƒéŕš ţö ŕéšţöŕé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="StartEmpty_Confirm" xml:space="preserve">
+    <value>[Šţåŕţ öṽéŕ ~~~~~~~~~~]</value>
+  </data>
+  <data name="StartEmpty_Failed" xml:space="preserve">
+    <value>[Çöûļđñ'ţ šţåŕţ öṽéŕ: {0} ~~~~~~~~]</value>
+  </data>
+  <data name="Range_UpToTodayTakeoutExplained" xml:space="preserve">
+    <value>[Ýöûŕ Ĝööĝļé Ţåķéöûţ éẋþöŕţ ɱåý ñöţ ĥåṽé éṽéŕý þĥöţö åƒţéŕ {0}. Þĥöţöš öñ {1} ƒŕöɱ {2} ŵöûļđ ƀé ŕéɱöṽéđ, éṽéñ öñéš ýöû ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_DaysOutsideExport" xml:space="preserve">
+    <value>[Ýöûŕ Ĝööĝļé Ţåķéöûţ éẋþöŕţ ɱåý ñöţ ĥåṽé éṽéŕý þĥöţö ƒŕöɱ ţĥéšé đåýš: {0}. Þĥöţöš öñ ýöûŕ ƀåçķûþ ƒöļđéŕš ţĥåţ åŕéñ'ţ îñ îţ ŵîļļ ƀé ƒļåĝĝéđ ƒöŕ ŕéɱöṽåļ, éṽéñ öñéš ýöû ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_TakeoutHasNoWholeDay" xml:space="preserve">
+    <value>[Ţĥé éẋþöŕţ ŵåš ɱåđé ţöö šööñ åƒţéŕ îţš ƒîŕšţ þĥöţö, ƒŕöɱ {0}, ţö ţéļļ ŵĥîçĥ þĥöţöš öƒ ţĥåţ đåý ýöû ķéþţ. Çŕéåţé å ñéŵ éẋþöŕţ ţĥé đåý åƒţéŕ öŕ ļåţéŕ. Ñöţĥîñĝ ŵåš šåṽéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Flow_TakeoutDaysAlreadyCleaned" xml:space="preserve">
+    <value>[Ýöûŕ çļéåñûþš åļŕéåđý çöṽéŕ ţĥé đåýš ţĥîš éẋþöŕţ ĥåš ŵĥöļé, ûþ ţö {0}. Çŕéåţé å ñéŵ éẋþöŕţ ƒöŕ ļåţéŕ þĥöţöš, öŕ öþéñ öñé öƒ ţĥöšé çļéåñûþš ţö ŕéåđ ţĥîš éẋþöŕţ ţĥéŕé. Ñöţĥîñĝ ŵåš šåṽéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
 </root>

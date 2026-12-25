@@ -581,8 +581,8 @@
     <comment>Heading while a Google Takeout export is read.</comment>
   </data>
   <data name="Flow_ReadingTakeoutExplained" xml:space="preserve">
-    <value>Only the capture time of each photo is read, from the .json file Takeout writes next to it. A large library can take a minute or two.</value>
-    <comment>Under that heading. '.json' files are what Takeout writes next to each photo.</comment>
+    <value>Only the capture time of each photo is read, from the .json file Takeout writes next to it. A large library, or one on a network drive, can take several minutes.</value>
+    <comment>Pick page, while a Google Takeout export is read.</comment>
   </data>
   <data name="Flow_ReopenBrowser" xml:space="preserve">
     <value>Reopen browser</value>
@@ -2559,5 +2559,73 @@
   <data name="Setup_CamerasInReview" xml:space="preserve">
     <value>Which cameras' photos to clean up is chosen in Review.</value>
     <comment>Setup, next to the Finish button. Review is the step of a cleanup where its photos are looked through.</comment>
+  </data>
+  <data name="Flow_TakeoutZipsRead_one" xml:space="preserve">
+    <value>{1:N0} of {0:N0} .zip file read</value>
+    <comment>Pick page, under the progress bar while a Google Takeout export is read. {1}: the files read so far, {0}: all of them.</comment>
+  </data>
+  <data name="Flow_TakeoutZipsRead_other" xml:space="preserve">
+    <value>{1:N0} of {0:N0} .zip files read</value>
+    <comment>Pick page, under the progress bar while a Google Takeout export is read. {1}: the files read so far, {0}: all of them.</comment>
+  </data>
+  <data name="Flow_TakeoutFilesLookedAt_one" xml:space="preserve">
+    <value>{0:N0} file checked so far</value>
+    <comment>Pick page, while an extracted Google Takeout export is read: how many files it has isn't known.</comment>
+  </data>
+  <data name="Flow_TakeoutFilesLookedAt_other" xml:space="preserve">
+    <value>{0:N0} files checked so far</value>
+    <comment>Pick page, while an extracted Google Takeout export is read: how many files it has isn't known.</comment>
+  </data>
+  <data name="Review_GapWillRemoveTakeout_one" xml:space="preserve">
+    <value>Your Google Takeout export may not have every photo from {1}. {0:N0} photo on {2} from those days will be removed. If it was taken after the export was made, change the range.</value>
+    <comment>Review warning that stays open, as Review_GapWillRemove. {1} is the days before or after the ones the export is known to have whole, {0} the photos from those days to remove, {2} the backup folder names.</comment>
+  </data>
+  <data name="Review_GapWillRemoveTakeout_other" xml:space="preserve">
+    <value>Your Google Takeout export may not have every photo from {1}. {0:N0} photos on {2} from those days will be removed. If any were taken after the export was made, change the range.</value>
+    <comment>Review warning that stays open, as Review_GapWillRemove. {1} is the days before or after the ones the export is known to have whole, {0} the photos from those days to remove, {2} the backup folder names.</comment>
+  </data>
+  <data name="StartEmpty_Title" xml:space="preserve">
+    <value>Start with an empty library</value>
+    <comment>Settings, title of an item: set PhotoRecull up again without the cleanups and settings it has now.</comment>
+  </data>
+  <data name="StartEmpty_Explained" xml:space="preserve">
+    <value>Opens Setup again, without your cleanups, history and settings. Your photos and the library's backup aren't touched.</value>
+    <comment>Settings, under "Start with an empty library".</comment>
+  </data>
+  <data name="StartEmpty_Button" xml:space="preserve">
+    <value>Start over…</value>
+    <comment>Settings, button of "Start with an empty library". Asks before it does.</comment>
+  </data>
+  <data name="StartEmpty_ConfirmTitle" xml:space="preserve">
+    <value>Start with an empty library?</value>
+    <comment>Dialog title.</comment>
+  </data>
+  <data name="StartEmpty_ConfirmText" xml:space="preserve">
+    <value>PhotoRecull forgets your cleanups, history and settings on this PC. Photos still in a review folder stay there, but no longer show here. A backup you have stays, and Setup offers to restore it.</value>
+    <comment>Dialog, before starting with an empty library.</comment>
+  </data>
+  <data name="StartEmpty_Confirm" xml:space="preserve">
+    <value>Start over</value>
+    <comment>Dialog button.</comment>
+  </data>
+  <data name="StartEmpty_Failed" xml:space="preserve">
+    <value>Couldn't start over: {0}</value>
+    <comment>Message. {0}: the reason.</comment>
+  </data>
+  <data name="Range_UpToTodayTakeoutExplained" xml:space="preserve">
+    <value>Your Google Takeout export may not have every photo after {0}. Photos on {1} from {2} would be removed, even ones you kept.</value>
+    <comment>Change range dialog, under Up to today, when the pick is a Google Takeout export. {0} is a day, {1} the backup folder names, {2} the days after it.</comment>
+  </data>
+  <data name="Flow_DaysOutsideExport" xml:space="preserve">
+    <value>Your Google Takeout export may not have every photo from these days: {0}. Photos on your backup folders that aren't in it will be flagged for removal, even ones you kept.</value>
+    <comment>Change range dialog, a warning about exact dates. {0} is the days before or after the ones the export is known to have whole.</comment>
+  </data>
+  <data name="Flow_TakeoutHasNoWholeDay" xml:space="preserve">
+    <value>The export was made too soon after its first photo, from {0}, to tell which photos of that day you kept. Create a new export the day after or later. Nothing was saved.</value>
+    <comment>Pick page error: every photo in the Google Takeout export is from the day it was made. {0} is that day.</comment>
+  </data>
+  <data name="Flow_TakeoutDaysAlreadyCleaned" xml:space="preserve">
+    <value>Your cleanups already cover the days this export has whole, up to {0}. Create a new export for later photos, or open one of those cleanups to read this export there. Nothing was saved.</value>
+    <comment>Pick page error, for a new cleanup from a Google Takeout export. {0} is the last day the export has every photo of.</comment>
   </data>
 </root>

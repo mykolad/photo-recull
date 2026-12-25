@@ -85,7 +85,10 @@ dotnet run --project src/PhotoRecull.Cli -- --path "<Camera Roll folder>" --from
 - **New:** compare a dry run with `--takeout` against one with a pick, for a month you
   know, before you stage or delete from a Takeout run.
 - **It's a snapshot:** a photo deleted from Google Photos after the export still counts as
-  kept, so it stays. Cull first, then export.
+  kept, so it stays. Cull first, then export. A photo taken after the export isn't in it,
+  kept or not, so only days before the export are looked at, whatever `--to` says. An
+  export's `.zip` names have its date, so keep them; without them it's the day before the
+  last photo of the `.zip` or folder whose photos end first.
 - `--takeout` replaces the picker, so `--repick`, `--cache` and `--credentials` don't apply.
 
 ### Library folder (instead of Google Photos)

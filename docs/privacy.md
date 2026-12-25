@@ -44,14 +44,17 @@ your OneDrive Camera Roll) to find copies of photos you've deleted from Google P
 
 You can delete these files at any time.
 
-**The library backup, if you turn it on.** The Windows app can keep a copy of its database, with
+**The library backup, unless you turn it off.** The Windows app can keep a copy of its database, with
 your cleanups, history, settings and those capture times, so you can carry on from another PC.
-It's off until you turn it on, in Setup or **Settings**. The app writes the copy to a folder on
+With OneDrive on your PC, Setup shows it turned on, and nothing is copied before you finish
+Setup. You can untick it there, or turn it off or on in **Settings**. The app writes the copy to a folder on
 your computer: `Apps\PhotoRecull` in your OneDrive, or another you choose. If that folder is
 synced, as OneDrive's is, its provider stores the copy in your account under its own terms;
 PhotoRecull itself sends nothing. The Google sign-in token is never in the copy. The copy also
 holds the names of your PCs, the paths of your photos and a scrambled (hashed) id of your
 OneDrive account, so a restored library can find them.
+When PhotoRecull is installed on another PC, or again on this one, it finds the copy in your
+OneDrive and carries on from it; **Start over** in Settings gives you an empty library.
 Turning the backup off leaves the last copy there; **Delete backup** in Settings removes it.
 
 **Sharing.** PhotoRecull doesn't share, sell or transfer Google user data to anyone. The library

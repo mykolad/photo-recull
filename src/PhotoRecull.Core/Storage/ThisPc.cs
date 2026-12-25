@@ -13,6 +13,12 @@ public sealed record ThisPc
     // Kept when backing up is turned off: the copy stays there until it's deleted.
     public string? BackupFolder { get; init; }
 
+    // The user started with an empty library, finished Setup without a backup or deleted it.
+    public bool AsksBeforeTakingBackup { get; init; }
+
+    // Nor is one taken when backing up was turned off here: the copy left can be an old one.
+    public bool TakesBackupUnasked => !AsksBeforeTakingBackup && (IsBackupOn || BackupFolder is null);
+
     // The backup this PC's library was last the same as, and the library's fingerprint then.
     public Guid? LastBackupId { get; init; }
 
@@ -52,6 +58,7 @@ public sealed record ThisPc
 
     public ThisPc WithBackup(LibraryBackupInfo backup, string fingerprint) => WithoutBackupBeingSaved() with
     {
+        AsksBeforeTakingBackup = false,
         LastBackupId = backup.Id,
         LastFingerprint = fingerprint,
         LastBackupAt = backup.SavedAt,
