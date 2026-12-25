@@ -7,7 +7,7 @@ public sealed class MovedFolders
 
     public MovedFolders(IEnumerable<KeyValuePair<string, string>> folders) =>
         _folders = folders
-            .Select(f => (From: Path.TrimEndingDirectorySeparator(f.Key), To: Path.TrimEndingDirectorySeparator(f.Value)))
+            .Select(f => (From: Path.TrimEndingDirectorySeparator(InOneSpelling(f.Key)), To: Path.TrimEndingDirectorySeparator(InOneSpelling(f.Value))))
             .Where(f => f.From.Length > 0 && !f.From.Equals(f.To, StringComparison.OrdinalIgnoreCase))
             // The closest folder decides for what's inside it.
             .OrderByDescending(f => f.From.Length)
@@ -19,6 +19,7 @@ public sealed class MovedFolders
     {
         if (FolderOf(path) is not { } folder)
             return path;
+        path = InOneSpelling(path);
         return path.Length <= folder.From.Length ? folder.To
             : Path.Combine(folder.To, path[folder.From.Length..].TrimStart(Path.DirectorySeparatorChar));
     }
@@ -35,7 +36,7 @@ public sealed class MovedFolders
         while (!kept.IsEmpty)
         {
             var back = kept.Reversed();
-            if (paths.FirstOrDefault(p => !kept.PathNow(back.PathNow(p)).Equals(p, StringComparison.OrdinalIgnoreCase)) is not { } lost)
+            if (paths.FirstOrDefault(p => !InOneSpelling(kept.PathNow(back.PathNow(p))).Equals(InOneSpelling(p), StringComparison.OrdinalIgnoreCase)) is not { } lost)
                 break;
             var inTheWay = kept.FolderOf(back.PathNow(lost));
             kept = new MovedFolders(kept._folders.Where(f => f != inTheWay).Select(f => KeyValuePair.Create(f.From, f.To)));
@@ -51,8 +52,24 @@ public sealed class MovedFolders
         return null;
     }
 
-    // As the paths are written: they can be another PC's.
-    internal static bool IsSameOrInside(string path, string folder) =>
-        path.StartsWith(folder, StringComparison.OrdinalIgnoreCase)
+    // Only by the names: they can be another PC's.
+    internal static bool IsSameOrInside(string path, string folder)
+    {
+        (path, folder) = (InOneSpelling(path), InOneSpelling(folder));
+        return path.StartsWith(folder, StringComparison.OrdinalIgnoreCase)
             && (path.Length == folder.Length || Path.EndsInDirectorySeparator(folder) || path[folder.Length] == Path.DirectorySeparatorChar);
+    }
+
+    // A folder can be typed, as C:/Photos say.
+    private static string InOneSpelling(string path)
+    {
+        try
+        {
+            return Path.IsPathFullyQualified(path) ? Path.GetFullPath(path) : path;
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            return path;
+        }
+    }
 }

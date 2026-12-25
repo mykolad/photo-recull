@@ -657,6 +657,28 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.Equal(stagedOnSecond, Assert.Single(StagedPhotos.Load(second.Library, ofSecond.Id).Photos).StagedPath);
     }
 
+    [Theory]
+    [InlineData("/")]
+    [InlineData(@"\\")]
+    [InlineData(@"\.\")]
+    public void AFolderInOneDrive_IsFoundOnAnotherPc_HoweverItWasTyped(string separator)
+    {
+        var first = new Pc(_root, "first", Path.Combine(_root, "first OneDrive")).SetUp();
+        var typed = $"{first.OneDrive}{separator}Photos";
+        first.Library.SaveSettings(first.Library.LoadSettings() with { Targets = [new("Typed", typed)] });
+        var cleanup = first.AddCleanup(1);
+        first.Library.SetPhotoKept(cleanup.Id, Path.Combine(typed, "1.jpg"), isKept: true);
+        var backups = Path.Combine(_root, "backups");
+        first.Backup.TurnOn(backups);
+        first.Backup.Save();
+        var second = new Pc(_root, "second", Path.Combine(_root, "second OneDrive"));
+        second.Backup.TurnOn(backups);
+        second.Backup.Restore();
+
+        Assert.Equal(Path.Combine(second.OneDrive, "Photos"), second.Library.LoadSettings().Targets[0].FolderPath);
+        Assert.Equal([Path.Combine(second.OneDrive, "Photos", "1.jpg")], second.Library.LoadKeptPhotoPaths(cleanup.Id));
+    }
+
     [Fact]
     public void AMissingFolderThatIsUsedLater_StaysApartFromTheOneChosenForIt()
     {
