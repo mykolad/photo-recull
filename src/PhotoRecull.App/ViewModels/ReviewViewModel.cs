@@ -21,14 +21,18 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     private readonly List<ReviewTileViewModel> _timeline;
     private readonly List<ReviewTileViewModel> _skipped;
     private readonly string _targetsLine;
+
+    // With only videos shown, photos can still tell that the pick is the right one.
+    private readonly bool _hasAnyMatch;
     private readonly Dictionary<ReviewTileViewModel, ReviewDayViewModel> _dayOfTile = [];
     private List<ReviewTileViewModel> _shownInOrder = [];
     private readonly ReviewThumbnails _thumbnails;
 
     public ReviewViewModel(
         Cleanup cleanup, IReadOnlyList<TargetScanResult> scanResults, PhotosPerCameras photosPerCameras,
-        IReadOnlyList<TargetSettings> targets, string targetsLine)
+        IReadOnlyList<TargetSettings> targets, string targetsLine, bool hasAnyMatch)
     {
+        _hasAnyMatch = hasAnyMatch;
         _photosPerCameras = photosPerCameras;
         _cleanup = cleanup;
         _keptPaths = AppServices.Database.LoadKeptPhotoPaths(cleanup.Id);
@@ -201,7 +205,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         int toRemove = _candidates.Count(t => !t.IsKept);
         if (toRemove == 0)
             return (null, null);
-        if (!_timeline.Any(t => t.Copies.Any(c => c.Kind == ReviewTileKind.Match)))
+        if (!_hasAnyMatch)
             return (AppText.Strings.Plural("Review_NoneMatch", toRemove, targetsLine), null);
         double removedShare = (double)toRemove / _timeline.Count;
         return removedShare > MostRemovedShare
@@ -243,6 +247,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
 
     public string Headline => ToRemoveCount == 0
         ? AppText.Strings.Get("Review_NothingToRemoveTitle")
+        : _cleanup.Media == MediaFilter.Videos ? AppText.Strings.Plural("Review_VideosToRemove", ToRemoveCount)
         : AppText.Strings.Plural("Review_PhotosToRemove", ToRemoveCount);
 
     public string SummaryText
@@ -271,7 +276,15 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
 
     // ---------------------------------------------------------------- cameras
 
+    // The same as in the menus.
+    private const string PhoneGlyph = "\uE8EA";
+    private const string CameraGlyph = "\uE722";
+    private const string PhotosAndVideosGlyph = "\uE7AA";
+    private const string PhotoGlyph = "\uE91B";
+    private const string VideoGlyph = "\uE714";
+
     public string CamerasText => NameOf(_cleanup.Cameras);
+    public string CamerasGlyph => ShowsEverything ? CameraGlyph : PhoneGlyph;
     public string CamerasAutomationName => AppText.Strings.Format("Review_CamerasSpoken", CamerasText);
 
     public string PhonesChoice => ChoiceText(PhotoFilter.Phones);
@@ -285,7 +298,7 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     public bool ShowsEverything => _cleanup.Cameras == PhotoFilter.All;
 
     private string ChoiceText(PhotoFilter cameras) =>
-        AppText.Strings.Format("Review_CamerasWithCount", NameOf(cameras), _photosPerCameras.CountFor(cameras));
+        AppText.Strings.Format("Review_CamerasWithCount", NameOf(cameras), _photosPerCameras.CountFor(cameras, _cleanup.Media));
 
     private static string NameOf(PhotoFilter cameras) => cameras switch
     {
@@ -293,6 +306,35 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         PhotoFilter.IphoneOnly => AppText.Strings.Get("Review_CamerasIphone"),
         PhotoFilter.AndroidOnly => AppText.Strings.Get("Review_CamerasAndroid"),
         _ => AppText.Strings.Get("Review_CamerasAll"),
+    };
+
+    // ---------------------------------------------------------------- photos, videos or both
+
+    public string MediaText => NameOf(_cleanup.Media);
+    public string MediaGlyph => _cleanup.Media switch
+    {
+        MediaFilter.Photos => PhotoGlyph,
+        MediaFilter.Videos => VideoGlyph,
+        _ => PhotosAndVideosGlyph,
+    };
+    public string MediaAutomationName => AppText.Strings.Format("Review_MediaSpoken", MediaText);
+
+    public string PhotosAndVideosChoice => ChoiceText(MediaFilter.PhotosAndVideos);
+    public string PhotosChoice => ChoiceText(MediaFilter.Photos);
+    public string VideosChoice => ChoiceText(MediaFilter.Videos);
+
+    public bool ShowsPhotosAndVideos => _cleanup.Media == MediaFilter.PhotosAndVideos;
+    public bool ShowsPhotosOnly => _cleanup.Media == MediaFilter.Photos;
+    public bool ShowsVideosOnly => _cleanup.Media == MediaFilter.Videos;
+
+    private string ChoiceText(MediaFilter media) =>
+        AppText.Strings.Format("Review_CamerasWithCount", NameOf(media), _photosPerCameras.CountFor(_cleanup.Cameras, media));
+
+    private static string NameOf(MediaFilter media) => media switch
+    {
+        MediaFilter.Photos => AppText.Strings.Get("Review_MediaPhotos"),
+        MediaFilter.Videos => AppText.Strings.Get("Review_MediaVideos"),
+        _ => AppText.Strings.Get("Review_MediaBoth"),
     };
 
     public bool HasSkipped => _skipped.Count > 0;
@@ -319,7 +361,8 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
     public string NothingShownText => (SelectedTab, Filter) switch
     {
         (ReviewTab.Skipped, _) => AppText.Strings.Get("Review_NothingSkipped"),
-        _ when _timeline.Count == 0 && _photosPerCameras.CountFor(PhotoFilter.All) > 0 => AppText.Strings.Get("Review_NoPhotosFromCameras"),
+        _ when _timeline.Count == 0 && _photosPerCameras.CountFor(PhotoFilter.All) > 0 => _cleanup.Media == MediaFilter.PhotosAndVideos
+            ? AppText.Strings.Get("Review_NoPhotosFromCameras") : AppText.Strings.Get("Review_NothingOfThisKind"),
         (_, ReviewFilter.ToRemove) when _candidates.Count == 0 =>
             AppText.Strings.Format("Review_AlreadyMatches", _targetsLine, DateRangeLabel.Format(_cleanup.From, _cleanup.To)),
         (_, ReviewFilter.ToRemove) => KeptEveryPhotoText,
@@ -488,6 +531,8 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
             var size = FileSizeText.Format(copies.Sum(c => c.Photo.SizeBytes));
             if (photos == 0)
                 return AppText.Strings.Format("Review_NothingLeaves", _targetsLine);
+            if (_cleanup.Media == MediaFilter.Videos)
+                return AppText.Strings.Plural("Review_VideosLeaveTargets", photos, size, _targetsLine);
             return files == photos
                 ? AppText.Strings.Plural("Review_LeaveTargets", photos, size, _targetsLine)
                 : AppText.Strings.Plural("Review_LeaveTargetsWithFiles", photos, size, _targetsLine, files);

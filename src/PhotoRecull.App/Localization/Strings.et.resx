@@ -1974,4 +1974,34 @@
   <data name="Flow_TakeoutDaysAlreadyCleaned" xml:space="preserve">
     <value>Teie puhastused katavad juba päevad, mis selles ekspordis täielikult olemas on, kuni {0}. Looge hilisemate fotode jaoks uus eksport või avage mõni neist puhastustest, et seda eksporti seal lugeda. Midagi ei salvestatud.</value>
   </data>
+  <data name="Review_MediaBoth" xml:space="preserve">
+    <value>Fotod ja videod</value>
+  </data>
+  <data name="Review_MediaPhotos" xml:space="preserve">
+    <value>Fotod</value>
+  </data>
+  <data name="Review_MediaVideos" xml:space="preserve">
+    <value>Videod</value>
+  </data>
+  <data name="Review_MediaTooltip" xml:space="preserve">
+    <value>Näita ja eemalda fotosid, videoid või mõlemaid. Seda, mida ei näidata, ei puudutata. Live Photo on foto ja selle video käib sellega kaasas.</value>
+  </data>
+  <data name="Review_MediaSpoken" xml:space="preserve">
+    <value>Näidatakse: {0}</value>
+  </data>
+  <data name="Review_NothingOfThisKind" xml:space="preserve">
+    <value>Selle valikuga pole selles vahemikus midagi näidata. Ülejäänu nägemiseks valige „Fotod ja videod“ või teised kaamerad.</value>
+  </data>
+  <data name="Review_VideosToRemove_one" xml:space="preserve">
+    <value>{0:N0} video eemaldada</value>
+  </data>
+  <data name="Review_VideosToRemove_other" xml:space="preserve">
+    <value>{0:N0} videot eemaldada</value>
+  </data>
+  <data name="Review_VideosLeaveTargets_one" xml:space="preserve">
+    <value>{0:N0} video · {1} lahkub asukohast {2}</value>
+  </data>
+  <data name="Review_VideosLeaveTargets_other" xml:space="preserve">
+    <value>{0:N0} videot · {1} lahkuvad asukohast {2}</value>
+  </data>
 </root>

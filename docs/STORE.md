@@ -372,6 +372,7 @@ Deleted it from Google Photos? PhotoRecull removes it from OneDrive, your NAS an
 - Bursts stacked like in Google Photos; Live Photos kept with their video
 - Stage first, review, then delete; move back anything you want to keep
 - iPhone and Android photos by default; other cameras' photos are left alone unless you choose them
+- Clean up photos, videos or both
 - History of every stage and delete
 - Runs on your PC: only capture times are read from Google Photos
 - Or use a Google Takeout export: your whole library, nothing to select

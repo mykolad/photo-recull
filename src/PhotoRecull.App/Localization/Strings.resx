@@ -2628,4 +2628,44 @@
     <value>Your cleanups already cover the days this export has whole, up to {0}. Create a new export for later photos, or open one of those cleanups to read this export there. Nothing was saved.</value>
     <comment>Pick page error, for a new cleanup from a Google Takeout export. {0} is the last day the export has every photo of.</comment>
   </data>
+  <data name="Review_MediaBoth" xml:space="preserve">
+    <value>Photos and videos</value>
+    <comment>Review, the choice of what to show and remove.</comment>
+  </data>
+  <data name="Review_MediaPhotos" xml:space="preserve">
+    <value>Photos</value>
+    <comment>Review, the choice of what to show and remove: photos only.</comment>
+  </data>
+  <data name="Review_MediaVideos" xml:space="preserve">
+    <value>Videos</value>
+    <comment>Review, the choice of what to show and remove: videos only.</comment>
+  </data>
+  <data name="Review_MediaTooltip" xml:space="preserve">
+    <value>Show and remove photos, videos or both. What isn't shown is left alone. A Live Photo is a photo, and its video goes with it.</value>
+    <comment>Tooltip of the choice of photos, videos or both in Review.</comment>
+  </data>
+  <data name="Review_MediaSpoken" xml:space="preserve">
+    <value>Shown: {0}</value>
+    <comment>Read out by a screen reader for the choice of photos, videos or both. {0} is the choice, such as "Videos".</comment>
+  </data>
+  <data name="Review_NothingOfThisKind" xml:space="preserve">
+    <value>Nothing to show with these choices in this range. Choose “Photos and videos” or other cameras to see the rest.</value>
+    <comment>Review, when only photos or only videos are shown and there are none. The quoted words are Review_MediaBoth.</comment>
+  </data>
+  <data name="Review_VideosToRemove_one" xml:space="preserve">
+    <value>{0:N0} video to remove</value>
+    <comment>Review headline when only videos are shown.</comment>
+  </data>
+  <data name="Review_VideosToRemove_other" xml:space="preserve">
+    <value>{0:N0} videos to remove</value>
+    <comment>Review headline when only videos are shown.</comment>
+  </data>
+  <data name="Review_VideosLeaveTargets_one" xml:space="preserve">
+    <value>{0:N0} video · {1} leaves {2}</value>
+    <comment>Review command bar when only videos are shown. {1} is their size, {2} the backup folders, such as "OneDrive".</comment>
+  </data>
+  <data name="Review_VideosLeaveTargets_other" xml:space="preserve">
+    <value>{0:N0} videos · {1} leave {2}</value>
+    <comment>Review command bar when only videos are shown. {1} is their size, {2} the backup folders, such as "OneDrive".</comment>
+  </data>
 </root>

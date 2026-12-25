@@ -12,7 +12,23 @@ public sealed record TargetScanResult(ISyncTarget Target, int PhotoFilesFound, M
 /// </remarks>
 public sealed class TargetScan(IReadOnlyDictionary<PhotoFilter, TargetScanResult> results)
 {
-    public TargetScanResult For(PhotoFilter cameras) => results[cameras];
+    // Photos and videos are matched together, so leaving one of them out changes nothing
+    // about which of the others stay.
+    public TargetScanResult For(PhotoFilter cameras, MediaFilter media = MediaFilter.PhotosAndVideos)
+    {
+        var result = results[cameras];
+        if (media == MediaFilter.PhotosAndVideos)
+            return result;
+        return result with
+        {
+            Match = result.Match with
+            {
+                Matched = result.Match.Matched.FindAll(p => media.Includes(p)),
+                Unmatched = result.Match.Unmatched.FindAll(p => media.Includes(p)),
+                Skipped = result.Match.Skipped.FindAll(p => media.Includes(p)),
+            },
+        };
+    }
 }
 
 public static class CleanupScanner

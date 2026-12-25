@@ -29,6 +29,9 @@ public record Cleanup(
 
     // Whose photos Review shows and removes.
     public PhotoFilter Cameras { get; init; } = PhotoFilter.Phones;
+
+    // Whether those are photos, videos or both.
+    public MediaFilter Media { get; init; }
     public DateOnly? EarliestPickedDay { get; init; }
     public DateOnly? LatestPickedDay { get; init; }
 

@@ -684,8 +684,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
     private IReadOnlyList<TargetScan> _scans = [];
 
-    // Matched among the photos of the cameras Review shows.
-    private List<TargetScanResult> ScanResults => _scans.Select(s => s.For(_cleanup!.Cameras)).ToList();
+    // What Review shows, matched among the photos of its cameras.
+    private List<TargetScanResult> ScanResults => _scans.Select(s => s.For(_cleanup!.Cameras, _cleanup.Media)).ToList();
 
     private async Task ScanTargetsAsync(DateOnly from, DateOnly to)
     {
@@ -724,7 +724,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         try
         {
             var picked = _pickedTimestamps;
-            var cameras = _cleanup.Cameras;
+            var (cameras, media) = (_cleanup.Cameras, _cleanup.Media);
             _scans = await Task.WhenAll(ScanRows.Select(row =>
             {
                 var progress = new ThrottledProgress<ScanProgress>(
@@ -733,7 +733,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                 {
                     var scan = CleanupScanner.ScanAndMatch(SyncTargets.Create(row.Target), picked,
                         from, to, TimeZoneInfo.Local, progress, cancellation.Token);
-                    _uiThread.TryEnqueue(() => row.ShowResult(scan.For(cameras)));
+                    _uiThread.TryEnqueue(() => row.ShowResult(scan.For(cameras, media)));
                     return scan;
                 }, cancellation.Token);
             }));
@@ -776,14 +776,21 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             ScanResults.Select(r => r.Match.Matched.Concat(r.Match.Unmatched)), _cleanup.From, _cleanup.To, TimeZoneInfo.Local));
     }
 
-    // Everything was scanned, so another choice of cameras needs no folder read again.
     [RelayCommand]
-    private void ShowCameras(string name)
+    private void ShowCameras(string name) => ShowOnly(cleanup => cleanup with { Cameras = Enum.Parse<PhotoFilter>(name) });
+
+    [RelayCommand]
+    private void ShowMedia(string name) => ShowOnly(cleanup => cleanup with { Media = Enum.Parse<MediaFilter>(name) });
+
+    // Everything was scanned, so another choice needs no folder read again.
+    private void ShowOnly(Func<Cleanup, Cleanup> choose)
     {
-        var cameras = Enum.Parse<PhotoFilter>(name);
-        if (_cleanup is not { State: CleanupState.ReadyToAct } || Review is not { IsActionRunning: false } shown || cameras == _cleanup.Cameras)
+        if (_cleanup is not { State: CleanupState.ReadyToAct } || Review is not { IsActionRunning: false } shown)
             return;
-        _cleanup = _cleanup with { Cameras = cameras };
+        var chosen = choose(_cleanup);
+        if (chosen == _cleanup)
+            return;
+        _cleanup = chosen;
         SaveWhatTheScanFound();
         ShowReview();
         Review.ShowFilter(shown.Filter);
@@ -857,7 +864,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     {
         if (_cleanup is null)
             return;
-        Review = new ReviewViewModel(_cleanup, ScanResults, FindPhotosPerCameras(), Targets, TargetsLine);
+        Review = new ReviewViewModel(_cleanup, ScanResults, FindPhotosPerCameras(), Targets, TargetsLine,
+            hasAnyMatch: _scans.Any(s => s.For(_cleanup.Cameras).Match.Matched.Count > 0));
         Review.ToRemoveChanged += (_, _) => SaveWhatReviewRemoves();
         SaveWhatReviewRemoves();
         Step = CleanupFlowStep.Review;

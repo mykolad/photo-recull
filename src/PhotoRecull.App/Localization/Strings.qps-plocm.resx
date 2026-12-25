@@ -1974,4 +1974,34 @@
   <data name="Flow_TakeoutDaysAlreadyCleaned" xml:space="preserve">
     <value>[Ýöûŕ çļéåñûþš åļŕéåđý çöṽéŕ ţĥé đåýš ţĥîš éẋþöŕţ ĥåš ŵĥöļé, ûþ ţö {0}. Çŕéåţé å ñéŵ éẋþöŕţ ƒöŕ ļåţéŕ þĥöţöš, öŕ öþéñ öñé öƒ ţĥöšé çļéåñûþš ţö ŕéåđ ţĥîš éẋþöŕţ ţĥéŕé. Ñöţĥîñĝ ŵåš šåṽéđ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Review_MediaBoth" xml:space="preserve">
+    <value>[Þĥöţöš åñđ ṽîđéöš ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_MediaPhotos" xml:space="preserve">
+    <value>[Þĥöţöš ~~~~~~]</value>
+  </data>
+  <data name="Review_MediaVideos" xml:space="preserve">
+    <value>[Ṽîđéöš ~~~~~~]</value>
+  </data>
+  <data name="Review_MediaTooltip" xml:space="preserve">
+    <value>[Šĥöŵ åñđ ŕéɱöṽé þĥöţöš, ṽîđéöš öŕ ƀöţĥ. Ŵĥåţ îšñ'ţ šĥöŵñ îš ļéƒţ åļöñé. Å Ļîṽé Þĥöţö îš å þĥöţö, åñđ îţš ṽîđéö ĝöéš ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_MediaSpoken" xml:space="preserve">
+    <value>[Šĥöŵñ: {0} ~~~~~~~]</value>
+  </data>
+  <data name="Review_NothingOfThisKind" xml:space="preserve">
+    <value>[Ñöţĥîñĝ ţö šĥöŵ ŵîţĥ ţĥéšé çĥöîçéš îñ ţĥîš ŕåñĝé. Çĥööšé “Þĥöţöš åñđ ṽîđéöš” öŕ öţĥéŕ çåɱéŕåš ţö šéé ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_VideosToRemove_one" xml:space="preserve">
+    <value>[{0:N0} ṽîđéö ţö ŕéɱöṽé ~~~~~~~~~]</value>
+  </data>
+  <data name="Review_VideosToRemove_other" xml:space="preserve">
+    <value>[{0:N0} ṽîđéöš ţö ŕéɱöṽé ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_VideosLeaveTargets_one" xml:space="preserve">
+    <value>[{0:N0} ṽîđéö · {1} ļéåṽéš {2} ~~~~~~~~~~]</value>
+  </data>
+  <data name="Review_VideosLeaveTargets_other" xml:space="preserve">
+    <value>[{0:N0} ṽîđéöš · {1} ļéåṽé {2} ~~~~~~~~~~]</value>
+  </data>
 </root>

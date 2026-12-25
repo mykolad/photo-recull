@@ -1974,4 +1974,34 @@
   <data name="Flow_TakeoutDaysAlreadyCleaned" xml:space="preserve">
     <value>Ihre Bereinigungen decken die Tage, die dieser Export vollständig enthält, bereits ab, bis {0}. Erstellen Sie für spätere Fotos einen neuen Export, oder öffnen Sie eine dieser Bereinigungen, um diesen Export dort zu lesen. Es wurde nichts gespeichert.</value>
   </data>
+  <data name="Review_MediaBoth" xml:space="preserve">
+    <value>Fotos und Videos</value>
+  </data>
+  <data name="Review_MediaPhotos" xml:space="preserve">
+    <value>Fotos</value>
+  </data>
+  <data name="Review_MediaVideos" xml:space="preserve">
+    <value>Videos</value>
+  </data>
+  <data name="Review_MediaTooltip" xml:space="preserve">
+    <value>Fotos, Videos oder beides anzeigen und entfernen. Was nicht angezeigt wird, bleibt unberührt. Ein Live Photo ist ein Foto, und sein Video gehört dazu.</value>
+  </data>
+  <data name="Review_MediaSpoken" xml:space="preserve">
+    <value>Angezeigt: {0}</value>
+  </data>
+  <data name="Review_NothingOfThisKind" xml:space="preserve">
+    <value>Mit dieser Auswahl gibt es in diesem Zeitraum nichts zu zeigen. Wählen Sie „Fotos und Videos“ oder andere Kameras, um den Rest zu sehen.</value>
+  </data>
+  <data name="Review_VideosToRemove_one" xml:space="preserve">
+    <value>{0:N0} Video zu entfernen</value>
+  </data>
+  <data name="Review_VideosToRemove_other" xml:space="preserve">
+    <value>{0:N0} Videos zu entfernen</value>
+  </data>
+  <data name="Review_VideosLeaveTargets_one" xml:space="preserve">
+    <value>{0:N0} Video · {1} wird von {2} entfernt</value>
+  </data>
+  <data name="Review_VideosLeaveTargets_other" xml:space="preserve">
+    <value>{0:N0} Videos · {1} werden von {2} entfernt</value>
+  </data>
 </root>

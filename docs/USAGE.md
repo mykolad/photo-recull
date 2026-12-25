@@ -219,7 +219,8 @@ NAS's API.
   names their camera apps give (`PXL_…`, `IMG_20260411_103333.jpg`). By default other
   cameras' files are skipped; `--cameras phones` adds Android phones, and `--cameras all`
   every camera. The app scans every photo and has the choice in Review, where iPhone and
-  Android is the default.
+  Android is the default. Review can also show and remove only photos or only videos; a
+  Live Photo counts as a photo.
 - Capture time is normalized to UTC: OneDrive filenames encode UTC directly; EXIF times
   use `DateTimeOriginal` + `OffsetTimeOriginal` + `SubSecTimeOriginal`; videos use the
   time recording started (Apple's `creationdate`). Videos without it, and files without

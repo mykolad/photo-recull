@@ -2424,4 +2424,46 @@
   <data name="Flow_TakeoutDaysAlreadyCleaned" xml:space="preserve">
     <value>Ваші очищення вже охоплюють дні, які цей експорт містить повністю, до {0}. Створіть новий експорт для пізніших фото або відкрийте одне з тих очищень, щоб прочитати цей експорт там. Нічого не збережено.</value>
   </data>
+  <data name="Review_MediaBoth" xml:space="preserve">
+    <value>Фото й відео</value>
+  </data>
+  <data name="Review_MediaPhotos" xml:space="preserve">
+    <value>Фото</value>
+  </data>
+  <data name="Review_MediaVideos" xml:space="preserve">
+    <value>Відео</value>
+  </data>
+  <data name="Review_MediaTooltip" xml:space="preserve">
+    <value>Показувати й видаляти фото, відео або все разом. Те, що не показано, не змінюється. Live Photo вважається фото, а його відео йде разом із ним.</value>
+  </data>
+  <data name="Review_MediaSpoken" xml:space="preserve">
+    <value>Показано: {0}</value>
+  </data>
+  <data name="Review_NothingOfThisKind" xml:space="preserve">
+    <value>За цим вибором у цьому періоді немає що показати. Виберіть «Фото й відео» або інші камери, щоб побачити решту.</value>
+  </data>
+  <data name="Review_VideosToRemove_one" xml:space="preserve">
+    <value>{0:N0} відео до видалення</value>
+  </data>
+  <data name="Review_VideosToRemove_few" xml:space="preserve">
+    <value>{0:N0} відео до видалення</value>
+  </data>
+  <data name="Review_VideosToRemove_many" xml:space="preserve">
+    <value>{0:N0} відео до видалення</value>
+  </data>
+  <data name="Review_VideosToRemove_other" xml:space="preserve">
+    <value>{0:N0} відео до видалення</value>
+  </data>
+  <data name="Review_VideosLeaveTargets_one" xml:space="preserve">
+    <value>{0:N0} відео · {1} буде прибрано з {2}</value>
+  </data>
+  <data name="Review_VideosLeaveTargets_few" xml:space="preserve">
+    <value>{0:N0} відео · {1} буде прибрано з {2}</value>
+  </data>
+  <data name="Review_VideosLeaveTargets_many" xml:space="preserve">
+    <value>{0:N0} відео · {1} буде прибрано з {2}</value>
+  </data>
+  <data name="Review_VideosLeaveTargets_other" xml:space="preserve">
+    <value>{0:N0} відео · {1} буде прибрано з {2}</value>
+  </data>
 </root>

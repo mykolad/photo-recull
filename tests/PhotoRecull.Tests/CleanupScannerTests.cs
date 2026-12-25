@@ -59,6 +59,28 @@ public class CleanupScannerTests
         Assert.Equal(2, scan.For(PhotoFilter.All).MatchablePhotosInRange);
     }
 
+    [Fact]
+    public void PhotosOrVideosOnly_LeavesTheOthersOut_WithoutChangingWhatStays()
+    {
+        var taken = new DateTimeOffset(2026, 8, 10, 12, 0, 0, TimeSpan.Zero);
+        PhotoFile File(string name, int minutes, string? video = null) => new($@"C:\fake\{name}", name, taken.AddMinutes(minutes), IsIphone: true, TimestampSource: "exif")
+        {
+            LivePhotoVideoPath = video,
+        };
+        PhotoFile kept = File("kept.heic", 0), live = File("live.heic", 10, @"C:\fake\live.mov"), keptVideo = File("kept.mov", 20), video = File("gone.MP4", 30);
+
+        var scan = CleanupScanner.ScanAndMatch(new FixedTarget([kept, live, keptVideo, video]), [taken, taken.AddMinutes(20)],
+            new DateOnly(2026, 8, 1), new DateOnly(2026, 8, 31), TimeZoneInfo.Utc);
+
+        var photos = scan.For(PhotoFilter.Phones, MediaFilter.Photos).Match;
+        Assert.Equal([kept], photos.Matched);
+        Assert.Equal([live], photos.Unmatched);
+        var videos = scan.For(PhotoFilter.Phones, MediaFilter.Videos).Match;
+        Assert.Equal([keptVideo], videos.Matched);
+        Assert.Equal([video], videos.Unmatched);
+        Assert.Equal(4, scan.For(PhotoFilter.Phones).MatchablePhotosInRange);
+    }
+
     private sealed class FixedTarget(List<PhotoFile> photos) : ISyncTarget
     {
         public string DisplayName => "Test";
