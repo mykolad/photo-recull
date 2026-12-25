@@ -400,6 +400,46 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.Null(second.File.Current.MovedFoldersOnceSaved);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AFolderChoiceCutOff_IsFinishedOrForgotten_BeforeAnythingIsSaved(bool wasLibraryMoved)
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        string a = Path.Combine(_root, "a"), b = Path.Combine(_root, "b");
+        first.Library.SaveSettings(first.Library.LoadSettings() with { Targets = [new("A", a)] });
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        List<string> FoldersOf(Pc pc) => pc.Library.LoadSettings().Targets.Select(t => t.FolderPath).ToList();
+
+        // Can't be noted: the library isn't changed either.
+        var inTheWay = Directory.CreateDirectory(Path.Combine(second.DataFolder, "this-pc.json.new"));
+        Assert.ThrowsAny<Exception>(() => second.UseFolderInstead(a, b));
+        Assert.Equal([a], FoldersOf(second));
+
+        var choice = new FolderChoice(Guid.NewGuid(), new() { [a] = b }, null, null);
+        inTheWay.Delete();
+        second.File.Update(p => p with { FolderChoiceBeingMade = choice });
+        if (wasLibraryMoved)
+            second.Library.MovePaths(new MovedFolders(choice.HereByMissingFolder), choice.Id);
+        second.AddCleanup(1);
+        inTheWay.Create();
+        Assert.ThrowsAny<Exception>(() => second.Backup.Save());
+        Assert.Equal("first", second.Backup.Find(second.BackupFolder)!.ComputerName);
+
+        inTheWay.Delete();
+        Assert.Equal(LibraryBackupStatus.UpToDate, second.Backup.Save().Status);
+        Assert.Null(second.File.Current.FolderChoiceBeingMade);
+        first.Backup.Restore();
+        Assert.Equal([a], FoldersOf(first));
+        Assert.Equal([1], first.Months);
+        first.AddCleanup(2);
+        first.Backup.Save();
+        second.Backup.Restore();
+        Assert.Equal([wasLibraryMoved ? b : a], FoldersOf(second));
+    }
+
     [Fact]
     public void AMissingFolderThatIsUsedLater_StaysApartFromTheOneChosenForIt()
     {

@@ -47,8 +47,8 @@ public sealed class LibraryBackup(
     public const string ReplacedFileName = "photorecull-backup.previous.db";
 
     // Of one PC only: the Google sign-in (encrypted for its Windows account besides), its
-    // browser and its developer credentials file.
-    private const string OwnSettings = "'SignInBrowser', 'DeveloperCredentialsPath'";
+    // browser, its developer credentials file and where the user said its folders are.
+    private const string OwnSettings = $"'SignInBrowser', 'DeveloperCredentialsPath', '{AppStateDatabase.LastFolderChoiceSetting}'";
 
     private readonly Lock _working = new();
     private readonly string _dataFolder = Path.GetDirectoryName(Path.GetFullPath(library.DatabasePath))!;
@@ -77,6 +77,7 @@ public sealed class LibraryBackup(
     {
         lock (_working)
         {
+            FinishFolderChoice();
             var pc = thisPc.Current;
             if (!pc.IsBackupOn || pc.BackupFolder is null)
                 return new(LibraryBackupStatus.Off);
@@ -175,6 +176,7 @@ public sealed class LibraryBackup(
     {
         lock (_working)
         {
+            FinishFolderChoice();
             using var copy = CopyOf(thisPc.Current.BackupFolder!) ?? throw new FileNotFoundException();
             if (!TryReadInfo(copy.Path, out var backup, out _))
                 throw new InvalidDataException();
@@ -293,6 +295,7 @@ public sealed class LibraryBackup(
     {
         lock (_working)
         {
+            FinishFolderChoice();
             var moved = new MovedFolders(hereByMissingFolder);
             // Where folders are here isn't a change to save. Worked out on a copy, so that a
             // change made to the library meanwhile still counts as one.
@@ -307,14 +310,28 @@ public sealed class LibraryBackup(
                     fingerprintOnceMoved = FingerprintOf(copy.Path);
                 }
             }
-            library.MovePaths(moved);
-            thisPc.Update(p => p with
-            {
-                LastFingerprint = fingerprintOnceMoved ?? p.LastFingerprint,
-                MovedFolders = WithFoldersChosen(p.MovedFolders, hereByMissingFolder),
-                MovedFoldersOnceSaved = p.MovedFoldersOnceSaved is { } onceSaved ? WithFoldersChosen(onceSaved, hereByMissingFolder) : null,
-            });
+            var choice = new FolderChoice(Guid.NewGuid(), hereByMissingFolder.ToDictionary(),
+                fingerprintOnceMoved is null ? null : thisPc.Current.LastFingerprint, fingerprintOnceMoved);
+            thisPc.Update(p => p with { FolderChoiceBeingMade = choice });
+            library.MovePaths(moved, choice.Id);
+            FinishFolderChoice();
         }
+    }
+
+    // The library and what's noted about this PC are two files. Until both know of the
+    // choice, nothing is saved or restored: a backup would have this PC's folder names.
+    private void FinishFolderChoice()
+    {
+        if (thisPc.Current.FolderChoiceBeingMade is not { } choice)
+            return;
+        bool wasMade = library.WasMovedFor(choice);
+        thisPc.Update(p => !wasMade ? p with { FolderChoiceBeingMade = null } : p with
+        {
+            FolderChoiceBeingMade = null,
+            LastFingerprint = choice.FingerprintOnceMoved is { } onceMoved && p.LastFingerprint == choice.FingerprintBefore ? onceMoved : p.LastFingerprint,
+            MovedFolders = WithFoldersChosen(p.MovedFolders, choice.HereByMissingFolder),
+            MovedFoldersOnceSaved = p.MovedFoldersOnceSaved is { } onceSaved ? WithFoldersChosen(onceSaved, choice.HereByMissingFolder) : null,
+        });
     }
 
     // Kept by the names backups have. One chosen before can be missing in turn, and leads to

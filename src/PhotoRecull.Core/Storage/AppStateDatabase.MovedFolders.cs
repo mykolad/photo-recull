@@ -17,8 +17,14 @@ public sealed partial class AppStateDatabase
         ("run_files", "video_destination"),
     ];
 
+    // The FolderChoice the paths were last moved for: says whether one cut off got that far.
+    internal const string LastFolderChoiceSetting = "LastFolderChoice";
+
+    public bool WasMovedFor(FolderChoice choice) =>
+        ScalarOrNull("SELECT value FROM settings WHERE key = $key", ("$key", LastFolderChoiceSetting)) == choice.Id.ToString();
+
     // Every path in the library follows its folder, so photos kept in a cleanup stay kept.
-    public void MovePaths(MovedFolders moved)
+    public void MovePaths(MovedFolders moved, Guid? folderChoiceId = null)
     {
         if (moved.IsEmpty)
             return;
@@ -37,6 +43,8 @@ public sealed partial class AppStateDatabase
         Update(transaction, "UPDATE cleanups SET targets = targets_now(targets), takeout_paths = paths_now(takeout_paths)");
         Update(transaction, "UPDATE settings SET value = targets_now(value) WHERE key = 'Targets'");
         Update(transaction, "UPDATE settings SET value = path_now(value) WHERE key = 'TakeoutFolder'");
+        if (folderChoiceId is { } id)
+            SetOrRemoveSetting(transaction, LastFolderChoiceSetting, id.ToString());
         transaction.Commit();
     }
 

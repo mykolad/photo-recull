@@ -30,6 +30,9 @@ public sealed record ThisPc
     // Those that go with BackupBeingSaved: only once it's in place are the others forgotten.
     public Dictionary<string, string>? MovedFoldersOnceSaved { get; init; }
 
+    // Noted before the library's paths are moved, in case the app is cut off before the rest is.
+    public FolderChoice? FolderChoiceBeingMade { get; init; }
+
     // The folders of OneDrive accounts that the library last restored here came from too.
     public List<string> SharedOneDriveFolders { get; init; } = [];
 
@@ -50,6 +53,9 @@ public sealed record ThisPc
 
     public ThisPc WithoutBackupBeingSaved() => this with { BackupBeingSaved = null, MovedFoldersOnceSaved = null };
 }
+
+// FingerprintBefore and FingerprintOnceMoved: of a library with nothing left to save.
+public sealed record FolderChoice(Guid Id, Dictionary<string, string> HereByMissingFolder, string? FingerprintBefore, string? FingerprintOnceMoved);
 
 public sealed class ThisPcFile(string path)
 {
