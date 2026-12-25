@@ -10,20 +10,30 @@ namespace PhotoRecull.Core.Storage;
 // The Windows app's state (settings, cleanups, picks, Google sign-in) in one
 // SQLite file. Writes that belong together share a transaction, so the app never
 // sees, say, a new pick next to the old cleanup details after an interruption.
-public sealed class AppStateDatabase
+public sealed partial class AppStateDatabase
 {
     private const string DayFormat = "yyyy-MM-dd";
 
     private static readonly JsonSerializerOptions JsonOptions = new() { Converters = { new JsonStringEnumConverter() } };
 
     private readonly string _connectionString;
+    private readonly string _computerId;
+    private readonly Func<List<string>> _foldersSharedWithOtherPcs;
 
-    public AppStateDatabase(string databasePath)
+    // computerId tells this PC's runs from those of a library restored from another PC.
+    public AppStateDatabase(string databasePath, string computerId = "", Func<List<string>>? foldersSharedWithOtherPcs = null)
     {
+        _computerId = computerId;
+        _foldersSharedWithOtherPcs = foldersSharedWithOtherPcs ?? (() => []);
         DatabasePath = databasePath;
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(databasePath))!);
         _connectionString = new SqliteConnectionStringBuilder { DataSource = databasePath, Pooling = false }.ToString();
         OpenOrRecreateIfDamaged();
+        // Runs saved before the PC was recorded: no library could come from another one then.
+        Execute("""
+            UPDATE runs SET computer_id = $computer WHERE computer_id IS NULL;
+            UPDATE review_folder_files SET computer_id = $computer WHERE computer_id IS NULL;
+            """, ("$computer", _computerId));
     }
 
     public string DatabasePath { get; }
@@ -371,9 +381,9 @@ public sealed class AppStateDatabase
         insert.Transaction = transaction;
         insert.CommandText = """
             INSERT INTO runs (cleanup_id, ran_at, action, target_name, target_folder, destination,
-                              succeeded_count, failed_count, freed_bytes)
+                              succeeded_count, failed_count, freed_bytes, computer_id)
             VALUES ($cleanupId, $ranAt, $action, $targetName, $targetFolder, $destination,
-                    $succeeded, $failed, $freed)
+                    $succeeded, $failed, $freed, $computer)
             """;
         foreach (var run in runs)
         {
@@ -389,6 +399,7 @@ public sealed class AppStateDatabase
             insert.Parameters.AddWithValue("$succeeded", run.SucceededCount);
             insert.Parameters.AddWithValue("$failed", run.FailedCount);
             insert.Parameters.AddWithValue("$freed", run.FreedBytes);
+            insert.Parameters.AddWithValue("$computer", _computerId);
             insert.ExecuteNonQuery();
         }
         transaction.Commit();
@@ -400,13 +411,15 @@ public sealed class AppStateDatabase
         using var command = connection.CreateCommand();
         command.CommandText = """
             SELECT cleanup_id, ran_at, action, target_name, target_folder, destination,
-                   succeeded_count, failed_count, freed_bytes, id, status, photos_recorded, went_to_recycle_bin
+                   succeeded_count, failed_count, freed_bytes, id, status, photos_recorded, went_to_recycle_bin, computer_id
             FROM runs ORDER BY ran_at DESC, id DESC
             """;
         using var reader = command.ExecuteReader();
         var runs = new List<CleanupRun>();
+        var sharedFolders = _foldersSharedWithOtherPcs();
         while (reader.Read())
         {
+            bool ranOnThisPc = reader.IsDBNull(13) || reader.GetString(13) == _computerId;
             runs.Add(new CleanupRun(
                 Guid.Parse(reader.GetString(0)),
                 DateTimeOffset.Parse(reader.GetString(1), CultureInfo.InvariantCulture),
@@ -421,10 +434,18 @@ public sealed class AppStateDatabase
                 Status = Enum.Parse<RunStatus>(reader.GetString(10)),
                 PhotosRecorded = reader.GetBoolean(11),
                 WentToRecycleBin = reader.IsDBNull(12) ? null : reader.GetBoolean(12),
+                RanOnThisPc = ranOnThisPc,
+                ComputerId = reader.IsDBNull(13) ? "" : reader.GetString(13),
+                IsDestinationKnownHere = ranOnThisPc || (!reader.IsDBNull(5) && IsSamePlaceOnEveryPc(reader.GetString(5), sharedFolders)),
             });
         }
         return runs;
     }
+
+    // A network folder is one place by the same name from any PC; a mapped drive isn't.
+    private static bool IsSamePlaceOnEveryPc(string folder, List<string> sharedFolders) =>
+        (folder.StartsWith(@"\\", StringComparison.Ordinal) && folder is not [_, _, '?' or '.', '\\', ..])
+            || sharedFolders.Exists(shared => FileActions.IsSameOrInside(folder, shared));
 
     // ------------------------------------------------------------------ the run log, written as a run goes
 
@@ -437,8 +458,8 @@ public sealed class AppStateDatabase
         command.CommandText = """
             UPDATE cleanups SET has_ever_run = 1, first_run_at = COALESCE(first_run_at, $ranAt) WHERE id = $cleanupId;
             INSERT INTO runs (cleanup_id, ran_at, action, target_name, target_folder, destination,
-                              succeeded_count, failed_count, freed_bytes, status, photos_recorded, went_to_recycle_bin)
-            VALUES ($cleanupId, $ranAt, $action, $targetName, $targetFolder, $destination, 0, 0, 0, 'InProgress', 1, $recycled);
+                              succeeded_count, failed_count, freed_bytes, status, photos_recorded, went_to_recycle_bin, computer_id)
+            VALUES ($cleanupId, $ranAt, $action, $targetName, $targetFolder, $destination, 0, 0, 0, 'InProgress', 1, $recycled, $computer);
             SELECT last_insert_rowid();
             """;
         command.Parameters.AddWithValue("$cleanupId", run.CleanupId.ToString());
@@ -448,6 +469,7 @@ public sealed class AppStateDatabase
         command.Parameters.AddWithValue("$targetFolder", run.Target.FolderPath);
         command.Parameters.AddWithValue("$recycled", run.WentToRecycleBin is { } recycled ? (object)(recycled ? 1 : 0) : DBNull.Value);
         command.Parameters.AddWithValue("$destination", (object?)run.Destination ?? DBNull.Value);
+        command.Parameters.AddWithValue("$computer", _computerId);
         return (long)command.ExecuteScalar()!;
     }
 
@@ -464,8 +486,8 @@ public sealed class AppStateDatabase
             insert.Transaction = transaction;
             insert.CommandText = """
                 INSERT INTO run_files (run_id, path, destination, video_path, video_destination, succeeded, failure_reason, bytes,
-                    photo, photo_copies)
-                VALUES ($runId, $path, $destination, $videoPath, $videoDestination, $succeeded, $reason, $bytes, $photo, $photoCopies)
+                    photo, photo_copies, video_bytes)
+                VALUES ($runId, $path, $destination, $videoPath, $videoDestination, $succeeded, $reason, $bytes, $photo, $photoCopies, $videoBytes)
                 """;
             insert.Parameters.AddWithValue("$runId", runId);
             insert.Parameters.AddWithValue("$path", file.Path);
@@ -475,6 +497,7 @@ public sealed class AppStateDatabase
             insert.Parameters.AddWithValue("$succeeded", file.Succeeded ? 1 : 0);
             insert.Parameters.AddWithValue("$reason", (object?)file.FailureReason ?? DBNull.Value);
             insert.Parameters.AddWithValue("$bytes", file.Bytes);
+            insert.Parameters.AddWithValue("$videoBytes", (object?)file.VideoBytes ?? DBNull.Value);
             insert.Parameters.AddWithValue("$photo", (object?)file.Photo?.Number ?? DBNull.Value);
             insert.Parameters.AddWithValue("$photoCopies", (object?)file.Photo?.Copies ?? DBNull.Value);
             insert.ExecuteNonQuery();
@@ -496,27 +519,54 @@ public sealed class AppStateDatabase
         transaction.Commit();
     }
 
-    // Outlives the runs' History entries. Per file, unlike what's kept: of a Live Photo's
-    // two files, only one may go back.
-    private static void SaveWhatIsInTheReviewFolder(SqliteTransaction transaction, long runId, RunFile file)
+    // Outlives the runs' History entries. Per file, unlike what's kept: of a Live Photo's two
+    // files, only one may go. With files of several PCs at one path, a PC acts on its own.
+    private void SaveWhatIsInTheReviewFolder(SqliteTransaction transaction, long runId, RunFile file)
     {
-        foreach (var (from, to) in new[] { (file.Path, file.Destination), (file.VideoPath, file.VideoDestination) })
+        var sharedFolders = _foldersSharedWithOtherPcs();
+        foreach (var (from, to, isGone) in new[]
         {
-            if (from is null || to is null)
+            (file.Path, file.Destination, file.Succeeded),
+            (file.VideoPath, file.VideoDestination, file.Succeeded || file.VideoBytes is not null),
+        })
+        {
+            if (from is null || (to is null && !isGone))
                 continue;
             using var command = transaction.Connection!.CreateCommand();
             command.Transaction = transaction;
             command.CommandText = """
-                INSERT OR REPLACE INTO review_folder_files (cleanup_id, path, went_back)
-                    SELECT cleanup_id, $to, 0 FROM runs WHERE id = $runId AND action = 'Staged';
-                UPDATE review_folder_files SET went_back = 1
-                    WHERE path = $from AND cleanup_id = (SELECT cleanup_id FROM runs WHERE id = $runId AND action = 'MovedBack');
+                DELETE FROM review_folder_files
+                    WHERE $isToShared AND path = $to AND cleanup_id = (SELECT cleanup_id FROM runs WHERE id = $runId AND action = 'Staged');
+                INSERT OR REPLACE INTO review_folder_files (cleanup_id, path, computer_id, went_back)
+                    SELECT cleanup_id, $to, CASE WHEN $isToShared THEN '' ELSE $computer END, 0
+                    FROM runs WHERE id = $runId AND action = 'Staged' AND $to IS NOT NULL;
+                UPDATE review_folder_files SET went_back = $to IS NOT NULL, is_gone = 1
+                    WHERE path = $from AND NOT is_gone
+                        AND cleanup_id = (SELECT cleanup_id FROM runs WHERE id = $runId AND action IN ('MovedBack', 'Deleted'))
+                        AND ($isFromShared OR computer_id = $computer OR 1 = (
+                            SELECT COUNT(*) FROM review_folder_files AS f
+                            WHERE f.path = $from AND f.cleanup_id = review_folder_files.cleanup_id AND NOT f.is_gone));
                 """;
+            command.Parameters.AddWithValue("$computer", _computerId);
+            command.Parameters.AddWithValue("$isFromShared", IsSamePlaceOnEveryPc(from, sharedFolders) ? 1 : 0);
+            command.Parameters.AddWithValue("$isToShared", to is not null && IsSamePlaceOnEveryPc(to, sharedFolders) ? 1 : 0);
             command.Parameters.AddWithValue("$runId", runId);
             command.Parameters.AddWithValue("$from", from);
-            command.Parameters.AddWithValue("$to", to);
+            command.Parameters.AddWithValue("$to", (object?)to ?? DBNull.Value);
             command.ExecuteNonQuery();
         }
+    }
+
+    public List<ReviewFolderFile> LoadReviewFolderFiles()
+    {
+        using var connection = Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT cleanup_id, path, computer_id, is_gone FROM review_folder_files";
+        using var reader = command.ExecuteReader();
+        var files = new List<ReviewFolderFile>();
+        while (reader.Read())
+            files.Add(new(Guid.Parse(reader.GetString(0)), reader.GetString(1), reader.GetString(2), reader.GetBoolean(3)));
+        return files;
     }
 
     // Whether the app moved every file it ever put in the cleanup's review folder back.
@@ -533,7 +583,7 @@ public sealed class AppStateDatabase
         using var connection = Open();
         using var command = connection.CreateCommand();
         command.CommandText = $"""
-            SELECT path, destination, video_path, video_destination, succeeded, failure_reason, bytes
+            SELECT path, destination, video_path, video_destination, succeeded, failure_reason, bytes, video_bytes
             FROM run_files WHERE run_id = $runId {(onlySucceeded ? "AND succeeded = 1" : "")} ORDER BY rowid LIMIT $limit
             """;
         command.Parameters.AddWithValue("$runId", runId);
@@ -549,7 +599,10 @@ public sealed class AppStateDatabase
                 reader.IsDBNull(3) ? null : reader.GetString(3),
                 reader.GetBoolean(4),
                 reader.IsDBNull(5) ? null : reader.GetString(5),
-                reader.GetInt64(6)));
+                reader.GetInt64(6))
+            {
+                VideoBytes = reader.IsDBNull(7) ? null : reader.GetInt64(7),
+            });
         }
         return files;
     }
@@ -787,6 +840,8 @@ public sealed class AppStateDatabase
         }
     }
 
+    internal static int SchemaVersion => SchemaMigrations.Length;
+
     // Applied in order; a database at user_version n runs migrations n.. onwards.
     // Never edit a released migration: add a new one instead.
     private static readonly string[] SchemaMigrations =
@@ -967,6 +1022,47 @@ public sealed class AppStateDatabase
         """
         -- Whose photos a cleanup's Review shows and removes; until now, a setting of each folder.
         ALTER TABLE cleanups ADD COLUMN cameras TEXT NOT NULL DEFAULT 'Phones';
+        """,
+        """
+        -- The PC a run was on: a review folder missing on another PC wasn't emptied.
+        ALTER TABLE runs ADD COLUMN computer_id TEXT;
+        """,
+        """
+        -- The PC each file is on: the same path on two PCs is two files. Empty where both see one.
+        CREATE TABLE review_folder_files_by_pc (
+            cleanup_id  TEXT NOT NULL REFERENCES cleanups(id) ON DELETE CASCADE,
+            path        TEXT NOT NULL COLLATE NOCASE,
+            computer_id TEXT,
+            went_back   INTEGER NOT NULL,
+            PRIMARY KEY (cleanup_id, path, computer_id));
+        INSERT INTO review_folder_files_by_pc (cleanup_id, path, went_back)
+            SELECT cleanup_id, path, went_back FROM review_folder_files;
+        DROP TABLE review_folder_files;
+        ALTER TABLE review_folder_files_by_pc RENAME TO review_folder_files;
+        """,
+        """
+        -- Whether each file is gone from the review folder, moved back or deleted, and the size
+        -- of a Live Photo's video, which can be gone before its photo is.
+        ALTER TABLE run_files ADD COLUMN video_bytes INTEGER;
+        ALTER TABLE review_folder_files ADD COLUMN is_gone INTEGER NOT NULL DEFAULT 0;
+        UPDATE review_folder_files SET is_gone = 1 WHERE went_back = 1;
+        UPDATE review_folder_files SET is_gone = 1 WHERE (cleanup_id, path) IN (
+            SELECT cleanup_id, path FROM (
+                SELECT cleanup_id, path, is_delete, MAX(happened) FROM (
+                    SELECT r.cleanup_id, f.rowid AS happened, f.destination AS path, 0 AS is_delete
+                        FROM run_files f JOIN runs r ON r.id = f.run_id WHERE r.action = 'Staged' AND f.destination IS NOT NULL
+                    UNION ALL
+                    SELECT r.cleanup_id, f.rowid, f.video_destination, 0
+                        FROM run_files f JOIN runs r ON r.id = f.run_id WHERE r.action = 'Staged' AND f.video_destination IS NOT NULL
+                    UNION ALL
+                    SELECT r.cleanup_id, f.rowid, f.path, 1
+                        FROM run_files f JOIN runs r ON r.id = f.run_id WHERE r.action = 'Deleted' AND f.succeeded = 1
+                    UNION ALL
+                    SELECT r.cleanup_id, f.rowid, f.video_path, 1
+                        FROM run_files f JOIN runs r ON r.id = f.run_id
+                        WHERE r.action = 'Deleted' AND f.video_path IS NOT NULL AND (f.succeeded = 1 OR f.bytes > 0))
+                GROUP BY cleanup_id, path COLLATE NOCASE)
+            WHERE is_delete = 1);
         """,
     ];
 

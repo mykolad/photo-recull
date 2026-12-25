@@ -2392,6 +2392,170 @@
     <value>No photos from these cameras in this range. Choose “Everything” to see the others.</value>
     <comment>Review, when the chosen cameras have no photos in the range but others do. “Everything” is Review_CamerasAll.</comment>
   </data>
+  <data name="Setup_RestoreTitle" xml:space="preserve">
+    <value>Restore your library</value>
+    <comment>Setup, heading of the card shown when a copy of the user's library, saved by PhotoRecull on another PC, was found.</comment>
+  </data>
+  <data name="Setup_RestoreFound_one" xml:space="preserve">
+    <value>{0:N0} cleanup, saved from {1} on {2}. Your settings come with it.</value>
+    <comment>Setup, under "Restore your library". {0}: number of cleanups in the copy, {1}: the PC's name, {2}: date and time.</comment>
+  </data>
+  <data name="Setup_RestoreFound_other" xml:space="preserve">
+    <value>{0:N0} cleanups, saved from {1} on {2}. Your settings come with them.</value>
+    <comment>Setup, under "Restore your library". {0}: number of cleanups in the copy, {1}: the PC's name, {2}: date and time.</comment>
+  </data>
+  <data name="Setup_Restore" xml:space="preserve">
+    <value>Restore</value>
+    <comment>Button in Setup: use the copy of the library that was found.</comment>
+  </data>
+  <data name="Setup_RestoreFromFolder" xml:space="preserve">
+    <value>Restore from a backup…</value>
+    <comment>Link in Setup: choose the folder with a copy of the library, when it isn't in OneDrive.</comment>
+  </data>
+  <data name="Setup_NoBackupInFolder" xml:space="preserve">
+    <value>There's no PhotoRecull backup in {0} that this version can read.</value>
+    <comment>Setup, after "Restore from a backup…". {0}: the chosen folder's path.</comment>
+  </data>
+  <data name="Setup_BackUp" xml:space="preserve">
+    <value>Back up your library and settings to OneDrive</value>
+    <comment>Setup, a checkbox: keep a copy of PhotoRecull's own library (not of photos).</comment>
+  </data>
+  <data name="Setup_BackUpExplained" xml:space="preserve">
+    <value>To carry on from another PC, or a new one. It holds your cleanups, history, settings and the capture times of the photos you kept. No photos, and not your Google sign-in.</value>
+    <comment>Setup, under "Back up your library and settings to OneDrive".</comment>
+  </data>
+  <data name="Backup_Title" xml:space="preserve">
+    <value>Library and settings backup</value>
+    <comment>Settings, title of the card about the copy of PhotoRecull's own library (not of photos).</comment>
+  </data>
+  <data name="Backup_OffExplained" xml:space="preserve">
+    <value>Off. Turn it on to carry on from another PC, or a new one: your cleanups, history, settings and the capture times of the photos you kept, without the photos or your Google sign-in.</value>
+    <comment>Settings, under "Library and settings backup" when it's off.</comment>
+  </data>
+  <data name="Backup_OffCopyStays" xml:space="preserve">
+    <value>Off. The last copy is still there, until you delete it.</value>
+    <comment>Settings, under "Library and settings backup" when it was turned off and its copy is still in the folder shown below.</comment>
+  </data>
+  <data name="Backup_SavedAt" xml:space="preserve">
+    <value>Last saved {0}. Changes are saved within a minute, and when you close PhotoRecull.</value>
+    <comment>Settings, under "Library and settings backup". {0}: date and time.</comment>
+  </data>
+  <data name="Backup_NotSavedYet" xml:space="preserve">
+    <value>Not saved yet.</value>
+    <comment>Settings, under "Library and settings backup", just turned on.</comment>
+  </data>
+  <data name="Backup_OtherIsNewer" xml:space="preserve">
+    <value>The backup has changes from {0} that this PC doesn't have. Nothing is saved until you choose which library to use.</value>
+    <comment>Settings and a message in the window. {0}: the other PC's name.</comment>
+  </data>
+  <data name="Backup_NeedsNewerApp" xml:space="preserve">
+    <value>The backup was saved by a newer PhotoRecull. Update PhotoRecull on this PC to use it; until then nothing is saved.</value>
+    <comment>Settings and a message in the window.</comment>
+  </data>
+  <data name="Backup_Damaged" xml:space="preserve">
+    <value>The backup can't be read. Replace it with this PC's library; the file there now is kept beside it.</value>
+    <comment>Settings and a message in the window. The button next to it says "Replace".</comment>
+  </data>
+  <data name="Backup_FolderMissing" xml:space="preserve">
+    <value>The backup folder isn't there. Connect its drive, or choose another folder.</value>
+    <comment>Settings and a message in the window.</comment>
+  </data>
+  <data name="Backup_Failed" xml:space="preserve">
+    <value>The backup didn't work: {0}</value>
+    <comment>Settings and a message in the window. {0}: Windows' error message.</comment>
+  </data>
+  <data name="Backup_ChangeFolder" xml:space="preserve">
+    <value>Change folder</value>
+    <comment>Settings, button: where the library's copy is kept.</comment>
+  </data>
+  <data name="Backup_Delete" xml:space="preserve">
+    <value>Delete backup</value>
+    <comment>Settings, button, also in the dialog that confirms it.</comment>
+  </data>
+  <data name="Backup_Replace" xml:space="preserve">
+    <value>Replace</value>
+    <comment>Settings, button: save this PC's library in place of a copy that can't be read.</comment>
+  </data>
+  <data name="Backup_Choose" xml:space="preserve">
+    <value>Choose…</value>
+    <comment>Settings, button: opens a dialog to choose between this PC's library and the other PC's.</comment>
+  </data>
+  <data name="Backup_DeleteTitle" xml:space="preserve">
+    <value>Delete the backup of your library?</value>
+    <comment>Dialog title.</comment>
+  </data>
+  <data name="Backup_DeleteExplained" xml:space="preserve">
+    <value>Backing up is turned off too. The library on this PC stays, but another PC can't carry on from it.</value>
+    <comment>Dialog text, under "Delete the backup of your library?".</comment>
+  </data>
+  <data name="Backup_ChooseTitle" xml:space="preserve">
+    <value>Which library do you want to use?</value>
+    <comment>Dialog title, when both this PC and another have changes the other doesn't have.</comment>
+  </data>
+  <data name="Backup_ChooseExplained" xml:space="preserve">
+    <value>The backup and this PC have different changes, and they can't be combined. The library you don't choose is kept as a file, until the next time you choose.</value>
+    <comment>Dialog text, under "Which library do you want to use?".</comment>
+  </data>
+  <data name="Backup_ChooseBackup_one" xml:space="preserve">
+    <value>Backup: {0:N0} cleanup, saved from {1} on {2}</value>
+    <comment>Dialog, describes the copy. {0}: number of cleanups, {1}: the PC's name, {2}: date and time.</comment>
+  </data>
+  <data name="Backup_ChooseBackup_other" xml:space="preserve">
+    <value>Backup: {0:N0} cleanups, saved from {1} on {2}</value>
+    <comment>Dialog, describes the copy. {0}: number of cleanups, {1}: the PC's name, {2}: date and time.</comment>
+  </data>
+  <data name="Backup_ChooseThisPc_one" xml:space="preserve">
+    <value>This PC: {0:N0} cleanup</value>
+    <comment>Dialog, describes the library on this PC. {0}: number of cleanups.</comment>
+  </data>
+  <data name="Backup_ChooseThisPc_other" xml:space="preserve">
+    <value>This PC: {0:N0} cleanups</value>
+    <comment>Dialog, describes the library on this PC. {0}: number of cleanups.</comment>
+  </data>
+  <data name="Backup_UseBackup" xml:space="preserve">
+    <value>Use the backup</value>
+    <comment>Dialog button.</comment>
+  </data>
+  <data name="Backup_UseThisPc" xml:space="preserve">
+    <value>Use this PC's</value>
+    <comment>Dialog button: keep this PC's library, and save it in place of the copy.</comment>
+  </data>
+  <data name="Backup_ChooseLater" xml:space="preserve">
+    <value>Decide later</value>
+    <comment>Dialog button.</comment>
+  </data>
+  <data name="Backup_MissingFoldersTitle" xml:space="preserve">
+    <value>Where are these folders on this PC?</value>
+    <comment>Dialog title, after a library from another PC was restored: its photo backup folders that aren't on this PC are listed.</comment>
+  </data>
+  <data name="Backup_MissingFoldersExplained" xml:space="preserve">
+    <value>Your library came from a PC that kept them elsewhere. Photos you chose to keep stay kept. Skip a folder that isn't on this PC, or whose drive isn't connected.</value>
+    <comment>Dialog text, under "Where are these folders on this PC?".</comment>
+  </data>
+  <data name="Backup_FolderHere" xml:space="preserve">
+    <value>Here: {0}</value>
+    <comment>Dialog, under a missing folder once the user found it. {0}: the folder's path on this PC.</comment>
+  </data>
+  <data name="Backup_FolderHereOverlaps" xml:space="preserve">
+    <value>{0} is already one of your backup folders, or overlaps one.</value>
+    <comment>Dialog, under a missing folder. {0}: the path the user chose.</comment>
+  </data>
+  <data name="Backup_Continue" xml:space="preserve">
+    <value>Continue</value>
+    <comment>Dialog button.</comment>
+  </data>
+  <data name="Backup_Checking" xml:space="preserve">
+    <value>Checking your library's backup…</value>
+    <comment>Shown while PhotoRecull starts.</comment>
+  </data>
+  <data name="Toast_LibraryRestored" xml:space="preserve">
+    <value>Your library as saved from {0} on {1}</value>
+    <comment>Message after the library was replaced with the copy. {0}: the PC's name, {1}: date and time.</comment>
+  </data>
+  <data name="Toast_BackupFolderChanged" xml:space="preserve">
+    <value>Saved in the new folder. The copy in {0} stays there.</value>
+    <comment>Message after the folder of the library's copy was changed. {0}: the folder it was in.</comment>
+  </data>
   <data name="Setup_CamerasInReview" xml:space="preserve">
     <value>Which cameras' photos to clean up is chosen in Review.</value>
     <comment>Setup, next to the Finish button. Review is the step of a cleanup where its photos are looked through.</comment>

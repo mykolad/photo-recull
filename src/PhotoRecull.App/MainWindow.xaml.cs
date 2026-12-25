@@ -38,13 +38,23 @@ public sealed partial class MainWindow : Window
     public IntPtr Handle => WinRT.Interop.WindowNative.GetWindowHandle(this);
 
     private bool _isCloseConfirmed;
+    private bool _isClosing;
+    private bool _wasBroughtBack;
+    private static readonly TimeSpan LongestBackupWait = TimeSpan.FromSeconds(15);
 
     // Closing mid-run is the usual way a run gets cut off; the run log covers the
     // rest (crashes, power loss), but asking first avoids most of it.
     private async void OnClosing(AppWindow sender, AppWindowClosingEventArgs args)
     {
         if (!AppServices.IsRunInProgress || _isCloseConfirmed)
+        {
+            if (AppServices.Backup.IsOn)
+            {
+                args.Cancel = true;
+                await CloseOnceBackedUpAsync();
+            }
             return;
+        }
         args.Cancel = true;
         var dialog = new Microsoft.UI.Xaml.Controls.ContentDialog
         {
@@ -70,6 +80,21 @@ public sealed partial class MainWindow : Window
         Close();
     }
 
+    // The window goes at once; the library's last changes are saved behind it.
+    private async Task CloseOnceBackedUpAsync()
+    {
+        if (_isClosing)
+            return;
+        _isClosing = true;
+        _wasBroughtBack = false;
+        AppWindow.Hide();
+        await Task.WhenAny(AppServices.Backup.SaveAsync(), Task.Delay(LongestBackupWait));
+        _isClosing = false;
+        // Opened again meanwhile: that start handed over to this window.
+        if (!_wasBroughtBack)
+            Close();
+    }
+
     private async Task ShowCrashNoticeAsync() =>
         CrashInfoBar.IsOpen = await CrashNotice.LastCrash is not null;
 
@@ -83,12 +108,38 @@ public sealed partial class MainWindow : Window
     {
         if (AppServices.Database.LoadSettings().SetupCompletedAt is null)
             RootFrame.Navigate(typeof(SetupPage));
+        else if (AppServices.Backup.IsOn)
+            RootFrame.Loaded += ShowOnceLoaded;
         else
             ShowShell(toastMessage);
+
+        // A dialog can only show once the window's content has loaded.
+        async void ShowOnceLoaded(object sender, RoutedEventArgs e)
+        {
+            RootFrame.Loaded -= ShowOnceLoaded;
+            await ShowShellOnceUpToDateAsync(toastMessage);
+        }
     }
 
-    public void ShowShell(string? toastMessage = null) =>
+    // Before anything can change the library: another PC may have a newer one. A folder that
+    // doesn't answer (OneDrive offline) doesn't keep the app from starting.
+    private async Task ShowShellOnceUpToDateAsync(string? toastMessage)
+    {
+        CheckingBackupPanel.Visibility = Visibility.Visible;
+        var check = AppServices.Backup.CheckAsync();
+        string? restored = null;
+        if (await Task.WhenAny(check, Task.Delay(LongestBackupWait)) == check)
+            restored = await LibraryBackupDialogs.BringUpToDateAsync(Content.XamlRoot, await check);
+        CheckingBackupPanel.Visibility = Visibility.Collapsed;
+        ShowShell(restored ?? toastMessage);
+        AppServices.Backup.TellOnce();
+    }
+
+    public void ShowShell(string? toastMessage = null)
+    {
         RootFrame.Navigate(typeof(ShellPage), toastMessage);
+        AppServices.Backup.KeepSaved();
+    }
 
     public void ShowRangeInTitle(string? rangeLabel)
     {
@@ -98,6 +149,11 @@ public sealed partial class MainWindow : Window
 
     public void BringToFront()
     {
+        if (_isClosing)
+        {
+            _wasBroughtBack = true;
+            AppWindow.Show();
+        }
         if (AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized } presenter)
             presenter.Restore();
         Activate();

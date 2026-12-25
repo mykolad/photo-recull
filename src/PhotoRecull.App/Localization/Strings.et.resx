@@ -1797,6 +1797,129 @@
   <data name="Review_NoPhotosFromCameras" xml:space="preserve">
     <value>Selles vahemikus pole nende kaamerate fotosid. Teiste nägemiseks valige „Kõik“.</value>
   </data>
+  <data name="Setup_RestoreTitle" xml:space="preserve">
+    <value>Taastage oma kogu</value>
+  </data>
+  <data name="Setup_RestoreFound_one" xml:space="preserve">
+    <value>{0:N0} puhastus, salvestatud arvutist {1} {2}. Kaasas on ka teie seaded.</value>
+  </data>
+  <data name="Setup_RestoreFound_other" xml:space="preserve">
+    <value>{0:N0} puhastust, salvestatud arvutist {1} {2}. Kaasas on ka teie seaded.</value>
+  </data>
+  <data name="Setup_Restore" xml:space="preserve">
+    <value>Taasta</value>
+  </data>
+  <data name="Setup_RestoreFromFolder" xml:space="preserve">
+    <value>Taasta varukoopiast…</value>
+  </data>
+  <data name="Setup_NoBackupInFolder" xml:space="preserve">
+    <value>Kaustas {0} pole PhotoRecull'i varukoopiat, mida see versioon loeks.</value>
+  </data>
+  <data name="Setup_BackUp" xml:space="preserve">
+    <value>Varunda kogu ja seaded OneDrive'i</value>
+  </data>
+  <data name="Setup_BackUpExplained" xml:space="preserve">
+    <value>Et saaksite jätkata teises või uues arvutis. Koopias on teie puhastused, ajalugu, seaded ja alles jäetud fotode pildistusajad. Fotosid ega Google'i sisselogimist seal pole.</value>
+  </data>
+  <data name="Backup_Title" xml:space="preserve">
+    <value>Kogu ja seadete varukoopia</value>
+  </data>
+  <data name="Backup_OffExplained" xml:space="preserve">
+    <value>Väljas. Lülitage sisse, et jätkata teises või uues arvutis: teie puhastused, ajalugu, seaded ja alles jäetud fotode pildistusajad, ilma fotode ja Google'i sisselogimiseta.</value>
+  </data>
+  <data name="Backup_OffCopyStays" xml:space="preserve">
+    <value>Väljas. Viimane koopia on alles, kuni selle kustutate.</value>
+  </data>
+  <data name="Backup_SavedAt" xml:space="preserve">
+    <value>Viimati salvestatud {0}. Muudatused salvestatakse minuti jooksul ja PhotoRecull'i sulgemisel.</value>
+  </data>
+  <data name="Backup_NotSavedYet" xml:space="preserve">
+    <value>Pole veel salvestatud.</value>
+  </data>
+  <data name="Backup_OtherIsNewer" xml:space="preserve">
+    <value>Varukoopias on muudatusi arvutist {0}, mida selles arvutis pole. Midagi ei salvestata enne, kui valite, millist kogu kasutada.</value>
+  </data>
+  <data name="Backup_NeedsNewerApp" xml:space="preserve">
+    <value>Varukoopia salvestas uuem PhotoRecull. Selle kasutamiseks värskendage PhotoRecull'i selles arvutis; seni ei salvestata midagi.</value>
+  </data>
+  <data name="Backup_Damaged" xml:space="preserve">
+    <value>Varukoopiat ei saa lugeda. Asendage see selle arvuti koguga; praegune fail jääb selle kõrvale alles.</value>
+  </data>
+  <data name="Backup_FolderMissing" xml:space="preserve">
+    <value>Varukoopia kausta pole. Ühendage selle draiv või valige teine kaust.</value>
+  </data>
+  <data name="Backup_Failed" xml:space="preserve">
+    <value>Varundamine ebaõnnestus: {0}</value>
+  </data>
+  <data name="Backup_ChangeFolder" xml:space="preserve">
+    <value>Muuda kausta</value>
+  </data>
+  <data name="Backup_Delete" xml:space="preserve">
+    <value>Kustuta varukoopia</value>
+  </data>
+  <data name="Backup_Replace" xml:space="preserve">
+    <value>Asenda</value>
+  </data>
+  <data name="Backup_Choose" xml:space="preserve">
+    <value>Vali…</value>
+  </data>
+  <data name="Backup_DeleteTitle" xml:space="preserve">
+    <value>Kas kustutada teie kogu varukoopia?</value>
+  </data>
+  <data name="Backup_DeleteExplained" xml:space="preserve">
+    <value>Ka varundamine lülitatakse välja. Selle arvuti kogu jääb alles, kuid teises arvutis ei saa sellega jätkata.</value>
+  </data>
+  <data name="Backup_ChooseTitle" xml:space="preserve">
+    <value>Millist kogu soovite kasutada?</value>
+  </data>
+  <data name="Backup_ChooseExplained" xml:space="preserve">
+    <value>Varukoopias ja selles arvutis on erinevad muudatused ja neid ei saa ühendada. Valimata kogu jääb failina alles, kuni valite järgmine kord.</value>
+  </data>
+  <data name="Backup_ChooseBackup_one" xml:space="preserve">
+    <value>Varukoopia: {0:N0} puhastus, salvestatud arvutist {1} {2}</value>
+  </data>
+  <data name="Backup_ChooseBackup_other" xml:space="preserve">
+    <value>Varukoopia: {0:N0} puhastust, salvestatud arvutist {1} {2}</value>
+  </data>
+  <data name="Backup_ChooseThisPc_one" xml:space="preserve">
+    <value>See arvuti: {0:N0} puhastus</value>
+  </data>
+  <data name="Backup_ChooseThisPc_other" xml:space="preserve">
+    <value>See arvuti: {0:N0} puhastust</value>
+  </data>
+  <data name="Backup_UseBackup" xml:space="preserve">
+    <value>Kasuta varukoopiat</value>
+  </data>
+  <data name="Backup_UseThisPc" xml:space="preserve">
+    <value>Kasuta selle arvuti oma</value>
+  </data>
+  <data name="Backup_ChooseLater" xml:space="preserve">
+    <value>Otsusta hiljem</value>
+  </data>
+  <data name="Backup_MissingFoldersTitle" xml:space="preserve">
+    <value>Kus on need kaustad selles arvutis?</value>
+  </data>
+  <data name="Backup_MissingFoldersExplained" xml:space="preserve">
+    <value>Teie kogu on pärit arvutist, kus need olid mujal. Fotod, mille otsustasite alles jätta, jäävad alles. Jätke vahele kaust, mida selles arvutis pole või mille draiv pole ühendatud.</value>
+  </data>
+  <data name="Backup_FolderHere" xml:space="preserve">
+    <value>Siin: {0}</value>
+  </data>
+  <data name="Backup_FolderHereOverlaps" xml:space="preserve">
+    <value>{0} on juba üks teie varukoopiakaustadest või kattub mõnega.</value>
+  </data>
+  <data name="Backup_Continue" xml:space="preserve">
+    <value>Jätka</value>
+  </data>
+  <data name="Backup_Checking" xml:space="preserve">
+    <value>Teie kogu varukoopia kontrollimine…</value>
+  </data>
+  <data name="Toast_LibraryRestored" xml:space="preserve">
+    <value>Teie kogu, nagu see salvestati arvutist {0} {1}</value>
+  </data>
+  <data name="Toast_BackupFolderChanged" xml:space="preserve">
+    <value>Salvestatud uude kausta. Koopia kaustas {0} jääb sinna alles.</value>
+  </data>
   <data name="Setup_CamerasInReview" xml:space="preserve">
     <value>Milliste kaamerate fotosid puhastada, valite ülevaatuses.</value>
   </data>

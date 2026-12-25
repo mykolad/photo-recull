@@ -1797,6 +1797,129 @@
   <data name="Review_NoPhotosFromCameras" xml:space="preserve">
     <value>Keine Fotos von diesen Kameras in diesem Zeitraum. Wählen Sie „Alles“, um die anderen zu sehen.</value>
   </data>
+  <data name="Setup_RestoreTitle" xml:space="preserve">
+    <value>Ihre Bibliothek wiederherstellen</value>
+  </data>
+  <data name="Setup_RestoreFound_one" xml:space="preserve">
+    <value>{0:N0} Bereinigung, gespeichert von {1} am {2}. Ihre Einstellungen sind dabei.</value>
+  </data>
+  <data name="Setup_RestoreFound_other" xml:space="preserve">
+    <value>{0:N0} Bereinigungen, gespeichert von {1} am {2}. Ihre Einstellungen sind dabei.</value>
+  </data>
+  <data name="Setup_Restore" xml:space="preserve">
+    <value>Wiederherstellen</value>
+  </data>
+  <data name="Setup_RestoreFromFolder" xml:space="preserve">
+    <value>Aus einer Sicherung wiederherstellen…</value>
+  </data>
+  <data name="Setup_NoBackupInFolder" xml:space="preserve">
+    <value>In {0} ist keine PhotoRecull-Sicherung, die diese Version lesen kann.</value>
+  </data>
+  <data name="Setup_BackUp" xml:space="preserve">
+    <value>Bibliothek und Einstellungen in OneDrive sichern</value>
+  </data>
+  <data name="Setup_BackUpExplained" xml:space="preserve">
+    <value>Damit Sie auf einem anderen oder neuen PC weitermachen können. Enthalten sind Ihre Bereinigungen, der Verlauf, die Einstellungen und die Aufnahmezeiten der behaltenen Fotos. Keine Fotos und nicht Ihre Google-Anmeldung.</value>
+  </data>
+  <data name="Backup_Title" xml:space="preserve">
+    <value>Sicherung von Bibliothek und Einstellungen</value>
+  </data>
+  <data name="Backup_OffExplained" xml:space="preserve">
+    <value>Aus. Schalten Sie sie ein, um auf einem anderen oder neuen PC weiterzumachen: Ihre Bereinigungen, der Verlauf, die Einstellungen und die Aufnahmezeiten der behaltenen Fotos, ohne die Fotos und Ihre Google-Anmeldung.</value>
+  </data>
+  <data name="Backup_OffCopyStays" xml:space="preserve">
+    <value>Aus. Die letzte Kopie ist noch da, bis Sie sie löschen.</value>
+  </data>
+  <data name="Backup_SavedAt" xml:space="preserve">
+    <value>Zuletzt gespeichert: {0}. Änderungen werden innerhalb einer Minute gespeichert und beim Schließen von PhotoRecull.</value>
+  </data>
+  <data name="Backup_NotSavedYet" xml:space="preserve">
+    <value>Noch nicht gespeichert.</value>
+  </data>
+  <data name="Backup_OtherIsNewer" xml:space="preserve">
+    <value>Die Sicherung enthält Änderungen von {0}, die auf diesem PC fehlen. Es wird nichts gespeichert, bis Sie wählen, welche Bibliothek Sie verwenden.</value>
+  </data>
+  <data name="Backup_NeedsNewerApp" xml:space="preserve">
+    <value>Die Sicherung stammt von einer neueren PhotoRecull-Version. Aktualisieren Sie PhotoRecull auf diesem PC, um sie zu verwenden; bis dahin wird nichts gespeichert.</value>
+  </data>
+  <data name="Backup_Damaged" xml:space="preserve">
+    <value>Die Sicherung kann nicht gelesen werden. Ersetzen Sie sie durch die Bibliothek dieses PCs; die jetzige Datei bleibt daneben erhalten.</value>
+  </data>
+  <data name="Backup_FolderMissing" xml:space="preserve">
+    <value>Der Sicherungsordner ist nicht da. Schließen Sie das Laufwerk an oder wählen Sie einen anderen Ordner.</value>
+  </data>
+  <data name="Backup_Failed" xml:space="preserve">
+    <value>Die Sicherung hat nicht funktioniert: {0}</value>
+  </data>
+  <data name="Backup_ChangeFolder" xml:space="preserve">
+    <value>Ordner ändern</value>
+  </data>
+  <data name="Backup_Delete" xml:space="preserve">
+    <value>Sicherung löschen</value>
+  </data>
+  <data name="Backup_Replace" xml:space="preserve">
+    <value>Ersetzen</value>
+  </data>
+  <data name="Backup_Choose" xml:space="preserve">
+    <value>Auswählen…</value>
+  </data>
+  <data name="Backup_DeleteTitle" xml:space="preserve">
+    <value>Sicherung Ihrer Bibliothek löschen?</value>
+  </data>
+  <data name="Backup_DeleteExplained" xml:space="preserve">
+    <value>Das Sichern wird dabei ausgeschaltet. Die Bibliothek auf diesem PC bleibt, aber ein anderer PC kann nicht damit weitermachen.</value>
+  </data>
+  <data name="Backup_ChooseTitle" xml:space="preserve">
+    <value>Welche Bibliothek möchten Sie verwenden?</value>
+  </data>
+  <data name="Backup_ChooseExplained" xml:space="preserve">
+    <value>Die Sicherung und dieser PC enthalten unterschiedliche Änderungen, die sich nicht zusammenführen lassen. Die nicht gewählte Bibliothek bleibt als Datei erhalten, bis Sie das nächste Mal wählen.</value>
+  </data>
+  <data name="Backup_ChooseBackup_one" xml:space="preserve">
+    <value>Sicherung: {0:N0} Bereinigung, gespeichert von {1} am {2}</value>
+  </data>
+  <data name="Backup_ChooseBackup_other" xml:space="preserve">
+    <value>Sicherung: {0:N0} Bereinigungen, gespeichert von {1} am {2}</value>
+  </data>
+  <data name="Backup_ChooseThisPc_one" xml:space="preserve">
+    <value>Dieser PC: {0:N0} Bereinigung</value>
+  </data>
+  <data name="Backup_ChooseThisPc_other" xml:space="preserve">
+    <value>Dieser PC: {0:N0} Bereinigungen</value>
+  </data>
+  <data name="Backup_UseBackup" xml:space="preserve">
+    <value>Sicherung verwenden</value>
+  </data>
+  <data name="Backup_UseThisPc" xml:space="preserve">
+    <value>Diesen PC verwenden</value>
+  </data>
+  <data name="Backup_ChooseLater" xml:space="preserve">
+    <value>Später entscheiden</value>
+  </data>
+  <data name="Backup_MissingFoldersTitle" xml:space="preserve">
+    <value>Wo sind diese Ordner auf diesem PC?</value>
+  </data>
+  <data name="Backup_MissingFoldersExplained" xml:space="preserve">
+    <value>Ihre Bibliothek stammt von einem PC, auf dem sie woanders lagen. Fotos, die Sie behalten wollten, bleiben behalten. Überspringen Sie Ordner, die es hier nicht gibt oder deren Laufwerk nicht angeschlossen ist.</value>
+  </data>
+  <data name="Backup_FolderHere" xml:space="preserve">
+    <value>Hier: {0}</value>
+  </data>
+  <data name="Backup_FolderHereOverlaps" xml:space="preserve">
+    <value>{0} ist schon einer Ihrer Sicherungsordner oder überschneidet sich mit einem.</value>
+  </data>
+  <data name="Backup_Continue" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="Backup_Checking" xml:space="preserve">
+    <value>Die Sicherung Ihrer Bibliothek wird geprüft…</value>
+  </data>
+  <data name="Toast_LibraryRestored" xml:space="preserve">
+    <value>Ihre Bibliothek, wie von {0} am {1} gespeichert</value>
+  </data>
+  <data name="Toast_BackupFolderChanged" xml:space="preserve">
+    <value>Im neuen Ordner gespeichert. Die Kopie in {0} bleibt dort.</value>
+  </data>
   <data name="Setup_CamerasInReview" xml:space="preserve">
     <value>Welche Kameras bereinigt werden, wählen Sie bei der Prüfung.</value>
   </data>

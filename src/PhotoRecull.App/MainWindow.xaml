@@ -43,6 +43,17 @@
             </InfoBar.ActionButton>
         </InfoBar>
 
+        <StackPanel
+            x:Name="CheckingBackupPanel"
+            Grid.Row="2"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Spacing="12"
+            Visibility="Collapsed">
+            <ProgressRing HorizontalAlignment="Center" IsActive="True" />
+            <TextBlock Text="{l:Loc Key=Backup_Checking}" TextWrapping="Wrap" />
+        </StackPanel>
+
         <Frame x:Name="RootFrame" Grid.Row="2" />
     </Grid>
 </Window>

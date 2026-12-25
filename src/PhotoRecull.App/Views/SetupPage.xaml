@@ -7,7 +7,7 @@
     xmlns:views="using:PhotoRecull.App.Views"
     xmlns:vm="using:PhotoRecull.App.ViewModels">
 
-    <ScrollViewer>
+    <ScrollViewer IsEnabled="{x:Bind ViewModel.CanChange, Mode=OneWay}">
         <StackPanel MaxWidth="760" Margin="40,24,40,40" Spacing="16">
 
             <Grid ColumnSpacing="16" Margin="0,0,0,8">
@@ -28,6 +28,44 @@
                         TextWrapping="Wrap" />
                 </StackPanel>
             </Grid>
+
+            <Border
+                Style="{StaticResource CardBorderStyle}"
+                Padding="20,16"
+                BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                Visibility="{x:Bind ViewModel.HasFoundBackup, Mode=OneWay}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon Glyph="&#xE753;" FontSize="24" />
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                        <TextBlock
+                            Text="{l:Loc Key=Setup_RestoreTitle}"
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            TextWrapping="Wrap"
+                            AutomationProperties.HeadingLevel="Level2" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.FoundBackupText, Mode=OneWay}"
+                            Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button
+                        Grid.Column="2"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource AccentButtonStyle}"
+                        Content="{l:Loc Key=Setup_Restore}"
+                        Command="{x:Bind ViewModel.RestoreCommand}" />
+                </Grid>
+            </Border>
+            <InfoBar
+                Severity="Error"
+                IsClosable="False"
+                Visibility="{x:Bind views:XamlFunctions.VisibleWhenNotEmpty(ViewModel.RestoreError), Mode=OneWay}"
+                IsOpen="{x:Bind views:XamlFunctions.IsNotEmpty(ViewModel.RestoreError), Mode=OneWay}"
+                Message="{x:Bind ViewModel.RestoreError, Mode=OneWay}" />
 
             <!-- 1: where the photos kept are told from -->
             <Border Style="{StaticResource CardBorderStyle}" Padding="20,16">
@@ -298,6 +336,34 @@
                     </StackPanel>
                 </Grid>
             </Border>
+
+            <Border
+                Style="{StaticResource CardBorderStyle}"
+                Padding="20,12"
+                Visibility="{x:Bind ViewModel.CanBackUp}">
+                <CheckBox
+                    HorizontalAlignment="Stretch"
+                    VerticalContentAlignment="Top"
+                    AutomationProperties.Name="{l:Loc Key=Setup_BackUp}"
+                    AutomationProperties.HelpText="{l:Loc Key=Setup_BackUpExplained}"
+                    IsChecked="{x:Bind ViewModel.IsBackupChosen, Mode=TwoWay}">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{l:Loc Key=Setup_BackUp}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock
+                            Text="{l:Loc Key=Setup_BackUpExplained}"
+                            Style="{StaticResource SecondaryCaptionTextBlockStyle}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            Text="{x:Bind ViewModel.BackupFolder}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </CheckBox>
+            </Border>
+            <HyperlinkButton
+                Padding="0"
+                Content="{l:Loc Key=Setup_RestoreFromFolder}"
+                Command="{x:Bind ViewModel.RestoreFromFolderCommand}" />
 
             <Grid ColumnSpacing="16">
                 <Grid.ColumnDefinitions>

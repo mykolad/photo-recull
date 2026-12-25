@@ -229,6 +229,83 @@ public class StagedPhotosTests : IDisposable
     }
 
     [Fact]
+    public void StillStaged_KeepsALegacyRunsPhoto_WhenAnotherPcHasOneAtItsPath()
+    {
+        var staged = FileAt(InStage("IMG_1.HEIC"));
+        var legacyRun = RecordedStageRun(0) with { Id = 1, PhotosRecorded = false };
+        var onAnotherPc = RecordedStageRun(1) with { Id = 2, RanOnThisPc = false, IsDestinationKnownHere = false, ComputerId = "another" };
+        var owners = new StagePathOwners(
+            [(legacyRun, []), (onAnotherPc, [new RunFile(InTarget("IMG_1.HEIC"), staged, null, null, true, null, 10)])]);
+
+        Assert.Single(StagedPhotos.StillStaged([(legacyRun, [])], owners).Photos);
+    }
+
+    [Fact]
+    public void StillStaged_LeavesAFileAnotherCleanupPutHere_ToIt_WhateverIsOnAnotherPc()
+    {
+        var staged = FileAt(InStage("IMG_1.HEIC"));
+        var legacyRun = RecordedStageRun(0) with { Id = 1, PhotosRecorded = false };
+        var onAnotherPc = RecordedStageRun(1) with { Id = 2, RanOnThisPc = false, IsDestinationKnownHere = false, ComputerId = "another" };
+        var ofAnotherCleanup = RecordedStageRun(2) with { Id = 3 };
+        List<RunFile> files = [new RunFile(InTarget("IMG_1.HEIC"), staged, null, null, true, null, 10)];
+        var owners = new StagePathOwners([(legacyRun, []), (onAnotherPc, files), (ofAnotherCleanup, files)]);
+
+        Assert.Empty(StagedPhotos.StillStaged([(legacyRun, []), (onAnotherPc, files)], owners).Photos);
+        Assert.Single(StagedPhotos.StillStaged([(ofAnotherCleanup, files)], owners).Photos);
+    }
+
+    [Theory]
+    [InlineData(0, 1)]
+    [InlineData(1, 0)]
+    public void StillStaged_LeavesAnotherPcsPhotoAlone_WhenItsVideoIsAnotherFile(long sizeDifference, int listed)
+    {
+        // The video was moved first, the photo on a retry.
+        var (still, video) = (FileAt(InStage("IMG_1.HEIC")), FileAt(InStage("IMG_1.MOV")));
+        var first = RecordedStageRun(0) with { Id = 1, RanOnThisPc = false, IsDestinationKnownHere = false, ComputerId = "another" };
+        var videoOnly = new RunFile(InTarget("IMG_1.HEIC"), null, InTarget("IMG_1.MOV"), video, false, "busy",
+            new FileInfo(video).Length + sizeDifference);
+        var stillOnly = new RunFile(InTarget("IMG_1.HEIC"), still, null, null, true, null, new FileInfo(still).Length);
+
+        var inventory = StagedPhotos.StillStaged([(first, [videoOnly]), (first with { Id = 2, RanAt = first.RanAt.AddHours(1) }, [stillOnly])]);
+
+        Assert.Equal(listed, inventory.Photos.Count(p => p.StagedVideoPath == video));
+        Assert.Equal(listed, inventory.Photos.Count);
+        Assert.Equal(1 - listed, inventory.UnreachableFolders.Count);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void StillStaged_DoesntPairAPhotoWithAnotherPcsVideo(bool isReviewFolderShared)
+    {
+        // The other PC's photo is gone, and its video is on a drive that's here now.
+        var otherVideo = FileAt(Path.Combine(Stage, "other", "IMG_1.MOV"));
+        var otherPhoto = new RunFile(InTarget("IMG_1.HEIC"), Path.Combine(Stage, "other", "IMG_1.HEIC"), InTarget("IMG_1.MOV"), otherVideo, true, null, 100)
+        {
+            VideoBytes = new FileInfo(otherVideo).Length,
+        };
+        var onAnotherPc = RecordedStageRun(0) with { Id = 1, RanOnThisPc = false, IsDestinationKnownHere = isReviewFolderShared, ComputerId = "another" };
+        var still = FileAt(InStage("IMG_1.HEIC"));
+        var here = RecordedStageRun(1) with { Id = 2 };
+
+        var photos = StagedPhotos.StillStaged(
+            [(onAnotherPc, [otherPhoto]), (here, [new RunFile(InTarget("IMG_1.HEIC"), still, null, null, true, null, 10)])]).Photos;
+
+        Assert.Equal([(still, null), (otherVideo, null)],
+            photos.Select(p => (p.StagedPath, p.StagedVideoPath)).OrderBy(p => p.StagedPath == otherVideo));
+    }
+
+    [Fact]
+    public void StillStaged_ListsAFileInASharedFolderOnce_WhenTwoPcsMovedItThere()
+    {
+        var staged = FileAt(InStage("IMG_1.HEIC"));
+        var file = new RunFile(InTarget("IMG_1.HEIC"), staged, null, null, true, null, 10);
+        var onAnotherPc = RecordedStageRun(0) with { Id = 1, RanOnThisPc = false, ComputerId = "another" };
+
+        Assert.Single(StagedPhotos.StillStaged([(onAnotherPc, [file]), (RecordedStageRun(1) with { Id = 2 }, [file])]).Photos);
+    }
+
+    [Fact]
     public void StillStaged_KeepsAVideoThatCantBeChecked_WithItsPhoto()
     {
         // A share that isn't there stands in for a NAS that dropped out.

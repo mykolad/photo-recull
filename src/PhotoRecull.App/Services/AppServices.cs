@@ -4,7 +4,12 @@ namespace PhotoRecull.App.Services;
 
 internal static class AppServices
 {
-    public static AppStateDatabase Database { get; } = new(AppDataPaths.DatabaseFile);
+    public static ThisPcFile ThisPc { get; } = new(AppDataPaths.ThisPcFile);
+
+    public static AppStateDatabase Database { get; } = new(
+        AppDataPaths.DatabaseFile, ThisPc.Current.ComputerId, () => ThisPc.Current.FoldersSharedWithOtherPcs());
+
+    public static LibraryBackupService Backup { get; } = new(Database, ThisPc);
 
     public static GoogleAccount Google { get; } = new(Database);
 

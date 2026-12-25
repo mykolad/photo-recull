@@ -41,10 +41,22 @@ public record CleanupRun(
     // Whether a delete went to the Windows Recycle Bin; null when not recorded.
     public bool? WentToRecycleBin { get; init; }
 
+    // False for a run in a library restored from another PC: its folders may not be on this one.
+    public bool RanOnThisPc { get; init; } = true;
+
+    public string ComputerId { get; init; } = "";
+
+    // False when the destination is a path of another PC that could be something else here.
+    public bool IsDestinationKnownHere { get; init; } = true;
+
     // Photos, not files: see PhotosCompleted. Null when not counted (older runs, the
     // review folder's), where SucceededCount stands in.
     public int? PhotosCompleted { get; init; }
 }
+
+// A file ever put in a cleanup's review folder, by its path there. ComputerId: the PC it's on,
+// empty in a place every PC shares. IsGone: moved back or deleted since.
+public sealed record ReviewFolderFile(Guid CleanupId, string Path, string ComputerId, bool IsGone);
 
 // One photo of a run: where it was, where it went (for a stage), and how it went.
 // A Live Photo's video goes with it; Bytes counts what actually moved or was
@@ -58,6 +70,10 @@ public sealed record RunFile(
     string? FailureReason,
     long Bytes)
 {
+    // The video's part of Bytes, once it moved or was deleted: it goes first, so its photo
+    // can still have failed. Null when it didn't go, and in runs from before it was recorded.
+    public long? VideoBytes { get; init; }
+
     // Which photo of the act this file is a copy of; null when not recorded.
     public ActPhoto? Photo { get; init; }
 }
