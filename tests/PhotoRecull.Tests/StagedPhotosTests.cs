@@ -254,6 +254,25 @@ public class StagedPhotosTests : IDisposable
         Assert.Single(StagedPhotos.StillStaged([(ofAnotherCleanup, files)], owners).Photos);
     }
 
+    [Theory]
+    [InlineData(0, 1)]
+    [InlineData(1, 0)]
+    public void StillStaged_LeavesAnotherPcsPhotoAlone_WhenItsVideoIsAnotherFile(long sizeDifference, int listed)
+    {
+        // The video was moved first, the photo on a retry.
+        var (still, video) = (FileAt(InStage("IMG_1.HEIC")), FileAt(InStage("IMG_1.MOV")));
+        var first = RecordedStageRun(0) with { Id = 1, RanOnThisPc = false, IsDestinationKnownHere = false, ComputerId = "another" };
+        var videoOnly = new RunFile(InTarget("IMG_1.HEIC"), null, InTarget("IMG_1.MOV"), video, false, "busy",
+            new FileInfo(video).Length + sizeDifference);
+        var stillOnly = new RunFile(InTarget("IMG_1.HEIC"), still, null, null, true, null, new FileInfo(still).Length);
+
+        var inventory = StagedPhotos.StillStaged([(first, [videoOnly]), (first with { Id = 2, RanAt = first.RanAt.AddHours(1) }, [stillOnly])]);
+
+        Assert.Equal(listed, inventory.Photos.Count(p => p.StagedVideoPath == video));
+        Assert.Equal(listed, inventory.Photos.Count);
+        Assert.Equal(1 - listed, inventory.UnreachableFolders.Count);
+    }
+
     [Fact]
     public void StillStaged_KeepsAVideoThatCantBeChecked_WithItsPhoto()
     {

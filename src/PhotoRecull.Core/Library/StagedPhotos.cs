@@ -286,15 +286,19 @@ public static class StagedPhotos
         var photos = new List<StagedPhoto>();
         foreach (var (original, photo) in byOriginal)
         {
-            var stills = NewestAtEachPath(photo.Stills)
-                .Where(s => CheckOwn(s) == PathCheck.Present).Select(s => s.Path).ToList();
+            var presentStills = NewestAtEachPath(photo.Stills).Where(s => CheckOwn(s) == PathCheck.Present).ToList();
             // A video that can't be checked stays with its still: moving back or
             // deleting the pair then fails, instead of acting on the still alone.
             var videos = photo.VideoPath is null ? []
                 : NewestAtEachPath(photo.Videos)
-                    .Select(v => (v.Path, Check: CheckOwn(v)))
+                    .Select(v => (v.Path, Check: CheckOwn(v), v.Run.IsDestinationKnownHere))
                     .Where(v => v.Check != PathCheck.Missing)
                     .ToList();
+            // At another PC's path, though, what's there can be someone else's file, which
+            // moving back or deleting would act on: the pair is left alone.
+            if (videos.RemoveAll(v => v.Check == PathCheck.Unknown && !v.IsDestinationKnownHere) > 0)
+                presentStills.RemoveAll(s => !s.Run.IsDestinationKnownHere);
+            var stills = presentStills.Select(s => s.Path).ToList();
             var newestVideo = videos.Count > 0 ? videos[^1].Path : null;
             for (int i = 0; i < stills.Count; i++)
             {
