@@ -147,7 +147,7 @@ public sealed class LibraryBackup(
             var path = Path.Combine(folder, FileName);
             File.Copy(copy.Path, path + ".tmp", overwrite: true);
             thisPc.Update(p => p with { BackupBeingSaved = saved.Id });
-            if (!TryPutInPlace(path, RevisionOf(check), keepsReplaced: isReplacing))
+            if (!WatchedFile.TryReplace(path, path + ".tmp", RevisionOf(check), RevisionIn, isReplacing, Path.Combine(folder, ReplacedFileName)))
             {
                 thisPc.Update(p => p with { BackupBeingSaved = null });
                 return Check();
@@ -155,34 +155,6 @@ public sealed class LibraryBackup(
             thisPc.Update(p => p.WithBackup(saved, saved.Fingerprint));
             return new(LibraryBackupStatus.UpToDate, saved);
         }
-    }
-
-    // OneDrive can bring another PC's backup while this one is being made. What's replaced is
-    // set aside in the same step, so if it isn't the one that was checked it goes back.
-    private bool TryPutInPlace(string path, string? checkedRevision, bool keepsReplaced)
-    {
-        var made = path + ".tmp";
-        if (!File.Exists(path))
-        {
-            // Not over one that arrives right now: that fails, and the next save sees it.
-            if (checkedRevision is null)
-                File.Move(made, path);
-            else
-                File.Delete(made);
-            return checkedRevision is null;
-        }
-        var replaced = path + ".replaced.tmp";
-        File.Replace(made, path, replaced);
-        if (RevisionIn(replaced) != checkedRevision)
-        {
-            File.Replace(replaced, path, null);
-            return false;
-        }
-        if (keepsReplaced)
-            File.Move(replaced, Path.Combine(Path.GetDirectoryName(path)!, ReplacedFileName), overwrite: true);
-        else
-            File.Delete(replaced);
-        return true;
     }
 
     private static string? RevisionOf(LibraryBackupCheck check) =>
@@ -277,7 +249,7 @@ public sealed class LibraryBackup(
             if (thisPc.Current.BackupFolder is { } folder)
             {
                 if (Directory.Exists(folder))
-                    foreach (var file in new[] { FileName, ReplacedFileName, FileName + ".tmp", FileName + ".replaced.tmp" })
+                    foreach (var file in new[] { FileName, ReplacedFileName }.Concat(WatchedFile.WorkingFilesOf(FileName)))
                         File.Delete(Path.Combine(folder, file));
                 else if (!CanBeMadeAgain(folder))
                     return new(LibraryBackupStatus.FolderMissing);
