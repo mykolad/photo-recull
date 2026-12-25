@@ -40,4 +40,29 @@ public class CleanupNeighborsTests
         Assert.Null(neighbors.EarliestAllowedStart);
         Assert.Null(neighbors.LatestAllowedEnd);
     }
+
+    [Theory]
+    // Between July and September; before May, when the days asked for end in it; none left.
+    [InlineData("2026-03-10", "2026-09-20", "2026-07-31", "2026-09-01")]
+    [InlineData("2026-03-10", "2026-05-20", null, "2026-05-01")]
+    [InlineData("2026-05-10", "2026-05-20", null, null, false)]
+    public void TheLatestFreeDays_AreTheLastOnesNoCleanupHas(string first, string last, string? previousEnd, string? nextStart, bool anyFree = true)
+    {
+        static DateOnly? Day(string? text) => text is null ? null : DateOnly.Parse(text, System.Globalization.CultureInfo.InvariantCulture);
+
+        var around = CleanupNeighbors.AroundLatestFreeDays([_july, _may, _september], Day(first)!.Value, Day(last)!.Value);
+
+        Assert.Equal(anyFree ? new CleanupNeighbors(Day(previousEnd), Day(nextStart)) : null, around);
+    }
+
+    [Fact]
+    public void AnExport_WithTheLatestMonthCleanedUp_IsForTheDaysBeforeIt()
+    {
+        DateOnly earliest = new(2026, 3, 10), latest = new(2026, 9, 20), lastDayInExport = new(2026, 9, 19);
+
+        var range = RangeSuggestions.ToStartWith(earliest, latest,
+            CleanupNeighbors.AroundLatestFreeDays([_september], earliest, lastDayInExport)!, new(2026, 10, 1), lastDayInExport)!;
+
+        Assert.Equal((new DateOnly(2026, 3, 1), new DateOnly(2026, 8, 31)), (range.From, range.To));
+    }
 }

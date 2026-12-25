@@ -576,7 +576,11 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                 PickError = AppText.Strings.Format("Flow_TakeoutHasNoWholeDay", DateRangeLabel.FormatDay(earliest));
                 return false;
             }
-            if (RangeSuggestions.ToStartWith(earliest, latest, neighbors, Today, lastDayInExport) is not { } suggested)
+            var suggested = RangeSuggestions.ToStartWith(earliest, latest, neighbors, Today, lastDayInExport);
+            // An export is of the whole library: with the latest days cleaned up, it's for the ones before.
+            if (suggested is null && lastDayInExport is { } last && CleanupNeighbors.AroundLatestFreeDays(AllCleanups(), earliest, last) is { } around)
+                suggested = RangeSuggestions.ToStartWith(earliest, latest, around, Today, last);
+            if (suggested is null)
             {
                 PickError = AppText.Strings.Format("Flow_TakeoutDaysAlreadyCleaned", DateRangeLabel.FormatDay(lastDayInExport!.Value));
                 return false;
