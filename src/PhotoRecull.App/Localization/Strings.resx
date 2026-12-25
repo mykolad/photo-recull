@@ -2625,7 +2625,7 @@
     <comment>Pick page error: every photo in the Google Takeout export is from the day it was made. {0} is that day.</comment>
   </data>
   <data name="Flow_TakeoutDaysAlreadyCleaned" xml:space="preserve">
-    <value>Your cleanups already cover the days this export has whole, up to {0}. Create a new export for later photos, or open one of those cleanups to read this export there. Nothing was saved.</value>
+    <value>Your cleanups already cover every day with photos in this export, up to {0}. Create a new export for later photos, or open one of those cleanups to read this export there. Nothing was saved.</value>
     <comment>Pick page error, for a new cleanup from a Google Takeout export. {0} is the last day the export has every photo of.</comment>
   </data>
   <data name="Review_MediaBoth" xml:space="preserve">

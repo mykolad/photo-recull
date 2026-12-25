@@ -1972,7 +1972,7 @@
     <value>Eksport loodi liiga vara pärast selle esimest fotot ({0}), et näha, millised selle päeva fotod te alles jätsite. Looge uus eksport järgmisel päeval või hiljem. Midagi ei salvestatud.</value>
   </data>
   <data name="Flow_TakeoutDaysAlreadyCleaned" xml:space="preserve">
-    <value>Teie puhastused katavad juba päevad, mis selles ekspordis täielikult olemas on, kuni {0}. Looge hilisemate fotode jaoks uus eksport või avage mõni neist puhastustest, et seda eksporti seal lugeda. Midagi ei salvestatud.</value>
+    <value>Teie puhastused katavad juba kõik selle ekspordi fotodega päevad kuni {0}. Looge hilisemate fotode jaoks uus eksport või avage mõni neist puhastustest, et seda eksporti seal lugeda. Midagi ei salvestatud.</value>
   </data>
   <data name="Review_MediaBoth" xml:space="preserve">
     <value>Fotod ja videod</value>

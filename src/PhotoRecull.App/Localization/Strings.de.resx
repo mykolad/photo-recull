@@ -1972,7 +1972,7 @@
     <value>Der Export wurde zu früh nach seinem ersten Foto vom {0} erstellt, um zu erkennen, welche Fotos dieses Tages Sie behalten haben. Erstellen Sie frühestens am Tag danach einen neuen Export. Es wurde nichts gespeichert.</value>
   </data>
   <data name="Flow_TakeoutDaysAlreadyCleaned" xml:space="preserve">
-    <value>Ihre Bereinigungen decken die Tage, die dieser Export vollständig enthält, bereits ab, bis {0}. Erstellen Sie für spätere Fotos einen neuen Export, oder öffnen Sie eine dieser Bereinigungen, um diesen Export dort zu lesen. Es wurde nichts gespeichert.</value>
+    <value>Ihre Bereinigungen decken bereits alle Tage mit Fotos in diesem Export bis {0} ab. Erstellen Sie für spätere Fotos einen neuen Export, oder öffnen Sie eine dieser Bereinigungen, um diesen Export dort zu lesen. Es wurde nichts gespeichert.</value>
   </data>
   <data name="Review_MediaBoth" xml:space="preserve">
     <value>Fotos und Videos</value>

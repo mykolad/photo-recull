@@ -63,18 +63,17 @@ public static class RangeSuggestions
     }
 
     // The same for a new cleanup among the others. A pick continues after them. An export is of
-    // the whole library, so it's for the latest free days up to its last photo: in a range of
-    // days after it, nothing would match and everything be removed.
+    // the whole library, so it's for the free days around its latest photo that no cleanup has:
+    // in a range without any of its photos, nothing would match and everything be removed.
     public static RangeSuggestion? ToStartWith(
-        DateOnly earliestPickedDay, DateOnly latestPickedDay, IReadOnlyCollection<Cleanup> cleanups, DateOnly today, DateOnly? lastDayInExport = null)
+        IReadOnlyCollection<DateOnly> pickedDays, IReadOnlyCollection<Cleanup> cleanups, DateOnly today, DateOnly? lastDayInExport = null)
     {
         RangeSuggestion? Between(CleanupNeighbors neighbors) =>
-            ToStartWith(earliestPickedDay, latestPickedDay, neighbors, today, lastDayInExport);
+            ToStartWith(pickedDays.Min(), pickedDays.Max(), neighbors, today, lastDayInExport);
 
         if (lastDayInExport is not { } lastWholeDay)
             return Between(CleanupNeighbors.For(cleanups, null));
-        var lastDay = latestPickedDay < lastWholeDay ? latestPickedDay : lastWholeDay;
-        return CleanupNeighbors.AroundLatestFreeDays(cleanups, earliestPickedDay, lastDay) is { } around ? Between(around) : null;
+        return CleanupNeighbors.AroundLatestFree(pickedDays.Where(day => day <= lastWholeDay), cleanups) is { } around ? Between(around) : null;
     }
 
     private static DateOnly FirstDayOfMonth(DateOnly day) => new(day.Year, day.Month, 1);

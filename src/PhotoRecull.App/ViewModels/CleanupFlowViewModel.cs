@@ -575,7 +575,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                 PickError = AppText.Strings.Format("Flow_TakeoutHasNoWholeDay", DateRangeLabel.FormatDay(earliest));
                 return false;
             }
-            if (RangeSuggestions.ToStartWith(earliest, latest, AllCleanups(), Today, lastDayInExport) is not { } suggested)
+            if (RangeSuggestions.ToStartWith(pickedDays, AllCleanups(), Today, lastDayInExport) is not { } suggested)
             {
                 PickError = AppText.Strings.Format("Flow_TakeoutDaysAlreadyCleaned", DateRangeLabel.FormatDay(lastDayInExport!.Value));
                 return false;
