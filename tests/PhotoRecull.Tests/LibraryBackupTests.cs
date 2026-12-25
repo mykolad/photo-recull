@@ -559,15 +559,7 @@ public sealed class LibraryBackupTests : IDisposable
     {
         var reviewFolder = Path.Combine(_root, "review");
         var staged = Path.Combine(reviewFolder, "a.heic");
-        void Run(Pc pc, Cleanup cleanup, CleanupAction action, int day)
-        {
-            var original = Path.Combine(pc.OneDrive, "a.heic");
-            bool isStage = action == CleanupAction.Staged;
-            var run = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch.AddDays(day), action, cleanup.Targets![0], isStage ? reviewFolder : null, 0, 0, 0);
-            long id = pc.Library.StartRun(run);
-            pc.Library.RecordRunFile(id, new RunFile(isStage ? original : staged, isStage ? staged : null, null, null, true, null, 5));
-            pc.Library.CompleteRunsWithCleanup(cleanup with { State = CleanupState.Staged, StagedCount = 1 }, [run with { Id = id, SucceededCount = 1 }]);
-        }
+        void Run(Pc pc, Cleanup cleanup, CleanupAction action, int day) => RunOn(pc, cleanup, action, day, staged);
         var first = new Pc(_root, "first").SetUp().TurnOn();
         var ofFirst = first.AddCleanup(1);
         Run(first, ofFirst, CleanupAction.Staged, 1);
@@ -595,6 +587,53 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.Equal([ofSecond.Id], StagedPhotos.SettleStagedCleanups(second.Library).Select(c => c.Id));
     }
 
+    // The same photo can be moved on both PCs, or another one of its name.
+    [Theory]
+    [InlineData("a.heic")]
+    [InlineData("other.heic")]
+    public void OneCleanupsPhotosAtTheSamePathOnTwoPcs_AreHandledSeparately(string originalOnSecond)
+    {
+        var staged = Path.Combine(_root, "review", "a.heic");
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        var cleanup = first.AddCleanup(1);
+        RunOn(first, cleanup, CleanupAction.Staged, 1, staged);
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        RunOn(second, cleanup, CleanupAction.Staged, 2, staged, originalOnSecond);
+        Directory.CreateDirectory(Path.GetDirectoryName(staged)!);
+        File.WriteAllText(staged, "photo");
+        Assert.Single(StagedPhotos.Load(second.Library, cleanup.Id).Photos);
+
+        // Deleted on the second PC: the first one's is still there.
+        File.Delete(staged);
+        RunOn(second, cleanup, CleanupAction.Deleted, 3, staged);
+        Assert.Single(StagedPhotos.Load(second.Library, cleanup.Id).UnreachableFolders);
+        Assert.Empty(StagedPhotos.SettleStagedCleanups(second.Library));
+
+        second.Backup.Save();
+        first.Backup.Restore();
+        File.WriteAllText(staged, "photo");
+        var onFirst = StagedPhotos.Load(first.Library, cleanup.Id);
+        Assert.Single(onFirst.Photos);
+        Assert.Empty(onFirst.UnreachableFolders);
+
+        File.Delete(staged);
+        RunOn(first, cleanup, CleanupAction.Deleted, 4, staged);
+        Assert.Single(StagedPhotos.SettleStagedCleanups(first.Library));
+    }
+
+    private static void RunOn(Pc pc, Cleanup cleanup, CleanupAction action, int day, string staged, string originalName = "a.heic")
+    {
+        var original = Path.Combine(pc.OneDrive, originalName);
+        bool isStage = action == CleanupAction.Staged;
+        var run = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch.AddDays(day), action, cleanup.Targets![0],
+            isStage ? Path.GetDirectoryName(staged) : null, 0, 0, 0);
+        long id = pc.Library.StartRun(run);
+        pc.Library.RecordRunFile(id, new RunFile(isStage ? original : staged, isStage ? staged : null, null, null, true, null, 5));
+        pc.Library.CompleteRunsWithCleanup(cleanup with { State = CleanupState.Staged, StagedCount = 1 }, [run with { Id = id, SucceededCount = 1 }]);
+    }
+
     [Fact]
     public void OneDriveOfAnEarlierRestore_IsntTrustedForTheNext()
     {
@@ -620,29 +659,26 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.Empty(second.File.Current.SharedOneDriveFolders);
     }
 
-    [Fact]
-    public void PhotosMovedAgainByThisPc_CountAsGoneOnceDeleted()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void PhotosMovedAgainByThisPc_CountAsGoneOnceDeleted_IfTheOtherPcMovedThemBack(bool wasMovedBack)
     {
+        var staged = Path.Combine(_root, "review", "a.heic");
         var first = new Pc(_root, "first").SetUp().TurnOn();
         var cleanup = first.AddCleanup(1);
-        var reviewFolder = Path.Combine(_root, "review");
-        void Stage(Pc pc, int day)
-        {
-            var run = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch.AddDays(day), CleanupAction.Staged, cleanup.Targets![0], reviewFolder, 0, 0, 0);
-            long id = pc.Library.StartRun(run);
-            pc.Library.RecordRunFile(id, new RunFile(Path.Combine(pc.OneDrive, "a.heic"), Path.Combine(reviewFolder, "a.heic"), null, null, true, null, 1));
-            pc.Library.CompleteRunsWithCleanup(cleanup with { State = CleanupState.Staged, StagedCount = 1 }, [run with { Id = id, SucceededCount = 1 }]);
-        }
-        Stage(first, 1);
+        RunOn(first, cleanup, CleanupAction.Staged, 1, staged);
+        if (wasMovedBack)
+            RunOn(first, cleanup, CleanupAction.MovedBack, 2, staged);
         first.Backup.Save();
         var second = new Pc(_root, "second").TurnOn();
         second.Backup.Restore();
-        Stage(second, 2);
+        RunOn(second, cleanup, CleanupAction.Staged, 3, staged);
         second.Backup.Save();
         first.Backup.Restore();
 
         Assert.Empty(StagedPhotos.SettleStagedCleanups(first.Library));
-        Assert.Single(StagedPhotos.SettleStagedCleanups(second.Library));
+        Assert.Equal(wasMovedBack ? 1 : 0, StagedPhotos.SettleStagedCleanups(second.Library).Count);
     }
 
     [Fact]

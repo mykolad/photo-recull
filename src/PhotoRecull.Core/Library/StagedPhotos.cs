@@ -52,17 +52,13 @@ public sealed class StagePathOwners
 {
     // By path, then by the PC it's on: "" for this one, and for places every PC shares.
     private readonly Dictionary<string, Dictionary<string, long>> _newestRunOf = new(StringComparer.OrdinalIgnoreCase);
-    private readonly Dictionary<(Guid CleanupId, string PathKey), DateTimeOffset> _lastHandledAt = [];
+    private readonly Dictionary<(Guid CleanupId, string PathKey, string Pc), DateTimeOffset> _lastHandledAt = [];
 
     // laterRuns: those that deleted staged photos or moved them back.
     public StagePathOwners(
         IEnumerable<(CleanupRun Run, List<RunFile> Files)> stageRuns, IEnumerable<(CleanupRun Run, List<RunFile> Files)>? laterRuns = null)
     {
-        foreach (var (run, files) in (laterRuns ?? []).OrderBy(r => r.Run.RanAt))
-            foreach (var file in files.Where(f => f.Succeeded))
-                foreach (var path in (string?[])[file.Path, file.VideoPath])
-                    if (path is not null)
-                        _lastHandledAt[HandledKey(run, path)] = run.RanAt;
+        var stagedOn = new Dictionary<(Guid CleanupId, string PathKey), List<(string Pc, DateTimeOffset StagedAt)>>();
         foreach (var (run, files) in stageRuns.OrderBy(r => r.Run.RanAt).ThenBy(r => r.Run.Id))
         {
             foreach (var file in files)
@@ -75,7 +71,25 @@ public sealed class StagePathOwners
                     if (!_newestRunOf.TryGetValue(key, out var newestOnPc))
                         _newestRunOf[key] = newestOnPc = [];
                     newestOnPc[PcOf(run)] = run.Id;
+                    var cleanupsPath = (run.CleanupId, key.ToUpperInvariant());
+                    if (!stagedOn.TryGetValue(cleanupsPath, out var stagedBefore))
+                        stagedOn[cleanupsPath] = stagedBefore = [];
+                    stagedBefore.Add((PcOf(run), run.RanAt));
                 }
+            }
+        }
+        foreach (var (run, files) in (laterRuns ?? []).OrderBy(r => r.Run.RanAt))
+        {
+            foreach (var path in files.Where(f => f.Succeeded).SelectMany(f => (string?[])[f.Path, f.VideoPath]).OfType<string>())
+            {
+                var key = FileActions.ComparablePath(path).ToUpperInvariant();
+                if (!stagedOn.TryGetValue((run.CleanupId, key), out var staged))
+                    continue;
+                // With files of several PCs at that path, a PC handled its own.
+                var pcs = staged.Where(s => s.StagedAt <= run.RanAt).Select(s => s.Pc).Distinct().ToList();
+                var ownPc = run.RanOnThisPc ? "" : run.ComputerId;
+                if (pcs.Count == 1 || pcs.Contains(ownPc))
+                    _lastHandledAt[(run.CleanupId, key, pcs.Count == 1 ? pcs[0] : ownPc)] = run.RanAt;
             }
         }
     }
@@ -90,19 +104,16 @@ public sealed class StagePathOwners
         _newestRunOf.TryGetValue(FileActions.ComparablePath(path), out var newestOnPc)
             && newestOnPc.TryGetValue(PcOf(run), out long newest) && !runIds.Contains(newest);
 
-    // Whether another cleanup has a file at that path on another PC than the run's.
-    public bool IsClaimedElsewhere(CleanupRun run, string path, IReadOnlySet<long> runIds) =>
-        _newestRunOf.TryGetValue(FileActions.ComparablePath(path), out var newestOnPc)
-            && newestOnPc.Any(newest => newest.Key != PcOf(run) && !runIds.Contains(newest.Value));
+    // Whether another PC than the run's has a file at that path too.
+    public bool IsClaimedElsewhere(CleanupRun run, string path) =>
+        _newestRunOf.TryGetValue(FileActions.ComparablePath(path), out var newestOnPc) && newestOnPc.Keys.Any(pc => pc != PcOf(run));
 
     // Whether the app deleted or moved back what the run put there, as part of its cleanup.
     public bool WasHandledAfter(CleanupRun run, string path) =>
-        _lastHandledAt.TryGetValue(HandledKey(run, path), out var handledAt) && handledAt >= run.RanAt;
+        _lastHandledAt.TryGetValue((run.CleanupId, FileActions.ComparablePath(path).ToUpperInvariant(), PcOf(run)), out var handledAt)
+            && handledAt >= run.RanAt;
 
-    private static string PcOf(CleanupRun run) => run.IsDestinationKnownHere ? "" : run.ComputerId;
-
-    private static (Guid CleanupId, string PathKey) HandledKey(CleanupRun run, string path) =>
-        (run.CleanupId, FileActions.ComparablePath(path).ToUpperInvariant());
+    public static string PcOf(CleanupRun run) => run.IsDestinationKnownHere ? "" : run.ComputerId;
 }
 
 public static class StagedPhotos
@@ -276,7 +287,9 @@ public static class StagedPhotos
             if (owners.IsSuperseded(staged.Run, staged.Path, ownRuns))
                 return PathCheck.Missing;
             var check = staged.Run.IsDestinationKnownHere ? CheckOf(staged.Run, staged.Path)
-                : owners.IsClaimedElsewhere(staged.Run, staged.Path, ownRuns) ? PathCheck.Unknown
+                // What's at the path, or isn't, can be about the other PC's file.
+                : owners.IsClaimedElsewhere(staged.Run, staged.Path)
+                    ? owners.WasHandledAfter(staged.Run, staged.Path) ? PathCheck.Missing : PathCheck.Unknown
                 : CheckByWhatWasRecorded(staged, owners);
             if (check == PathCheck.Unknown)
                 unreachable.Add(staged.Run.Destination ?? Path.GetDirectoryName(staged.Path)!);
@@ -319,9 +332,9 @@ public static class StagedPhotos
         return photos;
     }
 
-    // Oldest first, as given. The newest run is the one that says which PC put the file there.
+    // Oldest first, as given. The same path on two PCs is two places.
     private static IEnumerable<StagedFile> NewestAtEachPath(IEnumerable<StagedFile> staged) =>
-        staged.Reverse().DistinctBy(s => s.Path, StringComparer.OrdinalIgnoreCase).Reverse();
+        staged.Reverse().DistinctBy(s => (s.Path.ToUpperInvariant(), StagePathOwners.PcOf(s.Run))).Reverse();
 
     // A still or a video, and the record of the photo it was moved with.
     private sealed record StagedFile(string Path, CleanupRun Run, RunFile Moved);
