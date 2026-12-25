@@ -106,6 +106,8 @@ internal sealed class LibraryBackupService
         return Failure is null;
     }
 
+    public void Decline() => _backup.Decline();
+
     public void StartAfresh() => _backup.StartAfresh();
 
     public async Task DeleteAsync() =>

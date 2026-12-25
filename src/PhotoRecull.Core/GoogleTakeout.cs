@@ -46,18 +46,19 @@ public sealed record TakeoutRead(List<DateTimeOffset> Timestamps, int SidecarsRe
     public IReadOnlyList<TakeoutProblem> Problems { get; init; } = [];
 
     /// <summary>
-    /// When the export was made, as its .zip files' names say: the earliest, if there are
-    /// several exports. Null for an extracted one, or renamed files.
+    /// Until when the export is known to have every photo: when it was made, as the names of
+    /// its .zip files with photos say, or for an extracted one, or renamed files, its last
+    /// photo. The earliest, if there are several exports.
     /// </summary>
-    public DateTimeOffset? ExportedAt { get; init; }
+    public DateTimeOffset? CompleteUntil { get; init; }
 
     /// <summary>
     /// The last day whose photos are all in the export. One taken later isn't in it either
-    /// way, kept or deleted, so it can't be compared. Without the export's time that's the
-    /// day before its last photo: more can have been taken that day once it was made.
+    /// way, kept or deleted, so it can't be compared. The day the export was made, or of its
+    /// last photo, isn't whole: more can have been taken that day afterwards.
     /// </summary>
     public DateOnly? LastWholeDay(TimeZoneInfo zone) =>
-        ExportedAt is null && Timestamps.Count == 0 ? null : DateRangeFilter.CaptureDay(ExportedAt ?? Timestamps.Max(), zone).AddDays(-1);
+        CompleteUntil is { } until ? DateRangeFilter.CaptureDay(until, zone).AddDays(-1) : null;
 
     public int FilesAnalyzed => PhotosAndVideos.Sum(t => t.Count) + JsonFiles + SkippedTypes.Sum(t => t.Count);
 }
@@ -144,7 +145,7 @@ public sealed class GoogleTakeout
         var contents = _sources.Select(s => s.Contents!).ToList();
         var isPhotosFolder = PhotosFolders();
         var sidecars = contents.SelectMany(c => c.Sidecars)
-            .Where(s => s.TakenAt is not null && (s.ProductFolder == RightInTakeout || isPhotosFolder(s.ProductFolder)))
+            .Where(s => IsPhotoWithTime(s, isPhotosFolder))
             .ToList();
         // An album's folder can hold its own copy of a photo and its sidecar: the same item,
         // with the same Google Photos link, counts once. Without a link every sidecar counts,
@@ -171,9 +172,24 @@ public sealed class GoogleTakeout
             SkippedTypes = [.. types.Where(t => !PhotoScanner.IsPhotoOrVideo(t.Extension) && !IsJson(t.Extension)).Select(Named)],
             OtherProductsFiles = contents.SelectMany(c => c.FileCounts).Where(c => !isPhotosFolder(c.Key.ProductFolder)).Sum(c => c.Value),
             Problems = [.. contents.SelectMany(c => c.ProblemsIn(isPhotosFolder))],
-            ExportedAt = _sources.Select(s => ExportTimeIn(Path.GetFileName(s.FullPath))).Min(),
+            CompleteUntil = CompleteUntil(isPhotosFolder),
         };
     }
+
+    // Only sources with photos tell: another product's export can be of another day.
+    private DateTimeOffset? CompleteUntil(Predicate<string> isPhotosFolder)
+    {
+        var sources = _sources
+            .Select(s => (ExportedAt: ExportTimeIn(Path.GetFileName(s.FullPath)),
+                LastPhoto: s.Contents!.Sidecars.Where(c => IsPhotoWithTime(c, isPhotosFolder)).Max(c => c.TakenAt)))
+            .Where(s => s.LastPhoto is not null)
+            .ToList();
+        var lastPhotoOfUndated = sources.Where(s => s.ExportedAt is null).Max(s => s.LastPhoto);
+        return sources.Select(s => s.ExportedAt).Append(lastPhotoOfUndated).Min();
+    }
+
+    private static bool IsPhotoWithTime(Sidecar sidecar, Predicate<string> isPhotosFolder) =>
+        sidecar.TakenAt is not null && (sidecar.ProductFolder == RightInTakeout || isPhotosFolder(sidecar.ProductFolder));
 
     // takeout-20261127T100000Z-001.zip
     private static DateTimeOffset? ExportTimeIn(string zipName) =>

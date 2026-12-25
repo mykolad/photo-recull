@@ -576,9 +576,11 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                 PickError = AppText.Strings.Format("Flow_TakeoutHasNoWholeDay", DateRangeLabel.FormatDay(earliest));
                 return false;
             }
-            var suggested = RangeSuggestions.For(earliest, latest, neighbors, Today, lastDayInExport)
-                .Find(s => s.Kind != RangeSuggestionKind.UpToToday)
-                ?? new RangeSuggestion(RangeSuggestionKind.PickedPhotosOnly, "", earliest, lastDayInExport < latest ? lastDayInExport.Value : latest);
+            if (RangeSuggestions.ToStartWith(earliest, latest, neighbors, Today, lastDayInExport) is not { } suggested)
+            {
+                PickError = AppText.Strings.Format("Flow_TakeoutDaysAlreadyCleaned", DateRangeLabel.FormatDay(lastDayInExport!.Value));
+                return false;
+            }
             pickedCleanup = new Cleanup(Guid.NewGuid(), suggested.From, suggested.To, CleanupState.Picked,
                 timestamps.Count, now, now) { Targets = Targets.ToList() };
         }

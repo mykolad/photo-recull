@@ -286,6 +286,27 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.True(pc.File.Current.TakesBackupUnasked);
         pc.Backup.TurnOff();
         Assert.False(pc.File.Current.TakesBackupUnasked);
+        pc.TurnOn().Backup.Delete();
+        Assert.False(pc.File.Current.TakesBackupUnasked);
+
+        var declined = new Pc(_root, "declined");
+        declined.Backup.Decline();
+        Assert.False(declined.File.Current.TakesBackupUnasked);
+    }
+
+    [Fact]
+    public void WhenStartingEmptyFails_TheLibraryGoesOnBeingBackedUp()
+    {
+        var pc = new Pc(_root, "first").SetUp().TurnOn();
+        pc.AddCleanup(1);
+        pc.Backup.Save();
+        using (new FileStream(pc.Backup.LibraryNotChosenPath, FileMode.Create, FileAccess.Write, FileShare.None))
+            Assert.Throws<IOException>(pc.Backup.StartEmpty);
+
+        Assert.Equal([1], pc.Months);
+        Assert.True(pc.File.Current.IsBackupOn);
+        pc.AddCleanup(2);
+        Assert.Equal(LibraryBackupStatus.UpToDate, pc.Backup.Save().Status);
     }
 
     [Fact]

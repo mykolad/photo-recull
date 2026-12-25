@@ -305,9 +305,19 @@ public sealed class LibraryBackup(
                     DETACH here;
                     """);
                 // First: an empty library is never to be saved over the backup unasked.
+                var before = thisPc.Current;
                 StartAfresh();
-                thisPc.Update(p => p with { HasStartedEmpty = true });
-                PutInPlaceOfLibrary(empty, LibraryNotChosenPath);
+                Decline();
+                try
+                {
+                    PutInPlaceOfLibrary(empty, LibraryNotChosenPath);
+                }
+                catch
+                {
+                    // The library is still the one there was, and goes on being backed up.
+                    thisPc.Update(_ => before);
+                    throw;
+                }
             }
         }
     }
@@ -412,6 +422,13 @@ public sealed class LibraryBackup(
             });
     }
 
+    // On this PC a backup is only used when the user says so, until one is in use again.
+    public void Decline()
+    {
+        lock (_working)
+            thisPc.Update(p => p with { AsksBeforeTakingBackup = true });
+    }
+
     public void TurnOff()
     {
         lock (_working)
@@ -434,7 +451,7 @@ public sealed class LibraryBackup(
             }
             thisPc.Update(p => p with
             {
-                IsBackupOn = false, BackupFolder = null, LastBackupId = null, LastFingerprint = null, LastBackupAt = null,
+                IsBackupOn = false, BackupFolder = null, AsksBeforeTakingBackup = true, LastBackupId = null, LastFingerprint = null, LastBackupAt = null,
             });
             return new(LibraryBackupStatus.Off);
         }

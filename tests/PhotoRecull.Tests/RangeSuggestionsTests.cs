@@ -32,6 +32,17 @@ public class RangeSuggestionsTests
     }
 
     [Fact]
+    public void WhenTheLastCleanupCoversThePick_APickStartsAfterIt_AndAnExportIsTurnedDown()
+    {
+        var neighbors = new CleanupNeighbors(PreviousCleanupEnd: new(2026, 10, 15), NextCleanupStart: null);
+        DateOnly earliest = new(2026, 8, 2), latest = new(2026, 9, 25);
+
+        var ofPick = RangeSuggestions.ToStartWith(earliest, latest, neighbors, Today)!;
+        Assert.Equal((new DateOnly(2026, 10, 16), Today), (ofPick.From, ofPick.To));
+        Assert.Null(RangeSuggestions.ToStartWith(earliest, latest, neighbors, Today, lastDayInExport: new(2026, 10, 13)));
+    }
+
+    [Fact]
     public void NoPreviousCleanup_NoFromLastCleanup()
     {
         var suggestions = RangeSuggestions.For(new(2026, 8, 2), new(2026, 9, 25), new CleanupNeighbors(null, null), Today);

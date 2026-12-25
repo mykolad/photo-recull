@@ -51,6 +51,17 @@ public static class RangeSuggestions
             .ToList();
     }
 
+    // The range a new cleanup starts with. Null for an export with no whole day that isn't in
+    // another cleanup already: going past either is never done unasked.
+    public static RangeSuggestion? ToStartWith(
+        DateOnly earliestPickedDay, DateOnly latestPickedDay, CleanupNeighbors neighbors, DateOnly today, DateOnly? lastDayInExport = null)
+    {
+        var suggestions = For(earliestPickedDay, latestPickedDay, neighbors, today, lastDayInExport);
+        return lastDayInExport is null
+            ? suggestions.FirstOrDefault() ?? new(RangeSuggestionKind.PickedPhotosOnly, "", earliestPickedDay, latestPickedDay)
+            : suggestions.Find(s => s.Kind != RangeSuggestionKind.UpToToday);
+    }
+
     private static DateOnly FirstDayOfMonth(DateOnly day) => new(day.Year, day.Month, 1);
 
     private static DateOnly LastDayOfMonth(DateOnly day) =>

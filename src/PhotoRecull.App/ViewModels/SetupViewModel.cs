@@ -252,6 +252,8 @@ public sealed partial class SetupViewModel : ObservableObject
         if (IsBackupChosen)
             restored = await LibraryBackupDialogs.BringUpToDateAsync(
                 App.MainWindow.Content.XamlRoot, await AppServices.Backup.TurnOnAsync(BackupFolder), asksAlways: true);
+        else if (CanBackUp)
+            AppServices.Backup.Decline();
         App.MainWindow.ShowShell(restored ?? AppServices.Backup.ProblemText ?? AppText.Strings.Get("Toast_SetupComplete"));
     }
 }

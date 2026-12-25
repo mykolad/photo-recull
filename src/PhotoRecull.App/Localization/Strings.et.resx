@@ -1971,4 +1971,7 @@
   <data name="Flow_TakeoutHasNoWholeDay" xml:space="preserve">
     <value>Eksport loodi liiga vara pärast selle esimest fotot ({0}), et näha, millised selle päeva fotod te alles jätsite. Looge uus eksport järgmisel päeval või hiljem. Midagi ei salvestatud.</value>
   </data>
+  <data name="Flow_TakeoutDaysAlreadyCleaned" xml:space="preserve">
+    <value>Teie puhastused katavad juba päevad, mis selles ekspordis täielikult olemas on, kuni {0}. Looge hilisemate fotode jaoks uus eksport või avage mõni neist puhastustest, et seda eksporti seal lugeda. Midagi ei salvestatud.</value>
+  </data>
 </root>

@@ -325,6 +325,22 @@ public class GoogleTakeoutTests : IDisposable
             new GoogleTakeout([zip]).Read().LastWholeDay(TimeZoneInfo.Utc));
     }
 
+    [Theory]
+    // Another product's later export says nothing about the photos.
+    [InlineData("export.zip", "takeout-20261110T100000Z-001.zip", "Maps", "2026-10-24")]
+    // Of two exports of photos, the earlier one tells, dated or not.
+    [InlineData("export.zip", "takeout-20261110T100000Z-001.zip", "Google Photos", "2026-10-24")]
+    [InlineData("takeout-20261103T100000Z-001.zip", "takeout-20261110T100000Z-001.zip", "Google Photos", "2026-11-02")]
+    public void LastWholeDay_IsOfTheEarliestExportWithPhotos(string photosZip, string otherZip, string otherProduct, string expected)
+    {
+        var photos = Zip(photosZip, ("Takeout/Google Photos/Photos from 2026/IMG_1.HEIC.json", Sidecar("IMG_1.HEIC", Taken)));
+        var other = Zip(otherZip, ($"Takeout/{otherProduct}/Photos/IMG_2.HEIC.json",
+            Sidecar("IMG_2.HEIC", Taken.AddDays(9), url: otherProduct == "Maps" ? "" : null)));
+
+        Assert.Equal(DateOnly.Parse(expected, System.Globalization.CultureInfo.InvariantCulture),
+            new GoogleTakeout([photos, other]).Read().LastWholeDay(TimeZoneInfo.Utc));
+    }
+
     [Fact]
     public void ADamagedZip_IsAProblem()
     {
