@@ -44,6 +44,9 @@ public record CleanupRun(
     // False for a run in a library restored from another PC: its folders may not be on this one.
     public bool RanOnThisPc { get; init; } = true;
 
+    // False when the destination is a path of another PC that could be something else here.
+    public bool IsDestinationKnownHere { get; init; } = true;
+
     // Photos, not files: see PhotosCompleted. Null when not counted (older runs, the
     // review folder's), where SucceededCount stands in.
     public int? PhotosCompleted { get; init; }

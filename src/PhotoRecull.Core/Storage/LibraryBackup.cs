@@ -177,9 +177,8 @@ public sealed class LibraryBackup(
 
             var restored = new AppStateDatabase(copy.Path, thisPc.Current.ComputerId);
             var oneDriveHere = oneDriveFolders();
-            restored.MovePaths(new MovedFolders(backup.OneDriveFolders
-                .Where(f => oneDriveHere.ContainsKey(f.Key))
-                .Select(f => KeyValuePair.Create(f.Value, oneDriveHere[f.Key]))));
+            var shared = backup.OneDriveFolders.Where(f => oneDriveHere.ContainsKey(f.Key)).ToList();
+            restored.MovePaths(new MovedFolders(shared.Select(f => KeyValuePair.Create(f.Value, oneDriveHere[f.Key]))));
             restored.MovePaths(new MovedFolders(thisPc.Current.MovedFolders));
 
             using (var source = Open(copy.Path))
@@ -202,7 +201,11 @@ public sealed class LibraryBackup(
             }
             try
             {
-                thisPc.Update(p => p.WithBackup(backup, FingerprintOf(library.DatabasePath)));
+                thisPc.Update(p => p.WithBackup(backup, FingerprintOf(library.DatabasePath)) with
+                {
+                    SharedOneDriveFolders = p.SharedOneDriveFolders
+                        .Union(shared.Select(f => oneDriveHere[f.Key]), StringComparer.OrdinalIgnoreCase).ToList(),
+                });
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SqliteException)
             {

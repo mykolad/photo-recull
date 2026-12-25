@@ -51,8 +51,17 @@ public sealed class StagePathOwners
 {
     private readonly Dictionary<string, long> _newestRunOf = new(StringComparer.OrdinalIgnoreCase);
 
-    public StagePathOwners(IEnumerable<(CleanupRun Run, List<RunFile> Files)> stageRuns)
+    private readonly Dictionary<string, DateTimeOffset> _lastHandledAt = new(StringComparer.OrdinalIgnoreCase);
+
+    // laterRuns: those that deleted staged photos or moved them back.
+    public StagePathOwners(
+        IEnumerable<(CleanupRun Run, List<RunFile> Files)> stageRuns, IEnumerable<(CleanupRun Run, List<RunFile> Files)>? laterRuns = null)
     {
+        foreach (var (run, files) in (laterRuns ?? []).OrderBy(r => r.Run.RanAt))
+            foreach (var file in files.Where(f => f.Succeeded))
+                foreach (var path in (string?[])[file.Path, file.VideoPath])
+                    if (path is not null)
+                        _lastHandledAt[FileActions.ComparablePath(path)] = run.RanAt;
         foreach (var (run, files) in stageRuns.OrderBy(r => r.Run.RanAt).ThenBy(r => r.Run.Id))
         {
             foreach (var file in files)
@@ -67,6 +76,10 @@ public sealed class StagePathOwners
 
     public bool IsOwnedByAny(string path, IReadOnlySet<long> runIds) =>
         !_newestRunOf.TryGetValue(FileActions.ComparablePath(path), out long runId) || runIds.Contains(runId);
+
+    // Whether the app deleted or moved back what the run put there.
+    public bool WasHandledAfter(CleanupRun run, string path) =>
+        _lastHandledAt.TryGetValue(FileActions.ComparablePath(path), out var handledAt) && handledAt >= run.RanAt;
 }
 
 public static class StagedPhotos
@@ -74,8 +87,13 @@ public static class StagedPhotos
     public static StagedInventory Load(AppStateDatabase database, Guid cleanupId)
     {
         var everyStageRun = LoadEveryStageRun(database);
-        return StillStaged(everyStageRun.Where(r => r.Run.CleanupId == cleanupId), new StagePathOwners(everyStageRun));
+        return StillStaged(everyStageRun.Where(r => r.Run.CleanupId == cleanupId), LoadOwners(database, everyStageRun));
     }
+
+    // What was done with staged photos later only matters where the files can't tell.
+    public static StagePathOwners LoadOwners(AppStateDatabase database, List<(CleanupRun Run, List<RunFile> Files)> everyStageRun) =>
+        new(everyStageRun, everyStageRun.TrueForAll(r => r.Run.IsDestinationKnownHere) ? []
+            : database.LoadRunsNewestFirst().Where(r => r.Action != CleanupAction.Staged).Select(r => (r, database.LoadRunFiles(r.Id))).ToList());
 
     // A Staged cleanup whose staged photos have all gone, handled by hand (e.g. deleted
     // in File Explorer) or by a run cut off after its last photo, is finished. Returns it
@@ -110,7 +128,7 @@ public static class StagedPhotos
             return [];
         var runs = database.LoadRunsNewestFirst();
         var everyStageRun = LoadEveryStageRun(database, runs);
-        var owners = new StagePathOwners(everyStageRun);
+        var owners = LoadOwners(database, everyStageRun);
         var settled = new List<Cleanup>();
         foreach (var cleanup in staged)
         {
@@ -148,7 +166,7 @@ public static class StagedPhotos
         owners ??= new StagePathOwners(runs);
         bool IsOwn(string path) => owners.IsOwnedByAny(path, ownRuns);
         var unreachable = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var photos = FromRecordedPhotos(runs.Where(r => r.Run.PhotosRecorded).ToList(), IsOwn, unreachable);
+        var photos = FromRecordedPhotos(runs.Where(r => r.Run.PhotosRecorded).ToList(), IsOwn, owners.WasHandledAfter, unreachable);
 
         // Runs saved before photos were recorded one by one: their stage folder is
         // all there is to go by, the original places rebuilt from its folders.
@@ -209,7 +227,8 @@ public static class StagedPhotos
     // that came back and was staged again can be in two places; each one still
     // there is listed, the newest with the newest video, any other video on its own.
     private static List<StagedPhoto> FromRecordedPhotos(
-        List<(CleanupRun Run, List<RunFile> Files)> runs, Func<string, bool> isOwn, HashSet<string> unreachable)
+        List<(CleanupRun Run, List<RunFile> Files)> runs, Func<string, bool> isOwn, Func<CleanupRun, string, bool> wasHandledAfter,
+        HashSet<string> unreachable)
     {
         var byOriginal = new Dictionary<string, RecordedPhoto>(StringComparer.OrdinalIgnoreCase);
         var stagedAt = new Dictionary<string, DateTimeOffset>(StringComparer.OrdinalIgnoreCase);
@@ -224,17 +243,18 @@ public static class StagedPhotos
                     if (path is not null)
                         stagedAt[path] = run.RanAt;
                 if (file.Destination is { } staged)
-                    photo.Stills.Add((staged, run));
+                    photo.Stills.Add(new(staged, run, file));
                 if (file.VideoDestination is { } stagedVideo)
-                    photo.Videos.Add((stagedVideo, run));
+                    photo.Videos.Add(new(stagedVideo, run, file));
             }
         }
 
-        PathCheck CheckOwn((string Path, CleanupRun Run) staged)
+        PathCheck CheckOwn(StagedFile staged)
         {
             if (!isOwn(staged.Path))
                 return PathCheck.Missing;
-            var check = CheckOf(staged.Run, staged.Path);
+            var check = staged.Run.IsDestinationKnownHere ? CheckOf(staged.Run, staged.Path)
+                : CheckByWhatWasRecorded(staged, wasHandledAfter);
             if (check == PathCheck.Unknown)
                 unreachable.Add(staged.Run.Destination ?? Path.GetDirectoryName(staged.Path)!);
             return check;
@@ -273,15 +293,18 @@ public static class StagedPhotos
     }
 
     // Oldest first, as given. The newest run is the one that says which PC put the file there.
-    private static IEnumerable<(string Path, CleanupRun Run)> NewestAtEachPath(IEnumerable<(string Path, CleanupRun Run)> staged) =>
+    private static IEnumerable<StagedFile> NewestAtEachPath(IEnumerable<StagedFile> staged) =>
         staged.Reverse().DistinctBy(s => s.Path, StringComparer.OrdinalIgnoreCase).Reverse();
+
+    // A still or a video, and the record of the photo it was moved with.
+    private sealed record StagedFile(string Path, CleanupRun Run, RunFile Moved);
 
     private sealed class RecordedPhoto(TargetSettings target)
     {
         public TargetSettings Target { get; } = target;
         public string? VideoPath { get; set; }
-        public List<(string Path, CleanupRun Run)> Stills { get; } = [];
-        public List<(string Path, CleanupRun Run)> Videos { get; } = [];
+        public List<StagedFile> Stills { get; } = [];
+        public List<StagedFile> Videos { get; } = [];
     }
 
     // Synology's own folders (@eaDir thumbnails, #recycle, #snapshot) and hidden
@@ -317,10 +340,34 @@ public static class StagedPhotos
         Unknown,
     }
 
+    // At a path of another PC, another file can have the name, and an empty folder says
+    // nothing. The photo's own file is there if the size is the one recorded (a drive moved
+    // from that PC, say), and gone if the app is what deleted it or moved it back.
+    private static PathCheck CheckByWhatWasRecorded(StagedFile staged, Func<CleanupRun, string, bool> wasHandledAfter) =>
+        Check(staged.Path) switch
+        {
+            PathCheck.Present when HasRecordedSize(staged.Moved) => PathCheck.Present,
+            PathCheck.Missing when wasHandledAfter(staged.Run, staged.Path) => PathCheck.Missing,
+            _ => PathCheck.Unknown,
+        };
+
+    private static bool HasRecordedSize(RunFile moved)
+    {
+        try
+        {
+            return new[] { moved.Destination, moved.VideoDestination }.OfType<string>().Sum(path => new FileInfo(path).Length) == moved.Bytes;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+    }
+
     // A folder another PC moved photos to can be missing here without being emptied: only
     // where the folder is there too does a missing photo mean it's gone.
     private static PathCheck CheckOf(CleanupRun run, string path) =>
-        Check(path) is var check && check == PathCheck.Missing && !run.RanOnThisPc
+        !run.IsDestinationKnownHere ? PathCheck.Unknown
+        : Check(path) is var check && check == PathCheck.Missing && !run.RanOnThisPc
             && Check(run.Destination ?? Path.GetDirectoryName(path)!) != PathCheck.Present
             ? PathCheck.Unknown
             : check;

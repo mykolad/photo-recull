@@ -19,7 +19,7 @@ public sealed class LibraryBackupTests : IDisposable
             OneDrive = oneDrive ?? Path.Combine(root, "OneDrive");
             Directory.CreateDirectory(OneDrive);
             File = new ThisPcFile(Path.Combine(DataFolder, "this-pc.json"));
-            Library = new AppStateDatabase(Path.Combine(DataFolder, "photorecull.db"), File.Current.ComputerId);
+            Library = new AppStateDatabase(Path.Combine(DataFolder, "photorecull.db"), File.Current.ComputerId, () => File.Current.FoldersSharedWithOtherPcs());
             Backup = new LibraryBackup(Library, File, name, () =>
             {
                 WhileSaving?.Invoke();
@@ -434,11 +434,11 @@ public sealed class LibraryBackupTests : IDisposable
 
     // Emptied and missing look the same from here: only the PC that moved the photos knows.
     [Fact]
-    public void AReviewFolderOfAnotherPc_IsNotTakenForAnEmptiedOne()
+    public void AReviewFolderInOneDrive_IsTheSameOneOnAnotherPc()
     {
         var first = new Pc(_root, "first").SetUp().TurnOn();
         var cleanup = first.AddCleanup(1);
-        var reviewFolder = Path.Combine(_root, "review on the first pc");
+        var reviewFolder = Path.Combine(first.OneDrive, "review");
         var run = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch, CleanupAction.Staged, cleanup.Targets![0], reviewFolder, 0, 0, 0);
         long id = first.Library.StartRun(run);
         first.Library.RecordRunFile(id, new RunFile(Path.Combine(first.OneDrive, "a.heic"), Path.Combine(reviewFolder, "a.heic"), null, null, true, null, 1));
@@ -453,6 +453,42 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.Single(StagedPhotos.SettleStagedCleanups(second.Library));
         Directory.Delete(reviewFolder);
         Assert.Single(StagedPhotos.SettleStagedCleanups(first.Library));
+    }
+
+    [Fact]
+    public void AnotherPcsPath_OnlyCountsForThePhotoItself()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        var cleanup = first.AddCleanup(1);
+        var reviewFolder = Path.Combine(_root, "review on the first pc");
+        var (original, staged) = (Path.Combine(first.OneDrive, "a.heic"), Path.Combine(reviewFolder, "a.heic"));
+        var run = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch, CleanupAction.Staged, cleanup.Targets![0], reviewFolder, 0, 0, 0);
+        long id = first.Library.StartRun(run);
+        first.Library.RecordRunFile(id, new RunFile(original, staged, null, null, true, null, Bytes: 5));
+        first.Library.CompleteRunsWithCleanup(cleanup with { State = CleanupState.Staged, StagedCount = 1 }, [run with { Id = id, SucceededCount = 1 }]);
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        Directory.CreateDirectory(reviewFolder);
+
+        // An empty folder there, then another file of that name.
+        Assert.Empty(StagedPhotos.SettleStagedCleanups(second.Library));
+        File.WriteAllText(staged, "someone's own");
+        var inventory = StagedPhotos.Load(second.Library, cleanup.Id);
+        Assert.Empty(inventory.Photos);
+        Assert.Equal([reviewFolder], inventory.UnreachableFolders);
+
+        // The photo itself, on a drive moved to this PC.
+        File.WriteAllText(staged, "photo");
+        Assert.Equal(staged, Assert.Single(StagedPhotos.Load(second.Library, cleanup.Id).Photos).StagedPath);
+
+        File.Delete(staged);
+        Assert.Empty(StagedPhotos.SettleStagedCleanups(second.Library));
+        var delete = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch.AddDays(1), CleanupAction.Deleted, cleanup.Targets[0], null, 0, 0, 0);
+        long deleteId = second.Library.StartRun(delete);
+        second.Library.RecordRunFile(deleteId, new RunFile(staged, null, null, null, true, null, 5));
+        second.Library.FinishInterruptedRuns();
+        Assert.Single(StagedPhotos.SettleStagedCleanups(second.Library));
     }
 
     [Fact]

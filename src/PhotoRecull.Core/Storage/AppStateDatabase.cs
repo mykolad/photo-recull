@@ -18,11 +18,13 @@ public sealed partial class AppStateDatabase
 
     private readonly string _connectionString;
     private readonly string _computerId;
+    private readonly Func<List<string>> _foldersSharedWithOtherPcs;
 
     // computerId tells this PC's runs from those of a library restored from another PC.
-    public AppStateDatabase(string databasePath, string computerId = "")
+    public AppStateDatabase(string databasePath, string computerId = "", Func<List<string>>? foldersSharedWithOtherPcs = null)
     {
         _computerId = computerId;
+        _foldersSharedWithOtherPcs = foldersSharedWithOtherPcs ?? (() => []);
         DatabasePath = databasePath;
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(databasePath))!);
         _connectionString = new SqliteConnectionStringBuilder { DataSource = databasePath, Pooling = false }.ToString();
@@ -411,8 +413,10 @@ public sealed partial class AppStateDatabase
             """;
         using var reader = command.ExecuteReader();
         var runs = new List<CleanupRun>();
+        var sharedFolders = _foldersSharedWithOtherPcs();
         while (reader.Read())
         {
+            bool ranOnThisPc = reader.IsDBNull(13) || reader.GetString(13) == _computerId;
             runs.Add(new CleanupRun(
                 Guid.Parse(reader.GetString(0)),
                 DateTimeOffset.Parse(reader.GetString(1), CultureInfo.InvariantCulture),
@@ -427,11 +431,17 @@ public sealed partial class AppStateDatabase
                 Status = Enum.Parse<RunStatus>(reader.GetString(10)),
                 PhotosRecorded = reader.GetBoolean(11),
                 WentToRecycleBin = reader.IsDBNull(12) ? null : reader.GetBoolean(12),
-                RanOnThisPc = reader.IsDBNull(13) || reader.GetString(13) == _computerId,
+                RanOnThisPc = ranOnThisPc,
+                IsDestinationKnownHere = ranOnThisPc || (!reader.IsDBNull(5) && IsSamePlaceOnEveryPc(reader.GetString(5), sharedFolders)),
             });
         }
         return runs;
     }
+
+    // A network folder is one place by the same name from any PC; a mapped drive isn't.
+    private static bool IsSamePlaceOnEveryPc(string folder, List<string> sharedFolders) =>
+        (folder.StartsWith(@"\\", StringComparison.Ordinal) && folder is not [_, _, '?' or '.', '\\', ..])
+            || sharedFolders.Exists(shared => FileActions.IsSameOrInside(folder, shared));
 
     // ------------------------------------------------------------------ the run log, written as a run goes
 

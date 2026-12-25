@@ -64,7 +64,7 @@ public sealed class HistoryViewModel
         var (everyStageRun, owners) = await Task.Run(() =>
         {
             var runs = StagedPhotos.LoadEveryStageRun(AppServices.Database);
-            return (runs, new StagePathOwners(runs));
+            return (runs, StagedPhotos.LoadOwners(AppServices.Database, runs));
         });
         foreach (var row in Runs.Where(r => r.Run.Action == CleanupAction.Staged).ToList())
         {
