@@ -525,14 +525,19 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         // now would otherwise bring the Keep back if a later scan leaves it unmatched.
         // So would a copy that only another choice of cameras shows.
         var paths = tile.IsKept
-            ? tile.CandidateCopies.Select(c => c.Photo.Path)
+            ? tile.CandidateCopies.Select(c => c.Photo.Path).ToList()
             : _photosPerCameras.EveryCopyOf(tile.Copies.Select(c => c.Photo.Path));
         foreach (var path in paths)
             AppServices.Database.SetPhotoKept(_cleanup.Id, path, tile.IsKept);
-        if (_dayOfTile.TryGetValue(tile, out var day))
+        RefreshDayOf(tile);
+        // Two tiles here can be one photo under another choice of cameras: Undo reaches both.
+        if (!tile.IsKept)
         {
-            day.Refresh();
-            day.Segments.FirstOrDefault(s => s.Tiles.Contains(tile))?.MakeRoomForDetails();
+            foreach (var other in _candidates.Where(t => t.IsKept && t.CandidateCopies.Any(c => paths.Contains(c.Photo.Path))).ToList())
+            {
+                other.IsKept = false;
+                RefreshDayOf(other);
+            }
         }
         foreach (var changed in (string[])[nameof(Headline), nameof(SummaryText), nameof(ToRemoveCountText), nameof(StayingCountText),
             nameof(ToRemoveFilterName), nameof(StayingFilterName), nameof(MoveButtonText)])
@@ -545,6 +550,14 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         FindClosestKept();
         RefreshChecks();
         ToRemoveChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void RefreshDayOf(ReviewTileViewModel tile)
+    {
+        if (!_dayOfTile.TryGetValue(tile, out var day))
+            return;
+        day.Refresh();
+        day.Segments.FirstOrDefault(s => s.Tiles.Contains(tile))?.MakeRoomForDetails();
     }
 
     // ---------------------------------------------------------------- export
