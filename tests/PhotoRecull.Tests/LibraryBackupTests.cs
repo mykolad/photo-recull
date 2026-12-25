@@ -679,6 +679,35 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.Equal([Path.Combine(second.OneDrive, "Photos", "1.jpg")], second.Library.LoadKeptPhotoPaths(cleanup.Id));
     }
 
+    [Theory]
+    [InlineData(@"Review")]
+    [InlineData(@"Review\2026")]
+    public void APhotoOneDriveHasntBroughtYet_IsntTakenForGone(string folderThatIsHere)
+    {
+        var backups = Path.Combine(_root, "backups");
+        var first = new Pc(_root, "first", Path.Combine(_root, "first OneDrive")).SetUp();
+        first.Backup.TurnOn(backups);
+        var cleanup = first.AddCleanup(1);
+        var staged = Path.Combine("Review", "2026", "a.heic");
+        RunOn(first, cleanup, CleanupAction.Staged, 1, Path.Combine(first.OneDrive, staged));
+        first.Backup.Save();
+        var second = new Pc(_root, "second", Path.Combine(_root, "second OneDrive"));
+        second.Backup.TurnOn(backups);
+        second.Backup.Restore();
+        Directory.CreateDirectory(Path.Combine(second.OneDrive, folderThatIsHere));
+
+        Assert.Single(StagedPhotos.Load(second.Library, cleanup.Id).UnreachableFolders);
+        Assert.Empty(StagedPhotos.SettleStagedCleanups(second.Library));
+
+        // Once it's here it's listed, and gone once deleted.
+        Directory.CreateDirectory(Path.Combine(second.OneDrive, "Review", "2026"));
+        File.WriteAllText(Path.Combine(second.OneDrive, staged), "photo");
+        var photo = Assert.Single(StagedPhotos.Load(second.Library, cleanup.Id).Photos);
+        File.Delete(photo.StagedPath);
+        RunOn(second, cleanup, CleanupAction.Deleted, 2, photo.StagedPath);
+        Assert.Single(StagedPhotos.SettleStagedCleanups(second.Library));
+    }
+
     [Fact]
     public void AMissingFolderThatIsUsedLater_StaysApartFromTheOneChosenForIt()
     {
@@ -814,7 +843,7 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.Equal(2, pc.Library.LoadKeptPhotoPaths(cleanup.Id).Count);
     }
 
-    // Emptied and missing look the same from here: only the PC that moved the photos knows.
+    // Emptied and not synced yet look the same from here: only the PC that moved the photos knows.
     [Fact]
     public void AReviewFolderInOneDrive_IsTheSameOneOnAnotherPc()
     {
@@ -830,10 +859,8 @@ public sealed class LibraryBackupTests : IDisposable
         second.Backup.Restore();
 
         Assert.Empty(StagedPhotos.SettleStagedCleanups(second.Library));
-        // There, but emptied: gone on both.
         Directory.CreateDirectory(reviewFolder);
-        Assert.Single(StagedPhotos.SettleStagedCleanups(second.Library));
-        Directory.Delete(reviewFolder);
+        Assert.Empty(StagedPhotos.SettleStagedCleanups(second.Library));
         Assert.Single(StagedPhotos.SettleStagedCleanups(first.Library));
     }
 

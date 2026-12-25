@@ -111,7 +111,7 @@ public static class StagedPhotos
 
     // What was done with staged photos later only matters where the files can't tell.
     public static StagePathOwners LoadOwners(AppStateDatabase database, List<(CleanupRun Run, List<RunFile> Files)> everyStageRun) =>
-        new(everyStageRun, everyStageRun.TrueForAll(r => r.Run.IsDestinationKnownHere) ? [] : database.LoadReviewFolderFiles());
+        new(everyStageRun, everyStageRun.TrueForAll(r => r.Run.RanOnThisPc) ? [] : database.LoadReviewFolderFiles());
 
     // A Staged cleanup whose staged photos have all gone, handled by hand (e.g. deleted
     // in File Explorer) or by a run cut off after its last photo, is finished. Returns it
@@ -198,6 +198,9 @@ public static class StagedPhotos
                     try
                     {
                         photos.AddRange(FromStageFolder(run.Target, stageFolder).Select(p => p with { StagedAt = run.RanAt }));
+                        // Others may still be on their way here.
+                        if (!run.RanOnThisPc && !IsNetworkPath(stageFolder))
+                            unreachable.Add(stageFolder);
                     }
                     catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                     {
@@ -272,7 +275,7 @@ public static class StagedPhotos
         {
             if (owners.IsSuperseded(staged.Run, staged.Path, ownRuns))
                 return PathCheck.Missing;
-            var check = staged.Run.IsDestinationKnownHere ? CheckOf(staged.Run, staged.Path)
+            var check = staged.Run.IsDestinationKnownHere ? CheckHere(staged)
                 // Whatever is at that path here.
                 : owners.WasHandled(staged.Run, staged.Path) ? PathCheck.Missing
                 // The file there is that other PC's.
@@ -282,6 +285,12 @@ public static class StagedPhotos
                 unreachable.Add(staged.Run.Destination ?? Path.GetDirectoryName(staged.Path)!);
             return check;
         }
+
+        PathCheck CheckHere(StagedFile staged) => CheckOf(staged.Run, staged.Path) switch
+        {
+            PathCheck.Unknown when !staged.Run.RanOnThisPc && owners.WasHandled(staged.Run, staged.Path) => PathCheck.Missing,
+            var check => check,
+        };
 
         var photos = new List<StagedPhoto>();
         foreach (var photo in byOriginal.Values)
@@ -391,14 +400,16 @@ public static class StagedPhotos
         }
     }
 
-    // A folder another PC moved photos to can be missing here without being emptied: only
-    // where the folder is there too does a missing photo mean it's gone.
+    // What another PC moved can be missing here without being gone: a network folder may be
+    // off, and a synced one may not have brought the photo yet.
     private static PathCheck CheckOf(CleanupRun run, string path) =>
         !run.IsDestinationKnownHere ? PathCheck.Unknown
         : Check(path) is var check && check == PathCheck.Missing && !run.RanOnThisPc
-            && Check(run.Destination ?? Path.GetDirectoryName(path)!) != PathCheck.Present
+            && !(IsNetworkPath(path) && Check(run.Destination ?? Path.GetDirectoryName(path)!) == PathCheck.Present)
             ? PathCheck.Unknown
             : check;
+
+    private static bool IsNetworkPath(string path) => path.StartsWith(@"\\", StringComparison.Ordinal);
 
     // File.Exists and Directory.Exists answer false for a path that can't be read
     // as well as for one that's gone; only "not found" means gone,

@@ -73,8 +73,8 @@ public sealed class HistoryViewModel
         });
         foreach (var row in Runs.Where(r => r.Run.Action == CleanupAction.Staged).ToList())
         {
-            // Another PC's review folder can't be checked here, but that PC has.
-            if (!row.Run.IsDestinationKnownHere && _cleanupsWithNothingStaged.Contains(row.Run.CleanupId))
+            // Another PC's review folder can't always be checked here, but a PC that could has.
+            if (!row.Run.RanOnThisPc && _cleanupsWithNothingStaged.Contains(row.Run.CleanupId))
             {
                 row.IsCheckingStagedPhotos = false;
                 row.CanRemove = true;
