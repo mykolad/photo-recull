@@ -128,6 +128,21 @@ public sealed partial class BackupSettingsViewModel : ObservableObject
             await _backup.DeleteAsync();
     });
 
+    [RelayCommand]
+    private Task StartEmptyAsync() => WorkAsync(async () =>
+    {
+        if (!await LibraryBackupDialogs.ConfirmStartEmptyAsync(App.MainWindow.Content.XamlRoot))
+            return;
+        await _stopOtherWriting();
+        if (await _backup.StartEmptyAsync())
+        {
+            App.MainWindow.ShowSetup();
+            return;
+        }
+        ShellPage.Current?.ShowToast(AppText.Strings.Format("StartEmpty_Failed", _backup.Failure!), Microsoft.UI.Xaml.Controls.InfoBarSeverity.Error);
+        _writeAgain();
+    });
+
     private async Task WorkAsync(Func<Task> work)
     {
         if (IsWorking)

@@ -13,6 +13,12 @@ public sealed record ThisPc
     // Kept when backing up is turned off: the copy stays there until it's deleted.
     public string? BackupFolder { get; init; }
 
+    // The user chose an empty library over the one there was: no backup is taken unasked.
+    public bool HasStartedEmpty { get; init; }
+
+    // Nor when backing up was turned off here: the copy left can be an old one.
+    public bool TakesBackupUnasked => !HasStartedEmpty && (IsBackupOn || BackupFolder is null);
+
     // The backup this PC's library was last the same as, and the library's fingerprint then.
     public Guid? LastBackupId { get; init; }
 
@@ -52,6 +58,7 @@ public sealed record ThisPc
 
     public ThisPc WithBackup(LibraryBackupInfo backup, string fingerprint) => WithoutBackupBeingSaved() with
     {
+        HasStartedEmpty = false,
         LastBackupId = backup.Id,
         LastFingerprint = fingerprint,
         LastBackupAt = backup.SavedAt,

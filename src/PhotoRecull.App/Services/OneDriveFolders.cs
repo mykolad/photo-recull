@@ -14,6 +14,13 @@ internal static class OneDriveFolders
         new[] { Personal(), Environment.GetEnvironmentVariable("OneDrive") }
             .OfType<string>().Where(folder => !string.IsNullOrWhiteSpace(folder));
 
+    // A throwaway library never meets the backup of the user's own one.
+    public static string? ForBackup() =>
+#if DEBUG
+        AppDataPaths.IsThrowaway && !IsPretend ? null :
+#endif
+        All().FirstOrDefault(Directory.Exists);
+
     // By account, so the same one can be told on another PC: two work accounts are never
     // taken for each other. One without an id is left out, and its folders are asked about.
     public static Dictionary<string, string> ByAccount()

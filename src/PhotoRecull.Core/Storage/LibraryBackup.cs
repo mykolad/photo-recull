@@ -226,14 +226,7 @@ public sealed class LibraryBackup(
                     """);
                 Execute(source, "INSERT OR REPLACE INTO settings (key, value) VALUES ($key, $folders)",
                     ("$key", NamesHereSetting), ("$folders", JsonSerializer.Serialize(namesHere)));
-                using var destination = Open(library.DatabasePath);
-                if (library.LoadSettings().SetupCompletedAt is not null)
-                {
-                    using var replaced = new TemporaryFile(_dataFolder);
-                    Execute(destination, "VACUUM INTO $path", ("$path", replaced.Path));
-                    File.Copy(replaced.Path, isChosen ? LibraryNotChosenPath : LibraryBeforeRestorePath, overwrite: true);
-                }
-                source.BackupDatabase(destination);
+                PutInPlaceOfLibrary(source, isChosen ? LibraryNotChosenPath : LibraryBeforeRestorePath);
             }
             try
             {
@@ -250,6 +243,43 @@ public sealed class LibraryBackup(
             }
             return backup;
         }
+    }
+
+    // Setup starts over with nothing in the library but this PC's sign-in. The library there
+    // was stays in the data folder, and its backup where it is.
+    public void StartEmpty()
+    {
+        lock (_working)
+        {
+            FinishFolderChoice();
+            using var file = new TemporaryFile(_dataFolder);
+            _ = new AppStateDatabase(file.Path, thisPc.Current.ComputerId);
+            using (var empty = Open(file.Path))
+            {
+                Execute(empty, "ATTACH $library AS here", ("$library", library.DatabasePath));
+                Execute(empty, """
+                    INSERT INTO google_token SELECT * FROM here.google_token;
+                    INSERT INTO settings SELECT * FROM here.settings WHERE key IN ('SignInBrowser', 'DeveloperCredentialsPath');
+                    DETACH here;
+                    """);
+                // First: an empty library is never to be saved over the backup unasked.
+                StartAfresh();
+                thisPc.Update(p => p with { HasStartedEmpty = true });
+                PutInPlaceOfLibrary(empty, LibraryNotChosenPath);
+            }
+        }
+    }
+
+    private void PutInPlaceOfLibrary(SqliteConnection source, string keepLibraryAs)
+    {
+        using var destination = Open(library.DatabasePath);
+        if (library.LoadSettings().SetupCompletedAt is not null)
+        {
+            using var replaced = new TemporaryFile(_dataFolder);
+            Execute(destination, "VACUUM INTO $path", ("$path", replaced.Path));
+            File.Copy(replaced.Path, keepLibraryAs, overwrite: true);
+        }
+        source.BackupDatabase(destination);
     }
 
     // In a backup, what's in OneDrive is named by its account. Each PC has the account's folder

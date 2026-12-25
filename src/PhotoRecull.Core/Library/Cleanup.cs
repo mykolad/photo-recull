@@ -31,6 +31,9 @@ public record Cleanup(
     public PhotoFilter Cameras { get; init; } = PhotoFilter.Phones;
     public DateOnly? EarliestPickedDay { get; init; }
     public DateOnly? LatestPickedDay { get; init; }
+
+    // Of a Google Takeout pick: photos taken after it aren't in the export, kept or not.
+    public DateOnly? LastDayInExport { get; init; }
     public int? ToRemoveCount { get; init; }
 
     // What removing them frees, every copy on every backup; unknown once a run has

@@ -177,7 +177,9 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         int removedFromGaps = _candidates.Count(t => !t.IsKept && t.CandidateCopies.Any(c => IsInGap(c.Photo)));
         return removedFromGaps == 0
             ? (AppText.Strings.Format("Review_GapNothingExtra", daysText, targetsLine), false)
-            : (AppText.Strings.Plural("Review_GapWillRemove", removedFromGaps, daysText, targetsLine), true);
+            : (_cleanup.TakeoutPaths is null
+                ? AppText.Strings.Plural("Review_GapWillRemove", removedFromGaps, daysText, targetsLine)
+                : AppText.Strings.Plural("Review_GapWillRemoveTakeout", removedFromGaps, daysText, targetsLine), true);
     }
 
     // Nothing matched at all usually means the wrong account or dates were picked, so

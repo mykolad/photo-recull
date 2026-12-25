@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Navigation;
 using PhotoRecull.App.ViewModels;
 
 namespace PhotoRecull.App.Views;
@@ -15,6 +16,13 @@ public sealed partial class SetupPage : Page
 #if DEBUG
         Services.DebugScreenshot.FillSetupIfRequested(ViewModel);
 #endif
+    }
+
+    // Why the backup found at the start couldn't be used.
+    protected override void OnNavigatedTo(NavigationEventArgs e)
+    {
+        base.OnNavigatedTo(e);
+        ViewModel.RestoreError = e.Parameter as string;
     }
 
     public SetupViewModel ViewModel { get; } = new();

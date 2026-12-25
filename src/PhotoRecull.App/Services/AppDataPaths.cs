@@ -8,6 +8,8 @@ internal static class AppDataPaths
         Environment.GetEnvironmentVariable("PHOTORECULL_DATA_FOLDER")
         ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PhotoRecull");
 
+    public static bool IsThrowaway { get; } = Environment.GetEnvironmentVariable("PHOTORECULL_DATA_FOLDER") is not null;
+
     public static string DatabaseFile => Path.Combine(Root, "photorecull.db");
 
     public static string ThisPcFile => Path.Combine(Root, "this-pc.json");

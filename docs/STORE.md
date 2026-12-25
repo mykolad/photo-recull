@@ -195,11 +195,15 @@ smaller can be a follow-up issue.
       them found, and none inside another.
 - [ ] With a Takeout folder chosen in Setup, New cleanup starts on *Use a Google Takeout
       export* and reads that folder at once; **Change…** there chooses another.
-- [ ] With the library backup on (offered in Setup, off at first), a change is in
+- [ ] While an export is read, the page shows how many of its `.zip` files are done. The
+      cleanup's range ends the day before the export was made, not today.
+- [ ] With the library backup on (ticked in Setup when OneDrive is on the PC), a change is in
       `Apps\PhotoRecull` in OneDrive within a minute, and on closing the app.
-- [ ] On another PC, or a new Windows user, Setup offers **Restore**: cleanups, history and
-      settings come back, Google asks to sign in, and backup folders in another place are
-      asked for. A change made there shows on the first PC at its next start.
+- [ ] On another PC, or a new Windows user, the first start finds that backup and skips Setup:
+      cleanups, history and settings come back, Google asks to sign in, and backup folders in
+      another place are asked for. A change made there shows on the first PC at its next start.
+- [ ] Settings › **Start over** opens Setup with an empty library, leaves the backup alone, and
+      Setup offers **Restore**. Finishing with the backup ticked asks which library to use.
 - [ ] With changes on both PCs, PhotoRecull asks which library to use and saves nothing before.
 - [ ] Google sign-in shows PhotoRecull's verified name and logo, with no "unverified app"
       warning. Settings › Sign out, then signing in again, works.

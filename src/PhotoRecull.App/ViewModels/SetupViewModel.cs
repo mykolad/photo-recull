@@ -22,6 +22,7 @@ public sealed partial class SetupViewModel : ObservableObject
         AppServices.Backup.StartAfresh();
         var suggestedFolder = LibraryBackupService.SuggestedFolder;
         BackupFolder = suggestedFolder ?? "";
+        IsBackupChosen = CanBackUp;
         if ((AppServices.Backup.Folder ?? suggestedFolder) is { } folder)
             _ = LookForBackupAsync(folder, saysIfNone: false);
     }
@@ -60,7 +61,8 @@ public sealed partial class SetupViewModel : ObservableObject
         {
             FoundBackupText = AppText.Strings.Plural("Setup_RestoreFound", backup.Cleanups, backup.ComputerName, LibraryBackupService.TimeText(backup.SavedAt));
         }
-        RestoreError = backup is null && saysIfNone ? AppText.Strings.Format("Setup_NoBackupInFolder", folder) : null;
+        if (saysIfNone)
+            RestoreError = backup is null ? AppText.Strings.Format("Setup_NoBackupInFolder", folder) : null;
     }
 
     [RelayCommand]
@@ -77,16 +79,12 @@ public sealed partial class SetupViewModel : ObservableObject
             return;
         IsRestoring = true;
         await GooglePhotos.FinishWritingAsync();
-        await AppServices.Backup.TurnOnAsync(found.Folder);
-        // If that failed, the folder in use can still be an earlier one.
-        if (AppServices.Backup.Folder == found.Folder
-            && await LibraryBackupDialogs.RestoreAsync(App.MainWindow.Content.XamlRoot, found.Backup) is { } restored)
+        var (restored, problem) = await LibraryBackupDialogs.TakeAsync(App.MainWindow.Content.XamlRoot, found.Folder, found.Backup);
+        if (restored is not null)
         {
             App.MainWindow.ShowShell(restored);
             return;
         }
-        var problem = AppServices.Backup.ProblemText;
-        await AppServices.Backup.TurnOffAsync();
         // Another PC's can have come since: that one is offered now.
         await LookForBackupAsync(found.Folder, saysIfNone: true);
         RestoreError ??= problem;

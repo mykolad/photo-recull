@@ -228,11 +228,21 @@ else if (useTakeout)
 {
     // Every photo in the export, so no date range to pick in: --from/--to only choose
     // which of the target's photos are looked at.
-    Console.Write("Reading the Google Takeout export... ");
+    const string readingTakeout = "Reading the Google Takeout export... ";
+    Console.Write(readingTakeout);
+    int zipsShown = 0;
+    var takeoutProgress = new ConsoleProgress<TakeoutProgress>(p =>
+    {
+        if (Console.IsOutputRedirected || p.ZipsRead == zipsShown || p.Zips < 2)
+            return;
+        zipsShown = p.ZipsRead;
+        Console.Write($"\r{readingTakeout}{(p.ZipsRead == p.Zips ? "" : $"{p.ZipsRead} of {p.Zips} .zip files ")}".PadRight(readingTakeout.Length + 24)
+            + $"\r{readingTakeout}");
+    });
     try
     {
         var export = new GoogleTakeout(takeoutPaths);
-        var takeout = export.Read();
+        var takeout = export.Read(takeoutProgress);
         while (takeout.Problems.Count > 0)
         {
             PrintTakeoutProblems(takeout.Problems);
@@ -246,7 +256,7 @@ else if (useTakeout)
                 return 1;
             }
             Console.Write("Reading those again... ");
-            takeout = export.Read();
+            takeout = export.Read(takeoutProgress);
         }
         googleTimestamps = takeout.Timestamps;
         Console.WriteLine($"{googleTimestamps.Count} photos and videos in Google Photos"
@@ -256,6 +266,18 @@ else if (useTakeout)
         {
             Console.Error.WriteLine("ERROR: The export has no Google Photos items. Choose Google Photos when you create it, and give every .zip file of it.");
             return 1;
+        }
+        var lastDayInExport = takeout.LastWholeDay(TimeZoneInfo.Local)!.Value;
+        if (toDate is null || toDate > lastDayInExport)
+        {
+            if (fromDate > lastDayInExport)
+            {
+                Console.Error.WriteLine($"ERROR: The export only tells about photos up to {lastDayInExport:yyyy-MM-dd}. Create a new one for later photos.");
+                return 1;
+            }
+            toDate = lastDayInExport;
+            rangeLabel = DescribeRange(fromDate, toDate);
+            Console.WriteLine($"  Only photos up to {lastDayInExport:yyyy-MM-dd} are looked at: later ones may have been taken after the export.");
         }
         Console.WriteLine("  Photos deleted from Google Photos after the export still count as kept: export again to clean those up.");
     }

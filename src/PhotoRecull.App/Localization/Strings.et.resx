@@ -439,7 +439,7 @@
     <value>Loen Google Takeouti eksporti</value>
   </data>
   <data name="Flow_ReadingTakeoutExplained" xml:space="preserve">
-    <value>Loetakse ainult iga foto pildistamise aeg .json-failist, mille Takeout selle kõrvale kirjutab. Suure kogu puhul võib see võtta minuti või kaks.</value>
+    <value>Loetakse ainult iga foto pildistamise aeg .json-failist, mille Takeout selle kõrvale kirjutab. Suure kogu või võrguketta puhul võib see võtta mitu minutit.</value>
   </data>
   <data name="Flow_ReopenBrowser" xml:space="preserve">
     <value>Ava brauser uuesti</value>
@@ -1922,5 +1922,44 @@
   </data>
   <data name="Setup_CamerasInReview" xml:space="preserve">
     <value>Milliste kaamerate fotosid puhastada, valite ülevaatuses.</value>
+  </data>
+  <data name="Flow_TakeoutZipsRead_one" xml:space="preserve">
+    <value>Loetud {1:N0}/{0:N0} .zip-failist</value>
+  </data>
+  <data name="Flow_TakeoutZipsRead_other" xml:space="preserve">
+    <value>Loetud {1:N0}/{0:N0} .zip-failist</value>
+  </data>
+  <data name="Flow_TakeoutFilesLookedAt_one" xml:space="preserve">
+    <value>Seni kontrollitud {0:N0} fail</value>
+  </data>
+  <data name="Flow_TakeoutFilesLookedAt_other" xml:space="preserve">
+    <value>Seni kontrollitud {0:N0} faili</value>
+  </data>
+  <data name="Review_GapWillRemoveTakeout_one" xml:space="preserve">
+    <value>Teie Google Takeouti ekspordis pole fotosid päevadest {1}. Asukohast {2} eemaldatakse neist päevadest {0:N0} foto. Kui see on tehtud pärast eksporti, muutke vahemikku.</value>
+  </data>
+  <data name="Review_GapWillRemoveTakeout_other" xml:space="preserve">
+    <value>Teie Google Takeouti ekspordis pole fotosid päevadest {1}. Asukohast {2} eemaldatakse neist päevadest {0:N0} fotot. Kui need on tehtud pärast eksporti, muutke vahemikku.</value>
+  </data>
+  <data name="StartEmpty_Title" xml:space="preserve">
+    <value>Alusta tühja koguga</value>
+  </data>
+  <data name="StartEmpty_Explained" xml:space="preserve">
+    <value>Avab uuesti häälestuse ilma teie puhastuste, ajaloo ja seadeteta. Teie fotosid ja kogu varukoopiat ei muudeta.</value>
+  </data>
+  <data name="StartEmpty_Button" xml:space="preserve">
+    <value>Alusta uuesti…</value>
+  </data>
+  <data name="StartEmpty_ConfirmTitle" xml:space="preserve">
+    <value>Kas alustada tühja koguga?</value>
+  </data>
+  <data name="StartEmpty_ConfirmText" xml:space="preserve">
+    <value>PhotoRecull unustab selles arvutis teie puhastused, ajaloo ja seaded. Ülevaatuskaustas olevad fotod jäävad sinna, kuid neid siin enam ei näidata. Olemasolev varukoopia jääb alles ja häälestus pakub selle taastamist.</value>
+  </data>
+  <data name="StartEmpty_Confirm" xml:space="preserve">
+    <value>Alusta uuesti</value>
+  </data>
+  <data name="StartEmpty_Failed" xml:space="preserve">
+    <value>Uuesti alustamine ebaõnnestus: {0}</value>
   </data>
 </root>

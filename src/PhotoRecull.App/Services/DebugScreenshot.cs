@@ -93,6 +93,12 @@ internal static partial class DebugScreenshot
                 flow.IsSavedPickVisible = false;
                 flow.IsPicking = true;
                 break;
+            case "takeout-reading":
+                flow.IsSavedPickVisible = false;
+                flow.IsChoosingTakeout = true;
+                flow.IsReadingTakeout = true;
+                flow.TakeoutProgress = new(3, 15, 0.4, 21000);
+                break;
             case "takeout-read" or "takeout-problems":
                 flow.IsSavedPickVisible = false;
                 flow.IsChoosingTakeout = true;

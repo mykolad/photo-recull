@@ -49,6 +49,28 @@ internal static class LibraryBackupDialogs
         return AppText.Strings.Format("Toast_LibraryRestored", backup.ComputerName, LibraryBackupService.TimeText(backup.SavedAt));
     }
 
+    // For a library not set up yet. What to say once the backup is in use, or why it isn't.
+    public static async Task<(string? Restored, string? Problem)> TakeAsync(XamlRoot xamlRoot, string folder, LibraryBackupInfo backup)
+    {
+        await AppServices.Backup.TurnOnAsync(folder);
+        // If that failed, the folder in use can still be an earlier one.
+        if (AppServices.Backup.Folder == folder && await RestoreAsync(xamlRoot, backup) is { } restored)
+            return (restored, null);
+        var problem = AppServices.Backup.ProblemText;
+        await AppServices.Backup.TurnOffAsync();
+        return (null, problem);
+    }
+
+    public static async Task<bool> ConfirmStartEmptyAsync(XamlRoot xamlRoot)
+    {
+        var dialog = ConfirmDialogContent.Create(xamlRoot, AppText.Strings.Get("StartEmpty_ConfirmTitle"));
+        dialog.Content = new StackPanel { Width = 480, Children = { Text(AppText.Strings.Get("StartEmpty_ConfirmText")) } };
+        dialog.PrimaryButtonText = AppText.Strings.Get("StartEmpty_Confirm");
+        dialog.CloseButtonText = AppText.Strings.Get("Common_Cancel");
+        dialog.DefaultButton = ContentDialogButton.Close;
+        return await dialog.ShowAsync() == ContentDialogResult.Primary;
+    }
+
     private static async Task<ContentDialogResult> ChooseAsync(XamlRoot xamlRoot, LibraryBackupInfo backup)
     {
         int cleanupsHere = AppServices.Database.LoadCleanups().Count;

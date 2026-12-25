@@ -107,7 +107,7 @@ public sealed partial class MainWindow : Window
     public void ShowStartPage(string? toastMessage = null)
     {
         if (AppServices.Database.LoadSettings().SetupCompletedAt is null)
-            RootFrame.Navigate(typeof(SetupPage));
+            RootFrame.Loaded += SetUpOnceLoaded;
         else if (AppServices.Backup.IsOn)
             RootFrame.Loaded += ShowOnceLoaded;
         else
@@ -119,7 +119,37 @@ public sealed partial class MainWindow : Window
             RootFrame.Loaded -= ShowOnceLoaded;
             await ShowShellOnceUpToDateAsync(toastMessage);
         }
+
+        async void SetUpOnceLoaded(object sender, RoutedEventArgs e)
+        {
+            RootFrame.Loaded -= SetUpOnceLoaded;
+            await CarryOnFromBackupOrSetUpAsync();
+        }
     }
+
+    // A library backed up before is used at once; Settings has a way to start with an empty
+    // one. Setup still offers a backup that takes too long to read, or that couldn't be used.
+    private async Task CarryOnFromBackupOrSetUpAsync()
+    {
+        CheckingBackupPanel.Visibility = Visibility.Visible;
+        string? problem = null;
+        var find = AppServices.Backup.FindToTakeUnaskedAsync();
+        if (await Task.WhenAny(find, Task.Delay(LongestBackupWait)) == find && await find is { } found)
+        {
+            string? restored;
+            (restored, problem) = await LibraryBackupDialogs.TakeAsync(Content.XamlRoot, found.Folder, found.Backup);
+            if (restored is not null)
+            {
+                CheckingBackupPanel.Visibility = Visibility.Collapsed;
+                ShowShell(restored);
+                return;
+            }
+        }
+        CheckingBackupPanel.Visibility = Visibility.Collapsed;
+        ShowSetup(problem);
+    }
+
+    public void ShowSetup(string? backupProblem = null) => RootFrame.Navigate(typeof(SetupPage), backupProblem);
 
     // Before anything can change the library: another PC may have a newer one. A folder that
     // doesn't answer (OneDrive offline) doesn't keep the app from starting.

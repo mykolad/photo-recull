@@ -216,6 +216,44 @@ public sealed class LibraryBackupTests : IDisposable
     }
 
     [Fact]
+    public async Task StartingEmpty_KeepsTheBackup_AndTakesNoneUnaskedUntilOneIsInUseAgain()
+    {
+        var pc = new Pc(_root, "first").SetUp().TurnOn();
+        await new SqliteGoogleTokenStore(pc.Library).StoreAsync("user", "token");
+        pc.AddCleanup(1);
+        pc.Backup.Save();
+        var saved = File.ReadAllBytes(pc.BackupFile);
+
+        pc.Backup.StartEmpty();
+
+        Assert.Empty(pc.Months);
+        Assert.Null(pc.Library.LoadSettings().SetupCompletedAt);
+        Assert.Equal("token", await new SqliteGoogleTokenStore(pc.Library).GetAsync<string>("user"));
+        Assert.True(File.Exists(pc.Backup.LibraryNotChosenPath));
+        Assert.False(pc.File.Current.TakesBackupUnasked);
+        // Set up again with the backup on, the empty library doesn't replace the other.
+        pc.SetUp().TurnOn();
+        Assert.False(pc.File.Current.TakesBackupUnasked);
+        Assert.Equal(LibraryBackupStatus.BothChanged, pc.Backup.Save().Status);
+        Assert.Equal(saved, File.ReadAllBytes(pc.BackupFile));
+
+        pc.Backup.Restore(isChosen: true);
+        Assert.Equal([1], pc.Months);
+        Assert.True(pc.File.Current.TakesBackupUnasked);
+    }
+
+    [Fact]
+    public void ABackup_IsTakenUnasked_OnANewPc_ButNotWhereItWasTurnedOff()
+    {
+        var pc = new Pc(_root, "first");
+        Assert.True(pc.File.Current.TakesBackupUnasked);
+        pc.SetUp().TurnOn();
+        Assert.True(pc.File.Current.TakesBackupUnasked);
+        pc.Backup.TurnOff();
+        Assert.False(pc.File.Current.TakesBackupUnasked);
+    }
+
+    [Fact]
     public async Task TheGoogleSignInStaysOnItsPc()
     {
         const string token = "encrypted-token-of-the-first-pc";
@@ -562,7 +600,8 @@ public sealed class LibraryBackupTests : IDisposable
             command.CommandText = $"""
                 ALTER TABLE run_files DROP COLUMN video_bytes;
                 ALTER TABLE review_folder_files DROP COLUMN is_gone;
-                PRAGMA user_version = {AppStateDatabase.SchemaVersion - 1};
+                ALTER TABLE cleanups DROP COLUMN last_day_in_export;
+                PRAGMA user_version = {AppStateDatabase.SchemaVersion - 2};
                 """;
             command.ExecuteNonQuery();
         }

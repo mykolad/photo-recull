@@ -33,7 +33,7 @@ internal sealed class LibraryBackupService
     public DateTimeOffset? LastSavedAt => _thisPc.Current.LastBackupAt;
 
     public static string? SuggestedFolder =>
-        OneDriveFolders.All().FirstOrDefault(Directory.Exists) is { } oneDrive ? LibraryBackup.SuggestedFolderIn(oneDrive) : null;
+        OneDriveFolders.ForBackup() is { } oneDrive ? LibraryBackup.SuggestedFolderIn(oneDrive) : null;
 
     public LibraryBackupCheck LastCheck { get; private set; } = new(LibraryBackupStatus.Off);
 
@@ -72,6 +72,22 @@ internal sealed class LibraryBackupService
             _backup.TurnOff();
             return new(LibraryBackupStatus.Off);
         });
+
+    // On a new PC, or when the app was installed again: the backup to carry on from.
+    public async Task<(string Folder, LibraryBackupInfo Backup)?> FindToTakeUnaskedAsync() =>
+        _thisPc.Current.TakesBackupUnasked && (Folder ?? SuggestedFolder) is { } folder && await FindAsync(folder) is { } backup
+            ? (folder, backup) : null;
+
+    // False if it couldn't be: Failure says why.
+    public async Task<bool> StartEmptyAsync()
+    {
+        await RunAsync(() =>
+        {
+            _backup.StartEmpty();
+            return new(LibraryBackupStatus.Off);
+        });
+        return Failure is null;
+    }
 
     public void StartAfresh() => _backup.StartAfresh();
 
