@@ -26,8 +26,10 @@ public static class WatchedFile
 
     // Under a name of its own, so it takes nothing else's place.
     private static void Recover(string setAside, string path) =>
-        File.Move(setAside, Path.Combine(Path.GetDirectoryName(path)!,
-            $"{Path.GetFileNameWithoutExtension(path)}.recovered-{Guid.NewGuid():N}{Path.GetExtension(path)}"));
+        File.Move(setAside, RecoveryNameFor(path));
+
+    public static string RecoveryNameFor(string path) => Path.Combine(Path.GetDirectoryName(path)!,
+        $"{Path.GetFileNameWithoutExtension(path)}.recovered-{Guid.NewGuid():N}{Path.GetExtension(path)}");
 
     /// <param name="made">The new file, in the same folder.</param>
     /// <param name="expected">The revision last seen at the path, or null for no file.</param>
@@ -101,7 +103,7 @@ public static class WatchedFile
         }
     }
 
-    private static string HashOf(string path)
+    public static string HashOf(string path)
     {
         using var stream = File.OpenRead(path);
         return Convert.ToHexString(SHA256.HashData(stream));

@@ -376,6 +376,26 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.Empty(Directory.GetFiles(pc.BackupFolder));
     }
 
+    [Fact]
+    public void ReplacingADamagedBackup_DoesntReachAnotherDamagedOne()
+    {
+        var pc = new Pc(_root, "first").SetUp().TurnOn();
+        pc.Backup.Save();
+        var previous = Path.Combine(pc.BackupFolder, LibraryBackup.ReplacedFileName);
+        File.WriteAllText(previous, "not chosen before");
+        File.WriteAllText(pc.BackupFile, "damaged");
+        var seen = pc.Backup.Check();
+        File.WriteAllText(pc.BackupFile, "damaged too");
+
+        var check = pc.Backup.Save(toReplace: seen);
+        Assert.Equal(LibraryBackupStatus.Damaged, check.Status);
+        Assert.Equal("damaged too", File.ReadAllText(pc.BackupFile));
+
+        Assert.Equal(LibraryBackupStatus.UpToDate, pc.Backup.Save(toReplace: check).Status);
+        Assert.Equal("not chosen before", File.ReadAllText(previous));
+        Assert.Equal("damaged too", File.ReadAllText(Assert.Single(Directory.GetFiles(pc.BackupFolder, "*.recovered-*"))));
+    }
+
     // Two OneDrive accounts whose folders have each other's place on the other PC.
     [Fact]
     public void FoldersThatTradePlaces_KeepTheirPhotos()

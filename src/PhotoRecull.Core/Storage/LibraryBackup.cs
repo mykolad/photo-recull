@@ -34,7 +34,8 @@ public enum LibraryBackupStatus
     Unknown,
 }
 
-public sealed record LibraryBackupCheck(LibraryBackupStatus Status, LibraryBackupInfo? Backup = null);
+// Revision tells the very file that was checked, one that can't be read too.
+public sealed record LibraryBackupCheck(LibraryBackupStatus Status, LibraryBackupInfo? Backup = null, string? Revision = null);
 
 // One copy of the library and settings in a folder that OneDrive, say, takes to the user's
 // other PCs. Used from one PC at a time, not kept in step while two are open: a PC never
@@ -85,8 +86,9 @@ public sealed class LibraryBackup(
             using var copy = CopyOf(pc.BackupFolder);
             if (copy is null)
                 return new(LibraryBackupStatus.ReadyToSave);
+            var revision = WatchedFile.HashOf(copy.Path);
             if (!TryReadInfo(copy.Path, out var backup, out bool isNewer))
-                return new(isNewer ? LibraryBackupStatus.NeedsNewerApp : LibraryBackupStatus.Damaged);
+                return new(isNewer ? LibraryBackupStatus.NeedsNewerApp : LibraryBackupStatus.Damaged, Revision: revision);
 
             var fingerprint = FingerprintOf(library.DatabasePath);
             // The same library, or one saved here but cut off before this PC noted it.
@@ -103,7 +105,7 @@ public sealed class LibraryBackup(
                 (false, true) => LibraryBackupStatus.ReadyToSave,
                 (true, false) => LibraryBackupStatus.ReadyToRestore,
                 (true, true) => LibraryBackupStatus.BothChanged,
-            }, backup);
+            }, backup, revision);
         }
     }
 
@@ -114,7 +116,7 @@ public sealed class LibraryBackup(
         lock (_working)
         {
             var check = Check();
-            bool isReplacing = toReplace is not null && toReplace.Backup?.Id == check.Backup?.Id
+            bool isReplacing = toReplace is not null && toReplace.Revision == check.Revision
                 && check.Status is LibraryBackupStatus.ReadyToRestore or LibraryBackupStatus.BothChanged or LibraryBackupStatus.Damaged;
             // A library not set up yet, or a fresh one made for a damaged one, holds nothing
             // that should take a backup's place.
@@ -148,7 +150,9 @@ public sealed class LibraryBackup(
             var path = Path.Combine(folder, FileName);
             File.Copy(copy.Path, path + ".tmp", overwrite: true);
             thisPc.Update(p => p with { BackupBeingSaved = saved.Id });
-            if (!WatchedFile.TryReplace(path, path + ".tmp", RevisionOf(check), RevisionIn, isReplacing, Path.Combine(folder, ReplacedFileName)))
+            // A damaged one doesn't take the place of a library kept before.
+            var keepAs = check.Status == LibraryBackupStatus.Damaged ? WatchedFile.RecoveryNameFor(path) : Path.Combine(folder, ReplacedFileName);
+            if (!WatchedFile.TryReplace(path, path + ".tmp", check.Revision, WatchedFile.HashOf, isReplacing, keepAs))
             {
                 thisPc.Update(p => p with { BackupBeingSaved = null });
                 return Check();
@@ -157,19 +161,6 @@ public sealed class LibraryBackup(
             return new(LibraryBackupStatus.UpToDate, saved);
         }
     }
-
-    private static string? RevisionOf(LibraryBackupCheck check) =>
-        check.Status == LibraryBackupStatus.Damaged ? DamagedRevision : check.Backup?.Id.ToString();
-
-    private string RevisionIn(string path)
-    {
-        // Read from a copy, as opening a database can leave files beside it.
-        using var copy = new TemporaryFile(_dataFolder);
-        File.Copy(path, copy.Path);
-        return TryReadInfo(copy.Path, out var info, out bool isNewer) ? info.Id.ToString() : isNewer ? "newer" : DamagedRevision;
-    }
-
-    private const string DamagedRevision = "damaged";
 
     // Replaces this PC's library with the backup, keeping its own sign-in. The library
     // replaced stays in the data folder. isChosen: the user chose the backup over this library.
