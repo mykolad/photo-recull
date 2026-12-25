@@ -724,7 +724,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         try
         {
             var picked = _pickedTimestamps;
-            var (cameras, media) = (_cleanup.Cameras, _cleanup.Media);
+            var cameras = _cleanup.Cameras;
             _scans = await Task.WhenAll(ScanRows.Select(row =>
             {
                 var progress = new ThrottledProgress<ScanProgress>(
@@ -733,7 +733,7 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
                 {
                     var scan = CleanupScanner.ScanAndMatch(SyncTargets.Create(row.Target), picked,
                         from, to, TimeZoneInfo.Local, progress, cancellation.Token);
-                    _uiThread.TryEnqueue(() => row.ShowResult(scan.For(cameras, media)));
+                    _uiThread.TryEnqueue(() => row.ShowResult(scan.For(cameras)));
                     return scan;
                 }, cancellation.Token);
             }));
