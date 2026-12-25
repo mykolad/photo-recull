@@ -55,14 +55,19 @@ public class CleanupNeighborsTests
         Assert.Equal(anyFree ? new CleanupNeighbors(Day(previousEnd), Day(nextStart)) : null, around);
     }
 
-    [Fact]
-    public void AnExport_WithTheLatestMonthCleanedUp_IsForTheDaysBeforeIt()
+    [Theory]
+    // Made the day after its last photo, or months later: the days since then have no photos.
+    [InlineData("2026-09-19")]
+    [InlineData("2026-12-10")]
+    public void AnExport_WithTheLatestMonthCleanedUp_IsForTheDaysBeforeIt(string lastDayInExport)
     {
-        DateOnly earliest = new(2026, 3, 10), latest = new(2026, 9, 20), lastDayInExport = new(2026, 9, 19);
-
-        var range = RangeSuggestions.ToStartWith(earliest, latest,
-            CleanupNeighbors.AroundLatestFreeDays([_september], earliest, lastDayInExport)!, new(2026, 10, 1), lastDayInExport)!;
+        var range = RangeSuggestions.ToStartWith(new(2026, 3, 10), new(2026, 9, 20), [_september], today: new(2026, 12, 25),
+            DateOnly.Parse(lastDayInExport, System.Globalization.CultureInfo.InvariantCulture))!;
 
         Assert.Equal((new DateOnly(2026, 3, 1), new DateOnly(2026, 8, 31)), (range.From, range.To));
     }
+
+    [Fact]
+    public void AnExport_WithEveryDayCleanedUp_IsTurnedDown() =>
+        Assert.Null(RangeSuggestions.ToStartWith(new(2026, 9, 2), new(2026, 9, 20), [_september], today: new(2026, 12, 25), lastDayInExport: new(2026, 12, 10)));
 }
