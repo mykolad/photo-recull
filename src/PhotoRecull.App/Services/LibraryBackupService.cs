@@ -143,8 +143,8 @@ internal sealed class LibraryBackupService
         if (_isKeepingSaved)
             return;
         _isKeepingSaved = true;
-        var last = default(Stamp);
-        var settled = default(Stamp);
+        Stamp? last = null;
+        Stamp? settled = null;
         int checksWithChanges = 0;
         while (true)
         {
@@ -152,11 +152,11 @@ internal sealed class LibraryBackupService
             if (!IsOn || AppServices.IsRunInProgress)
                 continue;
             var folder = Folder!;
-            if (await Task.Run(() => Stamp.OfOrNull(folder)) is not { } now)
-                continue;
+            // One that can't be read is saved to all the same: that works, or says what's wrong.
+            var now = await Task.Run(() => Stamp.OfOrNull(folder));
             bool isStill = now == last;
             last = now;
-            if (now == settled && Failure is null)
+            if (now is not null && now == settled && Failure is null)
             {
                 checksWithChanges = 0;
                 continue;

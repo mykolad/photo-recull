@@ -18,9 +18,14 @@ public sealed class HistoryViewModel
 {
     private const int MostKeptRows = 8;
 
+    private readonly HashSet<Guid> _cleanupsWithNothingStaged;
+
     public HistoryViewModel()
     {
         var cleanups = AppServices.Database.LoadCleanups();
+        // One marked as done by hand can still have photos in its review folder: they're counted.
+        _cleanupsWithNothingStaged = cleanups
+            .Where(c => c is { State: CleanupState.Done or CleanupState.KeptEverything, StagedCount: 0 }).Select(c => c.Id).ToHashSet();
         var rangeOfCleanup = cleanups.ToDictionary(c => c.Id, c => DateRangeLabel.Format(c.From, c.To));
         foreach (var run in AppServices.Database.LoadRunsNewestFirst())
             Runs.Add(new HistoryRunViewModel(run, rangeOfCleanup.GetValueOrDefault(run.CleanupId), isFirst: Runs.Count == 0));
@@ -68,6 +73,13 @@ public sealed class HistoryViewModel
         });
         foreach (var row in Runs.Where(r => r.Run.Action == CleanupAction.Staged).ToList())
         {
+            // Another PC's review folder can't be checked here, but that PC has.
+            if (!row.Run.IsDestinationKnownHere && _cleanupsWithNothingStaged.Contains(row.Run.CleanupId))
+            {
+                row.IsCheckingStagedPhotos = false;
+                row.CanRemove = true;
+                continue;
+            }
             var stageRun = everyStageRun.First(r => r.Run.Id == row.Run.Id);
             bool stillStaged = await Task.Run(() =>
                 !StagedPhotos.StillStaged([stageRun], owners).IsVerifiedEmpty);
