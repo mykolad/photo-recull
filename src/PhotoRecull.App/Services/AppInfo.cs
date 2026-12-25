@@ -21,7 +21,7 @@ internal static class AppInfo
     public static async Task<ProblemReport> CreateProblemReportAsync()
     {
         var targets = AppServices.Database.LoadSettings().Targets
-            .Select(t => (Location(t.FolderPath), t.PhotoFilter))
+            .Select(t => Location(t.FolderPath))
             .ToList();
         return new ProblemReport(
             Version,

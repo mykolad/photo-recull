@@ -5,6 +5,16 @@ public sealed record TargetScanResult(ISyncTarget Target, int PhotoFilesFound, M
     public int MatchablePhotosInRange => Match.Matched.Count + Match.Unmatched.Count;
 }
 
+/// <summary>A target's photos, matched for each choice of cameras.</summary>
+/// <remarks>
+/// Each choice is matched on its own, without the other cameras' photos: an edited copy with
+/// the same time as an iPhone photo could otherwise take its match, and the original go.
+/// </remarks>
+public sealed class TargetScan(IReadOnlyDictionary<PhotoFilter, TargetScanResult> results)
+{
+    public TargetScanResult For(PhotoFilter cameras) => results[cameras];
+}
+
 public static class CleanupScanner
 {
     // Each target is matched against the pick independently: a photo kept in
@@ -13,7 +23,7 @@ public static class CleanupScanner
     // just before midnight could keep a target photo from just after it. A photo
     // whose time zone is a guess is still kept by any picked photo it could be,
     // and never removed when it could be from outside the range.
-    public static TargetScanResult ScanAndMatch(
+    public static TargetScan ScanAndMatch(
         ISyncTarget target,
         IReadOnlyCollection<DateTimeOffset> pickedTimestamps,
         DateOnly firstDay,
@@ -28,11 +38,14 @@ public static class CleanupScanner
         {
             var day = DateRangeFilter.CaptureDay(t, captureDayTimeZone);
             return day >= firstDay && day <= lastDay;
-        });
-        var match = DateRangeFilter.SetAsideGuessedPhotosNearTheEdges(
-            PhotoMatcher.Match(pickedInRange, photosInRange,
-                photos: target.Photos, timestampsAtAnyOffset: pickedTimestamps),
-            firstDay, lastDay, captureDayTimeZone);
-        return new TargetScanResult(target, allPhotos.Count, match);
+        }).ToList();
+
+        return new TargetScan(Enum.GetValues<PhotoFilter>().ToDictionary(cameras => cameras, cameras =>
+        {
+            var match = DateRangeFilter.SetAsideGuessedPhotosNearTheEdges(
+                PhotoMatcher.Match(pickedInRange, photosInRange, photos: cameras, timestampsAtAnyOffset: pickedTimestamps),
+                firstDay, lastDay, captureDayTimeZone);
+            return new TargetScanResult(target, allPhotos.Count, match);
+        }));
     }
 }

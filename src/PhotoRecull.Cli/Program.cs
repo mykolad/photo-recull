@@ -373,7 +373,7 @@ else
 // Step 2: Scan the target folder, then apply date range filter
 // ---------------------------------------------------------------------------
 
-ISyncTarget target = SyncTargets.Create(new TargetSettings(targetDisplayName, targetFolder).WithPhotoFilter(cameras));
+ISyncTarget target = SyncTargets.Create(new TargetSettings(targetDisplayName, targetFolder));
 
 Console.Write($"Scanning {target.DisplayName} folder... ");
 List<PhotoFile> targetPhotos;
@@ -408,7 +408,7 @@ catch (Exception ex)
 
 Console.WriteLine("Matching photos...");
 var result = DateRangeFilter.SetAsideGuessedPhotosNearTheEdges(
-    PhotoMatcher.Match(googleTimestamps, targetPhotos, photos: target.Photos,
+    PhotoMatcher.Match(googleTimestamps, targetPhotos, photos: cameras,
         timestampsAtAnyOffset: googleTimestamps.Concat(keptAtAnyOffsetToo),
         keptClockTimesWithoutZone: keptClockTimesWithoutZone,
         keptVideoTimestamps: keptVideoTimestamps,
@@ -421,7 +421,7 @@ var result = DateRangeFilter.SetAsideGuessedPhotosNearTheEdges(
 Console.WriteLine();
 Console.WriteLine("=== RESULTS ===");
 Console.WriteLine($"  Date range            : {rangeLabel}");
-Console.WriteLine($"  {target.Photos switch { PhotoFilter.IphoneOnly => "iPhone photos scanned", PhotoFilter.Phones => "Phone photos scanned ", _ => "Photos scanned       " }} : {result.Matched.Count + result.Unmatched.Count}");
+Console.WriteLine($"  {cameras switch { PhotoFilter.IphoneOnly => "iPhone photos scanned", PhotoFilter.Phones => "Phone photos scanned ", _ => "Photos scanned       " }} : {result.Matched.Count + result.Unmatched.Count}");
 Console.WriteLine($"  Skipped               : {result.Skipped.Count}");
 Console.WriteLine($"  Matched (keep)        : {result.Matched.Count}");
 Console.WriteLine($"  Unmatched (candidates): {result.Unmatched.Count}");
@@ -464,7 +464,7 @@ if (wantHtml || (dryRun && !noReport))
 {
     var htmlPath = outputHtml ?? $"{DefaultLabel(fromDate, toDate)}.html";
     Console.Write("Generating HTML report (decoding HEIC thumbnails)... ");
-    HtmlReportGenerator.Write(htmlPath, result, target.DisplayName, target.FolderPath, fromDate, toDate, target.Photos);
+    HtmlReportGenerator.Write(htmlPath, result, target.DisplayName, target.FolderPath, fromDate, toDate, cameras);
     Console.WriteLine("done.");
     Console.WriteLine($"HTML report saved to: {Path.GetFullPath(htmlPath)}");
     // The report is a local file with no Google login — always use the default browser.

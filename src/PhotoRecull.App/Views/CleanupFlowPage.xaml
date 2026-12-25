@@ -625,6 +625,41 @@
                             Visibility="{x:Bind ViewModel.Review.IsPreparingShown, Mode=OneWay}" />
                     </StackPanel>
                     <StackPanel x:Name="ReviewFilterBar" Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <DropDownButton
+                            Height="32"
+                            Content="{x:Bind ViewModel.Review.CamerasText, Mode=OneWay}"
+                            IsEnabled="{x:Bind views:XamlFunctions.Not(ViewModel.IsActing), Mode=OneWay}"
+                            ToolTipService.ToolTip="{l:Loc Key=Review_CamerasTooltip}"
+                            AutomationProperties.Name="{x:Bind ViewModel.Review.CamerasAutomationName, Mode=OneWay}">
+                            <DropDownButton.Flyout>
+                                <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                                    <RadioMenuFlyoutItem
+                                        GroupName="ReviewCameras"
+                                        Text="{x:Bind ViewModel.Review.PhonesChoice, Mode=OneWay}"
+                                        IsChecked="{x:Bind ViewModel.Review.ShowsPhones, Mode=OneWay}"
+                                        Command="{x:Bind ViewModel.ShowCamerasCommand}"
+                                        CommandParameter="Phones" />
+                                    <RadioMenuFlyoutItem
+                                        GroupName="ReviewCameras"
+                                        Text="{x:Bind ViewModel.Review.IphoneChoice, Mode=OneWay}"
+                                        IsChecked="{x:Bind ViewModel.Review.ShowsIphone, Mode=OneWay}"
+                                        Command="{x:Bind ViewModel.ShowCamerasCommand}"
+                                        CommandParameter="IphoneOnly" />
+                                    <RadioMenuFlyoutItem
+                                        GroupName="ReviewCameras"
+                                        Text="{x:Bind ViewModel.Review.AndroidChoice, Mode=OneWay}"
+                                        IsChecked="{x:Bind ViewModel.Review.ShowsAndroid, Mode=OneWay}"
+                                        Command="{x:Bind ViewModel.ShowCamerasCommand}"
+                                        CommandParameter="AndroidOnly" />
+                                    <RadioMenuFlyoutItem
+                                        GroupName="ReviewCameras"
+                                        Text="{x:Bind ViewModel.Review.EverythingChoice, Mode=OneWay}"
+                                        IsChecked="{x:Bind ViewModel.Review.ShowsEverything, Mode=OneWay}"
+                                        Command="{x:Bind ViewModel.ShowCamerasCommand}"
+                                        CommandParameter="All" />
+                                </MenuFlyout>
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
                         <Border Style="{StaticResource SegmentTrackStyle}">
                             <StackPanel Orientation="Horizontal" Spacing="2">
                                 <RadioButton

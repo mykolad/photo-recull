@@ -132,21 +132,6 @@
   <data name="Target_NameExplained" xml:space="preserve">
     <value>Kuidas PhotoRecull seda kausta nimetab. Pakutakse kausta järgi, kuni sisestate oma nime.</value>
   </data>
-  <data name="Target_Photos" xml:space="preserve">
-    <value>Puhastatavad fotod</value>
-  </data>
-  <data name="Target_PhotosIphone" xml:space="preserve">
-    <value>Ainult iPhone'i fotod (soovitatav)</value>
-  </data>
-  <data name="Target_PhotosPhones" xml:space="preserve">
-    <value>iPhone'i ja Androidi fotod</value>
-  </data>
-  <data name="Target_PhotosAll" xml:space="preserve">
-    <value>Kõik fotod</value>
-  </data>
-  <data name="Target_PhotosExplained" xml:space="preserve">
-    <value>iPhone salvestab iga fotoga ajavööndi, nii et need vastavad Google Photosele täpselt. Paljud Android-telefonid ja kaamerad seda ei tee: ajavööndita foto eemaldatakse ainult siis, kui ükski teie alles jäetud foto ei saa see olla. Siin valimata kaamerate fotosid ei puudutata.</value>
-  </data>
   <data name="Library_DiscardTooltip" xml:space="preserve">
     <value>Unusta see puhastus. Faile ei teisaldata ega kustutata.</value>
   </data>
@@ -679,7 +664,7 @@
     <value>{0:0}%</value>
   </data>
   <data name="Review_SkippedExplained" xml:space="preserve">
-    <value>Pildistamise ajata, ainult iPhone'i fotodele määratud kaustas teise kaameraga tehtud või ajavööndita vahemiku servade lähedal. PhotoRecull ei teisalda ega kustuta neid kunagi.</value>
+    <value>Pildistamise ajata või ajavööndita vahemiku servade lähedal. PhotoRecull ei teisalda ega kustuta neid kunagi.</value>
   </data>
   <data name="Review_NothingSkipped" xml:space="preserve">
     <value>Midagi ei jäetud vahele.</value>
@@ -1614,9 +1599,6 @@
   <data name="Setup_ChangeCredentials" xml:space="preserve">
     <value>Muuda…</value>
   </data>
-  <data name="Setup_MoreInSettings" xml:space="preserve">
-    <value>Milliste kaamerate fotosid puhastada, saab valida seadetes.</value>
-  </data>
   <data name="Settings_SignedInTitle" xml:space="preserve">
     <value>Sisse logitud</value>
   </data>
@@ -1631,12 +1613,6 @@
   </data>
   <data name="Settings_FolderWithSubfolders" xml:space="preserve">
     <value>{0} · koos alamkaustadega</value>
-  </data>
-  <data name="Settings_OtherCameras" xml:space="preserve">
-    <value>Teiste kaamerate fotod</value>
-  </data>
-  <data name="Settings_PhotosDiffer" xml:space="preserve">
-    <value>Igal kaustal erinev</value>
   </data>
   <data name="Settings_VersionOpenSource" xml:space="preserve">
     <value>Versioon {0} · avatud lähtekood</value>
@@ -1796,5 +1772,32 @@
   </data>
   <data name="Review_PreparingThumbnails" xml:space="preserve">
     <value>Pisipiltide ettevalmistamine: {0:N0}/{1:N0}</value>
+  </data>
+  <data name="Review_CamerasPhones" xml:space="preserve">
+    <value>iPhone ja Android</value>
+  </data>
+  <data name="Review_CamerasIphone" xml:space="preserve">
+    <value>iPhone</value>
+  </data>
+  <data name="Review_CamerasAndroid" xml:space="preserve">
+    <value>Android</value>
+  </data>
+  <data name="Review_CamerasAll" xml:space="preserve">
+    <value>Kõik</value>
+  </data>
+  <data name="Review_CamerasWithCount" xml:space="preserve">
+    <value>{0} ({1:N0})</value>
+  </data>
+  <data name="Review_CamerasTooltip" xml:space="preserve">
+    <value>Kelle fotosid näidata ja eemaldada. Teiste kaamerate fotosid ei puudutata.</value>
+  </data>
+  <data name="Review_CamerasSpoken" xml:space="preserve">
+    <value>Fotod seadmetest: {0}</value>
+  </data>
+  <data name="Review_NoPhotosFromCameras" xml:space="preserve">
+    <value>Selles vahemikus pole nende kaamerate fotosid. Teiste nägemiseks valige „Kõik“.</value>
+  </data>
+  <data name="Setup_CamerasInReview" xml:space="preserve">
+    <value>Milliste kaamerate fotosid puhastada, valite ülevaatuses.</value>
   </data>
 </root>

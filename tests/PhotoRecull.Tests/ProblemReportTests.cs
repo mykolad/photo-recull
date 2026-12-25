@@ -10,7 +10,7 @@ public class ProblemReportTests
         IsStoreBuild: true,
         "Windows 11 (10.0.26100)",
         "uk-UA",
-        [(TargetLocation.OneDrive, PhotoFilter.IphoneOnly), (TargetLocation.NetworkFolder, PhotoFilter.All)]);
+        [TargetLocation.OneDrive, TargetLocation.NetworkFolder]);
 
     [Fact]
     public void Details_name_the_build_windows_language_and_folder_kinds()
@@ -19,7 +19,7 @@ public class ProblemReportTests
             "PhotoRecull 1.0.0 (Microsoft Store)\n"
             + "Windows 11 (10.0.26100)\n"
             + "Language: uk-UA\n"
-            + "Backup folders: OneDrive (iPhone photos), network folder (all photos)",
+            + "Backup folders: OneDrive, network folder",
             Report.Details);
     }
 

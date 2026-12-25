@@ -132,21 +132,6 @@
   <data name="Target_NameExplained" xml:space="preserve">
     <value>Як PhotoRecull називає цю папку. Пропонується з назви папки, доки ви не введете свою.</value>
   </data>
-  <data name="Target_Photos" xml:space="preserve">
-    <value>Фото для очищення</value>
-  </data>
-  <data name="Target_PhotosIphone" xml:space="preserve">
-    <value>Лише фото з iPhone (рекомендовано)</value>
-  </data>
-  <data name="Target_PhotosPhones" xml:space="preserve">
-    <value>Фото з iPhone та Android</value>
-  </data>
-  <data name="Target_PhotosAll" xml:space="preserve">
-    <value>Усі фото</value>
-  </data>
-  <data name="Target_PhotosExplained" xml:space="preserve">
-    <value>iPhone зберігає часовий пояс у кожному фото, тож вони точно збігаються з Google Фото. Багато Android-телефонів і камер цього не роблять: фото без часового поясу видаляється, лише якщо жодне із залишених вами фото не може ним бути. Фото з камер, не вибраних тут, не змінюються.</value>
-  </data>
   <data name="Library_DiscardTooltip" xml:space="preserve">
     <value>Забути це очищення. Жодні файли не переміщуються й не видаляються.</value>
   </data>
@@ -739,7 +724,7 @@
     <value>{0:0}%</value>
   </data>
   <data name="Review_SkippedExplained" xml:space="preserve">
-    <value>Без часу зйомки, з іншої камери в папці лише для фото з iPhone або без часового поясу біля меж періоду. PhotoRecull ніколи їх не переміщує й не видаляє.</value>
+    <value>Без часу зйомки або без часового поясу біля меж періоду. PhotoRecull ніколи їх не переміщує й не видаляє.</value>
   </data>
   <data name="Review_NothingSkipped" xml:space="preserve">
     <value>Нічого не пропущено.</value>
@@ -1998,9 +1983,6 @@
   <data name="Setup_ChangeCredentials" xml:space="preserve">
     <value>Змінити…</value>
   </data>
-  <data name="Setup_MoreInSettings" xml:space="preserve">
-    <value>Які камери очищати, можна вибрати в налаштуваннях.</value>
-  </data>
   <data name="Settings_SignedInTitle" xml:space="preserve">
     <value>Вхід виконано</value>
   </data>
@@ -2015,12 +1997,6 @@
   </data>
   <data name="Settings_FolderWithSubfolders" xml:space="preserve">
     <value>{0} · разом із вкладеними папками</value>
-  </data>
-  <data name="Settings_OtherCameras" xml:space="preserve">
-    <value>Фото з інших камер</value>
-  </data>
-  <data name="Settings_PhotosDiffer" xml:space="preserve">
-    <value>Різні для кожної папки</value>
   </data>
   <data name="Settings_VersionOpenSource" xml:space="preserve">
     <value>Версія {0} · відкритий код</value>
@@ -2210,5 +2186,32 @@
   </data>
   <data name="Review_PreparingThumbnails" xml:space="preserve">
     <value>Підготовка мініатюр: {0:N0} з {1:N0}</value>
+  </data>
+  <data name="Review_CamerasPhones" xml:space="preserve">
+    <value>iPhone та Android</value>
+  </data>
+  <data name="Review_CamerasIphone" xml:space="preserve">
+    <value>iPhone</value>
+  </data>
+  <data name="Review_CamerasAndroid" xml:space="preserve">
+    <value>Android</value>
+  </data>
+  <data name="Review_CamerasAll" xml:space="preserve">
+    <value>Усе</value>
+  </data>
+  <data name="Review_CamerasWithCount" xml:space="preserve">
+    <value>{0} ({1:N0})</value>
+  </data>
+  <data name="Review_CamerasTooltip" xml:space="preserve">
+    <value>Чиї фото показувати й видаляти. Фото з інших камер не змінюються.</value>
+  </data>
+  <data name="Review_CamerasSpoken" xml:space="preserve">
+    <value>Фото з: {0}</value>
+  </data>
+  <data name="Review_NoPhotosFromCameras" xml:space="preserve">
+    <value>У цьому періоді немає фото з цих камер. Виберіть «Усе», щоб побачити інші.</value>
+  </data>
+  <data name="Setup_CamerasInReview" xml:space="preserve">
+    <value>Фото з яких камер очищати, вибирається під час перегляду.</value>
   </data>
 </root>

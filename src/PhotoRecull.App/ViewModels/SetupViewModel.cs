@@ -9,7 +9,7 @@ using PhotoRecull.Core;
 namespace PhotoRecull.App.ViewModels;
 
 // First run: where the photos kept are told from, then the backup folders to repeat it in.
-// Signing in to Google can wait for the first pick; the cameras to clean up are in Settings.
+// Signing in to Google can wait for the first pick.
 public sealed partial class SetupViewModel : ObservableObject
 {
     public SetupViewModel()
