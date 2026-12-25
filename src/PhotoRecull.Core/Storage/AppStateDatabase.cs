@@ -432,6 +432,7 @@ public sealed partial class AppStateDatabase
                 PhotosRecorded = reader.GetBoolean(11),
                 WentToRecycleBin = reader.IsDBNull(12) ? null : reader.GetBoolean(12),
                 RanOnThisPc = ranOnThisPc,
+                ComputerId = reader.IsDBNull(13) ? "" : reader.GetString(13),
                 IsDestinationKnownHere = ranOnThisPc || (!reader.IsDBNull(5) && IsSamePlaceOnEveryPc(reader.GetString(5), sharedFolders)),
             });
         }

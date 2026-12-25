@@ -44,6 +44,8 @@ public record CleanupRun(
     // False for a run in a library restored from another PC: its folders may not be on this one.
     public bool RanOnThisPc { get; init; } = true;
 
+    public string ComputerId { get; init; } = "";
+
     // False when the destination is a path of another PC that could be something else here.
     public bool IsDestinationKnownHere { get; init; } = true;
 

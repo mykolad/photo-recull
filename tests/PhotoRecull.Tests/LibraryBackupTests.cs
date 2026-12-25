@@ -492,6 +492,65 @@ public sealed class LibraryBackupTests : IDisposable
     }
 
     [Fact]
+    public void TheSamePathOnTwoPcs_IsTwoPlaces()
+    {
+        var reviewFolder = Path.Combine(_root, "review");
+        var staged = Path.Combine(reviewFolder, "a.heic");
+        void Run(Pc pc, Cleanup cleanup, CleanupAction action, int day)
+        {
+            var original = Path.Combine(pc.OneDrive, "a.heic");
+            bool isStage = action == CleanupAction.Staged;
+            var run = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch.AddDays(day), action, cleanup.Targets![0], isStage ? reviewFolder : null, 0, 0, 0);
+            long id = pc.Library.StartRun(run);
+            pc.Library.RecordRunFile(id, new RunFile(isStage ? original : staged, isStage ? staged : null, null, null, true, null, 5));
+            pc.Library.CompleteRunsWithCleanup(cleanup with { State = CleanupState.Staged, StagedCount = 1 }, [run with { Id = id, SucceededCount = 1 }]);
+        }
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        var ofFirst = first.AddCleanup(1);
+        Run(first, ofFirst, CleanupAction.Staged, 1);
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        var ofSecond = second.AddCleanup(2);
+        Run(second, ofSecond, CleanupAction.Staged, 2);
+        Directory.CreateDirectory(reviewFolder);
+        File.WriteAllText(staged, "photo");
+
+        // The second PC's own photo, even of the size of the first one's.
+        Assert.Single(StagedPhotos.Load(second.Library, ofSecond.Id).Photos);
+        Assert.Empty(StagedPhotos.Load(second.Library, ofFirst.Id).Photos);
+        Assert.Empty(StagedPhotos.SettleStagedCleanups(second.Library));
+
+        // On the first PC, it's the other way round.
+        second.Backup.Save();
+        first.Backup.Restore();
+        Assert.Single(StagedPhotos.Load(first.Library, ofFirst.Id).Photos);
+        Assert.Empty(StagedPhotos.Load(first.Library, ofSecond.Id).Photos);
+
+        File.Delete(staged);
+        Run(second, ofSecond, CleanupAction.Deleted, 3);
+        Assert.Equal([ofSecond.Id], StagedPhotos.SettleStagedCleanups(second.Library).Select(c => c.Id));
+    }
+
+    [Fact]
+    public void OneDriveOfAnEarlierRestore_IsntTrustedForTheNext()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        Assert.Equal([second.OneDrive], second.File.Current.SharedOneDriveFolders);
+
+        var third = new Pc(_root, "third") { OneDriveAccount = "another" }.TurnOn();
+        third.Backup.Restore();
+        third.AddCleanup(1);
+        third.Backup.Save();
+        second.Backup.Restore();
+
+        Assert.Empty(second.File.Current.SharedOneDriveFolders);
+    }
+
+    [Fact]
     public void PhotosMovedAgainByThisPc_CountAsGoneOnceDeleted()
     {
         var first = new Pc(_root, "first").SetUp().TurnOn();

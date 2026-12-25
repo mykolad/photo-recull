@@ -203,8 +203,8 @@ public sealed class LibraryBackup(
             {
                 thisPc.Update(p => p.WithBackup(backup, FingerprintOf(library.DatabasePath)) with
                 {
-                    SharedOneDriveFolders = p.SharedOneDriveFolders
-                        .Union(shared.Select(f => oneDriveHere[f.Key]), StringComparer.OrdinalIgnoreCase).ToList(),
+                    // Not those of an earlier restore: another account can have the place now.
+                    SharedOneDriveFolders = shared.Select(f => oneDriveHere[f.Key]).ToList(),
                 });
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SqliteException)

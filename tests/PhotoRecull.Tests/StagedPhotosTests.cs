@@ -229,6 +229,18 @@ public class StagedPhotosTests : IDisposable
     }
 
     [Fact]
+    public void StillStaged_KeepsALegacyRunsPhoto_WhenAnotherPcHasOneAtItsPath()
+    {
+        var staged = FileAt(InStage("IMG_1.HEIC"));
+        var legacyRun = RecordedStageRun(0) with { Id = 1, PhotosRecorded = false };
+        var onAnotherPc = RecordedStageRun(1) with { Id = 2, RanOnThisPc = false, IsDestinationKnownHere = false, ComputerId = "another" };
+        var owners = new StagePathOwners(
+            [(legacyRun, []), (onAnotherPc, [new RunFile(InTarget("IMG_1.HEIC"), staged, null, null, true, null, 10)])]);
+
+        Assert.Single(StagedPhotos.StillStaged([(legacyRun, [])], owners).Photos);
+    }
+
+    [Fact]
     public void StillStaged_KeepsAVideoThatCantBeChecked_WithItsPhoto()
     {
         // A share that isn't there stands in for a NAS that dropped out.

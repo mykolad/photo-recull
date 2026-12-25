@@ -26,7 +26,7 @@ public sealed record ThisPc
     // Folders of the user's other PCs, and where they said they are on this one.
     public Dictionary<string, string> MovedFolders { get; init; } = [];
 
-    // The folders of OneDrive accounts that a library restored here came from too.
+    // The folders of OneDrive accounts that the library last restored here came from too.
     public List<string> SharedOneDriveFolders { get; init; } = [];
 
     // What another PC's library says is in these is there: the same place, or the one the
