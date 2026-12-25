@@ -24,7 +24,7 @@ public sealed class PhotosPerCameras
     public int CountFor(PhotoFilter cameras) => _counts[cameras];
 
     /// <summary>The given files and every copy of them that any choice of cameras shows.</summary>
-    public IReadOnlyCollection<string> EveryCopyOf(IEnumerable<string> paths)
+    public ICollection<string> EveryCopyOf(IEnumerable<string> paths)
     {
         var copies = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var toLookUp = new Queue<string>(paths);
