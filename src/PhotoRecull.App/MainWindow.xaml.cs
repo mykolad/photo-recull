@@ -133,20 +133,30 @@ public sealed partial class MainWindow : Window
     {
         CheckingBackupPanel.Visibility = Visibility.Visible;
         string? problem = null;
-        var find = AppServices.Backup.FindToTakeUnaskedAsync();
-        if (await Task.WhenAny(find, Task.Delay(LongestBackupWait)) == find && await find is { } found)
+        // All of it is on this PC after this: the rest waits for no OneDrive or network.
+        var fetch = AppServices.Backup.FetchToTakeUnaskedAsync();
+        if (await Task.WhenAny(fetch, Task.Delay(LongestBackupWait)) != fetch)
         {
-            string? restored;
-            (restored, problem) = await LibraryBackupDialogs.TakeAsync(Content.XamlRoot, found.Folder, found.Backup);
-            if (restored is not null)
+            _ = DisposeOnceFetchedAsync();
+        }
+        else if (await fetch is { } fetched)
+        {
+            using (fetched)
             {
-                CheckingBackupPanel.Visibility = Visibility.Collapsed;
-                ShowShell(restored);
-                return;
+                if (await AppServices.Backup.RestoreFetchedAsync(fetched))
+                {
+                    var restored = await LibraryBackupDialogs.FinishRestoringAsync(Content.XamlRoot, fetched.Info);
+                    CheckingBackupPanel.Visibility = Visibility.Collapsed;
+                    ShowShell(restored);
+                    return;
+                }
             }
+            problem = AppServices.Backup.ProblemText;
         }
         CheckingBackupPanel.Visibility = Visibility.Collapsed;
         ShowSetup(problem);
+
+        async Task DisposeOnceFetchedAsync() => (await fetch)?.Dispose();
     }
 
     public void ShowSetup(string? backupProblem = null) => RootFrame.Navigate(typeof(SetupPage), backupProblem);

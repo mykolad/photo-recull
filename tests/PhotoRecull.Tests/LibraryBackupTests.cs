@@ -243,6 +243,41 @@ public sealed class LibraryBackupTests : IDisposable
     }
 
     [Fact]
+    public void AFetchedBackup_IsRestoredWithoutItsFolder()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        first.AddCleanup(1);
+        first.Backup.Save();
+        var second = new Pc(_root, "second");
+
+        using (var fetched = second.Backup.Fetch(second.BackupFolder)!)
+        {
+            Directory.Move(second.BackupFolder, second.BackupFolder + "-offline");
+            second.Backup.RestoreFetched(fetched);
+        }
+        Directory.Move(second.BackupFolder + "-offline", second.BackupFolder);
+
+        Assert.Equal([1], second.Months);
+        Assert.Equal(LibraryBackupStatus.UpToDate, second.Backup.Check().Status);
+        Assert.Empty(Directory.GetFiles(second.DataFolder, "*.tmp"));
+    }
+
+    [Fact]
+    public void AFetchedBackupGivenUpOn_ChangesNothing()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        first.Backup.Save();
+        var second = new Pc(_root, "second");
+        using var fetched = second.Backup.Fetch(second.BackupFolder);
+
+        // Given up on: Setup starts, and what comes in afterwards changes nothing.
+        second.Backup.StartAfresh();
+
+        Assert.False(second.File.Current.IsBackupOn);
+        Assert.Null(second.Library.LoadSettings().SetupCompletedAt);
+    }
+
+    [Fact]
     public void ABackup_IsTakenUnasked_OnANewPc_ButNotWhereItWasTurnedOff()
     {
         var pc = new Pc(_root, "first");

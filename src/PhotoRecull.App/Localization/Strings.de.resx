@@ -1936,10 +1936,10 @@
     <value>Bisher {0:N0} Dateien geprüft</value>
   </data>
   <data name="Review_GapWillRemoveTakeout_one" xml:space="preserve">
-    <value>Ihr Google Takeout-Export enthält keine Fotos vom {1}. {0:N0} Foto auf {2} von diesen Tagen wird entfernt. Wenn es nach dem Export aufgenommen wurde, ändern Sie den Zeitraum.</value>
+    <value>Ihr Google Takeout-Export enthält vielleicht nicht alle Fotos vom {1}. {0:N0} Foto auf {2} von diesen Tagen wird entfernt. Wenn es nach dem Export aufgenommen wurde, ändern Sie den Zeitraum.</value>
   </data>
   <data name="Review_GapWillRemoveTakeout_other" xml:space="preserve">
-    <value>Ihr Google Takeout-Export enthält keine Fotos vom {1}. {0:N0} Fotos auf {2} von diesen Tagen werden entfernt. Wenn sie nach dem Export aufgenommen wurden, ändern Sie den Zeitraum.</value>
+    <value>Ihr Google Takeout-Export enthält vielleicht nicht alle Fotos vom {1}. {0:N0} Fotos auf {2} von diesen Tagen werden entfernt. Wenn welche nach dem Export aufgenommen wurden, ändern Sie den Zeitraum.</value>
   </data>
   <data name="StartEmpty_Title" xml:space="preserve">
     <value>Mit einer leeren Bibliothek beginnen</value>
@@ -1961,5 +1961,14 @@
   </data>
   <data name="StartEmpty_Failed" xml:space="preserve">
     <value>Neu beginnen war nicht möglich: {0}</value>
+  </data>
+  <data name="Range_UpToTodayTakeoutExplained" xml:space="preserve">
+    <value>Ihr Google Takeout-Export enthält vielleicht nicht alle Fotos nach dem {0}. Fotos auf {1} aus dem Zeitraum {2} würden entfernt, auch behaltene.</value>
+  </data>
+  <data name="Flow_DaysOutsideExport" xml:space="preserve">
+    <value>Ihr Google Takeout-Export enthält vielleicht nicht alle Fotos von diesen Tagen: {0}. Fotos in Ihren Sicherungsordnern, die darin fehlen, werden zum Entfernen markiert, auch behaltene.</value>
+  </data>
+  <data name="Flow_TakeoutHasNoWholeDay" xml:space="preserve">
+    <value>Der Export wurde zu früh nach seinem ersten Foto vom {0} erstellt, um zu erkennen, welche Fotos dieses Tages Sie behalten haben. Erstellen Sie frühestens am Tag danach einen neuen Export. Es wurde nichts gespeichert.</value>
   </data>
 </root>

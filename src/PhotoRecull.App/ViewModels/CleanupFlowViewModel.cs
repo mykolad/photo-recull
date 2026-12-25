@@ -571,9 +571,14 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         if (pickedCleanup is null)
         {
             var neighbors = CleanupNeighbors.For(AllCleanups(), null);
+            if (lastDayInExport < earliest)
+            {
+                PickError = AppText.Strings.Format("Flow_TakeoutHasNoWholeDay", DateRangeLabel.FormatDay(earliest));
+                return false;
+            }
             var suggested = RangeSuggestions.For(earliest, latest, neighbors, Today, lastDayInExport)
                 .Find(s => s.Kind != RangeSuggestionKind.UpToToday)
-                ?? new RangeSuggestion(RangeSuggestionKind.PickedPhotosOnly, "", earliest, latest);
+                ?? new RangeSuggestion(RangeSuggestionKind.PickedPhotosOnly, "", earliest, lastDayInExport < latest ? lastDayInExport.Value : latest);
             pickedCleanup = new Cleanup(Guid.NewGuid(), suggested.From, suggested.To, CleanupState.Picked,
                 timestamps.Count, now, now) { Targets = Targets.ToList() };
         }
@@ -633,6 +638,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     public DateOnly? EarliestPickedDay => _cleanup?.EarliestPickedDay;
 
     public DateOnly? LatestPickedDay => _cleanup?.LatestPickedDay;
+
+    public DateOnly? LastComparableDay => _cleanup?.LastComparableDay;
 
     public (DateOnly From, DateOnly To)? CurrentRange => _cleanup is null ? null : (_cleanup.From, _cleanup.To);
 

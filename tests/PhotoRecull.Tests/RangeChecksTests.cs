@@ -24,6 +24,22 @@ public class RangeChecksTests
         ], outside);
     }
 
+    [Theory]
+    // The last photo's own day, when the export was made that day; and later days without photos.
+    [InlineData("2026-10-13", "2026-10-13")]
+    [InlineData("2026-10-20", "2026-10-14")]
+    [InlineData(null, "2026-10-14")]
+    public void LastComparableDay_IsWithinTheExportAndThePick(string? lastDayInExport, string expected)
+    {
+        var cleanup = new Cleanup(Guid.NewGuid(), new(2026, 10, 1), new(2026, 10, 31), CleanupState.Picked, 1, default, default)
+        {
+            LatestPickedDay = new(2026, 10, 14),
+            LastDayInExport = lastDayInExport is null ? null : DateOnly.Parse(lastDayInExport, CultureInfo.InvariantCulture),
+        };
+
+        Assert.Equal(DateOnly.Parse(expected, CultureInfo.InvariantCulture), cleanup.LastComparableDay);
+    }
+
     [Fact]
     public void DaysOutsideThePick_RangeWithinThePick_None()
     {

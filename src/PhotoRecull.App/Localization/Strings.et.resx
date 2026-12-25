@@ -1936,10 +1936,10 @@
     <value>Seni kontrollitud {0:N0} faili</value>
   </data>
   <data name="Review_GapWillRemoveTakeout_one" xml:space="preserve">
-    <value>Teie Google Takeouti ekspordis pole fotosid päevadest {1}. Asukohast {2} eemaldatakse neist päevadest {0:N0} foto. Kui see on tehtud pärast eksporti, muutke vahemikku.</value>
+    <value>Teie Google Takeouti ekspordis ei pruugi olla kõiki fotosid päevadest {1}. Asukohast {2} eemaldatakse neist päevadest {0:N0} foto. Kui see on tehtud pärast eksporti, muutke vahemikku.</value>
   </data>
   <data name="Review_GapWillRemoveTakeout_other" xml:space="preserve">
-    <value>Teie Google Takeouti ekspordis pole fotosid päevadest {1}. Asukohast {2} eemaldatakse neist päevadest {0:N0} fotot. Kui need on tehtud pärast eksporti, muutke vahemikku.</value>
+    <value>Teie Google Takeouti ekspordis ei pruugi olla kõiki fotosid päevadest {1}. Asukohast {2} eemaldatakse neist päevadest {0:N0} fotot. Kui mõni neist on tehtud pärast eksporti, muutke vahemikku.</value>
   </data>
   <data name="StartEmpty_Title" xml:space="preserve">
     <value>Alusta tühja koguga</value>
@@ -1961,5 +1961,14 @@
   </data>
   <data name="StartEmpty_Failed" xml:space="preserve">
     <value>Uuesti alustamine ebaõnnestus: {0}</value>
+  </data>
+  <data name="Range_UpToTodayTakeoutExplained" xml:space="preserve">
+    <value>Teie Google Takeouti ekspordis ei pruugi olla kõiki fotosid pärast kuupäeva {0}. Asukoha {1} fotod vahemikust {2} eemaldataks, ka need, mille alles jätsite.</value>
+  </data>
+  <data name="Flow_DaysOutsideExport" xml:space="preserve">
+    <value>Teie Google Takeouti ekspordis ei pruugi olla kõiki fotosid nendest päevadest: {0}. Teie varukoopiakaustade fotod, mida selles pole, märgitakse eemaldamiseks, ka need, mille alles jätsite.</value>
+  </data>
+  <data name="Flow_TakeoutHasNoWholeDay" xml:space="preserve">
+    <value>Eksport loodi liiga vara pärast selle esimest fotot ({0}), et näha, millised selle päeva fotod te alles jätsite. Looge uus eksport järgmisel päeval või hiljem. Midagi ei salvestatud.</value>
   </data>
 </root>

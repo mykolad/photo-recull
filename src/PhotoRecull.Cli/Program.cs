@@ -267,7 +267,8 @@ else if (useTakeout)
             Console.Error.WriteLine("ERROR: The export has no Google Photos items. Choose Google Photos when you create it, and give every .zip file of it.");
             return 1;
         }
-        var lastDayInExport = takeout.LastWholeDay(TimeZoneInfo.Local)!.Value;
+        // In UTC, as the days of --from and --to are.
+        var lastDayInExport = takeout.LastWholeDay(TimeZoneInfo.Utc)!.Value;
         if (toDate is null || toDate > lastDayInExport)
         {
             if (fromDate > lastDayInExport)

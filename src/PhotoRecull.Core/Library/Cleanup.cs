@@ -34,6 +34,9 @@ public record Cleanup(
 
     // Of a Google Takeout pick: photos taken after it aren't in the export, kept or not.
     public DateOnly? LastDayInExport { get; init; }
+
+    // Photos of later days have nothing to match, or may not be in the export.
+    public DateOnly? LastComparableDay => LastDayInExport < LatestPickedDay ? LastDayInExport : LatestPickedDay;
     public int? ToRemoveCount { get; init; }
 
     // What removing them frees, every copy on every backup; unknown once a run has

@@ -44,6 +44,15 @@ public sealed record LibraryBackupCheck(LibraryBackupStatus Status, LibraryBacku
 // One copy of the library and settings in a folder that OneDrive, say, takes to the user's
 // other PCs. Used from one PC at a time, not kept in step while two are open: a PC never
 // replaces a copy it hasn't seen without the user choosing to.
+public sealed class FetchedBackup(string folder, LibraryBackupInfo info, string copyPath, IDisposable copy) : IDisposable
+{
+    public string Folder { get; } = folder;
+    public LibraryBackupInfo Info { get; } = info;
+    public string CopyPath { get; } = copyPath;
+
+    public void Dispose() => copy.Dispose();
+}
+
 public sealed class LibraryBackup(
     AppStateDatabase library, ThisPcFile thisPc, string computerName, Func<Dictionary<string, string>> oneDriveFolders)
 {
@@ -73,10 +82,39 @@ public sealed class LibraryBackup(
     // What the backup in a folder holds, or null if there's none that can be read.
     public LibraryBackupInfo? Find(string folder)
     {
+        using var fetched = Fetch(folder);
+        return fetched?.Info;
+    }
+
+    // The whole backup, copied to this PC: the only part that waits for OneDrive or a network
+    // drive. Nothing is changed by it and nothing waits for it, so it can be given up on.
+    public FetchedBackup? Fetch(string folder)
+    {
+        var copy = CopyOf(folder);
+        if (copy is not null && TryReadInfo(copy.Path, out var info, out _))
+            return new(folder, info, copy.Path, copy);
+        copy?.Dispose();
+        return null;
+    }
+
+    // For a library not set up yet: turns backing up on there, and uses what was fetched.
+    public LibraryBackupInfo RestoreFetched(FetchedBackup fetched)
+    {
         lock (_working)
         {
-            using var copy = CopyOf(folder);
-            return copy is null || !TryReadInfo(copy.Path, out var info, out _) ? null : info;
+            FinishFolderChoice();
+            var before = thisPc.Current;
+            thisPc.Update(p => TurnedOn(p, fetched.Folder));
+            try
+            {
+                RestoreFrom(fetched.CopyPath, fetched.Info, isChosen: false);
+            }
+            catch
+            {
+                thisPc.Update(p => p with { IsBackupOn = false, BackupFolder = before.BackupFolder });
+                throw;
+            }
+            return fetched.Info;
         }
     }
 
@@ -200,48 +238,52 @@ public sealed class LibraryBackup(
                 throw new InvalidDataException();
             if (expected is not null && expected.Id != backup.Id)
                 return null;
-
-            var restored = new AppStateDatabase(copy.Path, thisPc.Current.ComputerId);
-            var oneDriveHere = oneDriveFolders();
-            var shared = backup.OneDriveFolders.Where(f => oneDriveHere.ContainsKey(f.Key)).ToList();
-            var namesHere = NamesHere(restored.LoadEveryPath(), backup.OneDriveFolders, oneDriveHere);
-            restored.MovePaths(new MovedFolders(namesHere));
-            restored.MovePaths(new MovedFolders(thisPc.Current.MovedFoldersFor(backup)));
-
-            // Trust in a folder ends before the library that ends it is here: if that can't be
-            // saved, nothing is replaced.
-            var sharedHere = shared.Select(f => oneDriveHere[f.Key]).ToList();
-            var stillShared = thisPc.Current.SharedOneDriveFolders.Intersect(sharedHere, StringComparer.OrdinalIgnoreCase).ToList();
-            if (stillShared.Count < thisPc.Current.SharedOneDriveFolders.Count)
-                thisPc.Update(p => p with { SharedOneDriveFolders = stillShared });
-
-            using (var source = Open(copy.Path))
-            {
-                Execute(source, "ATTACH $library AS here", ("$library", library.DatabasePath));
-                Execute(source, $"""
-                    DROP TABLE backup_info;
-                    INSERT INTO google_token SELECT * FROM here.google_token;
-                    INSERT INTO settings SELECT * FROM here.settings WHERE key IN ({OwnSettings});
-                    DETACH here;
-                    """);
-                Execute(source, "INSERT OR REPLACE INTO settings (key, value) VALUES ($key, $folders)",
-                    ("$key", NamesHereSetting), ("$folders", JsonSerializer.Serialize(namesHere)));
-                PutInPlaceOfLibrary(source, isChosen ? LibraryNotChosenPath : LibraryBeforeRestorePath);
-            }
-            try
-            {
-                thisPc.Update(p => p.WithBackup(backup, FingerprintOf(library.DatabasePath)) with
-                {
-                    // Not those of an earlier restore: another account can have the place now.
-                    SharedOneDriveFolders = sharedHere,
-                });
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SqliteException)
-            {
-                // The library is replaced all the same, and callers have to know that. Without
-                // the note, the next check at worst asks which library to use.
-            }
+            RestoreFrom(copy.Path, backup, isChosen);
             return backup;
+        }
+    }
+
+    private void RestoreFrom(string copyPath, LibraryBackupInfo backup, bool isChosen)
+    {
+        var restored = new AppStateDatabase(copyPath, thisPc.Current.ComputerId);
+        var oneDriveHere = oneDriveFolders();
+        var shared = backup.OneDriveFolders.Where(f => oneDriveHere.ContainsKey(f.Key)).ToList();
+        var namesHere = NamesHere(restored.LoadEveryPath(), backup.OneDriveFolders, oneDriveHere);
+        restored.MovePaths(new MovedFolders(namesHere));
+        restored.MovePaths(new MovedFolders(thisPc.Current.MovedFoldersFor(backup)));
+
+        // Trust in a folder ends before the library that ends it is here: if that can't be
+        // saved, nothing is replaced.
+        var sharedHere = shared.Select(f => oneDriveHere[f.Key]).ToList();
+        var stillShared = thisPc.Current.SharedOneDriveFolders.Intersect(sharedHere, StringComparer.OrdinalIgnoreCase).ToList();
+        if (stillShared.Count < thisPc.Current.SharedOneDriveFolders.Count)
+            thisPc.Update(p => p with { SharedOneDriveFolders = stillShared });
+
+        using (var source = Open(copyPath))
+        {
+            Execute(source, "ATTACH $library AS here", ("$library", library.DatabasePath));
+            Execute(source, $"""
+                DROP TABLE backup_info;
+                INSERT INTO google_token SELECT * FROM here.google_token;
+                INSERT INTO settings SELECT * FROM here.settings WHERE key IN ({OwnSettings});
+                DETACH here;
+                """);
+            Execute(source, "INSERT OR REPLACE INTO settings (key, value) VALUES ($key, $folders)",
+                ("$key", NamesHereSetting), ("$folders", JsonSerializer.Serialize(namesHere)));
+            PutInPlaceOfLibrary(source, isChosen ? LibraryNotChosenPath : LibraryBeforeRestorePath);
+        }
+        try
+        {
+            thisPc.Update(p => p.WithBackup(backup, FingerprintOf(library.DatabasePath)) with
+            {
+                // Not those of an earlier restore: another account can have the place now.
+                SharedOneDriveFolders = sharedHere,
+            });
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SqliteException)
+        {
+            // The library is replaced all the same, and callers have to know that. Without
+            // the note, the next check at worst asks which library to use.
         }
     }
 
@@ -347,10 +389,15 @@ public sealed class LibraryBackup(
         lock (_working)
         {
             Directory.CreateDirectory(folder);
-            bool isSameFolder = string.Equals(folder, thisPc.Current.BackupFolder, StringComparison.OrdinalIgnoreCase);
-            thisPc.Update(p => (isSameFolder ? p : p with { LastBackupId = null, LastFingerprint = null, LastBackupAt = null })
-                with { IsBackupOn = true, BackupFolder = folder });
+            thisPc.Update(p => TurnedOn(p, folder));
         }
+    }
+
+    private static ThisPc TurnedOn(ThisPc pc, string folder)
+    {
+        bool isSameFolder = string.Equals(folder, pc.BackupFolder, StringComparison.OrdinalIgnoreCase);
+        return (isSameFolder ? pc : pc with { LastBackupId = null, LastFingerprint = null, LastBackupAt = null })
+            with { IsBackupOn = true, BackupFolder = folder };
     }
 
     // For a library that starts from nothing, on a new PC or in place of a damaged one: a
