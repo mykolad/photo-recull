@@ -94,7 +94,10 @@ internal static class LibraryBackupDialogs
                 // Two folders reading the same photos would list each twice.
                 bool overlaps = targets.Where(t => t != target).Select(t => here.GetValueOrDefault(t.FolderPath, t.FolderPath))
                     .Any(other => FileActions.IsSameOrInside(folder, other) || FileActions.IsSameOrInside(other, folder));
-                if (!overlaps)
+                // One chosen before isn't shown any more, so it isn't used either.
+                if (overlaps)
+                    here.Remove(target.FolderPath);
+                else
                     here[target.FolderPath] = folder;
                 found.Text = overlaps ? AppText.Strings.Format("Backup_FolderHereOverlaps", folder) : AppText.Strings.Format("Backup_FolderHere", folder);
                 found.Visibility = Visibility.Visible;

@@ -6,6 +6,7 @@ using PhotoRecull.App.Localization;
 using PhotoRecull.App.Services;
 using PhotoRecull.App.Views;
 using PhotoRecull.Core;
+using PhotoRecull.Core.Storage;
 
 namespace PhotoRecull.App.ViewModels;
 
@@ -27,7 +28,9 @@ public sealed partial class SetupViewModel : ObservableObject
 
     // ---------------------------------------------------------------- the library from another PC
 
-    private string? _foundBackupFolder;
+    // The one shown: restoring takes no other.
+    private (string Folder, LibraryBackupInfo Backup)? _found;
+    private int _lookups;
 
     [ObservableProperty]
     public partial bool HasFoundBackup { get; set; }
@@ -46,11 +49,15 @@ public sealed partial class SetupViewModel : ObservableObject
 
     private async Task LookForBackupAsync(string folder, bool saysIfNone)
     {
+        int lookup = ++_lookups;
         var backup = await AppServices.Backup.FindAsync(folder);
+        // Another folder was chosen meanwhile.
+        if (lookup != _lookups)
+            return;
+        _found = backup is null ? null : (folder, backup);
+        HasFoundBackup = backup is not null;
         if (backup is not null)
         {
-            _foundBackupFolder = folder;
-            HasFoundBackup = true;
             FoundBackupText = AppText.Strings.Plural("Setup_RestoreFound", backup.Cleanups, backup.ComputerName, LibraryBackupService.TimeText(backup.SavedAt));
         }
         RestoreError = backup is null && saysIfNone ? AppText.Strings.Format("Setup_NoBackupInFolder", folder) : null;
@@ -66,17 +73,23 @@ public sealed partial class SetupViewModel : ObservableObject
     [RelayCommand]
     private async Task RestoreAsync()
     {
+        if (_found is not { } found)
+            return;
         IsRestoring = true;
         await GooglePhotos.FinishWritingAsync();
-        await AppServices.Backup.TurnOnAsync(_foundBackupFolder!);
+        await AppServices.Backup.TurnOnAsync(found.Folder);
         // If that failed, the folder in use can still be an earlier one.
-        if (AppServices.Backup.Folder == _foundBackupFolder && await LibraryBackupDialogs.RestoreAsync(App.MainWindow.Content.XamlRoot) is { } restored)
+        if (AppServices.Backup.Folder == found.Folder
+            && await LibraryBackupDialogs.RestoreAsync(App.MainWindow.Content.XamlRoot, found.Backup) is { } restored)
         {
             App.MainWindow.ShowShell(restored);
             return;
         }
-        RestoreError = AppServices.Backup.ProblemText;
+        var problem = AppServices.Backup.ProblemText;
         await AppServices.Backup.TurnOffAsync();
+        // Another PC's can have come since: that one is offered now.
+        await LookForBackupAsync(found.Folder, saysIfNone: true);
+        RestoreError ??= problem;
         IsRestoring = false;
     }
 
