@@ -575,8 +575,15 @@ public sealed class LibraryBackupTests : IDisposable
         third.Backup.Restore();
         third.AddCleanup(1);
         third.Backup.Save();
-        second.Backup.Restore();
 
+        // Not saved, so nothing is replaced either.
+        var inTheWay = Directory.CreateDirectory(Path.Combine(second.DataFolder, "this-pc.json.new"));
+        Assert.ThrowsAny<Exception>(() => second.Backup.Restore());
+        Assert.Empty(second.Months);
+        inTheWay.Delete();
+
+        second.Backup.Restore();
+        Assert.Equal([1], second.Months);
         Assert.Empty(second.File.Current.SharedOneDriveFolders);
     }
 

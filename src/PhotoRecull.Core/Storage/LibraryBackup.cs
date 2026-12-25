@@ -181,6 +181,13 @@ public sealed class LibraryBackup(
             restored.MovePaths(new MovedFolders(shared.Select(f => KeyValuePair.Create(f.Value, oneDriveHere[f.Key]))));
             restored.MovePaths(new MovedFolders(thisPc.Current.MovedFolders));
 
+            // Trust in a folder ends before the library that ends it is here: if that can't be
+            // saved, nothing is replaced.
+            var sharedHere = shared.Select(f => oneDriveHere[f.Key]).ToList();
+            var stillShared = thisPc.Current.SharedOneDriveFolders.Intersect(sharedHere, StringComparer.OrdinalIgnoreCase).ToList();
+            if (stillShared.Count < thisPc.Current.SharedOneDriveFolders.Count)
+                thisPc.Update(p => p with { SharedOneDriveFolders = stillShared });
+
             using (var source = Open(copy.Path))
             {
                 Execute(source, "ATTACH $library AS here", ("$library", library.DatabasePath));
@@ -204,7 +211,7 @@ public sealed class LibraryBackup(
                 thisPc.Update(p => p.WithBackup(backup, FingerprintOf(library.DatabasePath)) with
                 {
                     // Not those of an earlier restore: another account can have the place now.
-                    SharedOneDriveFolders = shared.Select(f => oneDriveHere[f.Key]).ToList(),
+                    SharedOneDriveFolders = sharedHere,
                 });
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SqliteException)
