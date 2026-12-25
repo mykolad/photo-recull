@@ -204,9 +204,19 @@ public sealed partial class CleanupFlowPage : Page
             ViewModel.Review?.ShowFilter(filter);
     }
 
-    // The filter sits beside the headline while both fit, else on a row of its own under it.
-    private void OnReviewSummarySizeChanged(object sender, SizeChangedEventArgs e) =>
-        PlaceBesideOrUnder(ReviewSummary, ReviewHeadline, ReviewFilterBar, e.NewSize.Width, HorizontalAlignment.Left);
+    private void OnReviewSummarySizeChanged(object sender, SizeChangedEventArgs e) => PlaceReviewFilterBar();
+
+    private void OnReviewChoicesSizeChanged(object sender, SizeChangedEventArgs e) => PlaceReviewFilterBar();
+
+    // The filters sit beside the headline while both fit, else on a row of their own under it,
+    // or on two when one is too narrow.
+    private void PlaceReviewFilterBar()
+    {
+        ReviewFilterBar.Orientation = Orientation.Horizontal;
+        PlaceBesideOrUnder(ReviewSummary, ReviewHeadline, ReviewFilterBar, ReviewSummary.ActualWidth, HorizontalAlignment.Left);
+        if (ReviewFilterBar.DesiredSize.Width > ReviewSummary.ActualWidth)
+            ReviewFilterBar.Orientation = Orientation.Vertical;
+    }
 
     // The buttons sit beside the text while both fit, else under it on the right.
     private void OnReviewCommandBarSizeChanged(object sender, SizeChangedEventArgs e) =>

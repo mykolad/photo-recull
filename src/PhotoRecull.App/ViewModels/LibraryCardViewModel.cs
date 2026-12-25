@@ -49,7 +49,8 @@ public sealed partial class LibraryCardViewModel : ObservableObject
                 $"{AppText.Strings.Get("Library_MovedAllBack")} · {AppText.Strings.Plural("Library_PickedCount", cleanup.PickedCount)}",
                 AppText.Strings.Get("Library_RunAgain")),
             // Marked as done without a run: every photo matched, or the rest were kept by hand.
-            CleanupState.Done when cleanup is { RemovedCount: 0, FreedBytes: 0, KeptByUserCount: 0, HasEverRun: false } => (AppText.Strings.Get("Library_InSync"), "",
+            // With only photos or only videos looked at, the others may not match.
+            CleanupState.Done when cleanup is { RemovedCount: 0, FreedBytes: 0, KeptByUserCount: 0, HasEverRun: false, Media: MediaFilter.PhotosAndVideos } => (AppText.Strings.Get("Library_InSync"), "",
                 $"{AppText.Strings.Get("Result_NothingToRemove")} · {AppText.Strings.Plural("Library_PickedCount", cleanup.PickedCount)}",
                 AppText.Strings.Get("Library_RunAgain")),
             CleanupState.Done when cleanup is { RemovedCount: 0, FreedBytes: 0 } => (AppText.Strings.Get("Library_Nothing"), AppText.Strings.Get("Library_UnitRemoved"),

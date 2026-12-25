@@ -85,8 +85,9 @@ public class CameraFilterTests : IDisposable
         database.SaveCleanup(cleanup);
         Assert.Equal(PhotoFilter.Phones, Assert.Single(database.LoadCleanups()).Cameras);
 
-        database.SaveCleanup(cleanup with { Cameras = PhotoFilter.All });
+        database.SaveCleanup(cleanup with { Cameras = PhotoFilter.All, Media = MediaFilter.Videos });
         Assert.Equal(PhotoFilter.All, Assert.Single(database.LoadCleanups()).Cameras);
+        Assert.Equal(MediaFilter.Videos, Assert.Single(database.LoadCleanups()).Media);
     }
 
     [Fact]

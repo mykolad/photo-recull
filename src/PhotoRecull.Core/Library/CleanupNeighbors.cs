@@ -21,4 +21,13 @@ public sealed record CleanupNeighbors(DateOnly? PreviousCleanupEnd, DateOnly? Ne
             previousEnds.Select(d => (DateOnly?)d).Max(),
             nextStarts.Select(d => (DateOnly?)d).Min());
     }
+
+    // Around the latest of the days that no cleanup has yet, or null when every one is taken.
+    public static CleanupNeighbors? AroundLatestFree(IEnumerable<DateOnly> days, IReadOnlyCollection<Cleanup> cleanups)
+    {
+        var latestFree = days.Distinct().Where(day => !cleanups.Any(c => c.From <= day && day <= c.To)).Max(day => (DateOnly?)day);
+        return latestFree is not { } free ? null : new CleanupNeighbors(
+            cleanups.Where(c => c.To < free).Max(c => (DateOnly?)c.To),
+            cleanups.Where(c => c.From > free).Min(c => (DateOnly?)c.From));
+    }
 }

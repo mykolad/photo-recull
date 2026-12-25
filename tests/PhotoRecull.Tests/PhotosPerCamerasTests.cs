@@ -40,5 +40,7 @@ public class PhotosPerCamerasTests
     {
         Assert.Equal(2, Photos.CountFor(PhotoFilter.All));
         Assert.Equal(2, Photos.CountFor(PhotoFilter.IphoneOnly));
+        Assert.Equal(2, Photos.CountFor(PhotoFilter.All, MediaFilter.Photos));
+        Assert.Equal(0, Photos.CountFor(PhotoFilter.All, MediaFilter.Videos));
     }
 }

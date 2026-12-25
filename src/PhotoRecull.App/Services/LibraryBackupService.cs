@@ -76,11 +76,11 @@ internal sealed class LibraryBackupService
     // On a new PC, or when the app was installed again: the backup to carry on from.
     public async Task<FetchedBackup?> FetchToTakeUnaskedAsync()
     {
-        if (!_thisPc.Current.TakesBackupUnasked || (Folder ?? SuggestedFolder) is not { } folder)
+        if (!_thisPc.Current.TakesBackupUnasked)
             return null;
         try
         {
-            return await Task.Run(() => _backup.Fetch(folder));
+            return await Task.Run(() => (Folder ?? SuggestedFolder) is { } folder ? _backup.Fetch(folder) : null);
         }
         catch (Exception ex) when (IsExpected(ex))
         {

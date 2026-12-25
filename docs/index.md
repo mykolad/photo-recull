@@ -198,7 +198,8 @@ copies stay; the command-line version can compare with iCloud Photos' folder ins
 **What about photos from other phones or cameras?**
 By default PhotoRecull shows and removes photos from iPhones and Android phones. In Review
 you can choose only one of them, or everything; photos from cameras not chosen are left
-alone. An iPhone saves the time zone with its photos, so they match Google Photos exactly. A
+alone. The same goes for photos and videos: Review can show and remove only one of them.
+An iPhone saves the time zone with its photos, so they match Google Photos exactly. A
 photo saved without its time zone (some Android phones and cameras, older iPhones) stays whenever one of the photos you kept could be it, in any time zone, so a burst from
 such a camera stays whole when you kept one frame. It's only removed when none of the
 photos you kept could be it.

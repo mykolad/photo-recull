@@ -657,7 +657,8 @@ public sealed class LibraryBackupTests : IDisposable
                 ALTER TABLE run_files DROP COLUMN video_bytes;
                 ALTER TABLE review_folder_files DROP COLUMN is_gone;
                 ALTER TABLE cleanups DROP COLUMN last_day_in_export;
-                PRAGMA user_version = {AppStateDatabase.SchemaVersion - 2};
+                ALTER TABLE cleanups DROP COLUMN media;
+                PRAGMA user_version = {AppStateDatabase.SchemaVersion - 3};
                 """;
             command.ExecuteNonQuery();
         }

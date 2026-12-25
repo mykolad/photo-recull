@@ -889,7 +889,7 @@
     <comment>Review's Skipped tab, when empty.</comment>
   </data>
   <data name="Review_AllToRemove" xml:space="preserve">
-    <value>Every photo in this range is marked to remove. Show all photos to review them.</value>
+    <value>Everything shown is marked to remove. Choose “All” to review it.</value>
     <comment>Review, hiding photos to remove, when all are.</comment>
   </data>
   <data name="Review_NoPhotos" xml:space="preserve">
@@ -1069,11 +1069,11 @@
     <comment>Title of the Delete dialog. {0}: how many.</comment>
   </data>
   <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
-    <value>Deleting on {0} skips the Windows Recycle Bin, so it's permanent unless the NAS keeps its own recycle bin for the shared folder. Its recycle bin folder shows it was turned on once; check it still is (on Synology: Control Panel › Shared Folder › Edit). Make sure every photo you kept was picked.</value>
+    <value>Deleting on {0} skips the Windows Recycle Bin, so it's permanent unless the NAS keeps its own recycle bin for the shared folder. Its recycle bin folder shows it was turned on once; check it still is (on Synology: Control Panel › Shared Folder › Edit). Make sure everything you kept was picked.</value>
     <comment>Delete dialog warning for a NAS where a recycle bin folder exists. {0}: backup names, separated by commas. Use Synology's names for its menus in this language.</comment>
   </data>
   <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
-    <value>Deleting on {0} skips the Windows Recycle Bin, so it's permanent unless the NAS keeps its own recycle bin for the shared folder. To be able to undo it, turn it on first (on Synology: Control Panel › Shared Folder › Edit; on QNAP: the shared folder's Network Recycle Bin). Make sure every photo you kept was picked.</value>
+    <value>Deleting on {0} skips the Windows Recycle Bin, so it's permanent unless the NAS keeps its own recycle bin for the shared folder. To be able to undo it, turn it on first (on Synology: Control Panel › Shared Folder › Edit; on QNAP: the shared folder's Network Recycle Bin). Make sure everything you kept was picked.</value>
     <comment>Delete dialog warning for a NAS with no recycle bin folder seen. {0}: backup names. Use Synology's and QNAP's names for their menus in this language.</comment>
   </data>
   <data name="Delete_PermanentShort" xml:space="preserve">
@@ -1337,7 +1337,7 @@
     <comment>Review: check box under the error that nothing matched. Moving and deleting stay off until it's ticked.</comment>
   </data>
   <data name="Review_MostRemoved" xml:space="preserve">
-    <value>This would remove {0:P0} of the photos on {1} from these dates, more than usual. Make sure your pick includes everything you kept.</value>
+    <value>This would remove {0:P0} of what's shown here from {1}, more than usual. Make sure your pick includes everything you kept.</value>
     <comment>Review warning. {0} is the share of photos to remove, as a percentage; {1} the backup folder names.</comment>
   </data>
   <data name="Review_FilterToRemove" xml:space="preserve">
@@ -1469,7 +1469,7 @@
     <comment>Review, in place of the photos when nothing would be removed. {0} is the backup folders, {1} the date range.</comment>
   </data>
   <data name="Review_KeptEveryPhoto" xml:space="preserve">
-    <value>You kept every photo. Nothing will be removed.</value>
+    <value>You kept everything. Nothing will be removed.</value>
     <comment>Review, To remove filter, when every photo to remove was kept by hand.</comment>
   </data>
   <data name="Review_BurstLabel_one" xml:space="preserve">
@@ -1509,15 +1509,15 @@
     <comment>Review command bar when nothing would be moved or deleted. {0} is the backup folders.</comment>
   </data>
   <data name="Review_GooglePhotosUnchanged" xml:space="preserve">
-    <value>Google Photos isn't changed. Press Keep on any photo you forgot to pick.</value>
+    <value>Google Photos isn't changed. Press Keep on anything you forgot to pick.</value>
     <comment>Review command bar, under the count.</comment>
   </data>
   <data name="Review_GooglePhotosUnchangedKept_one" xml:space="preserve">
-    <value>Google Photos isn't changed. {0:N0} kept by you. Press Keep on any photo you forgot to pick.</value>
+    <value>Google Photos isn't changed. {0:N0} kept by you. Press Keep on anything you forgot to pick.</value>
     <comment>Review command bar, under the count, once photos were kept by hand.</comment>
   </data>
   <data name="Review_GooglePhotosUnchangedKept_other" xml:space="preserve">
-    <value>Google Photos isn't changed. {0:N0} kept by you. Press Keep on any photo you forgot to pick.</value>
+    <value>Google Photos isn't changed. {0:N0} kept by you. Press Keep on anything you forgot to pick.</value>
     <comment>Review command bar, under the count, once photos were kept by hand.</comment>
   </data>
   <data name="Review_MoveToReviewFolder_one" xml:space="preserve">
@@ -2625,7 +2625,171 @@
     <comment>Pick page error: every photo in the Google Takeout export is from the day it was made. {0} is that day.</comment>
   </data>
   <data name="Flow_TakeoutDaysAlreadyCleaned" xml:space="preserve">
-    <value>Your cleanups already cover the days this export has whole, up to {0}. Create a new export for later photos, or open one of those cleanups to read this export there. Nothing was saved.</value>
+    <value>Your cleanups already cover every day with photos in this export, up to {0}. Create a new export for later photos, or open one of those cleanups to read this export there. Nothing was saved.</value>
     <comment>Pick page error, for a new cleanup from a Google Takeout export. {0} is the last day the export has every photo of.</comment>
+  </data>
+  <data name="Review_MediaBoth" xml:space="preserve">
+    <value>Photos and videos</value>
+    <comment>Review, the choice of what to show and remove.</comment>
+  </data>
+  <data name="Review_MediaPhotos" xml:space="preserve">
+    <value>Photos</value>
+    <comment>Review, the choice of what to show and remove: photos only.</comment>
+  </data>
+  <data name="Review_MediaVideos" xml:space="preserve">
+    <value>Videos</value>
+    <comment>Review, the choice of what to show and remove: videos only.</comment>
+  </data>
+  <data name="Review_MediaTooltip" xml:space="preserve">
+    <value>Show and remove photos, videos or both. What isn't shown is left alone. A Live Photo is a photo, and its video goes with it.</value>
+    <comment>Tooltip of the choice of photos, videos or both in Review.</comment>
+  </data>
+  <data name="Review_MediaSpoken" xml:space="preserve">
+    <value>Shown: {0}</value>
+    <comment>Read out by a screen reader for the choice of photos, videos or both. {0} is the choice, such as "Videos".</comment>
+  </data>
+  <data name="Review_NothingOfThisKind" xml:space="preserve">
+    <value>Nothing to show with these choices in this range. Choose “Photos and videos” or other cameras to see the rest.</value>
+    <comment>Review, when only photos or only videos are shown and there are none. The quoted words are Review_MediaBoth.</comment>
+  </data>
+  <data name="Review_VideosToRemove_one" xml:space="preserve">
+    <value>{0:N0} video to remove</value>
+    <comment>Review headline when only videos are shown.</comment>
+  </data>
+  <data name="Review_VideosToRemove_other" xml:space="preserve">
+    <value>{0:N0} videos to remove</value>
+    <comment>Review headline when only videos are shown.</comment>
+  </data>
+  <data name="Review_VideosLeaveTargets_one" xml:space="preserve">
+    <value>{0:N0} video · {1} leaves {2}</value>
+    <comment>Review command bar when only videos are shown. {1} is their size, {2} the backup folders, such as "OneDrive".</comment>
+  </data>
+  <data name="Review_VideosLeaveTargets_other" xml:space="preserve">
+    <value>{0:N0} videos · {1} leave {2}</value>
+    <comment>Review command bar when only videos are shown. {1} is their size, {2} the backup folders, such as "OneDrive".</comment>
+  </data>
+  <data name="Stage_VideosTitle_one" xml:space="preserve">
+    <value>Move {0:N0} video to the review folder?</value>
+    <comment>Title of the dialog that moves videos to the review folder.</comment>
+  </data>
+  <data name="Stage_VideosTitle_other" xml:space="preserve">
+    <value>Move {0:N0} videos to the review folder?</value>
+    <comment>Title of the dialog that moves videos to the review folder.</comment>
+  </data>
+  <data name="Stage_VideosButton_one" xml:space="preserve">
+    <value>Move {0:N0} video</value>
+    <comment>Button of the dialog that moves videos to the review folder.</comment>
+  </data>
+  <data name="Stage_VideosButton_other" xml:space="preserve">
+    <value>Move {0:N0} videos</value>
+    <comment>Button of the dialog that moves videos to the review folder.</comment>
+  </data>
+  <data name="Delete_VideosTitleFrom_one" xml:space="preserve">
+    <value>Delete {0:N0} video from {1}?</value>
+    <comment>Title of the dialog that deletes videos. {1} is the backup folders, such as "OneDrive, NAS".</comment>
+  </data>
+  <data name="Delete_VideosTitleFrom_other" xml:space="preserve">
+    <value>Delete {0:N0} videos from {1}?</value>
+    <comment>Title of the dialog that deletes videos. {1} is the backup folders, such as "OneDrive, NAS".</comment>
+  </data>
+  <data name="Delete_VideosButton_one" xml:space="preserve">
+    <value>Delete {0:N0} video</value>
+    <comment>Button that deletes the videos.</comment>
+  </data>
+  <data name="Delete_VideosButton_other" xml:space="preserve">
+    <value>Delete {0:N0} videos</value>
+    <comment>Button that deletes the videos.</comment>
+  </data>
+  <data name="Delete_KeptVideosStay_one" xml:space="preserve">
+    <value>{0:N0} video you kept stays.</value>
+    <comment>In the dialog that deletes videos: the ones the user pressed Keep on.</comment>
+  </data>
+  <data name="Delete_KeptVideosStay_other" xml:space="preserve">
+    <value>{0:N0} videos you kept stay.</value>
+    <comment>In the dialog that deletes videos: the ones the user pressed Keep on.</comment>
+  </data>
+  <data name="Review_NoVideosMatch_one" xml:space="preserve">
+    <value>Nothing on {1} matches your pick, so the {0:N0} video there would be removed. Check that you picked from the right account and dates.</value>
+    <comment>Review warning when only videos are shown and nothing matched. {0} is how many videos would be removed, {1} the backup folders.</comment>
+  </data>
+  <data name="Review_NoVideosMatch_other" xml:space="preserve">
+    <value>Nothing on {1} matches your pick, so all {0:N0} videos there would be removed. Check that you picked from the right account and dates.</value>
+    <comment>Review warning when only videos are shown and nothing matched. {0} is how many videos would be removed, {1} the backup folders.</comment>
+  </data>
+  <data name="Review_VideosLeaveTargetsWithFiles_one" xml:space="preserve">
+    <value>{0:N0} video ({3:N0} files) · {1} leave {2}</value>
+    <comment>Review command bar when only videos are shown and some are on several backup folders. {1} is their size, {2} the backup folders, {3} the number of files (always 2 or more).</comment>
+  </data>
+  <data name="Review_VideosLeaveTargetsWithFiles_other" xml:space="preserve">
+    <value>{0:N0} videos ({3:N0} files) · {1} leave {2}</value>
+    <comment>Review command bar when only videos are shown and some are on several backup folders. {1} is their size, {2} the backup folders, {3} the number of files (always 2 or more).</comment>
+  </data>
+  <data name="Review_PhotosAlreadyMatch" xml:space="preserve">
+    <value>The photos on {0} already match what you kept in Google Photos for {1}. Videos aren't shown.</value>
+    <comment>Review, when only photos are shown and none is to remove. {0} is the backup folders, {1} the dates.</comment>
+  </data>
+  <data name="Review_VideosAlreadyMatch" xml:space="preserve">
+    <value>The videos on {0} already match what you kept in Google Photos for {1}. Photos aren't shown.</value>
+    <comment>Review, when only videos are shown and none is to remove. {0} is the backup folders, {1} the dates.</comment>
+  </data>
+  <data name="Review_GapWillRemoveVideos_one" xml:space="preserve">
+    <value>Your pick has no videos on {1}. {0:N0} video on {2} from those days will be removed. If you kept it, pick again and include it.</value>
+    <comment>As Review_GapWillRemove, when only videos are shown.</comment>
+  </data>
+  <data name="Review_GapWillRemoveVideos_other" xml:space="preserve">
+    <value>Your pick has no videos on {1}. {0:N0} videos on {2} from those days will be removed. If you kept any, pick again and include them.</value>
+    <comment>As Review_GapWillRemove, when only videos are shown.</comment>
+  </data>
+  <data name="Review_GapWillRemoveVideosTakeout_one" xml:space="preserve">
+    <value>Your Google Takeout export may not have every video from {1}. {0:N0} video on {2} from those days will be removed. If it was taken after the export was made, change the range.</value>
+    <comment>As Review_GapWillRemoveTakeout, when only videos are shown.</comment>
+  </data>
+  <data name="Review_GapWillRemoveVideosTakeout_other" xml:space="preserve">
+    <value>Your Google Takeout export may not have every video from {1}. {0:N0} videos on {2} from those days will be removed. If any were taken after the export was made, change the range.</value>
+    <comment>As Review_GapWillRemoveTakeout, when only videos are shown.</comment>
+  </data>
+  <data name="Done_VideosMovedTitle_one" xml:space="preserve">
+    <value>{0:N0} video moved to the review folder</value>
+    <comment>As Done_MovedTitle, when only videos were shown.</comment>
+  </data>
+  <data name="Done_VideosMovedTitle_other" xml:space="preserve">
+    <value>{0:N0} videos moved to the review folder</value>
+    <comment>As Done_MovedTitle, when only videos were shown.</comment>
+  </data>
+  <data name="Done_VideosRemoved_one" xml:space="preserve">
+    <value>{0:N0} video removed.</value>
+    <comment>As Done_Removed, when only videos were shown.</comment>
+  </data>
+  <data name="Done_VideosRemoved_other" xml:space="preserve">
+    <value>{0:N0} videos removed.</value>
+    <comment>As Done_Removed, when only videos were shown.</comment>
+  </data>
+  <data name="Done_VideosBusy_one" xml:space="preserve">
+    <value>{0:N0} video was busy ({1} was in use, often by OneDrive sync). Trying again…</value>
+    <comment>As Done_Busy, when only videos were shown.</comment>
+  </data>
+  <data name="Done_VideosBusy_other" xml:space="preserve">
+    <value>{0:N0} videos were busy ({1} and others were in use, often by OneDrive sync). Trying again…</value>
+    <comment>As Done_Busy, when only videos were shown.</comment>
+  </data>
+  <data name="Review_GapNothingExtraVideos" xml:space="preserve">
+    <value>Your pick has no videos on {0}. No videos on {1} from those days will be removed.</value>
+    <comment>As Review_GapNothingExtra, when only videos are shown.</comment>
+  </data>
+  <data name="Done_VideosLeftAlone" xml:space="preserve">
+    <value>Videos weren't shown, so they were left alone.</value>
+    <comment>On Done, after the number of photos removed, when only photos were shown in Review.</comment>
+  </data>
+  <data name="Done_PhotosLeftAlone" xml:space="preserve">
+    <value>Photos weren't shown, so they were left alone.</value>
+    <comment>On Done, after the number of videos removed, when only videos were shown in Review.</comment>
+  </data>
+  <data name="Result_StillInReviewFolder" xml:space="preserve">
+    <value>What you moved before is still in the review folder. Open {0} in Library to look at it and delete it.</value>
+    <comment>On Done, after Mark as done, when files moved earlier are still in the review folder. {0} is the cleanup, such as "1 Oct – 31 Oct 2026".</comment>
+  </data>
+  <data name="Result_CantCheckReviewFolder" xml:space="preserve">
+    <value>Couldn't open the review folder {0}, so what you moved there before may still be waiting. Open {1} in Library once the folder is available.</value>
+    <comment>On Done, after Mark as done, when the review folder can't be reached. {0} is its path, {1} the cleanup, such as "1 Oct – 31 Oct 2026".</comment>
   </data>
 </root>

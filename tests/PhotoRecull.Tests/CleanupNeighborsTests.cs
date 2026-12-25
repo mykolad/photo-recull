@@ -40,4 +40,34 @@ public class CleanupNeighborsTests
         Assert.Null(neighbors.EarliestAllowedStart);
         Assert.Null(neighbors.LatestAllowedEnd);
     }
+
+    // The export's photos are from 10 March, 20 June and 20 September.
+    private static readonly DateOnly[] ExportedDays = [new(2026, 3, 10), new(2026, 6, 20), new(2026, 9, 20)];
+
+    private static (DateOnly From, DateOnly To)? RangeOfExport(DateOnly lastDayInExport, params Cleanup[] cleanups) =>
+        RangeSuggestions.ToStartWith(ExportedDays, cleanups, today: new(2026, 12, 25), lastDayInExport) is { } range ? (range.From, range.To) : null;
+
+    [Fact]
+    public void AnExport_AfterTheOtherCleanups_ContinuesAfterThem() =>
+        Assert.Equal((new(2026, 8, 1), new(2026, 9, 30)), RangeOfExport(new(2026, 12, 10), _may, _july));
+
+    [Theory]
+    // Made the day before its last photo, or months later: the days since then have no photos.
+    [InlineData("2026-09-19")]
+    [InlineData("2026-12-10")]
+    public void AnExport_WithTheLatestMonthCleanedUp_IsForTheDaysBeforeIt(string lastDayInExport) =>
+        Assert.Equal((new(2026, 3, 1), new(2026, 8, 31)),
+            RangeOfExport(DateOnly.Parse(lastDayInExport, System.Globalization.CultureInfo.InvariantCulture), _september));
+
+    [Fact]
+    public void AnExport_NeverStartsWithDaysAfterItsLastPhoto() =>
+        Assert.Equal((new(2026, 3, 1), new(2026, 8, 31)), RangeOfExport(new(2026, 12, 10), CleanupFor(new(2026, 9, 1), new(2026, 9, 22))));
+
+    [Fact]
+    public void AnExport_NeverStartsWithDaysBetweenItsPhotos() =>
+        Assert.Equal((new(2026, 3, 1), new(2026, 5, 31)), RangeOfExport(new(2026, 12, 10), CleanupFor(new(2026, 6, 1), new(2026, 6, 30)), _september));
+
+    [Fact]
+    public void AnExport_WithEveryPhotosDayCleanedUp_IsTurnedDown() =>
+        Assert.Null(RangeOfExport(new(2026, 12, 10), CleanupFor(new(2026, 3, 1), new(2026, 6, 30)), _september));
 }

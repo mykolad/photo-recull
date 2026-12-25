@@ -26,6 +26,15 @@ public enum PhotoFilter
     AndroidOnly,
 }
 
+/// <summary>Whether a cleanup considers photos, videos or both; the others are left alone.</summary>
+/// <remarks>A Live Photo is a photo, and its video goes with it.</remarks>
+public enum MediaFilter
+{
+    PhotosAndVideos,
+    Photos,
+    Videos,
+}
+
 public static partial class CameraGroups
 {
     // Phone makers as they write EXIF's Make, lower case. Sony and Asus make cameras or
@@ -62,6 +71,9 @@ public static partial class CameraGroups
         PhotoFilter.Phones => photo.Group is CameraGroup.Iphone or CameraGroup.Android,
         _ => true,
     };
+
+    public static bool Includes(this MediaFilter filter, PhotoFile photo) =>
+        filter == MediaFilter.PhotosAndVideos || PhotoScanner.IsVideo(photo.Path) == (filter == MediaFilter.Videos);
 
     // Names Android camera apps give: PXL_20260411_103333208.jpg (Pixel),
     // IMG_20260411_103333.jpg and VID_… (most others), 20260411_103333.jpg (Samsung).

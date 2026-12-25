@@ -91,7 +91,7 @@ public sealed partial class AppStateDatabase
             SELECT id, from_day, to_day, state, picked_count, picked_at, last_activity_at, targets,
                    earliest_picked_day, latest_picked_day, to_remove_count, kept_by_user_count,
                    staged_count, removed_count, freed_bytes,
-                   has_ever_run, first_run_at, to_remove_bytes, takeout_paths, cameras, last_day_in_export
+                   has_ever_run, first_run_at, to_remove_bytes, takeout_paths, cameras, last_day_in_export, media
             FROM cleanups
             ORDER BY from_day, to_day
             """;
@@ -122,6 +122,7 @@ public sealed partial class AppStateDatabase
                 TakeoutPaths = reader.IsDBNull(18) ? null : JsonSerializer.Deserialize<List<string>>(reader.GetString(18), JsonOptions),
                 Cameras = Enum.Parse<PhotoFilter>(reader.GetString(19)),
                 LastDayInExport = reader.IsDBNull(20) ? null : ParseDay(reader.GetString(20)),
+                Media = Enum.Parse<MediaFilter>(reader.GetString(21)),
             });
         }
         return cleanups;
@@ -1070,6 +1071,9 @@ public sealed partial class AppStateDatabase
         ALTER TABLE cleanups ADD COLUMN last_day_in_export TEXT;
         UPDATE cleanups SET last_day_in_export = date(latest_picked_day, '-1 day') WHERE takeout_paths IS NOT NULL;
         """,
+        """
+        ALTER TABLE cleanups ADD COLUMN media TEXT NOT NULL DEFAULT 'PhotosAndVideos';
+        """,
     ];
 
     private static void UpsertCleanup(SqliteTransaction transaction, Cleanup cleanup)
@@ -1079,9 +1083,9 @@ public sealed partial class AppStateDatabase
         command.CommandText = """
             INSERT INTO cleanups (id, from_day, to_day, state, picked_count, picked_at, last_activity_at, targets,
                                   earliest_picked_day, latest_picked_day, to_remove_count, kept_by_user_count,
-                                  staged_count, removed_count, freed_bytes, to_remove_bytes, takeout_paths, cameras, last_day_in_export)
+                                  staged_count, removed_count, freed_bytes, to_remove_bytes, takeout_paths, cameras, last_day_in_export, media)
             VALUES ($id, $from, $to, $state, $pickedCount, $pickedAt, $lastActivityAt, $targets,
-                    $earliest, $latest, $toRemove, $keptByUser, $staged, $removed, $freed, $toRemoveBytes, $takeoutPaths, $cameras, $lastDayInExport)
+                    $earliest, $latest, $toRemove, $keptByUser, $staged, $removed, $freed, $toRemoveBytes, $takeoutPaths, $cameras, $lastDayInExport, $media)
             ON CONFLICT(id) DO UPDATE SET
                 from_day = excluded.from_day, to_day = excluded.to_day, state = excluded.state,
                 picked_count = excluded.picked_count, picked_at = excluded.picked_at,
@@ -1090,7 +1094,8 @@ public sealed partial class AppStateDatabase
                 to_remove_count = excluded.to_remove_count, kept_by_user_count = excluded.kept_by_user_count,
                 staged_count = excluded.staged_count, removed_count = excluded.removed_count,
                 freed_bytes = excluded.freed_bytes, to_remove_bytes = excluded.to_remove_bytes,
-                takeout_paths = excluded.takeout_paths, cameras = excluded.cameras, last_day_in_export = excluded.last_day_in_export
+                takeout_paths = excluded.takeout_paths, cameras = excluded.cameras, last_day_in_export = excluded.last_day_in_export,
+                media = excluded.media
             """;
         command.Parameters.AddWithValue("$id", cleanup.Id.ToString());
         command.Parameters.AddWithValue("$from", FormatDay(cleanup.From));
@@ -1109,6 +1114,7 @@ public sealed partial class AppStateDatabase
         command.Parameters.AddWithValue("$takeoutPaths",
             cleanup.TakeoutPaths is null ? DBNull.Value : JsonSerializer.Serialize(cleanup.TakeoutPaths, JsonOptions));
         command.Parameters.AddWithValue("$cameras", cleanup.Cameras.ToString());
+        command.Parameters.AddWithValue("$media", cleanup.Media.ToString());
         command.Parameters.AddWithValue("$keptByUser", cleanup.KeptByUserCount);
         command.Parameters.AddWithValue("$staged", cleanup.StagedCount);
         command.Parameters.AddWithValue("$removed", cleanup.RemovedCount);

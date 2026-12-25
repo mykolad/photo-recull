@@ -570,13 +570,12 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         var pickedCleanup = _cleanup;
         if (pickedCleanup is null)
         {
-            var neighbors = CleanupNeighbors.For(AllCleanups(), null);
             if (lastDayInExport < earliest)
             {
                 PickError = AppText.Strings.Format("Flow_TakeoutHasNoWholeDay", DateRangeLabel.FormatDay(earliest));
                 return false;
             }
-            if (RangeSuggestions.ToStartWith(earliest, latest, neighbors, Today, lastDayInExport) is not { } suggested)
+            if (RangeSuggestions.ToStartWith(pickedDays, AllCleanups(), Today, lastDayInExport) is not { } suggested)
             {
                 PickError = AppText.Strings.Format("Flow_TakeoutDaysAlreadyCleaned", DateRangeLabel.FormatDay(lastDayInExport!.Value));
                 return false;
@@ -684,8 +683,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
 
     private IReadOnlyList<TargetScan> _scans = [];
 
-    // Matched among the photos of the cameras Review shows.
-    private List<TargetScanResult> ScanResults => _scans.Select(s => s.For(_cleanup!.Cameras)).ToList();
+    // What Review shows, matched among the photos of its cameras.
+    private List<TargetScanResult> ScanResults => _scans.Select(s => s.For(_cleanup!.Cameras, _cleanup.Media)).ToList();
 
     private async Task ScanTargetsAsync(DateOnly from, DateOnly to)
     {
@@ -758,11 +757,12 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             State = CleanupState.ReadyToAct,
             LastActivityAt = DateTimeOffset.Now,
         };
-        SaveWhatTheScanFound();
+        SaveWhatWouldBeRemoved();
+        SaveWhatLibraryShows();
         IsScanComplete = true;
     }
 
-    private void SaveWhatTheScanFound()
+    private void SaveWhatWouldBeRemoved()
     {
         _cleanup = _cleanup! with
         {
@@ -770,21 +770,37 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             ToRemoveBytes = ScanResults.Sum(r => r.Match.Unmatched.Sum(p => p.SizeBytes)),
         };
         SaveCleanup();
-        AppServices.Database.SaveCoverPaths(_cleanup.Id, CoverPhotos.Pick(OnePerPhoto(ScanResults.SelectMany(r => r.Match.Matched.Select(p => (Photo: p, r.Target))))));
-        // Matched and candidates: the photos in range the scan read, no folder read again.
-        AppServices.Database.SaveDayCounts(_cleanup.Id, DayCounts.Of(
-            ScanResults.Select(r => r.Match.Matched.Concat(r.Match.Unmatched)), _cleanup.From, _cleanup.To, TimeZoneInfo.Local));
     }
 
-    // Everything was scanned, so another choice of cameras needs no folder read again.
-    [RelayCommand]
-    private void ShowCameras(string name)
+    // Its covers and photos by day, of what's there: the same whether photos, videos or both are chosen.
+    private void SaveWhatLibraryShows()
     {
-        var cameras = Enum.Parse<PhotoFilter>(name);
-        if (_cleanup is not { State: CleanupState.ReadyToAct } || Review is not { IsActionRunning: false } shown || cameras == _cleanup.Cameras)
+        var photosAndVideos = _scans.Select(s => s.For(_cleanup!.Cameras)).ToList();
+        AppServices.Database.SaveCoverPaths(_cleanup!.Id, CoverPhotos.Pick(OnePerPhoto(photosAndVideos.SelectMany(r => r.Match.Matched.Select(p => (Photo: p, r.Target))))));
+        // Matched and candidates: the photos in range the scan read, no folder read again.
+        AppServices.Database.SaveDayCounts(_cleanup.Id, DayCounts.Of(
+            photosAndVideos.Select(r => r.Match.Matched.Concat(r.Match.Unmatched)), _cleanup.From, _cleanup.To, TimeZoneInfo.Local));
+    }
+
+    [RelayCommand]
+    private void ShowCameras(string name) => ShowOnly(cleanup => cleanup with { Cameras = Enum.Parse<PhotoFilter>(name) });
+
+    [RelayCommand]
+    private void ShowMedia(string name) => ShowOnly(cleanup => cleanup with { Media = Enum.Parse<MediaFilter>(name) });
+
+    // Everything was scanned, so another choice needs no folder read again.
+    private void ShowOnly(Func<Cleanup, Cleanup> choose)
+    {
+        if (_cleanup is not { State: CleanupState.ReadyToAct } || Review is not { IsActionRunning: false } shown)
             return;
-        _cleanup = _cleanup with { Cameras = cameras };
-        SaveWhatTheScanFound();
+        var chosen = choose(_cleanup);
+        if (chosen == _cleanup)
+            return;
+        bool areCamerasSame = chosen.Cameras == _cleanup.Cameras;
+        _cleanup = chosen;
+        SaveWhatWouldBeRemoved();
+        if (!areCamerasSame)
+            SaveWhatLibraryShows();
         ShowReview();
         Review.ShowFilter(shown.Filter);
     }
@@ -857,7 +873,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     {
         if (_cleanup is null)
             return;
-        Review = new ReviewViewModel(_cleanup, ScanResults, FindPhotosPerCameras(), Targets, TargetsLine);
+        Review = new ReviewViewModel(_cleanup, ScanResults, FindPhotosPerCameras(), Targets, TargetsLine,
+            hasAnyMatch: _scans.Any(s => s.For(_cleanup.Cameras).Match.Matched.Count > 0));
         Review.ToRemoveChanged += (_, _) => SaveWhatReviewRemoves();
         SaveWhatReviewRemoves();
         Step = CleanupFlowStep.Review;
@@ -1201,6 +1218,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         int failedPhotos = DonePhotos.Count(p => p.HasFailed);
         var targetNames = string.Join(", ", _resultSoFar.Keys.Select(t => t.Name));
 
+        var media = _cleanup?.Media;
+        bool areVideos = media == MediaFilter.Videos;
         ResultAction = action;
         // Announced even when unchanged (all failed, or empty files): the page counts up
         // and fades the deleted photos on it.
@@ -1211,17 +1230,22 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             FreedBytes = freed;
         FreedOnText = AppText.Strings.Format("Done_FreedOn", targetNames);
         ResultTitle = action == CleanupAction.Staged
-            ? AppText.Strings.Plural("Done_MovedTitle", succeeded)
+            ? areVideos ? AppText.Strings.Plural("Done_VideosMovedTitle", succeeded) : AppText.Strings.Plural("Done_MovedTitle", succeeded)
             : "";
         ResultMessage = action == CleanupAction.Staged
             ? AppText.Strings.Plural("Done_MovedMessage", succeeded, targetNames, FileSizeText.Format(bytes))
+            : media == MediaFilter.Videos
+                ? $"{AppText.Strings.Plural("Done_VideosRemoved", succeeded)} {AppText.Strings.Get("Done_PhotosLeftAlone")}"
+            : media == MediaFilter.Photos
+                ? $"{AppText.Strings.Plural("Done_Removed", succeeded)} {AppText.Strings.Get("Done_VideosLeftAlone")}"
             : failed > 0
                 ? AppText.Strings.Plural("Done_Removed", succeeded)
                 : AppText.Strings.Plural("Done_RemovedMessage", succeeded, targetNames, Title);
         ResultFailureMessage = failed > 0 ? AppText.Strings.Plural("Result_SomeFailed", failed, Title) : "";
         ResultHasFailures = failed > 0;
         BusyText = failed > 0
-            ? AppText.Strings.Plural("Done_Busy", failedPhotos, _lastFailures[0].Failure.Photo.FileName)
+            ? areVideos ? AppText.Strings.Plural("Done_VideosBusy", failedPhotos, _lastFailures[0].Failure.Photo.FileName)
+                : AppText.Strings.Plural("Done_Busy", failedPhotos, _lastFailures[0].Failure.Photo.FileName)
             : "";
 
         ResultFailures.Clear();
@@ -1335,13 +1359,27 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     // A scan with nothing to remove, or a review where every candidate was kept,
     // still finishes the cleanup; nothing is moved or deleted.
     [RelayCommand]
-    private void MarkAsDone()
+    private async Task MarkAsDoneAsync()
     {
-        if (_cleanup is null)
+        if (_cleanup is not { Id: var id, HasEverRun: var hasEverRun })
             return;
+        // Photos moved before, say when the rest couldn't be, still wait to be deleted. A
+        // review folder on a network can be slow to answer.
+        StagedInventory? staged;
+        IsActing = true;
+        try
+        {
+            staged = hasEverRun ? await Task.Run(() => StagedPhotos.Load(AppServices.Database, id)) : null;
+        }
+        finally
+        {
+            IsActing = false;
+        }
+        bool mayBeStaged = staged is { IsVerifiedEmpty: false };
         _cleanup = _cleanup with
         {
-            State = CleanupState.Done,
+            State = mayBeStaged ? CleanupState.Staged : CleanupState.Done,
+            StagedCount = mayBeStaged ? _cleanup.StagedCount : 0,
             ToRemoveCount = 0,
             ToRemoveBytes = 0,
             KeptByUserCount = Review?.KeptByUserCount ?? _cleanup.KeptByUserCount,
@@ -1350,7 +1388,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         SaveCleanup();
         ResultAction = null;
         ResultTitle = AppText.Strings.Get("Result_NothingToRemove");
-        ResultMessage = AppText.Strings.Format("Result_MarkedDone", Title);
+        ResultMessage = !mayBeStaged ? AppText.Strings.Format("Result_MarkedDone", Title)
+            : staged!.Photos.Count > 0 ? AppText.Strings.Format("Result_StillInReviewFolder", Title)
+            : AppText.Strings.Format("Result_CantCheckReviewFolder", string.Join(", ", staged.UnreachableFolders), Title);
         ResultHasFailures = false;
         FreedBytes = 0;
         DonePhotos.Clear();

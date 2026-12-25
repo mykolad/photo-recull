@@ -670,7 +670,7 @@
     <value>Nichts wurde übersprungen.</value>
   </data>
   <data name="Review_AllToRemove" xml:space="preserve">
-    <value>Jedes Foto in diesem Zeitraum ist zum Entfernen markiert. Zeigen Sie alle Fotos an, um sie zu prüfen.</value>
+    <value>Alles Angezeigte ist zum Entfernen markiert. Wählen Sie „Alle“, um es zu prüfen.</value>
   </data>
   <data name="Review_NoPhotos" xml:space="preserve">
     <value>Keine Fotos in diesem Zeitraum.</value>
@@ -805,10 +805,10 @@
     <value>{0:N0} Fotos löschen?</value>
   </data>
   <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
-    <value>Das Löschen auf {0} umgeht den Windows-Papierkorb und ist daher endgültig, außer das NAS hat einen eigenen Papierkorb für den freigegebenen Ordner. Sein Papierkorb-Ordner zeigt, dass er einmal aktiviert war; prüfen Sie, ob er es noch ist (bei Synology: Systemsteuerung › Freigegebener Ordner › Bearbeiten). Achten Sie darauf, dass jedes behaltene Foto ausgewählt wurde.</value>
+    <value>Das Löschen auf {0} umgeht den Windows-Papierkorb und ist daher endgültig, außer das NAS hat einen eigenen Papierkorb für den freigegebenen Ordner. Sein Papierkorb-Ordner zeigt, dass er einmal aktiviert war; prüfen Sie, ob er es noch ist (bei Synology: Systemsteuerung › Freigegebener Ordner › Bearbeiten). Achten Sie darauf, dass alles, was Sie behalten haben, ausgewählt wurde.</value>
   </data>
   <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
-    <value>Das Löschen auf {0} umgeht den Windows-Papierkorb und ist daher endgültig, außer das NAS hat einen eigenen Papierkorb für den freigegebenen Ordner. Um es rückgängig machen zu können, aktivieren Sie ihn zuerst (bei Synology: Systemsteuerung › Freigegebener Ordner › Bearbeiten; bei QNAP: der Netzwerk-Papierkorb des freigegebenen Ordners). Achten Sie darauf, dass jedes behaltene Foto ausgewählt wurde.</value>
+    <value>Das Löschen auf {0} umgeht den Windows-Papierkorb und ist daher endgültig, außer das NAS hat einen eigenen Papierkorb für den freigegebenen Ordner. Um es rückgängig machen zu können, aktivieren Sie ihn zuerst (bei Synology: Systemsteuerung › Freigegebener Ordner › Bearbeiten; bei QNAP: der Netzwerk-Papierkorb des freigegebenen Ordners). Achten Sie darauf, dass alles, was Sie behalten haben, ausgewählt wurde.</value>
   </data>
   <data name="Delete_PermanentShort" xml:space="preserve">
     <value>Endgültig, außer der Papierkorb des NAS ist aktiviert</value>
@@ -1006,7 +1006,7 @@
     <value>Geprüft, trotzdem entfernen</value>
   </data>
   <data name="Review_MostRemoved" xml:space="preserve">
-    <value>Damit würden {0:P0} der Fotos auf {1} aus diesem Zeitraum entfernt, mehr als üblich. Prüfen Sie, ob Ihre Auswahl alles enthält, was Sie behalten haben.</value>
+    <value>Damit würden {0:P0} von allem, was hier von {1} angezeigt wird, entfernt, mehr als üblich. Prüfen Sie, ob Ihre Auswahl alles enthält, was Sie behalten haben.</value>
   </data>
   <data name="Review_FilterToRemove" xml:space="preserve">
     <value>Zu entfernen</value>
@@ -1105,7 +1105,7 @@
     <value>{0} stimmt für {1} bereits mit dem überein, was Sie in Google Fotos behalten haben.</value>
   </data>
   <data name="Review_KeptEveryPhoto" xml:space="preserve">
-    <value>Sie haben jedes Foto behalten. Es wird nichts entfernt.</value>
+    <value>Sie haben alles behalten. Es wird nichts entfernt.</value>
   </data>
   <data name="Review_BurstLabel_one" xml:space="preserve">
     <value>Serie · {0:N0} Bild in {1} s</value>
@@ -1135,13 +1135,13 @@
     <value>Von {0} wird nichts entfernt.</value>
   </data>
   <data name="Review_GooglePhotosUnchanged" xml:space="preserve">
-    <value>Google Fotos wird nicht geändert. Klicken Sie bei jedem Foto, das Sie vergessen haben auszuwählen, auf „Behalten“.</value>
+    <value>Google Fotos wird nicht geändert. Klicken Sie bei allem, was Sie vergessen haben auszuwählen, auf „Behalten“.</value>
   </data>
   <data name="Review_GooglePhotosUnchangedKept_one" xml:space="preserve">
-    <value>Google Fotos wird nicht geändert. {0:N0} von Ihnen behalten. Klicken Sie bei jedem Foto, das Sie vergessen haben auszuwählen, auf „Behalten“.</value>
+    <value>Google Fotos wird nicht geändert. {0:N0} von Ihnen behalten. Klicken Sie bei allem, was Sie vergessen haben auszuwählen, auf „Behalten“.</value>
   </data>
   <data name="Review_GooglePhotosUnchangedKept_other" xml:space="preserve">
-    <value>Google Fotos wird nicht geändert. {0:N0} von Ihnen behalten. Klicken Sie bei jedem Foto, das Sie vergessen haben auszuwählen, auf „Behalten“.</value>
+    <value>Google Fotos wird nicht geändert. {0:N0} von Ihnen behalten. Klicken Sie bei allem, was Sie vergessen haben auszuwählen, auf „Behalten“.</value>
   </data>
   <data name="Review_MoveToReviewFolder_one" xml:space="preserve">
     <value>{0:N0} in den Prüfordner verschieben…</value>
@@ -1972,6 +1972,129 @@
     <value>Der Export wurde zu früh nach seinem ersten Foto vom {0} erstellt, um zu erkennen, welche Fotos dieses Tages Sie behalten haben. Erstellen Sie frühestens am Tag danach einen neuen Export. Es wurde nichts gespeichert.</value>
   </data>
   <data name="Flow_TakeoutDaysAlreadyCleaned" xml:space="preserve">
-    <value>Ihre Bereinigungen decken die Tage, die dieser Export vollständig enthält, bereits ab, bis {0}. Erstellen Sie für spätere Fotos einen neuen Export, oder öffnen Sie eine dieser Bereinigungen, um diesen Export dort zu lesen. Es wurde nichts gespeichert.</value>
+    <value>Ihre Bereinigungen decken bereits alle Tage mit Fotos in diesem Export bis {0} ab. Erstellen Sie für spätere Fotos einen neuen Export, oder öffnen Sie eine dieser Bereinigungen, um diesen Export dort zu lesen. Es wurde nichts gespeichert.</value>
+  </data>
+  <data name="Review_MediaBoth" xml:space="preserve">
+    <value>Fotos und Videos</value>
+  </data>
+  <data name="Review_MediaPhotos" xml:space="preserve">
+    <value>Fotos</value>
+  </data>
+  <data name="Review_MediaVideos" xml:space="preserve">
+    <value>Videos</value>
+  </data>
+  <data name="Review_MediaTooltip" xml:space="preserve">
+    <value>Fotos, Videos oder beides anzeigen und entfernen. Was nicht angezeigt wird, bleibt unberührt. Ein Live Photo ist ein Foto, und sein Video gehört dazu.</value>
+  </data>
+  <data name="Review_MediaSpoken" xml:space="preserve">
+    <value>Angezeigt: {0}</value>
+  </data>
+  <data name="Review_NothingOfThisKind" xml:space="preserve">
+    <value>Mit dieser Auswahl gibt es in diesem Zeitraum nichts zu zeigen. Wählen Sie „Fotos und Videos“ oder andere Kameras, um den Rest zu sehen.</value>
+  </data>
+  <data name="Review_VideosToRemove_one" xml:space="preserve">
+    <value>{0:N0} Video zu entfernen</value>
+  </data>
+  <data name="Review_VideosToRemove_other" xml:space="preserve">
+    <value>{0:N0} Videos zu entfernen</value>
+  </data>
+  <data name="Review_VideosLeaveTargets_one" xml:space="preserve">
+    <value>{0:N0} Video · {1} wird von {2} entfernt</value>
+  </data>
+  <data name="Review_VideosLeaveTargets_other" xml:space="preserve">
+    <value>{0:N0} Videos · {1} werden von {2} entfernt</value>
+  </data>
+  <data name="Stage_VideosTitle_one" xml:space="preserve">
+    <value>{0:N0} Video in den Prüfordner verschieben?</value>
+  </data>
+  <data name="Stage_VideosTitle_other" xml:space="preserve">
+    <value>{0:N0} Videos in den Prüfordner verschieben?</value>
+  </data>
+  <data name="Stage_VideosButton_one" xml:space="preserve">
+    <value>{0:N0} Video verschieben</value>
+  </data>
+  <data name="Stage_VideosButton_other" xml:space="preserve">
+    <value>{0:N0} Videos verschieben</value>
+  </data>
+  <data name="Delete_VideosTitleFrom_one" xml:space="preserve">
+    <value>{0:N0} Video von {1} löschen?</value>
+  </data>
+  <data name="Delete_VideosTitleFrom_other" xml:space="preserve">
+    <value>{0:N0} Videos von {1} löschen?</value>
+  </data>
+  <data name="Delete_VideosButton_one" xml:space="preserve">
+    <value>{0:N0} Video löschen</value>
+  </data>
+  <data name="Delete_VideosButton_other" xml:space="preserve">
+    <value>{0:N0} Videos löschen</value>
+  </data>
+  <data name="Delete_KeptVideosStay_one" xml:space="preserve">
+    <value>{0:N0} Video, das Sie behalten haben, bleibt.</value>
+  </data>
+  <data name="Delete_KeptVideosStay_other" xml:space="preserve">
+    <value>{0:N0} Videos, die Sie behalten haben, bleiben.</value>
+  </data>
+  <data name="Review_NoVideosMatch_one" xml:space="preserve">
+    <value>Nichts auf {1} passt zu Ihrer Auswahl, das {0:N0} Video dort würde also entfernt. Prüfen Sie, ob Sie im richtigen Konto und Zeitraum ausgewählt haben.</value>
+  </data>
+  <data name="Review_NoVideosMatch_other" xml:space="preserve">
+    <value>Nichts auf {1} passt zu Ihrer Auswahl, alle {0:N0} Videos dort würden also entfernt. Prüfen Sie, ob Sie im richtigen Konto und Zeitraum ausgewählt haben.</value>
+  </data>
+  <data name="Review_VideosLeaveTargetsWithFiles_one" xml:space="preserve">
+    <value>{0:N0} Video ({3:N0} Dateien) · {1} werden von {2} entfernt</value>
+  </data>
+  <data name="Review_VideosLeaveTargetsWithFiles_other" xml:space="preserve">
+    <value>{0:N0} Videos ({3:N0} Dateien) · {1} werden von {2} entfernt</value>
+  </data>
+  <data name="Review_PhotosAlreadyMatch" xml:space="preserve">
+    <value>Die Fotos auf {0} stimmen für {1} bereits mit dem überein, was Sie in Google Fotos behalten haben. Videos werden nicht angezeigt.</value>
+  </data>
+  <data name="Review_VideosAlreadyMatch" xml:space="preserve">
+    <value>Die Videos auf {0} stimmen für {1} bereits mit dem überein, was Sie in Google Fotos behalten haben. Fotos werden nicht angezeigt.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideos_one" xml:space="preserve">
+    <value>Ihre Auswahl enthält keine Videos vom {1}. {0:N0} Video auf {2} von diesen Tagen wird entfernt. Wenn Sie es behalten haben, wählen Sie erneut aus und nehmen Sie es auf.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideos_other" xml:space="preserve">
+    <value>Ihre Auswahl enthält keine Videos vom {1}. {0:N0} Videos auf {2} von diesen Tagen werden entfernt. Wenn Sie welche behalten haben, wählen Sie erneut aus und nehmen Sie sie auf.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideosTakeout_one" xml:space="preserve">
+    <value>Ihr Google Takeout-Export enthält vielleicht nicht alle Videos vom {1}. {0:N0} Video auf {2} von diesen Tagen wird entfernt. Wenn es nach dem Export aufgenommen wurde, ändern Sie den Zeitraum.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideosTakeout_other" xml:space="preserve">
+    <value>Ihr Google Takeout-Export enthält vielleicht nicht alle Videos vom {1}. {0:N0} Videos auf {2} von diesen Tagen werden entfernt. Wenn welche nach dem Export aufgenommen wurden, ändern Sie den Zeitraum.</value>
+  </data>
+  <data name="Done_VideosMovedTitle_one" xml:space="preserve">
+    <value>{0:N0} Video in den Prüfordner verschoben</value>
+  </data>
+  <data name="Done_VideosMovedTitle_other" xml:space="preserve">
+    <value>{0:N0} Videos in den Prüfordner verschoben</value>
+  </data>
+  <data name="Done_VideosRemoved_one" xml:space="preserve">
+    <value>{0:N0} Video entfernt.</value>
+  </data>
+  <data name="Done_VideosRemoved_other" xml:space="preserve">
+    <value>{0:N0} Videos entfernt.</value>
+  </data>
+  <data name="Done_VideosBusy_one" xml:space="preserve">
+    <value>{0:N0} Video war belegt ({1} wurde verwendet, oft von der OneDrive-Synchronisierung). Neuer Versuch …</value>
+  </data>
+  <data name="Done_VideosBusy_other" xml:space="preserve">
+    <value>{0:N0} Videos waren belegt ({1} und weitere wurden verwendet, oft von der OneDrive-Synchronisierung). Neuer Versuch …</value>
+  </data>
+  <data name="Review_GapNothingExtraVideos" xml:space="preserve">
+    <value>Ihre Auswahl enthält keine Videos vom {0}. Keine Videos aus diesen Tagen auf {1} werden entfernt.</value>
+  </data>
+  <data name="Done_VideosLeftAlone" xml:space="preserve">
+    <value>Videos wurden nicht angezeigt und blieben unberührt.</value>
+  </data>
+  <data name="Done_PhotosLeftAlone" xml:space="preserve">
+    <value>Fotos wurden nicht angezeigt und blieben unberührt.</value>
+  </data>
+  <data name="Result_StillInReviewFolder" xml:space="preserve">
+    <value>Was Sie zuvor verschoben haben, ist noch im Prüfordner. Öffnen Sie {0} in der Bibliothek, um es anzusehen und zu löschen.</value>
+  </data>
+  <data name="Result_CantCheckReviewFolder" xml:space="preserve">
+    <value>Der Prüfordner {0} konnte nicht geöffnet werden, daher wartet dort vielleicht noch, was Sie zuvor verschoben haben. Öffnen Sie {1} in der Bibliothek, sobald der Ordner verfügbar ist.</value>
   </data>
 </root>
