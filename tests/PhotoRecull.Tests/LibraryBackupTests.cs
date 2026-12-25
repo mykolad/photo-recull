@@ -304,6 +304,25 @@ public sealed class LibraryBackupTests : IDisposable
     }
 
     [Fact]
+    public void AFolderThatMovesAgain_IsFoundAfterTheNextRestore()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        var there = Path.Combine(_root, "there");
+        first.Library.SaveSettings(first.Library.LoadSettings() with { Targets = [new("Photos", there)] });
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        second.Backup.UseFolderInstead(there, Path.Combine(_root, "here"));
+        second.Backup.UseFolderInstead(Path.Combine(_root, "here"), Path.Combine(_root, "elsewhere"));
+
+        first.AddCleanup(1);
+        first.Backup.Save();
+        second.Backup.Restore();
+
+        Assert.Equal(Path.Combine(_root, "elsewhere"), second.Library.LoadSettings().Targets[0].FolderPath);
+    }
+
+    [Fact]
     public void AChangeMadeBeforeChoosingAFolder_IsStillSaved()
     {
         var pc = new Pc(_root, "first").SetUp().TurnOn();

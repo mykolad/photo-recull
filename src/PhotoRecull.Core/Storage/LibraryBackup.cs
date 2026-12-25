@@ -294,7 +294,12 @@ public sealed class LibraryBackup(
             thisPc.Update(p => p with
             {
                 LastFingerprint = fingerprintOnceMoved ?? p.LastFingerprint,
-                MovedFolders = new Dictionary<string, string>(p.MovedFolders, StringComparer.OrdinalIgnoreCase) { [missingFolder] = folderHere },
+                // One chosen before can have moved again: it leads to where it is now.
+                MovedFolders = new Dictionary<string, string>(
+                    p.MovedFolders.Select(f => KeyValuePair.Create(f.Key, moved.PathNow(f.Value))), StringComparer.OrdinalIgnoreCase)
+                {
+                    [missingFolder] = folderHere,
+                },
             });
         }
     }
