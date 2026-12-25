@@ -23,7 +23,8 @@ public sealed record ThisPc
     // Noted before the backup is put in place, in case the app is cut off right after.
     public Guid? BackupBeingSaved { get; init; }
 
-    // Folders of the user's other PCs, and where they said they are on this one.
+    // Folders of the user's other PCs, and where they said they are on this one. Only the
+    // library here follows them: a backup has the paths as they were before.
     public Dictionary<string, string> MovedFolders { get; init; } = [];
 
     // The folders of OneDrive accounts that the library last restored here came from too.

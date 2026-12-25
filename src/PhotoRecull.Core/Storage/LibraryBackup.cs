@@ -126,6 +126,12 @@ public sealed class LibraryBackup(
             using var copy = new TemporaryFile(_dataFolder);
             using (var source = Open(library.DatabasePath))
                 Execute(source, "VACUUM INTO $path", ("$path", copy.Path));
+            var fingerprint = FingerprintOf(copy.Path);
+            // The other PCs get the folders under the names they know, and this one can apply
+            // its own again to whatever comes back.
+            var copied = new AppStateDatabase(copy.Path, thisPc.Current.ComputerId);
+            var movedFolders = MovedFolders.ThatCanBeTakenBack(thisPc.Current.MovedFolders, copied.LoadEveryPath());
+            copied.MovePaths(new MovedFolders(movedFolders).Reversed());
             LibraryBackupInfo saved;
             using (var backup = Open(copy.Path))
             {
@@ -133,7 +139,7 @@ public sealed class LibraryBackup(
                 if (Scalar(backup, "SELECT COUNT(*) FROM runs WHERE status = 'InProgress'") is > 0L)
                     return check;
                 saved = new LibraryBackupInfo(Guid.NewGuid(), DateTimeOffset.Now, thisPc.Current.ComputerId, computerName,
-                    FingerprintOf(backup), oneDriveFolders());
+                    fingerprint, oneDriveFolders());
                 // The last VACUUM leaves nothing of what was deleted in the file.
                 Execute(backup, $"""
                     PRAGMA journal_mode = DELETE;
@@ -149,7 +155,7 @@ public sealed class LibraryBackup(
             Directory.CreateDirectory(folder);
             var path = Path.Combine(folder, FileName);
             File.Copy(copy.Path, path + ".tmp", overwrite: true);
-            thisPc.Update(p => p with { BackupBeingSaved = saved.Id });
+            thisPc.Update(p => p with { BackupBeingSaved = saved.Id, MovedFolders = movedFolders });
             // A damaged one doesn't take the place of a library kept before.
             var keepAs = check.Status == LibraryBackupStatus.Damaged ? WatchedFile.RecoveryNameFor(path) : Path.Combine(folder, ReplacedFileName);
             if (!WatchedFile.TryReplace(path, path + ".tmp", check.Revision, WatchedFile.HashOf, isReplacing, keepAs))
@@ -305,12 +311,22 @@ public sealed class LibraryBackup(
             thisPc.Update(p => p with
             {
                 LastFingerprint = fingerprintOnceMoved ?? p.LastFingerprint,
-                // One chosen before can have moved again: it leads to where it is now.
-                MovedFolders = p.MovedFolders.Select(f => KeyValuePair.Create(f.Key, moved.PathNow(f.Value)))
-                    .Where(f => !hereByMissingFolder.Keys.Contains(f.Key, StringComparer.OrdinalIgnoreCase))
-                    .Concat(hereByMissingFolder).ToDictionary(StringComparer.OrdinalIgnoreCase),
+                MovedFolders = WithFoldersChosen(p.MovedFolders, hereByMissingFolder),
             });
         }
+    }
+
+    // Kept by the names backups have. One chosen before can be missing in turn, and leads to
+    // where it is now.
+    private static Dictionary<string, string> WithFoldersChosen(
+        Dictionary<string, string> chosenBefore, IReadOnlyDictionary<string, string> hereByMissingFolder)
+    {
+        var moved = new MovedFolders(hereByMissingFolder);
+        var nameInBackup = new MovedFolders(chosenBefore).Reversed();
+        var all = chosenBefore.ToDictionary(f => f.Key, f => moved.PathNow(f.Value), StringComparer.OrdinalIgnoreCase);
+        foreach (var (missingFolder, folderHere) in hereByMissingFolder)
+            all[nameInBackup.PathNow(missingFolder)] = folderHere;
+        return all;
     }
 
     // A folder deleted in OneDrive can be made again; a drive that isn't connected can't, and

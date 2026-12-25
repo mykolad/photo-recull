@@ -40,6 +40,31 @@ public sealed partial class AppStateDatabase
         transaction.Commit();
     }
 
+    public HashSet<string> LoadEveryPath()
+    {
+        using var connection = Open();
+        var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (table, column) in PathColumns.Concat([("review_folder_files", "path"), ("kept_photos", "file_path")]))
+            paths.UnionWith(Read($"SELECT DISTINCT {column} FROM {table} WHERE {column} IS NOT NULL"));
+        paths.UnionWith(Read("SELECT value FROM settings WHERE key = 'TakeoutFolder' AND value IS NOT NULL"));
+        foreach (var targets in Read("SELECT targets FROM cleanups WHERE targets IS NOT NULL UNION SELECT value FROM settings WHERE key = 'Targets'"))
+            paths.UnionWith(JsonSerializer.Deserialize<List<TargetSettings>>(targets, JsonOptions)!.Select(t => t.FolderPath));
+        foreach (var takeouts in Read("SELECT DISTINCT takeout_paths FROM cleanups WHERE takeout_paths IS NOT NULL"))
+            paths.UnionWith(JsonSerializer.Deserialize<List<string>>(takeouts, JsonOptions)!);
+        return paths;
+
+        List<string> Read(string sql)
+        {
+            using var command = connection.CreateCommand();
+            command.CommandText = sql;
+            using var reader = command.ExecuteReader();
+            var texts = new List<string>();
+            while (reader.Read())
+                texts.Add(reader.GetString(0));
+            return texts;
+        }
+    }
+
     // All at once: two folders that trade places would otherwise take each other's rows,
     // one updated before the other.
     private static void UpdateKeys(SqliteTransaction transaction, string table, string changes) =>

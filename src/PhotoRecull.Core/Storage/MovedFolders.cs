@@ -17,14 +17,40 @@ public sealed class MovedFolders
 
     public string PathNow(string path)
     {
-        foreach (var (from, to) in _folders)
+        if (FolderOf(path) is not { } folder)
+            return path;
+        return path.Length <= folder.From.Length ? folder.To
+            : Path.Combine(folder.To, path[folder.From.Length..].TrimStart(Path.DirectorySeparatorChar));
+    }
+
+    // From where the folders are now to where they were.
+    public MovedFolders Reversed() => new(_folders.Select(f => KeyValuePair.Create(f.To, f.From)));
+
+    // The moves that can be taken back and made again with each of the paths ending up where
+    // it is now, so no two of them ever become one. A folder that was missing here and has
+    // since been used is one that can't.
+    public static Dictionary<string, string> ThatCanBeTakenBack(IReadOnlyDictionary<string, string> folders, IReadOnlyCollection<string> paths)
+    {
+        var kept = new MovedFolders(folders);
+        while (!kept.IsEmpty)
         {
-            if (path.Equals(from, StringComparison.OrdinalIgnoreCase))
-                return to;
-            var inside = Path.EndsInDirectorySeparator(from) ? from : from + Path.DirectorySeparatorChar;
-            if (path.StartsWith(inside, StringComparison.OrdinalIgnoreCase))
-                return Path.Combine(to, path[inside.Length..]);
+            var back = kept.Reversed();
+            if (paths.FirstOrDefault(p => !kept.PathNow(back.PathNow(p)).Equals(p, StringComparison.OrdinalIgnoreCase)) is not { } lost)
+                break;
+            var inTheWay = kept.FolderOf(back.PathNow(lost));
+            kept = new MovedFolders(kept._folders.Where(f => f != inTheWay).Select(f => KeyValuePair.Create(f.From, f.To)));
         }
-        return path;
+        return kept._folders.ToDictionary(f => f.From, f => f.To, StringComparer.OrdinalIgnoreCase);
+    }
+
+    private (string From, string To)? FolderOf(string path)
+    {
+        foreach (var folder in _folders)
+        {
+            var inside = Path.EndsInDirectorySeparator(folder.From) ? folder.From : folder.From + Path.DirectorySeparatorChar;
+            if (path.Equals(folder.From, StringComparison.OrdinalIgnoreCase) || path.StartsWith(inside, StringComparison.OrdinalIgnoreCase))
+                return folder;
+        }
+        return null;
     }
 }

@@ -350,6 +350,39 @@ public sealed class LibraryBackupTests : IDisposable
         first.Backup.Save();
         second.Backup.Restore();
         AssertEachIsInItsPlace();
+
+        // There and back: the first PC has its own folders, and the second one's again.
+        second.AddCleanup(3);
+        second.Backup.Save();
+        first.Backup.Restore();
+        Assert.Equal([a, b], first.Library.LoadSettings().Targets.Select(t => t.FolderPath));
+        Assert.Equal([Path.Combine(a, "1.jpg"), Path.Combine(b, "1.jpg")], first.Library.LoadKeptPhotoPaths(cleanup.Id).Order());
+        first.AddCleanup(4);
+        first.Backup.Save();
+        second.Backup.Restore();
+        AssertEachIsInItsPlace();
+    }
+
+    [Fact]
+    public void AMissingFolderThatIsUsedLater_StaysApartFromTheOneChosenForIt()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        string a = Path.Combine(_root, "a"), b = Path.Combine(_root, "b"), y = Path.Combine(_root, "y");
+        first.Library.SaveSettings(first.Library.LoadSettings() with { Targets = [new("A", a), new("B", b)] });
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        second.Backup.UseFoldersInstead(new Dictionary<string, string> { [a] = b, [b] = y });
+
+        var settings = second.Library.LoadSettings();
+        second.Library.SaveSettings(settings with { Targets = [.. settings.Targets, new("New", a)] });
+        second.Backup.Save();
+        first.Backup.Restore();
+        first.AddCleanup(1);
+        first.Backup.Save();
+        second.Backup.Restore();
+
+        Assert.Equal([b, y, a], second.Library.LoadSettings().Targets.Select(t => t.FolderPath));
     }
 
     [Fact]
