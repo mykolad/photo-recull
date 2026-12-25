@@ -11,11 +11,27 @@ public static class WatchedFile
 {
     private const int Tries = 5;
 
-    public static IReadOnlyList<string> WorkingFilesOf(string path) => [path + ".tmp", path + ".replaced.tmp", path + ".returned.tmp"];
+    private static IReadOnlyList<string> SetAsideFor(string path) => [path + ".replaced.tmp", path + ".returned.tmp"];
+
+    /// <summary>Everything made beside the file, but for the one kept.</summary>
+    public static IReadOnlyList<string> CompanionsOf(string path) =>
+        [path + ".tmp", .. SetAsideFor(path), .. Directory.GetFiles(Path.GetDirectoryName(path)!, Path.GetFileNameWithoutExtension(path) + ".recovered-*")];
+
+    /// <summary>Keeps what a save that was cut off had set aside: it may never have been looked at.</summary>
+    public static void KeepLeftovers(string path)
+    {
+        foreach (var leftover in SetAsideFor(path).Where(File.Exists))
+            Recover(leftover, path);
+    }
+
+    // Under a name of its own, so it takes nothing else's place.
+    private static void Recover(string setAside, string path) =>
+        File.Move(setAside, Path.Combine(Path.GetDirectoryName(path)!,
+            $"{Path.GetFileNameWithoutExtension(path)}.recovered-{Guid.NewGuid():N}{Path.GetExtension(path)}"));
 
     /// <param name="made">The new file, in the same folder.</param>
     /// <param name="expected">The revision last seen at the path, or null for no file.</param>
-    /// <param name="keepAs">Where the one replaced, or one that can't be put back, is kept.</param>
+    /// <param name="keepAs">Where the one replaced is kept, if it is.</param>
     /// <returns>False if another revision was there: that one stays.</returns>
     public static bool TryReplace(string path, string made, string? expected, Func<string, string> revisionIn, bool keepsReplaced, string keepAs)
     {
@@ -39,12 +55,12 @@ public static class WatchedFile
         catch
         {
             // Not known to be the one seen, on a full disk, say: it goes back too.
-            PutBack(path, replaced, ours, keepAs);
+            PutBack(path, replaced, ours);
             throw;
         }
         if (!isExpected)
         {
-            PutBack(path, replaced, ours, keepAs);
+            PutBack(path, replaced, ours);
             return false;
         }
         if (keepsReplaced)
@@ -54,7 +70,7 @@ public static class WatchedFile
         return true;
     }
 
-    private static void PutBack(string path, string toPutBack, string lastPutThere, string keepAs)
+    private static void PutBack(string path, string toPutBack, string lastPutThere)
     {
         var aside = path + ".returned.tmp";
         while (true)
@@ -79,7 +95,7 @@ public static class WatchedFile
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                File.Move(inHand, keepAs, overwrite: true);
+                Recover(inHand, path);
                 throw;
             }
         }

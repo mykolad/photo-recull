@@ -69,6 +69,7 @@ public sealed class WatchedFileTests : IDisposable
     public void OneThatCantBePutBack_IsKept()
     {
         File.WriteAllText(Backup, "unseen");
+        File.WriteAllText(Kept, "not chosen");
         var made = Backup + ".tmp";
         File.WriteAllText(made, "ours");
         FileStream? held = null;
@@ -82,6 +83,7 @@ public sealed class WatchedFileTests : IDisposable
         }, keepsReplaced: false, Kept));
         held!.Dispose();
 
-        Assert.Equal("unseen", File.ReadAllText(Kept));
+        Assert.Equal("unseen", File.ReadAllText(Assert.Single(Directory.GetFiles(_folder, "*.recovered-*"))));
+        Assert.Equal("not chosen", File.ReadAllText(Kept));
     }
 }

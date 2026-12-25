@@ -362,6 +362,37 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.Equal([1], second.Months);
     }
 
+    [Fact]
+    public void ABackupLeftByASaveCutOff_IsKeptUntilTheBackupIsDeleted()
+    {
+        var pc = new Pc(_root, "first").SetUp().TurnOn();
+        pc.Backup.Save();
+        File.WriteAllText(pc.BackupFile + ".replaced.tmp", "another PC's");
+        pc.AddCleanup(1);
+        pc.Backup.Save();
+
+        Assert.Equal("another PC's", File.ReadAllText(Assert.Single(Directory.GetFiles(pc.BackupFolder, "*.recovered-*"))));
+        pc.Backup.Delete();
+        Assert.Empty(Directory.GetFiles(pc.BackupFolder));
+    }
+
+    // Two OneDrive accounts whose folders have each other's place on the other PC.
+    [Fact]
+    public void FoldersThatTradePlaces_KeepTheirPhotos()
+    {
+        var pc = new Pc(_root, "first").SetUp();
+        var cleanup = pc.AddCleanup(1);
+        string[] kept = [@"C:\A\1.jpg", @"C:\B\1.jpg", @"C:\A\2.jpg"];
+        foreach (var path in kept)
+            pc.Library.SetPhotoKept(cleanup.Id, path, isKept: true);
+
+        pc.Library.MovePaths(new MovedFolders([new(@"C:\A", @"C:\B"), new(@"C:\B", @"C:\A")]));
+
+        Assert.Equal([@"C:\A\1.jpg", @"C:\B\1.jpg", @"C:\B\2.jpg"], pc.Library.LoadKeptPhotoPaths(cleanup.Id).Order());
+        pc.Library.SetPhotoKept(cleanup.Id, @"C:\B\2.jpg", isKept: false);
+        Assert.Equal(2, pc.Library.LoadKeptPhotoPaths(cleanup.Id).Count);
+    }
+
     // Emptied and missing look the same from here: only the PC that moved the photos knows.
     [Fact]
     public void AReviewFolderOfAnotherPc_IsNotTakenForAnEmptiedOne()

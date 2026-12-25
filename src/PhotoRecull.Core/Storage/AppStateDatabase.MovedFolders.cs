@@ -15,7 +15,6 @@ public sealed partial class AppStateDatabase
         ("run_files", "destination"),
         ("run_files", "video_path"),
         ("run_files", "video_destination"),
-        ("review_folder_files", "path"),
     ];
 
     // Every path in the library follows its folder, so photos kept in a cleanup stay kept.
@@ -32,13 +31,25 @@ public sealed partial class AppStateDatabase
 
         using var transaction = connection.BeginTransaction();
         foreach (var (table, column) in PathColumns)
-            Update(transaction, $"UPDATE OR REPLACE {table} SET {column} = path_now({column}) WHERE {column} IS NOT NULL");
-        Update(transaction, "UPDATE OR REPLACE kept_photos SET file_path = path_now(file_path), path_key = path_key(path_now(file_path))");
+            Update(transaction, $"UPDATE {table} SET {column} = path_now({column}) WHERE {column} IS NOT NULL");
+        UpdateKeys(transaction, "review_folder_files", "path = path_now(path)");
+        UpdateKeys(transaction, "kept_photos", "file_path = path_now(file_path), path_key = path_key(path_now(file_path))");
         Update(transaction, "UPDATE cleanups SET targets = targets_now(targets), takeout_paths = paths_now(takeout_paths)");
         Update(transaction, "UPDATE settings SET value = targets_now(value) WHERE key = 'Targets'");
         Update(transaction, "UPDATE settings SET value = path_now(value) WHERE key = 'TakeoutFolder'");
         transaction.Commit();
     }
+
+    // All at once: two folders that trade places would otherwise take each other's rows,
+    // one updated before the other.
+    private static void UpdateKeys(SqliteTransaction transaction, string table, string changes) =>
+        Update(transaction, $"""
+            CREATE TEMP TABLE moving AS SELECT * FROM {table};
+            UPDATE moving SET {changes};
+            DELETE FROM {table};
+            INSERT OR REPLACE INTO {table} SELECT * FROM moving;
+            DROP TABLE moving;
+            """);
 
     private static string TargetsNow(string targets, MovedFolders moved) =>
         JsonSerializer.Serialize(

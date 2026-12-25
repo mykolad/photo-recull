@@ -81,6 +81,7 @@ public sealed class LibraryBackup(
                 return new(LibraryBackupStatus.Off);
             if (!Directory.Exists(pc.BackupFolder) && !CanBeMadeAgain(pc.BackupFolder))
                 return new(LibraryBackupStatus.FolderMissing);
+            WatchedFile.KeepLeftovers(Path.Combine(pc.BackupFolder, FileName));
             using var copy = CopyOf(pc.BackupFolder);
             if (copy is null)
                 return new(LibraryBackupStatus.ReadyToSave);
@@ -257,8 +258,9 @@ public sealed class LibraryBackup(
             if (thisPc.Current.BackupFolder is { } folder)
             {
                 if (Directory.Exists(folder))
-                    foreach (var file in new[] { FileName, ReplacedFileName }.Concat(WatchedFile.WorkingFilesOf(FileName)))
-                        File.Delete(Path.Combine(folder, file));
+                    foreach (var file in new[] { Path.Combine(folder, FileName), Path.Combine(folder, ReplacedFileName) }
+                        .Concat(WatchedFile.CompanionsOf(Path.Combine(folder, FileName))))
+                        File.Delete(file);
                 else if (!CanBeMadeAgain(folder))
                     return new(LibraryBackupStatus.FolderMissing);
             }
