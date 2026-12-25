@@ -57,6 +57,9 @@ public sealed class LibraryBackupTests : IDisposable
             return this;
         }
 
+        public void UseFolderInstead(string missingFolder, string folderHere) =>
+            Backup.UseFoldersInstead(new Dictionary<string, string> { [missingFolder] = folderHere });
+
         public Cleanup AddCleanup(int month)
         {
             var cleanup = new Cleanup(Guid.NewGuid(), new(2026, month, 1), new(2026, month, 28), CleanupState.ReadyToAct,
@@ -293,7 +296,7 @@ public sealed class LibraryBackupTests : IDisposable
         second.Backup.Restore();
         Assert.Equal([there], second.Backup.FoldersMissingHere());
 
-        second.Backup.UseFolderInstead(there, Path.Combine(_root, "here"));
+        second.UseFolderInstead(there, Path.Combine(_root, "here"));
         Assert.Equal(Path.Combine(_root, "here"), second.Library.LoadSettings().Targets[0].FolderPath);
         // Not a change of its own, so another PC's library is still taken without asking.
         first.AddCleanup(1);
@@ -312,8 +315,8 @@ public sealed class LibraryBackupTests : IDisposable
         first.Backup.Save();
         var second = new Pc(_root, "second").TurnOn();
         second.Backup.Restore();
-        second.Backup.UseFolderInstead(there, Path.Combine(_root, "here"));
-        second.Backup.UseFolderInstead(Path.Combine(_root, "here"), Path.Combine(_root, "elsewhere"));
+        second.UseFolderInstead(there, Path.Combine(_root, "here"));
+        second.UseFolderInstead(Path.Combine(_root, "here"), Path.Combine(_root, "elsewhere"));
 
         first.AddCleanup(1);
         first.Backup.Save();
@@ -323,12 +326,39 @@ public sealed class LibraryBackupTests : IDisposable
     }
 
     [Fact]
+    public void FoldersChosenTogether_DontFollowEachOther()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        string a = Path.Combine(_root, "a"), b = Path.Combine(_root, "b"), y = Path.Combine(_root, "y");
+        first.Library.SaveSettings(first.Library.LoadSettings() with { Targets = [new("A", a), new("B", b)] });
+        var cleanup = first.AddCleanup(1);
+        first.Library.SetPhotoKept(cleanup.Id, Path.Combine(a, "1.jpg"), isKept: true);
+        first.Library.SetPhotoKept(cleanup.Id, Path.Combine(b, "1.jpg"), isKept: true);
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        void AssertEachIsInItsPlace()
+        {
+            Assert.Equal([b, y], second.Library.LoadSettings().Targets.Select(t => t.FolderPath));
+            Assert.Equal([Path.Combine(b, "1.jpg"), Path.Combine(y, "1.jpg")], second.Library.LoadKeptPhotoPaths(cleanup.Id).Order());
+        }
+
+        second.Backup.UseFoldersInstead(new Dictionary<string, string> { [a] = b, [b] = y });
+        AssertEachIsInItsPlace();
+
+        first.AddCleanup(2);
+        first.Backup.Save();
+        second.Backup.Restore();
+        AssertEachIsInItsPlace();
+    }
+
+    [Fact]
     public void AChangeMadeBeforeChoosingAFolder_IsStillSaved()
     {
         var pc = new Pc(_root, "first").SetUp().TurnOn();
         pc.Backup.Save();
         pc.AddCleanup(1);
-        pc.Backup.UseFolderInstead(Path.Combine(_root, "there"), Path.Combine(_root, "here"));
+        pc.UseFolderInstead(Path.Combine(_root, "there"), Path.Combine(_root, "here"));
 
         Assert.Equal(LibraryBackupStatus.ReadyToSave, pc.Backup.Check().Status);
     }

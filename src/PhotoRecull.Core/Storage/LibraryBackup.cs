@@ -275,11 +275,12 @@ public sealed class LibraryBackup(
             .ToList();
 
     // Remembered, so the next library from the other PC is changed without asking.
-    public void UseFolderInstead(string missingFolder, string folderHere)
+    // All at once, as one can be where another was.
+    public void UseFoldersInstead(IReadOnlyDictionary<string, string> hereByMissingFolder)
     {
         lock (_working)
         {
-            var moved = new MovedFolders([KeyValuePair.Create(missingFolder, folderHere)]);
+            var moved = new MovedFolders(hereByMissingFolder);
             // Where folders are here isn't a change to save. Worked out on a copy, so that a
             // change made to the library meanwhile still counts as one.
             string? fingerprintOnceMoved = null;
@@ -298,11 +299,9 @@ public sealed class LibraryBackup(
             {
                 LastFingerprint = fingerprintOnceMoved ?? p.LastFingerprint,
                 // One chosen before can have moved again: it leads to where it is now.
-                MovedFolders = new Dictionary<string, string>(
-                    p.MovedFolders.Select(f => KeyValuePair.Create(f.Key, moved.PathNow(f.Value))), StringComparer.OrdinalIgnoreCase)
-                {
-                    [missingFolder] = folderHere,
-                },
+                MovedFolders = p.MovedFolders.Select(f => KeyValuePair.Create(f.Key, moved.PathNow(f.Value)))
+                    .Where(f => !hereByMissingFolder.Keys.Contains(f.Key, StringComparer.OrdinalIgnoreCase))
+                    .Concat(hereByMissingFolder).ToDictionary(StringComparer.OrdinalIgnoreCase),
             });
         }
     }

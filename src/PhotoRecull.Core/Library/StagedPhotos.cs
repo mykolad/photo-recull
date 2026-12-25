@@ -83,7 +83,7 @@ public sealed class StagePathOwners
     // For a file that's there: what only another PC has at that path is another file.
     public bool IsOwnedByAny(string path, IReadOnlySet<long> runIds) =>
         !_newestRunOf.TryGetValue(FileActions.ComparablePath(path), out var newestOnPc)
-            || !newestOnPc.ContainsKey("") || newestOnPc.Values.Any(runIds.Contains);
+            || !newestOnPc.TryGetValue("", out long newestHere) || runIds.Contains(newestHere);
 
     // Whether a run of another cleanup put a file there since, in the same place.
     public bool IsSuperseded(CleanupRun run, string path, IReadOnlySet<long> runIds) =>

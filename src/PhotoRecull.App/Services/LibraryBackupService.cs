@@ -111,8 +111,7 @@ internal sealed class LibraryBackupService
     {
         await RunAsync(() =>
         {
-            foreach (var (missingFolder, folderHere) in hereByMissingFolder)
-                _backup.UseFolderInstead(missingFolder, folderHere);
+            _backup.UseFoldersInstead(hereByMissingFolder);
             return _backup.Check();
         });
         return Failure is null;
