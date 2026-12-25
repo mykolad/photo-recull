@@ -805,10 +805,10 @@
     <value>Kas kustutada {0:N0} fotot?</value>
   </data>
   <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
-    <value>Kustutamine sihtkohas {0} jätab Windowsi prügikasti vahele, nii et see on jäädav, kui NAS-il pole ühiskausta jaoks oma prügikasti. Selle prügikasti kaust näitab, et see oli kunagi sees; kontrollige, kas on endiselt (Synologys: Control Panel › Shared Folder › Edit). Veenduge, et iga alles jäetud foto oleks valitud.</value>
+    <value>Kustutamine sihtkohas {0} jätab Windowsi prügikasti vahele, nii et see on jäädav, kui NAS-il pole ühiskausta jaoks oma prügikasti. Selle prügikasti kaust näitab, et see oli kunagi sees; kontrollige, kas on endiselt (Synologys: Control Panel › Shared Folder › Edit). Veenduge, et kõik, mille alles jätsite, oleks valitud.</value>
   </data>
   <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
-    <value>Kustutamine sihtkohas {0} jätab Windowsi prügikasti vahele, nii et see on jäädav, kui NAS-il pole ühiskausta jaoks oma prügikasti. Et saaksite seda tagasi võtta, lülitage see esmalt sisse (Synologys: Control Panel › Shared Folder › Edit; QNAP-is: ühiskausta Network Recycle Bin). Veenduge, et iga alles jäetud foto oleks valitud.</value>
+    <value>Kustutamine sihtkohas {0} jätab Windowsi prügikasti vahele, nii et see on jäädav, kui NAS-il pole ühiskausta jaoks oma prügikasti. Et saaksite seda tagasi võtta, lülitage see esmalt sisse (Synologys: Control Panel › Shared Folder › Edit; QNAP-is: ühiskausta Network Recycle Bin). Veenduge, et kõik, mille alles jätsite, oleks valitud.</value>
   </data>
   <data name="Delete_PermanentShort" xml:space="preserve">
     <value>Jäädav, kui NAS-i prügikast pole sees</value>
@@ -2051,5 +2051,44 @@
   </data>
   <data name="Review_VideosAlreadyMatch" xml:space="preserve">
     <value>Videod asukohas {0} vastavad juba sellele, mille jätsite Google Photoses alles vahemikus {1}. Fotosid ei näidata.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideos_one" xml:space="preserve">
+    <value>Teie valikus pole videoid päevadest {1}. Asukohast {2} eemaldatakse neist päevadest {0:N0} video. Kui jätsite selle alles, valige uuesti ja lisage see.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideos_other" xml:space="preserve">
+    <value>Teie valikus pole videoid päevadest {1}. Asukohast {2} eemaldatakse neist päevadest {0:N0} videot. Kui jätsite mõne alles, valige uuesti ja lisage need.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideosTakeout_one" xml:space="preserve">
+    <value>Teie Google Takeouti ekspordis ei pruugi olla kõiki videoid päevadest {1}. Asukohast {2} eemaldatakse neist päevadest {0:N0} video. Kui see on tehtud pärast eksporti, muutke vahemikku.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideosTakeout_other" xml:space="preserve">
+    <value>Teie Google Takeouti ekspordis ei pruugi olla kõiki videoid päevadest {1}. Asukohast {2} eemaldatakse neist päevadest {0:N0} videot. Kui mõni neist on tehtud pärast eksporti, muutke vahemikku.</value>
+  </data>
+  <data name="Done_VideosMovedTitle_one" xml:space="preserve">
+    <value>{0:N0} video teisaldati ülevaatuskausta</value>
+  </data>
+  <data name="Done_VideosMovedTitle_other" xml:space="preserve">
+    <value>{0:N0} videot teisaldati ülevaatuskausta</value>
+  </data>
+  <data name="Done_VideosRemoved_one" xml:space="preserve">
+    <value>{0:N0} video eemaldati.</value>
+  </data>
+  <data name="Done_VideosRemoved_other" xml:space="preserve">
+    <value>{0:N0} videot eemaldati.</value>
+  </data>
+  <data name="Done_VideosBusy_one" xml:space="preserve">
+    <value>{0:N0} video oli hõivatud ({1} oli kasutusel, sageli OneDrive'i sünkroonimise tõttu). Proovime uuesti…</value>
+  </data>
+  <data name="Done_VideosBusy_other" xml:space="preserve">
+    <value>{0:N0} videot olid hõivatud ({1} ja teised olid kasutusel, sageli OneDrive'i sünkroonimise tõttu). Proovime uuesti…</value>
+  </data>
+  <data name="Review_GapNothingExtraVideos" xml:space="preserve">
+    <value>Teie valikus pole videoid päevadest {0}. Nende päevade videoid asukohast {1} ei eemaldata.</value>
+  </data>
+  <data name="Done_VideosLeftAlone" xml:space="preserve">
+    <value>Videoid ei näidatud, seega neid ei puudutatud.</value>
+  </data>
+  <data name="Done_PhotosLeftAlone" xml:space="preserve">
+    <value>Fotosid ei näidatud, seega neid ei puudutatud.</value>
   </data>
 </root>

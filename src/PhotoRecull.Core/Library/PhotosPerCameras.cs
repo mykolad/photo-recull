@@ -7,14 +7,14 @@ namespace PhotoRecull.Core.Library;
 /// </remarks>
 public sealed class PhotosPerCameras
 {
-    private readonly Dictionary<PhotoFilter, List<PhotoFile>> _onePerPhoto;
+    private readonly Dictionary<PhotoFilter, (int All, int Videos)> _counts;
     private readonly ILookup<string, IReadOnlyList<PhotoFile>> _groupsOfPath;
 
     public PhotosPerCameras(Func<PhotoFilter, IReadOnlyList<IReadOnlyList<PhotoFile>>> copiesOfEachPhoto)
     {
         var photos = Enum.GetValues<PhotoFilter>().ToDictionary(cameras => cameras, copiesOfEachPhoto);
         // Copies are all photos or all videos.
-        _onePerPhoto = photos.ToDictionary(p => p.Key, p => p.Value.Select(copies => copies[0]).ToList());
+        _counts = photos.ToDictionary(p => p.Key, p => (p.Value.Count, p.Value.Count(copies => MediaFilter.Videos.Includes(copies[0]))));
         _groupsOfPath = photos.Values
             .SelectMany(groups => groups)
             .Where(group => group.Count > 1)
@@ -22,7 +22,12 @@ public sealed class PhotosPerCameras
             .ToLookup(g => g.Path, g => g.Group, StringComparer.OrdinalIgnoreCase);
     }
 
-    public int CountFor(PhotoFilter cameras, MediaFilter media = MediaFilter.PhotosAndVideos) => _onePerPhoto[cameras].Count(p => media.Includes(p));
+    public int CountFor(PhotoFilter cameras, MediaFilter media = MediaFilter.PhotosAndVideos) => media switch
+    {
+        MediaFilter.Videos => _counts[cameras].Videos,
+        MediaFilter.Photos => _counts[cameras].All - _counts[cameras].Videos,
+        _ => _counts[cameras].All,
+    };
 
     /// <summary>The given files and every copy of them that any choice of cameras shows.</summary>
     public ICollection<string> EveryCopyOf(IEnumerable<string> paths)

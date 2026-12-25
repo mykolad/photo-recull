@@ -805,10 +805,10 @@
     <value>{0:N0} Fotos löschen?</value>
   </data>
   <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
-    <value>Das Löschen auf {0} umgeht den Windows-Papierkorb und ist daher endgültig, außer das NAS hat einen eigenen Papierkorb für den freigegebenen Ordner. Sein Papierkorb-Ordner zeigt, dass er einmal aktiviert war; prüfen Sie, ob er es noch ist (bei Synology: Systemsteuerung › Freigegebener Ordner › Bearbeiten). Achten Sie darauf, dass jedes behaltene Foto ausgewählt wurde.</value>
+    <value>Das Löschen auf {0} umgeht den Windows-Papierkorb und ist daher endgültig, außer das NAS hat einen eigenen Papierkorb für den freigegebenen Ordner. Sein Papierkorb-Ordner zeigt, dass er einmal aktiviert war; prüfen Sie, ob er es noch ist (bei Synology: Systemsteuerung › Freigegebener Ordner › Bearbeiten). Achten Sie darauf, dass alles, was Sie behalten haben, ausgewählt wurde.</value>
   </data>
   <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
-    <value>Das Löschen auf {0} umgeht den Windows-Papierkorb und ist daher endgültig, außer das NAS hat einen eigenen Papierkorb für den freigegebenen Ordner. Um es rückgängig machen zu können, aktivieren Sie ihn zuerst (bei Synology: Systemsteuerung › Freigegebener Ordner › Bearbeiten; bei QNAP: der Netzwerk-Papierkorb des freigegebenen Ordners). Achten Sie darauf, dass jedes behaltene Foto ausgewählt wurde.</value>
+    <value>Das Löschen auf {0} umgeht den Windows-Papierkorb und ist daher endgültig, außer das NAS hat einen eigenen Papierkorb für den freigegebenen Ordner. Um es rückgängig machen zu können, aktivieren Sie ihn zuerst (bei Synology: Systemsteuerung › Freigegebener Ordner › Bearbeiten; bei QNAP: der Netzwerk-Papierkorb des freigegebenen Ordners). Achten Sie darauf, dass alles, was Sie behalten haben, ausgewählt wurde.</value>
   </data>
   <data name="Delete_PermanentShort" xml:space="preserve">
     <value>Endgültig, außer der Papierkorb des NAS ist aktiviert</value>
@@ -2051,5 +2051,44 @@
   </data>
   <data name="Review_VideosAlreadyMatch" xml:space="preserve">
     <value>Die Videos auf {0} stimmen für {1} bereits mit dem überein, was Sie in Google Fotos behalten haben. Fotos werden nicht angezeigt.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideos_one" xml:space="preserve">
+    <value>Ihre Auswahl enthält keine Videos vom {1}. {0:N0} Video auf {2} von diesen Tagen wird entfernt. Wenn Sie es behalten haben, wählen Sie erneut aus und nehmen Sie es auf.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideos_other" xml:space="preserve">
+    <value>Ihre Auswahl enthält keine Videos vom {1}. {0:N0} Videos auf {2} von diesen Tagen werden entfernt. Wenn Sie welche behalten haben, wählen Sie erneut aus und nehmen Sie sie auf.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideosTakeout_one" xml:space="preserve">
+    <value>Ihr Google Takeout-Export enthält vielleicht nicht alle Videos vom {1}. {0:N0} Video auf {2} von diesen Tagen wird entfernt. Wenn es nach dem Export aufgenommen wurde, ändern Sie den Zeitraum.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideosTakeout_other" xml:space="preserve">
+    <value>Ihr Google Takeout-Export enthält vielleicht nicht alle Videos vom {1}. {0:N0} Videos auf {2} von diesen Tagen werden entfernt. Wenn welche nach dem Export aufgenommen wurden, ändern Sie den Zeitraum.</value>
+  </data>
+  <data name="Done_VideosMovedTitle_one" xml:space="preserve">
+    <value>{0:N0} Video in den Prüfordner verschoben</value>
+  </data>
+  <data name="Done_VideosMovedTitle_other" xml:space="preserve">
+    <value>{0:N0} Videos in den Prüfordner verschoben</value>
+  </data>
+  <data name="Done_VideosRemoved_one" xml:space="preserve">
+    <value>{0:N0} Video entfernt.</value>
+  </data>
+  <data name="Done_VideosRemoved_other" xml:space="preserve">
+    <value>{0:N0} Videos entfernt.</value>
+  </data>
+  <data name="Done_VideosBusy_one" xml:space="preserve">
+    <value>{0:N0} Video war belegt ({1} wurde verwendet, oft von der OneDrive-Synchronisierung). Neuer Versuch …</value>
+  </data>
+  <data name="Done_VideosBusy_other" xml:space="preserve">
+    <value>{0:N0} Videos waren belegt ({1} und weitere wurden verwendet, oft von der OneDrive-Synchronisierung). Neuer Versuch …</value>
+  </data>
+  <data name="Review_GapNothingExtraVideos" xml:space="preserve">
+    <value>Ihre Auswahl enthält keine Videos vom {0}. Keine Videos aus diesen Tagen auf {1} werden entfernt.</value>
+  </data>
+  <data name="Done_VideosLeftAlone" xml:space="preserve">
+    <value>Videos wurden nicht angezeigt und blieben unberührt.</value>
+  </data>
+  <data name="Done_PhotosLeftAlone" xml:space="preserve">
+    <value>Fotos wurden nicht angezeigt und blieben unberührt.</value>
   </data>
 </root>

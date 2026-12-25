@@ -1069,11 +1069,11 @@
     <comment>Title of the Delete dialog. {0}: how many.</comment>
   </data>
   <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
-    <value>Deleting on {0} skips the Windows Recycle Bin, so it's permanent unless the NAS keeps its own recycle bin for the shared folder. Its recycle bin folder shows it was turned on once; check it still is (on Synology: Control Panel › Shared Folder › Edit). Make sure every photo you kept was picked.</value>
+    <value>Deleting on {0} skips the Windows Recycle Bin, so it's permanent unless the NAS keeps its own recycle bin for the shared folder. Its recycle bin folder shows it was turned on once; check it still is (on Synology: Control Panel › Shared Folder › Edit). Make sure everything you kept was picked.</value>
     <comment>Delete dialog warning for a NAS where a recycle bin folder exists. {0}: backup names, separated by commas. Use Synology's names for its menus in this language.</comment>
   </data>
   <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
-    <value>Deleting on {0} skips the Windows Recycle Bin, so it's permanent unless the NAS keeps its own recycle bin for the shared folder. To be able to undo it, turn it on first (on Synology: Control Panel › Shared Folder › Edit; on QNAP: the shared folder's Network Recycle Bin). Make sure every photo you kept was picked.</value>
+    <value>Deleting on {0} skips the Windows Recycle Bin, so it's permanent unless the NAS keeps its own recycle bin for the shared folder. To be able to undo it, turn it on first (on Synology: Control Panel › Shared Folder › Edit; on QNAP: the shared folder's Network Recycle Bin). Make sure everything you kept was picked.</value>
     <comment>Delete dialog warning for a NAS with no recycle bin folder seen. {0}: backup names. Use Synology's and QNAP's names for their menus in this language.</comment>
   </data>
   <data name="Delete_PermanentShort" xml:space="preserve">
@@ -2731,5 +2731,57 @@
   <data name="Review_VideosAlreadyMatch" xml:space="preserve">
     <value>The videos on {0} already match what you kept in Google Photos for {1}. Photos aren't shown.</value>
     <comment>Review, when only videos are shown and none is to remove. {0} is the backup folders, {1} the dates.</comment>
+  </data>
+  <data name="Review_GapWillRemoveVideos_one" xml:space="preserve">
+    <value>Your pick has no videos on {1}. {0:N0} video on {2} from those days will be removed. If you kept it, pick again and include it.</value>
+    <comment>As Review_GapWillRemove, when only videos are shown.</comment>
+  </data>
+  <data name="Review_GapWillRemoveVideos_other" xml:space="preserve">
+    <value>Your pick has no videos on {1}. {0:N0} videos on {2} from those days will be removed. If you kept any, pick again and include them.</value>
+    <comment>As Review_GapWillRemove, when only videos are shown.</comment>
+  </data>
+  <data name="Review_GapWillRemoveVideosTakeout_one" xml:space="preserve">
+    <value>Your Google Takeout export may not have every video from {1}. {0:N0} video on {2} from those days will be removed. If it was taken after the export was made, change the range.</value>
+    <comment>As Review_GapWillRemoveTakeout, when only videos are shown.</comment>
+  </data>
+  <data name="Review_GapWillRemoveVideosTakeout_other" xml:space="preserve">
+    <value>Your Google Takeout export may not have every video from {1}. {0:N0} videos on {2} from those days will be removed. If any were taken after the export was made, change the range.</value>
+    <comment>As Review_GapWillRemoveTakeout, when only videos are shown.</comment>
+  </data>
+  <data name="Done_VideosMovedTitle_one" xml:space="preserve">
+    <value>{0:N0} video moved to the review folder</value>
+    <comment>As Done_MovedTitle, when only videos were shown.</comment>
+  </data>
+  <data name="Done_VideosMovedTitle_other" xml:space="preserve">
+    <value>{0:N0} videos moved to the review folder</value>
+    <comment>As Done_MovedTitle, when only videos were shown.</comment>
+  </data>
+  <data name="Done_VideosRemoved_one" xml:space="preserve">
+    <value>{0:N0} video removed.</value>
+    <comment>As Done_Removed, when only videos were shown.</comment>
+  </data>
+  <data name="Done_VideosRemoved_other" xml:space="preserve">
+    <value>{0:N0} videos removed.</value>
+    <comment>As Done_Removed, when only videos were shown.</comment>
+  </data>
+  <data name="Done_VideosBusy_one" xml:space="preserve">
+    <value>{0:N0} video was busy ({1} was in use, often by OneDrive sync). Trying again…</value>
+    <comment>As Done_Busy, when only videos were shown.</comment>
+  </data>
+  <data name="Done_VideosBusy_other" xml:space="preserve">
+    <value>{0:N0} videos were busy ({1} and others were in use, often by OneDrive sync). Trying again…</value>
+    <comment>As Done_Busy, when only videos were shown.</comment>
+  </data>
+  <data name="Review_GapNothingExtraVideos" xml:space="preserve">
+    <value>Your pick has no videos on {0}. No videos on {1} from those days will be removed.</value>
+    <comment>As Review_GapNothingExtra, when only videos are shown.</comment>
+  </data>
+  <data name="Done_VideosLeftAlone" xml:space="preserve">
+    <value>Videos weren't shown, so they were left alone.</value>
+    <comment>On Done, after the number of photos removed, when only photos were shown in Review.</comment>
+  </data>
+  <data name="Done_PhotosLeftAlone" xml:space="preserve">
+    <value>Photos weren't shown, so they were left alone.</value>
+    <comment>On Done, after the number of videos removed, when only videos were shown in Review.</comment>
   </data>
 </root>

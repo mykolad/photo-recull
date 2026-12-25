@@ -913,10 +913,10 @@
     <value>Видалити {0:N0} фото?</value>
   </data>
   <data name="Delete_PermanentRecycleBinSeen" xml:space="preserve">
-    <value>Видалення на {0} оминає Кошик Windows, тож воно остаточне, якщо NAS не має власного кошика для спільної папки. Його папка кошика свідчить, що колись його було ввімкнено; перевірте, чи він досі ввімкнений (на Synology: Control Panel › Shared Folder › Edit). Переконайтеся, що вибрано кожне фото, яке ви залишили.</value>
+    <value>Видалення на {0} оминає Кошик Windows, тож воно остаточне, якщо NAS не має власного кошика для спільної папки. Його папка кошика свідчить, що колись його було ввімкнено; перевірте, чи він досі ввімкнений (на Synology: Control Panel › Shared Folder › Edit). Переконайтеся, що вибрано все, що ви залишили.</value>
   </data>
   <data name="Delete_PermanentTurnOnRecycleBin" xml:space="preserve">
-    <value>Видалення на {0} оминає Кошик Windows, тож воно остаточне, якщо NAS не має власного кошика для спільної папки. Щоб мати змогу скасувати, спершу ввімкніть його (на Synology: Control Panel › Shared Folder › Edit; на QNAP: Network Recycle Bin спільної папки). Переконайтеся, що вибрано кожне фото, яке ви залишили.</value>
+    <value>Видалення на {0} оминає Кошик Windows, тож воно остаточне, якщо NAS не має власного кошика для спільної папки. Щоб мати змогу скасувати, спершу ввімкніть його (на Synology: Control Panel › Shared Folder › Edit; на QNAP: Network Recycle Bin спільної папки). Переконайтеся, що вибрано все, що ви залишили.</value>
   </data>
   <data name="Delete_PermanentShort" xml:space="preserve">
     <value>Остаточно, якщо кошик NAS не ввімкнено</value>
@@ -2555,5 +2555,74 @@
   </data>
   <data name="Review_VideosAlreadyMatch" xml:space="preserve">
     <value>Відео на {0} вже відповідають тому, що ви залишили в Google Фото за {1}. Фото не показано.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideos_one" xml:space="preserve">
+    <value>У вашій вибірці немає відео за {1}. {0:N0} відео на {2} за ці дні буде видалено. Якщо ви його залишили, виберіть знову й додайте його.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideos_few" xml:space="preserve">
+    <value>У вашій вибірці немає відео за {1}. {0:N0} відео на {2} за ці дні буде видалено. Якщо ви якісь залишили, виберіть знову й додайте їх.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideos_many" xml:space="preserve">
+    <value>У вашій вибірці немає відео за {1}. {0:N0} відео на {2} за ці дні буде видалено. Якщо ви якісь залишили, виберіть знову й додайте їх.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideos_other" xml:space="preserve">
+    <value>У вашій вибірці немає відео за {1}. {0:N0} відео на {2} за ці дні буде видалено. Якщо ви якісь залишили, виберіть знову й додайте їх.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideosTakeout_one" xml:space="preserve">
+    <value>У вашому експорті Google Takeout можуть бути не всі відео за {1}. {0:N0} відео на {2} за ці дні буде видалено. Якщо його знято вже після експорту, змініть період.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideosTakeout_few" xml:space="preserve">
+    <value>У вашому експорті Google Takeout можуть бути не всі відео за {1}. {0:N0} відео на {2} за ці дні буде видалено. Якщо якісь із них знято вже після експорту, змініть період.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideosTakeout_many" xml:space="preserve">
+    <value>У вашому експорті Google Takeout можуть бути не всі відео за {1}. {0:N0} відео на {2} за ці дні буде видалено. Якщо якісь із них знято вже після експорту, змініть період.</value>
+  </data>
+  <data name="Review_GapWillRemoveVideosTakeout_other" xml:space="preserve">
+    <value>У вашому експорті Google Takeout можуть бути не всі відео за {1}. {0:N0} відео на {2} за ці дні буде видалено. Якщо якісь із них знято вже після експорту, змініть період.</value>
+  </data>
+  <data name="Done_VideosMovedTitle_one" xml:space="preserve">
+    <value>{0:N0} відео переміщено в папку для перегляду</value>
+  </data>
+  <data name="Done_VideosMovedTitle_few" xml:space="preserve">
+    <value>{0:N0} відео переміщено в папку для перегляду</value>
+  </data>
+  <data name="Done_VideosMovedTitle_many" xml:space="preserve">
+    <value>{0:N0} відео переміщено в папку для перегляду</value>
+  </data>
+  <data name="Done_VideosMovedTitle_other" xml:space="preserve">
+    <value>{0:N0} відео переміщено в папку для перегляду</value>
+  </data>
+  <data name="Done_VideosRemoved_one" xml:space="preserve">
+    <value>Прибрано {0:N0} відео.</value>
+  </data>
+  <data name="Done_VideosRemoved_few" xml:space="preserve">
+    <value>Прибрано {0:N0} відео.</value>
+  </data>
+  <data name="Done_VideosRemoved_many" xml:space="preserve">
+    <value>Прибрано {0:N0} відео.</value>
+  </data>
+  <data name="Done_VideosRemoved_other" xml:space="preserve">
+    <value>Прибрано {0:N0} відео.</value>
+  </data>
+  <data name="Done_VideosBusy_one" xml:space="preserve">
+    <value>{0:N0} відео було зайняте ({1} використовувався, часто синхронізацією OneDrive). Пробуємо ще раз…</value>
+  </data>
+  <data name="Done_VideosBusy_few" xml:space="preserve">
+    <value>{0:N0} відео були зайняті ({1} та інші використовувалися, часто синхронізацією OneDrive). Пробуємо ще раз…</value>
+  </data>
+  <data name="Done_VideosBusy_many" xml:space="preserve">
+    <value>{0:N0} відео були зайняті ({1} та інші використовувалися, часто синхронізацією OneDrive). Пробуємо ще раз…</value>
+  </data>
+  <data name="Done_VideosBusy_other" xml:space="preserve">
+    <value>{0:N0} відео були зайняті ({1} та інші використовувалися, часто синхронізацією OneDrive). Пробуємо ще раз…</value>
+  </data>
+  <data name="Review_GapNothingExtraVideos" xml:space="preserve">
+    <value>У вашій вибірці немає відео за {0}. Жодне відео за ці дні на {1} не буде прибрано.</value>
+  </data>
+  <data name="Done_VideosLeftAlone" xml:space="preserve">
+    <value>Відео не було показано, тож їх не змінено.</value>
+  </data>
+  <data name="Done_PhotosLeftAlone" xml:space="preserve">
+    <value>Фото не було показано, тож їх не змінено.</value>
   </data>
 </root>

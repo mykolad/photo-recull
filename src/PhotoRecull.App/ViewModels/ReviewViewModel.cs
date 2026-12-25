@@ -182,6 +182,12 @@ public sealed partial class ReviewViewModel : PhotoPreviewViewModel
         // An export can hold some of the photos of its last day.
         if (removedFromGaps == 0 && _cleanup.TakeoutPaths is not null)
             return (null, false);
+        if (ShowsVideosOnly)
+            return removedFromGaps == 0
+                ? (AppText.Strings.Format("Review_GapNothingExtraVideos", daysText, targetsLine), false)
+                : (_cleanup.TakeoutPaths is null
+                    ? AppText.Strings.Plural("Review_GapWillRemoveVideos", removedFromGaps, daysText, targetsLine)
+                    : AppText.Strings.Plural("Review_GapWillRemoveVideosTakeout", removedFromGaps, daysText, targetsLine), true);
         return removedFromGaps == 0
             ? (AppText.Strings.Format("Review_GapNothingExtra", daysText, targetsLine), false)
             : (_cleanup.TakeoutPaths is null

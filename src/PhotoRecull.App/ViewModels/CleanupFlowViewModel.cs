@@ -762,11 +762,12 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             State = CleanupState.ReadyToAct,
             LastActivityAt = DateTimeOffset.Now,
         };
-        SaveWhatTheScanFound();
+        SaveWhatWouldBeRemoved();
+        SaveWhatLibraryShows();
         IsScanComplete = true;
     }
 
-    private void SaveWhatTheScanFound()
+    private void SaveWhatWouldBeRemoved()
     {
         _cleanup = _cleanup! with
         {
@@ -774,9 +775,13 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             ToRemoveBytes = ScanResults.Sum(r => r.Match.Unmatched.Sum(p => p.SizeBytes)),
         };
         SaveCleanup();
-        // The Library's covers and photos by day show what's there, videos chosen or not.
-        var photosAndVideos = _scans.Select(s => s.For(_cleanup.Cameras)).ToList();
-        AppServices.Database.SaveCoverPaths(_cleanup.Id, CoverPhotos.Pick(OnePerPhoto(photosAndVideos.SelectMany(r => r.Match.Matched.Select(p => (Photo: p, r.Target))))));
+    }
+
+    // Its covers and photos by day, of what's there: the same whether photos, videos or both are chosen.
+    private void SaveWhatLibraryShows()
+    {
+        var photosAndVideos = _scans.Select(s => s.For(_cleanup!.Cameras)).ToList();
+        AppServices.Database.SaveCoverPaths(_cleanup!.Id, CoverPhotos.Pick(OnePerPhoto(photosAndVideos.SelectMany(r => r.Match.Matched.Select(p => (Photo: p, r.Target))))));
         // Matched and candidates: the photos in range the scan read, no folder read again.
         AppServices.Database.SaveDayCounts(_cleanup.Id, DayCounts.Of(
             photosAndVideos.Select(r => r.Match.Matched.Concat(r.Match.Unmatched)), _cleanup.From, _cleanup.To, TimeZoneInfo.Local));
@@ -796,8 +801,11 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         var chosen = choose(_cleanup);
         if (chosen == _cleanup)
             return;
+        bool areCamerasSame = chosen.Cameras == _cleanup.Cameras;
         _cleanup = chosen;
-        SaveWhatTheScanFound();
+        SaveWhatWouldBeRemoved();
+        if (!areCamerasSame)
+            SaveWhatLibraryShows();
         ShowReview();
         Review.ShowFilter(shown.Filter);
     }
@@ -1215,6 +1223,8 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         int failedPhotos = DonePhotos.Count(p => p.HasFailed);
         var targetNames = string.Join(", ", _resultSoFar.Keys.Select(t => t.Name));
 
+        var media = _cleanup?.Media;
+        bool areVideos = media == MediaFilter.Videos;
         ResultAction = action;
         // Announced even when unchanged (all failed, or empty files): the page counts up
         // and fades the deleted photos on it.
@@ -1225,17 +1235,22 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
             FreedBytes = freed;
         FreedOnText = AppText.Strings.Format("Done_FreedOn", targetNames);
         ResultTitle = action == CleanupAction.Staged
-            ? AppText.Strings.Plural("Done_MovedTitle", succeeded)
+            ? areVideos ? AppText.Strings.Plural("Done_VideosMovedTitle", succeeded) : AppText.Strings.Plural("Done_MovedTitle", succeeded)
             : "";
         ResultMessage = action == CleanupAction.Staged
             ? AppText.Strings.Plural("Done_MovedMessage", succeeded, targetNames, FileSizeText.Format(bytes))
+            : media == MediaFilter.Videos
+                ? $"{AppText.Strings.Plural("Done_VideosRemoved", succeeded)} {AppText.Strings.Get("Done_PhotosLeftAlone")}"
+            : media == MediaFilter.Photos
+                ? $"{AppText.Strings.Plural("Done_Removed", succeeded)} {AppText.Strings.Get("Done_VideosLeftAlone")}"
             : failed > 0
                 ? AppText.Strings.Plural("Done_Removed", succeeded)
                 : AppText.Strings.Plural("Done_RemovedMessage", succeeded, targetNames, Title);
         ResultFailureMessage = failed > 0 ? AppText.Strings.Plural("Result_SomeFailed", failed, Title) : "";
         ResultHasFailures = failed > 0;
         BusyText = failed > 0
-            ? AppText.Strings.Plural("Done_Busy", failedPhotos, _lastFailures[0].Failure.Photo.FileName)
+            ? areVideos ? AppText.Strings.Plural("Done_VideosBusy", failedPhotos, _lastFailures[0].Failure.Photo.FileName)
+                : AppText.Strings.Plural("Done_Busy", failedPhotos, _lastFailures[0].Failure.Photo.FileName)
             : "";
 
         ResultFailures.Clear();
