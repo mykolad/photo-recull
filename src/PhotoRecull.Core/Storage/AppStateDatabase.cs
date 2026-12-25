@@ -30,7 +30,10 @@ public sealed partial class AppStateDatabase
         _connectionString = new SqliteConnectionStringBuilder { DataSource = databasePath, Pooling = false }.ToString();
         OpenOrRecreateIfDamaged();
         // Runs saved before the PC was recorded: no library could come from another one then.
-        Execute("UPDATE runs SET computer_id = $computer WHERE computer_id IS NULL", ("$computer", _computerId));
+        Execute("""
+            UPDATE runs SET computer_id = $computer WHERE computer_id IS NULL;
+            UPDATE review_folder_files SET computer_id = $computer WHERE computer_id IS NULL;
+            """, ("$computer", _computerId));
     }
 
     public string DatabasePath { get; }
@@ -516,9 +519,10 @@ public sealed partial class AppStateDatabase
     }
 
     // Outlives the runs' History entries. Per file, unlike what's kept: of a Live Photo's
-    // two files, only one may go back.
-    private static void SaveWhatIsInTheReviewFolder(SqliteTransaction transaction, long runId, RunFile file)
+    // two files, only one may go back. With files of several PCs at one path, a PC moves its own back.
+    private void SaveWhatIsInTheReviewFolder(SqliteTransaction transaction, long runId, RunFile file)
     {
+        var sharedFolders = _foldersSharedWithOtherPcs();
         foreach (var (from, to) in new[] { (file.Path, file.Destination), (file.VideoPath, file.VideoDestination) })
         {
             if (from is null || to is null)
@@ -526,11 +530,19 @@ public sealed partial class AppStateDatabase
             using var command = transaction.Connection!.CreateCommand();
             command.Transaction = transaction;
             command.CommandText = """
-                INSERT OR REPLACE INTO review_folder_files (cleanup_id, path, went_back)
-                    SELECT cleanup_id, $to, 0 FROM runs WHERE id = $runId AND action = 'Staged';
+                DELETE FROM review_folder_files
+                    WHERE $isToShared AND path = $to AND cleanup_id = (SELECT cleanup_id FROM runs WHERE id = $runId AND action = 'Staged');
+                INSERT OR REPLACE INTO review_folder_files (cleanup_id, path, computer_id, went_back)
+                    SELECT cleanup_id, $to, CASE WHEN $isToShared THEN '' ELSE $computer END, 0
+                    FROM runs WHERE id = $runId AND action = 'Staged';
                 UPDATE review_folder_files SET went_back = 1
-                    WHERE path = $from AND cleanup_id = (SELECT cleanup_id FROM runs WHERE id = $runId AND action = 'MovedBack');
+                    WHERE path = $from AND cleanup_id = (SELECT cleanup_id FROM runs WHERE id = $runId AND action = 'MovedBack')
+                        AND ($isFromShared OR computer_id = $computer OR 1 = (
+                            SELECT COUNT(*) FROM review_folder_files AS f WHERE f.path = $from AND f.cleanup_id = review_folder_files.cleanup_id));
                 """;
+            command.Parameters.AddWithValue("$computer", _computerId);
+            command.Parameters.AddWithValue("$isFromShared", IsSamePlaceOnEveryPc(from, sharedFolders) ? 1 : 0);
+            command.Parameters.AddWithValue("$isToShared", IsSamePlaceOnEveryPc(to, sharedFolders) ? 1 : 0);
             command.Parameters.AddWithValue("$runId", runId);
             command.Parameters.AddWithValue("$from", from);
             command.Parameters.AddWithValue("$to", to);
@@ -992,6 +1004,19 @@ public sealed partial class AppStateDatabase
         """
         -- The PC a run was on: a review folder missing on another PC wasn't emptied.
         ALTER TABLE runs ADD COLUMN computer_id TEXT;
+        """,
+        """
+        -- The PC each file is on: the same path on two PCs is two files. Empty where both see one.
+        CREATE TABLE review_folder_files_by_pc (
+            cleanup_id  TEXT NOT NULL REFERENCES cleanups(id) ON DELETE CASCADE,
+            path        TEXT NOT NULL COLLATE NOCASE,
+            computer_id TEXT,
+            went_back   INTEGER NOT NULL,
+            PRIMARY KEY (cleanup_id, path, computer_id));
+        INSERT INTO review_folder_files_by_pc (cleanup_id, path, went_back)
+            SELECT cleanup_id, path, went_back FROM review_folder_files;
+        DROP TABLE review_folder_files;
+        ALTER TABLE review_folder_files_by_pc RENAME TO review_folder_files;
         """,
     ];
 

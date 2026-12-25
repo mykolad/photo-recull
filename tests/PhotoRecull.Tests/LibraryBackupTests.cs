@@ -623,6 +623,47 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.Single(StagedPhotos.SettleStagedCleanups(first.Library));
     }
 
+    [Theory]
+    [InlineData(true, CleanupState.KeptEverything)]
+    [InlineData(false, CleanupState.Done)]
+    public void PhotosAtTheSamePathOnTwoPcs_AreAllKept_OnlyOnceBothWentBack(bool wentBackOnFirst, CleanupState expected)
+    {
+        var staged = Path.Combine(_root, "review", "a.heic");
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        var cleanup = first.AddCleanup(1);
+        RunOn(first, cleanup, CleanupAction.Staged, 1, staged);
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        RunOn(second, cleanup, CleanupAction.Staged, 2, staged, "other.heic");
+        RunOn(second, cleanup, CleanupAction.MovedBack, 3, staged, "other.heic");
+        second.Backup.Save();
+        first.Backup.Restore();
+        if (wentBackOnFirst)
+            RunOn(first, cleanup, CleanupAction.MovedBack, 4, staged);
+
+        // Else deleted in File Explorer.
+        Assert.Equal(expected, Assert.Single(StagedPhotos.SettleStagedCleanups(first.Library)).State);
+    }
+
+    [Fact]
+    public void APhotoInASharedReviewFolder_IsOneOnBothPcs()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        var cleanup = first.AddCleanup(1);
+        RunOn(first, cleanup, CleanupAction.Staged, 1, Path.Combine(first.OneDrive, "review", "a.heic"));
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        var stagedOnSecond = Path.Combine(second.OneDrive, "review", "a.heic");
+        RunOn(second, cleanup, CleanupAction.Staged, 2, stagedOnSecond);
+        Assert.False(second.Library.WentEveryFileBack(cleanup.Id));
+
+        RunOn(second, cleanup, CleanupAction.MovedBack, 3, stagedOnSecond);
+
+        Assert.True(second.Library.WentEveryFileBack(cleanup.Id));
+    }
+
     private static void RunOn(Pc pc, Cleanup cleanup, CleanupAction action, int day, string staged, string originalName = "a.heic")
     {
         var original = Path.Combine(pc.OneDrive, originalName);
@@ -630,7 +671,8 @@ public sealed class LibraryBackupTests : IDisposable
         var run = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch.AddDays(day), action, cleanup.Targets![0],
             isStage ? Path.GetDirectoryName(staged) : null, 0, 0, 0);
         long id = pc.Library.StartRun(run);
-        pc.Library.RecordRunFile(id, new RunFile(isStage ? original : staged, isStage ? staged : null, null, null, true, null, 5));
+        pc.Library.RecordRunFile(id, new RunFile(isStage ? original : staged,
+            isStage ? staged : action == CleanupAction.MovedBack ? original : null, null, null, true, null, 5));
         pc.Library.CompleteRunsWithCleanup(cleanup with { State = CleanupState.Staged, StagedCount = 1 }, [run with { Id = id, SucceededCount = 1 }]);
     }
 
