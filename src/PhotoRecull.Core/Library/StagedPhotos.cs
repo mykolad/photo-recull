@@ -271,10 +271,11 @@ public static class StagedPhotos
             if (owners.IsSuperseded(staged.Run, staged.Path, ownRuns))
                 return PathCheck.Missing;
             var check = staged.Run.IsDestinationKnownHere ? CheckOf(staged.Run, staged.Path)
-                // What's at the path, or isn't, can be about the other PC's file.
-                : owners.IsClaimedElsewhere(staged.Run, staged.Path)
-                    ? owners.WasHandled(staged.Run, staged.Path) ? PathCheck.Missing : PathCheck.Unknown
-                : CheckByWhatWasRecorded(staged, owners);
+                // Whatever is at that path here.
+                : owners.WasHandled(staged.Run, staged.Path) ? PathCheck.Missing
+                // The file there is that other PC's.
+                : owners.IsClaimedElsewhere(staged.Run, staged.Path) ? PathCheck.Unknown
+                : CheckBySize(staged);
             if (check == PathCheck.Unknown)
                 unreachable.Add(staged.Run.Destination ?? Path.GetDirectoryName(staged.Path)!);
             return check;
@@ -366,14 +367,9 @@ public static class StagedPhotos
 
     // At a path of another PC, another file can have the name, and an empty folder says
     // nothing. The photo's own file is there if the size is the one recorded (a drive moved
-    // from that PC, say), and gone if the app is what deleted it or moved it back.
-    private static PathCheck CheckByWhatWasRecorded(StagedFile staged, StagePathOwners owners) =>
-        Check(staged.Path) switch
-        {
-            PathCheck.Present when HasRecordedSize(staged) => PathCheck.Present,
-            PathCheck.Missing when owners.WasHandled(staged.Run, staged.Path) => PathCheck.Missing,
-            _ => PathCheck.Unknown,
-        };
+    // from that PC, say).
+    private static PathCheck CheckBySize(StagedFile staged) =>
+        Check(staged.Path) == PathCheck.Present && HasRecordedSize(staged) ? PathCheck.Present : PathCheck.Unknown;
 
     // Each file by itself where that's recorded: of a Live Photo, the video can be gone already.
     private static bool HasRecordedSize(StagedFile staged)

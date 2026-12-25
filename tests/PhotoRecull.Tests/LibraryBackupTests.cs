@@ -522,6 +522,28 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.Single(StagedPhotos.SettleStagedCleanups(second.Library));
     }
 
+    [Theory]
+    [InlineData(CleanupAction.MovedBack, "photo")]
+    [InlineData(CleanupAction.MovedBack, "another size")]
+    [InlineData(CleanupAction.Deleted, "photo")]
+    [InlineData(CleanupAction.Deleted, "another size")]
+    public void AFileWhereAnotherPcsPhotoWas_IsntTakenForIt_OnceThatIsGone(CleanupAction action, string contentHere)
+    {
+        var staged = Path.Combine(_root, "review", "a.heic");
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        var cleanup = first.AddCleanup(1);
+        RunOn(first, cleanup, CleanupAction.Staged, 1, staged);
+        RunOn(first, cleanup, action, 2, staged);
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        Directory.CreateDirectory(Path.GetDirectoryName(staged)!);
+        File.WriteAllText(staged, contentHere);
+
+        Assert.True(StagedPhotos.Load(second.Library, cleanup.Id).IsVerifiedEmpty);
+        Assert.Single(StagedPhotos.SettleStagedCleanups(second.Library));
+    }
+
     [Fact]
     public void WhatWasDeletedBeforeUpgrading_IsKnownToBeGone()
     {
