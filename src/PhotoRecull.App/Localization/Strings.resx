@@ -2784,4 +2784,8 @@
     <value>Photos weren't shown, so they were left alone.</value>
     <comment>On Done, after the number of videos removed, when only videos were shown in Review.</comment>
   </data>
+  <data name="Result_StillInReviewFolder" xml:space="preserve">
+    <value>What you moved before is still in the review folder. Open {0} in Library to look at it and delete it.</value>
+    <comment>On Done, after Mark as done, when files moved earlier are still in the review folder. {0} is the cleanup, such as "1 Oct – 31 Oct 2026".</comment>
+  </data>
 </root>

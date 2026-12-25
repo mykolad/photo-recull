@@ -2091,4 +2091,7 @@
   <data name="Done_PhotosLeftAlone" xml:space="preserve">
     <value>Fotosid ei näidatud, seega neid ei puudutatud.</value>
   </data>
+  <data name="Result_StillInReviewFolder" xml:space="preserve">
+    <value>Varem teisaldatu on endiselt ülevaatuskaustas. Avage kogus {0}, et see üle vaadata ja kustutada.</value>
+  </data>
 </root>

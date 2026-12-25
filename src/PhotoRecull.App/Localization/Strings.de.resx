@@ -2091,4 +2091,7 @@
   <data name="Done_PhotosLeftAlone" xml:space="preserve">
     <value>Fotos wurden nicht angezeigt und blieben unberührt.</value>
   </data>
+  <data name="Result_StillInReviewFolder" xml:space="preserve">
+    <value>Was Sie zuvor verschoben haben, ist noch im Prüfordner. Öffnen Sie {0} in der Bibliothek, um es anzusehen und zu löschen.</value>
+  </data>
 </root>

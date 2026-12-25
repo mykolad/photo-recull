@@ -2091,4 +2091,7 @@
   <data name="Done_PhotosLeftAlone" xml:space="preserve">
     <value>[Þĥöţöš ŵéŕéñ'ţ šĥöŵñ, šö ţĥéý ŵéŕé ļéƒţ åļöñé. ~~~~~~~~~~~~~~~~~~]</value>
   </data>
+  <data name="Result_StillInReviewFolder" xml:space="preserve">
+    <value>[Ŵĥåţ ýöû ɱöṽéđ ƀéƒöŕé îš šţîļļ îñ ţĥé ŕéṽîéŵ ƒöļđéŕ. Öþéñ {0} îñ Ļîƀŕåŕý ţö ļööķ åţ îţ åñđ đéļéţé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]</value>
+  </data>
 </root>

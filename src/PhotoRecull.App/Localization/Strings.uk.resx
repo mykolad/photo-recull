@@ -2625,4 +2625,7 @@
   <data name="Done_PhotosLeftAlone" xml:space="preserve">
     <value>Фото не було показано, тож їх не змінено.</value>
   </data>
+  <data name="Result_StillInReviewFolder" xml:space="preserve">
+    <value>Те, що ви перемістили раніше, досі в папці для перегляду. Відкрийте {0} у Бібліотеці, щоб переглянути це й видалити.</value>
+  </data>
 </root>

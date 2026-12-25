@@ -1359,13 +1359,26 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
     // A scan with nothing to remove, or a review where every candidate was kept,
     // still finishes the cleanup; nothing is moved or deleted.
     [RelayCommand]
-    private void MarkAsDone()
+    private async Task MarkAsDoneAsync()
     {
-        if (_cleanup is null)
+        if (_cleanup is not { Id: var id })
             return;
+        // Photos moved before, say when the rest couldn't be, still wait to be deleted. A
+        // review folder on a network can be slow to answer.
+        bool arePhotosStillStaged;
+        IsActing = true;
+        try
+        {
+            arePhotosStillStaged = await Task.Run(() => !StagedPhotos.Load(AppServices.Database, id).IsVerifiedEmpty);
+        }
+        finally
+        {
+            IsActing = false;
+        }
         _cleanup = _cleanup with
         {
-            State = CleanupState.Done,
+            State = arePhotosStillStaged ? CleanupState.Staged : CleanupState.Done,
+            StagedCount = arePhotosStillStaged ? _cleanup.StagedCount : 0,
             ToRemoveCount = 0,
             ToRemoveBytes = 0,
             KeptByUserCount = Review?.KeptByUserCount ?? _cleanup.KeptByUserCount,
@@ -1374,7 +1387,9 @@ public sealed partial class CleanupFlowViewModel : ObservableObject
         SaveCleanup();
         ResultAction = null;
         ResultTitle = AppText.Strings.Get("Result_NothingToRemove");
-        ResultMessage = AppText.Strings.Format("Result_MarkedDone", Title);
+        ResultMessage = arePhotosStillStaged
+            ? AppText.Strings.Format("Result_StillInReviewFolder", Title)
+            : AppText.Strings.Format("Result_MarkedDone", Title);
         ResultHasFailures = false;
         FreedBytes = 0;
         DonePhotos.Clear();
