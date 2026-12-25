@@ -10,7 +10,11 @@ internal static class OneDriveFolders
     private const string AccountsKey = @"Software\Microsoft\OneDrive\Accounts";
 
     // The personal account first: %OneDrive% can be a work account's folder.
+    // A pretend one is the only one, even while it's missing.
     public static IEnumerable<string> All() =>
+#if DEBUG
+        IsPretend ? [Personal()!] :
+#endif
         new[] { Personal(), Environment.GetEnvironmentVariable("OneDrive") }
             .OfType<string>().Where(folder => !string.IsNullOrWhiteSpace(folder));
 
