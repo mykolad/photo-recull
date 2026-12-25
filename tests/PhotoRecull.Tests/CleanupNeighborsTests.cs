@@ -68,6 +68,24 @@ public class CleanupNeighborsTests
     }
 
     [Fact]
+    public void AnExport_NeverStartsWithDaysAfterItsLastPhoto()
+    {
+        var untilTheLastPhoto = CleanupFor(new(2026, 9, 1), new(2026, 9, 22));
+
+        var range = RangeSuggestions.ToStartWith(new(2026, 3, 10), new(2026, 9, 20), [untilTheLastPhoto], today: new(2026, 12, 25), lastDayInExport: new(2026, 12, 10))!;
+
+        Assert.Equal((new DateOnly(2026, 3, 1), new DateOnly(2026, 8, 31)), (range.From, range.To));
+    }
+
+    [Fact]
+    public void AnExport_AfterTheOtherCleanups_ContinuesAfterThem()
+    {
+        var range = RangeSuggestions.ToStartWith(new(2026, 3, 10), new(2026, 9, 20), [_may, _july], today: new(2026, 12, 25), lastDayInExport: new(2026, 12, 10))!;
+
+        Assert.Equal((new DateOnly(2026, 8, 1), new DateOnly(2026, 9, 30)), (range.From, range.To));
+    }
+
+    [Fact]
     public void AnExport_WithEveryDayCleanedUp_IsTurnedDown() =>
         Assert.Null(RangeSuggestions.ToStartWith(new(2026, 9, 2), new(2026, 9, 20), [_september], today: new(2026, 12, 25), lastDayInExport: new(2026, 12, 10)));
 }
