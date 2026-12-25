@@ -51,11 +51,11 @@ public sealed class LibraryBackup(
     public const string ReplacedFileName = "photorecull-backup.previous.db";
 
     // Of one PC only: the Google sign-in (encrypted for its Windows account besides), its
-    // browser, its developer credentials file, where the user said its folders are, and whose
-    // the paths of OneDrive accounts it doesn't have are.
+    // browser, its developer credentials file, where the user said its folders are, and what
+    // it calls those of the backup.
     private const string OwnSettings =
-        $"'SignInBrowser', 'DeveloperCredentialsPath', '{AppStateDatabase.LastFolderChoiceSetting}', '{OneDriveFoldersNotHereSetting}'";
-    private const string OneDriveFoldersNotHereSetting = "OneDriveFoldersNotHere";
+        $"'SignInBrowser', 'DeveloperCredentialsPath', '{AppStateDatabase.LastFolderChoiceSetting}', '{NamesHereSetting}'";
+    private const string NamesHereSetting = "FolderNamesHere";
 
     private readonly Lock _working = new();
     private readonly string _dataFolder = Path.GetDirectoryName(Path.GetFullPath(library.DatabasePath))!;
@@ -141,6 +141,8 @@ public sealed class LibraryBackup(
             var copied = new AppStateDatabase(copy.Path, thisPc.Current.ComputerId);
             var movedFolders = MovedFolders.ThatCanBeTakenBack(thisPc.Current.MovedFolders, copied.LoadEveryPath());
             copied.MovePaths(new MovedFolders(movedFolders).Reversed());
+            var namesInBackups = NamesInBackups(copy.Path);
+            copied.MovePaths(new MovedFolders(namesInBackups));
             int saveNumber = thisPc.Current.LastSaveNumber + 1;
             // One replaced knowingly counts as seen, or its PC would be asked in turn.
             var savesOfEachPc = thisPc.Current.SavesOfEachPc.Concat(isReplacing ? check.Backup?.SavesOfEachPc ?? [] : [])
@@ -153,7 +155,7 @@ public sealed class LibraryBackup(
                 if (Scalar(backup, "SELECT COUNT(*) FROM runs WHERE status = 'InProgress'") is > 0L)
                     return check;
                 saved = new LibraryBackupInfo(Guid.NewGuid(), DateTimeOffset.Now, thisPc.Current.ComputerId, computerName,
-                    fingerprint, OneDriveFoldersIn(backup))
+                    fingerprint, FoldersOfAccounts(namesInBackups))
                 {
                     SavesOfEachPc = savesOfEachPc,
                 };
@@ -202,9 +204,8 @@ public sealed class LibraryBackup(
             var restored = new AppStateDatabase(copy.Path, thisPc.Current.ComputerId);
             var oneDriveHere = oneDriveFolders();
             var shared = backup.OneDriveFolders.Where(f => oneDriveHere.ContainsKey(f.Key)).ToList();
-            var notHere = NamesOfFoldersNotHere(backup.OneDriveFolders, oneDriveHere);
-            restored.MovePaths(new MovedFolders(shared.Select(f => KeyValuePair.Create(f.Value, oneDriveHere[f.Key]))
-                .Concat(notHere.Select(f => KeyValuePair.Create(backup.OneDriveFolders[f.Key], f.Value)))));
+            var namesHere = NamesHere(restored.LoadEveryPath(), backup.OneDriveFolders, oneDriveHere);
+            restored.MovePaths(new MovedFolders(namesHere));
             restored.MovePaths(new MovedFolders(thisPc.Current.MovedFoldersFor(backup)));
 
             // Trust in a folder ends before the library that ends it is here: if that can't be
@@ -224,7 +225,7 @@ public sealed class LibraryBackup(
                     DETACH here;
                     """);
                 Execute(source, "INSERT OR REPLACE INTO settings (key, value) VALUES ($key, $folders)",
-                    ("$key", OneDriveFoldersNotHereSetting), ("$folders", JsonSerializer.Serialize(notHere)));
+                    ("$key", NamesHereSetting), ("$folders", JsonSerializer.Serialize(namesHere)));
                 using var destination = Open(library.DatabasePath);
                 if (library.LoadSettings().SetupCompletedAt is not null)
                 {
@@ -251,32 +252,63 @@ public sealed class LibraryBackup(
         }
     }
 
-    // By account. Where another account's folder is here, theirs gets a name of its own, so
-    // that its photos aren't looked for in, or saved as, the other account's.
-    private static Dictionary<string, string> NamesOfFoldersNotHere(Dictionary<string, string> inBackup, Dictionary<string, string> here)
+    // In a backup, what's in OneDrive is named by its account. Each PC has the account's folder
+    // elsewhere, and what's at the same path outside OneDrive on another PC is something else.
+    private const string InAccount = "OneDrive:";
+
+    // What the folders of a backup are called here. Of those that aren't here, one at a path
+    // that's something else here gets a name of its own, so the two never mix.
+    private static Dictionary<string, string> NamesHere(
+        IReadOnlyCollection<string> pathsInBackup, Dictionary<string, string> foldersOfAccounts, Dictionary<string, string> oneDriveHere)
     {
-        var names = new Dictionary<string, string>();
-        var taken = inBackup.Values.Concat(here.Values).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        foreach (var (account, folder) in inBackup.Where(f => !here.ContainsKey(f.Key)).OrderBy(f => f.Key, StringComparer.Ordinal))
+        var names = oneDriveHere.ToDictionary(f => InAccount + f.Key, f => f.Value, StringComparer.OrdinalIgnoreCase);
+        var taken = new HashSet<string>(oneDriveHere.Values, StringComparer.OrdinalIgnoreCase);
+        foreach (var (account, folder) in foldersOfAccounts.Where(f => !oneDriveHere.ContainsKey(f.Key)).OrderBy(f => f.Key, StringComparer.Ordinal))
         {
-            var name = folder;
-            if (here.Values.Any(other => FileActions.IsSameOrInside(folder, other) || FileActions.IsSameOrInside(other, folder)))
-                for (int number = 2; taken.Contains(name) || Directory.Exists(name); number++)
-                    name = $"{Path.TrimEndingDirectorySeparator(folder)} ({number})";
-            taken.Add(name);
-            names[account] = name;
+            bool isFree = !IsUsed(folder) && !taken.Contains(folder)
+                && !oneDriveHere.Values.Any(here => FileActions.IsSameOrInside(folder, here) || FileActions.IsSameOrInside(here, folder));
+            names[InAccount + account] = isFree ? folder : NameLike(folder);
+            taken.Add(names[InAccount + account]);
         }
+        foreach (var here in oneDriveHere.Values.Distinct(StringComparer.OrdinalIgnoreCase).Where(IsUsed))
+        {
+            names[here] = NameLike(here);
+            taken.Add(names[here]);
+        }
+        return names;
+
+        bool IsUsed(string folder) => pathsInBackup.Any(path => MovedFolders.IsSameOrInside(path, folder));
+
+        string NameLike(string folder)
+        {
+            for (int number = 2; ; number++)
+            {
+                var name = $"{Path.TrimEndingDirectorySeparator(folder)} ({number})";
+                if (!taken.Contains(name) && !IsUsed(name) && !Directory.Exists(name))
+                    return name;
+            }
+        }
+    }
+
+    private Dictionary<string, string> NamesInBackups(string libraryPath)
+    {
+        using var connection = Open(libraryPath);
+        var names = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        // Those the library was restored with go first: its paths have them.
+        if (Scalar(connection, $"SELECT value FROM settings WHERE key = '{NamesHereSetting}'") is string json)
+            foreach (var (inBackup, here) in JsonSerializer.Deserialize<Dictionary<string, string>>(json)!)
+                names.TryAdd(here, inBackup);
+        foreach (var (account, folder) in oneDriveFolders())
+            names.TryAdd(folder, InAccount + account);
         return names;
     }
 
-    // Those of accounts that aren't on this PC too: another one can have them. What the
-    // library was restored with goes first, as its paths have that name.
-    private Dictionary<string, string> OneDriveFoldersIn(SqliteConnection copyOfLibrary)
+    // Those of accounts that aren't on this PC too: another one can have them.
+    private static Dictionary<string, string> FoldersOfAccounts(Dictionary<string, string> namesInBackups)
     {
-        var folders = new Dictionary<string, string>(oneDriveFolders());
-        if (Scalar(copyOfLibrary, $"SELECT value FROM settings WHERE key = '{OneDriveFoldersNotHereSetting}'") is string notHere)
-            foreach (var (account, folder) in JsonSerializer.Deserialize<Dictionary<string, string>>(notHere)!)
-                folders[account] = folder;
+        var folders = new Dictionary<string, string>();
+        foreach (var (folder, name) in namesInBackups.Where(n => n.Value.StartsWith(InAccount, StringComparison.Ordinal)))
+            folders[name[InAccount.Length..]] = folder;
         return folders;
     }
 

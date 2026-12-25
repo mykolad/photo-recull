@@ -46,11 +46,13 @@ public sealed class MovedFolders
     private (string From, string To)? FolderOf(string path)
     {
         foreach (var folder in _folders)
-        {
-            var inside = Path.EndsInDirectorySeparator(folder.From) ? folder.From : folder.From + Path.DirectorySeparatorChar;
-            if (path.Equals(folder.From, StringComparison.OrdinalIgnoreCase) || path.StartsWith(inside, StringComparison.OrdinalIgnoreCase))
+            if (IsSameOrInside(path, folder.From))
                 return folder;
-        }
         return null;
     }
+
+    // As the paths are written: they can be another PC's.
+    internal static bool IsSameOrInside(string path, string folder) =>
+        path.StartsWith(folder, StringComparison.OrdinalIgnoreCase)
+            && (path.Length == folder.Length || Path.EndsInDirectorySeparator(folder) || path[folder.Length] == Path.DirectorySeparatorChar);
 }

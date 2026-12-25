@@ -612,6 +612,51 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.Single(StagedPhotos.SettleStagedCleanups(second.Library));
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("photo")]
+    [InlineData("another size")]
+    public void AFolderOutsideOneDrive_IsntTakenForTheOneInOneDrive_AtTheSamePathOnAnotherPc(string? contentHere)
+    {
+        // The first PC's review folder has the path that OneDrive has on the second one.
+        string firstOneDrive = Path.Combine(_root, "first OneDrive"), secondOneDrive = Path.Combine(_root, "OneDrive");
+        string backups = Path.Combine(_root, "backups"), staged = Path.Combine(secondOneDrive, "Review", "a.heic");
+        var first = new Pc(_root, "first", firstOneDrive).SetUp();
+        first.Backup.TurnOn(backups);
+        var cleanup = first.AddCleanup(1);
+        RunOn(first, cleanup, CleanupAction.Staged, 1, staged);
+        first.Backup.Save();
+        var second = new Pc(_root, "second", secondOneDrive);
+        second.Backup.TurnOn(backups);
+        Directory.CreateDirectory(Path.GetDirectoryName(staged)!);
+        if (contentHere is not null)
+            File.WriteAllText(staged, contentHere);
+        second.Backup.Restore();
+
+        var onSecond = StagedPhotos.Load(second.Library, cleanup.Id);
+        Assert.Empty(onSecond.Photos);
+        Assert.Single(onSecond.UnreachableFolders);
+        Assert.Empty(StagedPhotos.SettleStagedCleanups(second.Library));
+        Assert.Equal(Path.Combine(secondOneDrive, "Camera Roll"), second.Library.LoadSettings().Targets[0].FolderPath);
+
+        // Both PCs find their own again, after the second one's has been there too.
+        var ofSecond = second.AddCleanup(2);
+        var stagedOnSecond = Path.Combine(secondOneDrive, "Review", "b.heic");
+        RunOn(second, ofSecond, CleanupAction.Staged, 2, stagedOnSecond);
+        second.Backup.Save();
+        File.Delete(staged);
+        first.Backup.Restore();
+        File.WriteAllText(staged, "photo");
+        Assert.Equal(staged, Assert.Single(StagedPhotos.Load(first.Library, cleanup.Id).Photos).StagedPath);
+        Assert.Equal(Path.Combine(firstOneDrive, "Review"),
+            first.Library.LoadRunsNewestFirst().Single(r => r.CleanupId == ofSecond.Id).Destination);
+        first.AddCleanup(3);
+        first.Backup.Save();
+        second.Backup.Restore();
+        File.WriteAllText(stagedOnSecond, "photo");
+        Assert.Equal(stagedOnSecond, Assert.Single(StagedPhotos.Load(second.Library, ofSecond.Id).Photos).StagedPath);
+    }
+
     [Fact]
     public void AMissingFolderThatIsUsedLater_StaysApartFromTheOneChosenForIt()
     {
