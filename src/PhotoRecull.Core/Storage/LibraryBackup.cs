@@ -155,12 +155,12 @@ public sealed class LibraryBackup(
             Directory.CreateDirectory(folder);
             var path = Path.Combine(folder, FileName);
             File.Copy(copy.Path, path + ".tmp", overwrite: true);
-            thisPc.Update(p => p with { BackupBeingSaved = saved.Id, MovedFolders = movedFolders });
+            thisPc.Update(p => p with { BackupBeingSaved = saved.Id, MovedFoldersOnceSaved = movedFolders });
             // A damaged one doesn't take the place of a library kept before.
             var keepAs = check.Status == LibraryBackupStatus.Damaged ? WatchedFile.RecoveryNameFor(path) : Path.Combine(folder, ReplacedFileName);
             if (!WatchedFile.TryReplace(path, path + ".tmp", check.Revision, WatchedFile.HashOf, isReplacing, keepAs))
             {
-                thisPc.Update(p => p with { BackupBeingSaved = null });
+                thisPc.Update(p => p.WithoutBackupBeingSaved());
                 return Check();
             }
             thisPc.Update(p => p.WithBackup(saved, saved.Fingerprint));
@@ -185,7 +185,7 @@ public sealed class LibraryBackup(
             var oneDriveHere = oneDriveFolders();
             var shared = backup.OneDriveFolders.Where(f => oneDriveHere.ContainsKey(f.Key)).ToList();
             restored.MovePaths(new MovedFolders(shared.Select(f => KeyValuePair.Create(f.Value, oneDriveHere[f.Key]))));
-            restored.MovePaths(new MovedFolders(thisPc.Current.MovedFolders));
+            restored.MovePaths(new MovedFolders(thisPc.Current.MovedFoldersFor(backup)));
 
             // Trust in a folder ends before the library that ends it is here: if that can't be
             // saved, nothing is replaced.
@@ -247,7 +247,7 @@ public sealed class LibraryBackup(
         lock (_working)
             thisPc.Update(p => p with
             {
-                IsBackupOn = false, LastBackupId = null, LastFingerprint = null, LastBackupAt = null, BackupBeingSaved = null,
+                IsBackupOn = false, LastBackupId = null, LastFingerprint = null, LastBackupAt = null, BackupBeingSaved = null, MovedFoldersOnceSaved = null,
             });
     }
 
@@ -312,6 +312,7 @@ public sealed class LibraryBackup(
             {
                 LastFingerprint = fingerprintOnceMoved ?? p.LastFingerprint,
                 MovedFolders = WithFoldersChosen(p.MovedFolders, hereByMissingFolder),
+                MovedFoldersOnceSaved = p.MovedFoldersOnceSaved is { } onceSaved ? WithFoldersChosen(onceSaved, hereByMissingFolder) : null,
             });
         }
     }

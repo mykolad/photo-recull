@@ -27,6 +27,9 @@ public sealed record ThisPc
     // library here follows them: a backup has the paths as they were before.
     public Dictionary<string, string> MovedFolders { get; init; } = [];
 
+    // Those that go with BackupBeingSaved: only once it's in place are the others forgotten.
+    public Dictionary<string, string>? MovedFoldersOnceSaved { get; init; }
+
     // The folders of OneDrive accounts that the library last restored here came from too.
     public List<string> SharedOneDriveFolders { get; init; } = [];
 
@@ -34,8 +37,18 @@ public sealed record ThisPc
     // user pointed to. Any other path can lead to something else on this PC.
     public List<string> FoldersSharedWithOtherPcs() => [.. SharedOneDriveFolders, .. MovedFolders.Values];
 
-    public ThisPc WithBackup(LibraryBackupInfo backup, string fingerprint) =>
-        this with { LastBackupId = backup.Id, LastFingerprint = fingerprint, LastBackupAt = backup.SavedAt, BackupBeingSaved = null };
+    public Dictionary<string, string> MovedFoldersFor(LibraryBackupInfo backup) =>
+        backup.Id == BackupBeingSaved && MovedFoldersOnceSaved is { } onceSaved ? onceSaved : MovedFolders;
+
+    public ThisPc WithBackup(LibraryBackupInfo backup, string fingerprint) => WithoutBackupBeingSaved() with
+    {
+        LastBackupId = backup.Id,
+        LastFingerprint = fingerprint,
+        LastBackupAt = backup.SavedAt,
+        MovedFolders = MovedFoldersFor(backup),
+    };
+
+    public ThisPc WithoutBackupBeingSaved() => this with { BackupBeingSaved = null, MovedFoldersOnceSaved = null };
 }
 
 public sealed class ThisPcFile(string path)

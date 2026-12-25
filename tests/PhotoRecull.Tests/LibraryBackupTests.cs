@@ -364,6 +364,43 @@ public sealed class LibraryBackupTests : IDisposable
     }
 
     [Fact]
+    public void AFolderChosenBefore_IsOnlyForgottenOnceTheBackupIsInPlace()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        string a = Path.Combine(_root, "a"), b = Path.Combine(_root, "b");
+        first.Library.SaveSettings(first.Library.LoadSettings() with { Targets = [new("A", a)] });
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        second.UseFolderInstead(a, b);
+        void AddTheMissingFolder() => second.Library.SaveSettings(
+            second.Library.LoadSettings() with { Targets = [.. second.Library.LoadSettings().Targets, new("New", a)] });
+
+        // The first PC's comes in between: the second one's isn't saved, and restoring
+        // still leads to the folder chosen.
+        AddTheMissingFolder();
+        second.WhileSaving = () =>
+        {
+            second.WhileSaving = null;
+            first.AddCleanup(1);
+            first.Backup.Save();
+        };
+        Assert.Equal(LibraryBackupStatus.BothChanged, second.Backup.Save().Status);
+        second.Backup.Restore();
+        Assert.Equal([b], second.Library.LoadSettings().Targets.Select(t => t.FolderPath));
+
+        // Saved, but cut off before that was noted.
+        AddTheMissingFolder();
+        var before = second.File.Current;
+        var saved = second.Backup.Save().Backup!;
+        Assert.Empty(second.File.Current.MovedFolders);
+        second.File.Update(p => before with { BackupBeingSaved = saved.Id, MovedFoldersOnceSaved = p.MovedFolders });
+        Assert.Equal(LibraryBackupStatus.UpToDate, second.Backup.Check().Status);
+        Assert.Empty(second.File.Current.MovedFolders);
+        Assert.Null(second.File.Current.MovedFoldersOnceSaved);
+    }
+
+    [Fact]
     public void AMissingFolderThatIsUsedLater_StaysApartFromTheOneChosenForIt()
     {
         var first = new Pc(_root, "first").SetUp().TurnOn();
