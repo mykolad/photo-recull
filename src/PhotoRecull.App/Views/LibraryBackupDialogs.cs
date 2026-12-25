@@ -11,7 +11,9 @@ internal static class LibraryBackupDialogs
 {
     // Takes the backup, or asks which library to use when both changed. Returns what to say
     // once the library was replaced, or null when this PC's is still the one in use.
-    public static async Task<string?> BringUpToDateAsync(XamlRoot xamlRoot, LibraryBackupCheck check, bool asksAlways = false)
+    // beforeRestoring stops whatever else could write to the library.
+    public static async Task<string?> BringUpToDateAsync(
+        XamlRoot xamlRoot, LibraryBackupCheck check, bool asksAlways = false, Func<Task>? beforeRestoring = null)
     {
         bool asks = check.Status == LibraryBackupStatus.BothChanged || (asksAlways && check.Status == LibraryBackupStatus.ReadyToRestore);
         if (!asks && check.Status != LibraryBackupStatus.ReadyToRestore)
@@ -27,6 +29,8 @@ internal static class LibraryBackupDialogs
                     return null;
             }
         }
+        if (beforeRestoring is not null)
+            await beforeRestoring();
         return await RestoreAsync(xamlRoot, isChosen: asks);
     }
 
@@ -34,7 +38,8 @@ internal static class LibraryBackupDialogs
     {
         if (await AppServices.Backup.RestoreAsync(isChosen) is not { } backup)
             return null;
-        await AskForMissingFoldersAsync(xamlRoot);
+        if (!await AskForMissingFoldersAsync(xamlRoot))
+            return AppServices.Backup.ProblemText;
         return AppText.Strings.Format("Toast_LibraryRestored", backup.ComputerName, LibraryBackupService.TimeText(backup.SavedAt));
     }
 
@@ -54,11 +59,12 @@ internal static class LibraryBackupDialogs
         return await dialog.ShowAsync();
     }
 
-    private static async Task AskForMissingFoldersAsync(XamlRoot xamlRoot)
+    // False if the folders chosen couldn't be saved.
+    private static async Task<bool> AskForMissingFoldersAsync(XamlRoot xamlRoot)
     {
         var missing = await AppServices.Backup.FoldersMissingHereAsync();
         if (missing.Count == 0)
-            return;
+            return true;
         var targets = AppServices.Database.LoadSettings().Targets;
         var here = new Dictionary<string, string>();
         var dialog = ConfirmDialogContent.Create(xamlRoot, AppText.Strings.Get("Backup_MissingFoldersTitle"));
@@ -95,8 +101,7 @@ internal static class LibraryBackupDialogs
         dialog.PrimaryButtonText = AppText.Strings.Get("Backup_Continue");
         dialog.DefaultButton = ContentDialogButton.Primary;
         await dialog.ShowAsync();
-        foreach (var (missingFolder, folderHere) in here)
-            await AppServices.Backup.UseFolderInsteadAsync(missingFolder, folderHere);
+        return here.Count == 0 || await AppServices.Backup.UseFoldersInsteadAsync(here);
     }
 
     public static async Task<bool> ConfirmDeleteAsync(XamlRoot xamlRoot)

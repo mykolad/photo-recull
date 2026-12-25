@@ -7,7 +7,7 @@
     xmlns:views="using:PhotoRecull.App.Views"
     xmlns:vm="using:PhotoRecull.App.ViewModels">
 
-    <ScrollViewer>
+    <ScrollViewer IsEnabled="{x:Bind ViewModel.CanChange, Mode=OneWay}">
         <StackPanel MaxWidth="760" Margin="40,24,40,40" Spacing="16">
 
             <Grid ColumnSpacing="16" Margin="0,0,0,8">

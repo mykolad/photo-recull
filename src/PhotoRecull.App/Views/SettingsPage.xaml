@@ -7,7 +7,7 @@
     xmlns:views="using:PhotoRecull.App.Views"
     xmlns:vm="using:PhotoRecull.App.ViewModels">
 
-    <ScrollViewer x:Name="SettingsScroller">
+    <ScrollViewer x:Name="SettingsScroller" IsEnabled="{x:Bind ViewModel.CanChangeSettings, Mode=OneWay}">
         <StackPanel Padding="{StaticResource PageScrollingContentPadding}" Spacing="16" MaxWidth="720" HorizontalAlignment="Left">
             <TextBlock Text="{l:Loc Key=Settings_Title}" Style="{StaticResource PageTitleTextBlockStyle}" />
 

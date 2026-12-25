@@ -100,8 +100,17 @@ internal sealed class LibraryBackupService
 
     public Task<List<string>> FoldersMissingHereAsync() => Task.Run(_backup.FoldersMissingHere);
 
-    public Task UseFolderInsteadAsync(string missingFolder, string folderHere) =>
-        Task.Run(() => _backup.UseFolderInstead(missingFolder, folderHere));
+    // Whether they're used now: Failure says why not.
+    public async Task<bool> UseFoldersInsteadAsync(IReadOnlyDictionary<string, string> hereByMissingFolder)
+    {
+        await RunAsync(() =>
+        {
+            foreach (var (missingFolder, folderHere) in hereByMissingFolder)
+                _backup.UseFolderInstead(missingFolder, folderHere);
+            return _backup.Check();
+        });
+        return Failure is null;
+    }
 
     private async Task<LibraryBackupCheck> RunAsync(Func<LibraryBackupCheck> work)
     {

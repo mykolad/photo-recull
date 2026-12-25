@@ -11,10 +11,14 @@ namespace PhotoRecull.App.ViewModels;
 public sealed partial class BackupSettingsViewModel : ObservableObject
 {
     private readonly LibraryBackupService _backup = AppServices.Backup;
+    private readonly Func<Task> _stopOtherWriting;
+    private readonly Action _writeAgain;
     private bool _isRefreshing;
 
-    public BackupSettingsViewModel()
+    public BackupSettingsViewModel(Func<Task> stopOtherWriting, Action writeAgain)
     {
+        _stopOtherWriting = stopOtherWriting;
+        _writeAgain = writeAgain;
         _backup.Changed += OnBackupChanged;
         Refresh();
     }
@@ -87,8 +91,13 @@ public sealed partial class BackupSettingsViewModel : ObservableObject
 
     private async Task ChooseLibraryAsync(LibraryBackupCheck check)
     {
-        if (await LibraryBackupDialogs.BringUpToDateAsync(App.MainWindow.Content.XamlRoot, check, asksAlways: true) is { } restored)
+        var restored = await LibraryBackupDialogs.BringUpToDateAsync(
+            App.MainWindow.Content.XamlRoot, check, asksAlways: true, beforeRestoring: _stopOtherWriting);
+        // This page still shows the library that was replaced: it writes nothing more.
+        if (restored is not null)
             App.MainWindow.ShowShell(restored);
+        else
+            _writeAgain();
     }
 
     [RelayCommand]

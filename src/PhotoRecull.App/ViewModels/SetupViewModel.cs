@@ -39,8 +39,10 @@ public sealed partial class SetupViewModel : ObservableObject
     public partial string? RestoreError { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(CanFinishSetup))]
+    [NotifyPropertyChangedFor(nameof(CanFinishSetup), nameof(CanChange))]
     public partial bool IsRestoring { get; set; }
+
+    public bool CanChange => !IsRestoring;
 
     private async Task LookForBackupAsync(string folder, bool saysIfNone)
     {
@@ -65,7 +67,7 @@ public sealed partial class SetupViewModel : ObservableObject
     private async Task RestoreAsync()
     {
         IsRestoring = true;
-        GooglePhotos.SignInCancelCommand.Execute(null);
+        await GooglePhotos.FinishWritingAsync();
         await AppServices.Backup.TurnOnAsync(_foundBackupFolder!);
         // If that failed, the folder in use can still be an earlier one.
         if (AppServices.Backup.Folder == _foundBackupFolder && await LibraryBackupDialogs.RestoreAsync(App.MainWindow.Content.XamlRoot) is { } restored)
@@ -226,8 +228,9 @@ public sealed partial class SetupViewModel : ObservableObject
     [RelayCommand]
     private async Task FinishSetupAsync()
     {
+        IsRestoring = true;
         // Finishing later, it would update this page, not the one shown next.
-        GooglePhotos.SignInCancelCommand.Execute(null);
+        await GooglePhotos.FinishWritingAsync();
         AppServices.Database.SaveSettings(AppServices.Database.LoadSettings() with
         {
             TakeoutFolder = IsTakeoutChosen ? TakeoutFolder : null,

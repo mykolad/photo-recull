@@ -17,6 +17,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         foreach (var saved in AppServices.Database.LoadSettings().Targets)
             Targets.Add(NewRow(saved));
         RefreshWhichTargetsCanBeRemoved();
+        Backup = new BackupSettingsViewModel(StopWritingAsync, WriteAgain);
     }
 
     private TargetSettingsRowViewModel NewRow(TargetSettings? saved) =>
@@ -42,13 +43,35 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public ThumbnailCacheSettingsViewModel ThumbnailCache { get; } = new();
 
-    public BackupSettingsViewModel Backup { get; } = new();
+    public BackupSettingsViewModel Backup { get; }
 
     public string AppVersionText => AppInfo.IsStoreBuild
         ? AppText.Strings.Format("Settings_VersionStore", AppInfo.Version)
         : AppText.Strings.Format("Settings_VersionOpenSource", AppInfo.Version);
 
     private bool _isClosed;
+    private bool _isPaused;
+    private bool _hasUnsavedTargets;
+
+    [ObservableProperty]
+    public partial bool CanChangeSettings { get; set; } = true;
+
+    // While a backup replaces the library: a folder check or a sign-in finishing during it
+    // would write what was shown before over what's restored.
+    private async Task StopWritingAsync()
+    {
+        CanChangeSettings = false;
+        _isPaused = true;
+        await GooglePhotos.FinishWritingAsync();
+    }
+
+    private void WriteAgain()
+    {
+        _isPaused = false;
+        CanChangeSettings = true;
+        if (_hasUnsavedTargets)
+            SaveTargets();
+    }
 
     // A folder check still running when the page is left would otherwise save
     // later, over changes made since on a newer Settings page.
@@ -83,6 +106,9 @@ public sealed partial class SettingsViewModel : ObservableObject
     private void SaveTargets()
     {
         if (_isClosed)
+            return;
+        _hasUnsavedTargets = _isPaused;
+        if (_isPaused)
             return;
         var settings = AppServices.Database.LoadSettings() with
         {
@@ -206,14 +232,37 @@ public sealed partial class GooglePhotosSettingsViewModel : ObservableObject
         }
     }
 
+    private Task _forgettingSignIn = Task.CompletedTask;
+
     [RelayCommand(CanExecute = nameof(IsSignedIn))]
     private async Task SignOutAsync()
     {
-        await AppServices.Google.SignOutAsync(onSignedOut: () =>
+        var forgotten = new TaskCompletionSource();
+        _forgettingSignIn = forgotten.Task;
+        try
         {
-            IsSignedIn = AppServices.Google.IsSignedIn;
-            ShellPage.Current?.RefreshConnectedServices();
-        });
+            await AppServices.Google.SignOutAsync(onSignedOut: () =>
+            {
+                forgotten.SetResult();
+                IsSignedIn = AppServices.Google.IsSignedIn;
+                ShellPage.Current?.RefreshConnectedServices();
+            });
+        }
+        finally
+        {
+            forgotten.TrySetResult();
+        }
+    }
+
+    // Before the library is replaced. A sign-in waiting for the browser is cancelled, and
+    // Google being asked to revoke one isn't waited for: nothing is written after that.
+    public Task FinishWritingAsync()
+    {
+        SignInCancelCommand.Execute(null);
+        return Task.WhenAll(
+            SignInCommand.ExecutionTask ?? Task.CompletedTask,
+            Credentials.ChangeCommand.ExecutionTask ?? Task.CompletedTask,
+            _forgettingSignIn);
     }
 }
 
