@@ -104,7 +104,7 @@ public sealed partial class BackupSettingsViewModel : ObservableObject
     private Task FixAsync() => WorkAsync(async () =>
     {
         if (_backup.LastCheck.Status == LibraryBackupStatus.Damaged)
-            await _backup.SaveAsync(replacesOther: true);
+            await _backup.SaveAsync(toReplace: _backup.LastCheck);
         else
             await ChooseLibraryAsync(_backup.LastCheck);
     });

@@ -106,15 +106,15 @@ public sealed class LibraryBackup(
         }
     }
 
-    // Saves the library if it changed, unless that would replace another PC's: replacesOther
-    // is the user's choice to, and keeps the one replaced beside it.
-    public LibraryBackupCheck Save(bool replacesOther = false)
+    // Saves the library if it changed, unless that would replace another PC's. toReplace is
+    // what the user saw when choosing to: only that one is replaced, and kept beside the new.
+    public LibraryBackupCheck Save(LibraryBackupCheck? toReplace = null)
     {
         lock (_working)
         {
             var check = Check();
-            bool isReplacing = replacesOther && check.Status is LibraryBackupStatus.ReadyToRestore
-                or LibraryBackupStatus.BothChanged or LibraryBackupStatus.Damaged;
+            bool isReplacing = toReplace is not null && toReplace.Backup?.Id == check.Backup?.Id
+                && check.Status is LibraryBackupStatus.ReadyToRestore or LibraryBackupStatus.BothChanged or LibraryBackupStatus.Damaged;
             // A library not set up yet, or a fresh one made for a damaged one, holds nothing
             // that should take a backup's place.
             if ((check.Status != LibraryBackupStatus.ReadyToSave && !isReplacing) || library.LoadSettings().SetupCompletedAt is null)
@@ -200,13 +200,16 @@ public sealed class LibraryBackup(
 
     // Replaces this PC's library with the backup, keeping its own sign-in. The library
     // replaced stays in the data folder. isChosen: the user chose the backup over this library.
-    public LibraryBackupInfo Restore(bool isChosen = false)
+    // Null if the backup is no longer the expected one.
+    public LibraryBackupInfo? Restore(LibraryBackupInfo? expected = null, bool isChosen = false)
     {
         lock (_working)
         {
             using var copy = CopyOf(thisPc.Current.BackupFolder!) ?? throw new FileNotFoundException();
             if (!TryReadInfo(copy.Path, out var backup, out _))
                 throw new InvalidDataException();
+            if (expected is not null && expected.Id != backup.Id)
+                return null;
 
             var restored = new AppStateDatabase(copy.Path, thisPc.Current.ComputerId);
             var oneDriveHere = oneDriveFolders();
@@ -300,9 +303,24 @@ public sealed class LibraryBackup(
     {
         lock (_working)
         {
-            library.MovePaths(new MovedFolders([KeyValuePair.Create(missingFolder, folderHere)]));
+            var moved = new MovedFolders([KeyValuePair.Create(missingFolder, folderHere)]);
+            // Where folders are here isn't a change to save. Worked out on a copy, so that a
+            // change made to the library meanwhile still counts as one.
+            string? fingerprintOnceMoved = null;
+            using (var copy = new TemporaryFile(_dataFolder))
+            {
+                using (var source = Open(library.DatabasePath))
+                    Execute(source, "VACUUM INTO $path", ("$path", copy.Path));
+                if (FingerprintOf(copy.Path) == thisPc.Current.LastFingerprint)
+                {
+                    new AppStateDatabase(copy.Path, thisPc.Current.ComputerId).MovePaths(moved);
+                    fingerprintOnceMoved = FingerprintOf(copy.Path);
+                }
+            }
+            library.MovePaths(moved);
             thisPc.Update(p => p with
             {
+                LastFingerprint = fingerprintOnceMoved ?? p.LastFingerprint,
                 MovedFolders = new Dictionary<string, string>(p.MovedFolders, StringComparer.OrdinalIgnoreCase) { [missingFolder] = folderHere },
             });
         }

@@ -57,7 +57,7 @@ internal sealed class LibraryBackupService
 
     public Task<LibraryBackupCheck> CheckAsync() => RunAsync(_backup.Check);
 
-    public Task<LibraryBackupCheck> SaveAsync(bool replacesOther = false) => RunAsync(() => _backup.Save(replacesOther));
+    public Task<LibraryBackupCheck> SaveAsync(LibraryBackupCheck? toReplace = null) => RunAsync(() => _backup.Save(toReplace));
 
     public async Task<LibraryBackupCheck> TurnOnAsync(string folder) =>
         await RunAsync(() =>
@@ -78,11 +78,17 @@ internal sealed class LibraryBackupService
     public async Task DeleteAsync() =>
         await RunAsync(_backup.Delete);
 
-    // The backup now used here, or null if it couldn't be: Failure says why.
-    public async Task<LibraryBackupInfo?> RestoreAsync(bool isChosen)
+    // The backup now used here, or null if it couldn't be: Failure says why, or LastCheck has
+    // the one that came in the expected one's place.
+    public async Task<LibraryBackupInfo?> RestoreAsync(LibraryBackupInfo? expected, bool isChosen)
     {
-        var check = await RunAsync(() => new(LibraryBackupStatus.UpToDate, _backup.Restore(isChosen)));
-        return Failure is null ? check.Backup : null;
+        LibraryBackupInfo? restored = null;
+        await RunAsync(() =>
+        {
+            restored = _backup.Restore(expected, isChosen);
+            return restored is null ? _backup.Check() : new(LibraryBackupStatus.UpToDate, restored);
+        });
+        return Failure is null ? restored : null;
     }
 
     // Null too for one that can't be read.

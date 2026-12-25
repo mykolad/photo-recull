@@ -23,20 +23,26 @@ internal static class LibraryBackupDialogs
             switch (await ChooseAsync(xamlRoot, check.Backup!))
             {
                 case ContentDialogResult.Secondary:
-                    await AppServices.Backup.SaveAsync(replacesOther: true);
-                    return null;
+                    await AppServices.Backup.SaveAsync(toReplace: check);
+                    return await AskAgainIfAnotherCameAsync();
                 case ContentDialogResult.None:
                     return null;
             }
         }
         if (beforeRestoring is not null)
             await beforeRestoring();
-        return await RestoreAsync(xamlRoot, isChosen: asks);
+        return await RestoreAsync(xamlRoot, check.Backup, isChosen: asks) ?? await AskAgainIfAnotherCameAsync();
+
+        // Another PC's can arrive while the question is open: the answer wasn't about that one.
+        async Task<string?> AskAgainIfAnotherCameAsync() =>
+            AppServices.Backup.LastCheck is { Backup: { } latest } now && latest.Id != check.Backup!.Id
+                ? await BringUpToDateAsync(xamlRoot, now, asksAlways, beforeRestoring)
+                : null;
     }
 
-    public static async Task<string?> RestoreAsync(XamlRoot xamlRoot, bool isChosen = false)
+    public static async Task<string?> RestoreAsync(XamlRoot xamlRoot, LibraryBackupInfo? expected = null, bool isChosen = false)
     {
-        if (await AppServices.Backup.RestoreAsync(isChosen) is not { } backup)
+        if (await AppServices.Backup.RestoreAsync(expected, isChosen) is not { } backup)
             return null;
         if (!await AskForMissingFoldersAsync(xamlRoot))
             return AppServices.Backup.ProblemText;

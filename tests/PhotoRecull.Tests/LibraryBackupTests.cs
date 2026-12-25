@@ -23,12 +23,14 @@ public sealed class LibraryBackupTests : IDisposable
             Backup = new LibraryBackup(Library, File, name, () =>
             {
                 WhileSaving?.Invoke();
-                return new() { ["OneDrive"] = OneDrive };
+                return new() { [OneDriveAccount] = OneDrive };
             });
         }
 
         // Called once the library was read, before the backup is put in its place.
         public Action? WhileSaving { get; set; }
+
+        public string OneDriveAccount { get; init; } = "account";
 
         public string DataFolder { get; }
         public string OneDrive { get; }
@@ -110,7 +112,7 @@ public sealed class LibraryBackupTests : IDisposable
         Assert.Equal(1, second.Backup.Find(second.BackupFolder)!.Cleanups);
         Assert.Equal([2], second.Months);
 
-        Assert.Equal(LibraryBackupStatus.UpToDate, second.Backup.Save(replacesOther: true).Status);
+        Assert.Equal(LibraryBackupStatus.UpToDate, second.Backup.Save(toReplace: second.Backup.Check()).Status);
         Assert.True(File.Exists(Path.Combine(second.BackupFolder, LibraryBackup.ReplacedFileName)));
         first.Backup.Restore();
         Assert.Equal([2], first.Months);
@@ -146,7 +148,7 @@ public sealed class LibraryBackupTests : IDisposable
         new Pc(_root, "first").SetUp().TurnOn().Backup.Save();
         var second = new Pc(_root, "second").TurnOn();
 
-        Assert.Equal(LibraryBackupStatus.BothChanged, second.Backup.Save(replacesOther: true).Status);
+        Assert.Equal(LibraryBackupStatus.BothChanged, second.Backup.Save(toReplace: second.Backup.Check()).Status);
 
         Assert.Equal("first", second.Backup.Find(second.BackupFolder)!.ComputerName);
     }
@@ -293,10 +295,57 @@ public sealed class LibraryBackupTests : IDisposable
 
         second.Backup.UseFolderInstead(there, Path.Combine(_root, "here"));
         Assert.Equal(Path.Combine(_root, "here"), second.Library.LoadSettings().Targets[0].FolderPath);
+        // Not a change of its own, so another PC's library is still taken without asking.
         first.AddCleanup(1);
         first.Backup.Save();
+        Assert.Equal(LibraryBackupStatus.ReadyToRestore, second.Backup.Check().Status);
         second.Backup.Restore();
         Assert.Equal(Path.Combine(_root, "here"), second.Library.LoadSettings().Targets[0].FolderPath);
+    }
+
+    [Fact]
+    public void AChangeMadeBeforeChoosingAFolder_IsStillSaved()
+    {
+        var pc = new Pc(_root, "first").SetUp().TurnOn();
+        pc.Backup.Save();
+        pc.AddCleanup(1);
+        pc.Backup.UseFolderInstead(Path.Combine(_root, "there"), Path.Combine(_root, "here"));
+
+        Assert.Equal(LibraryBackupStatus.ReadyToSave, pc.Backup.Check().Status);
+    }
+
+    [Fact]
+    public void AnotherOneDriveAccount_DoesntGetTheFolders()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        var photos = Path.Combine(first.OneDrive, "Photos");
+        first.Library.SaveSettings(first.Library.LoadSettings() with { Targets = [new("Work photos", photos)] });
+        first.Backup.Save();
+        var second = new Pc(_root, "second") { OneDriveAccount = "another company's" }.TurnOn();
+        second.Backup.Restore();
+
+        Assert.Equal(photos, second.Library.LoadSettings().Targets[0].FolderPath);
+    }
+
+    [Fact]
+    public void AChoiceAboutOneBackup_DoesntReachTheNext()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        second.AddCleanup(2);
+        second.Backup.Save();
+        first.AddCleanup(1);
+        var seen = first.Backup.Check();
+        second.AddCleanup(3);
+        second.Backup.Save();
+
+        Assert.Null(first.Backup.Restore(seen.Backup, isChosen: true));
+        Assert.Equal(LibraryBackupStatus.BothChanged, first.Backup.Save(toReplace: seen).Status);
+
+        Assert.Equal([1], first.Months);
+        Assert.Equal(2, first.Backup.Find(first.BackupFolder)!.Cleanups);
     }
 
     // Emptied and missing look the same from here: only the PC that moved the photos knows.
@@ -360,11 +409,11 @@ public sealed class LibraryBackupTests : IDisposable
             command.ExecuteNonQuery();
         }
         pc.AddCleanup(1);
-        Assert.Equal(LibraryBackupStatus.NeedsNewerApp, pc.Backup.Save(replacesOther: true).Status);
+        Assert.Equal(LibraryBackupStatus.NeedsNewerApp, pc.Backup.Save(toReplace: pc.Backup.Check()).Status);
 
         File.WriteAllText(pc.BackupFile, "not a database, but long enough to be read as one");
         Assert.Equal(LibraryBackupStatus.Damaged, pc.Backup.Save().Status);
-        Assert.Equal(LibraryBackupStatus.UpToDate, pc.Backup.Save(replacesOther: true).Status);
+        Assert.Equal(LibraryBackupStatus.UpToDate, pc.Backup.Save(toReplace: pc.Backup.Check()).Status);
     }
 
     [Fact]
