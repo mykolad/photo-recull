@@ -274,6 +274,26 @@ public class StagedPhotosTests : IDisposable
     }
 
     [Fact]
+    public void StillStaged_DoesntPairAPhotoWithAnotherPcsVideo()
+    {
+        // The other PC's photo is gone, and its video is on a drive that's here now.
+        var otherVideo = FileAt(Path.Combine(Stage, "other", "IMG_1.MOV"));
+        var otherPhoto = new RunFile(InTarget("IMG_1.HEIC"), Path.Combine(Stage, "other", "IMG_1.HEIC"), InTarget("IMG_1.MOV"), otherVideo, true, null, 100)
+        {
+            VideoBytes = new FileInfo(otherVideo).Length,
+        };
+        var onAnotherPc = RecordedStageRun(0) with { Id = 1, RanOnThisPc = false, IsDestinationKnownHere = false, ComputerId = "another" };
+        var still = FileAt(InStage("IMG_1.HEIC"));
+        var here = RecordedStageRun(1) with { Id = 2 };
+
+        var photos = StagedPhotos.StillStaged(
+            [(onAnotherPc, [otherPhoto]), (here, [new RunFile(InTarget("IMG_1.HEIC"), still, null, null, true, null, 10)])]).Photos;
+
+        Assert.Equal([(still, null), (otherVideo, null)],
+            photos.Select(p => (p.StagedPath, p.StagedVideoPath)).OrderBy(p => p.StagedPath == otherVideo));
+    }
+
+    [Fact]
     public void StillStaged_KeepsAVideoThatCantBeChecked_WithItsPhoto()
     {
         // A share that isn't there stands in for a NAS that dropped out.

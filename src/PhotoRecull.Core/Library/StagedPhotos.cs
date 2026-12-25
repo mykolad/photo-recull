@@ -247,14 +247,16 @@ public static class StagedPhotos
     private static List<StagedPhoto> FromRecordedPhotos(
         List<(CleanupRun Run, List<RunFile> Files)> runs, IReadOnlySet<long> ownRuns, StagePathOwners owners, HashSet<string> unreachable)
     {
-        var byOriginal = new Dictionary<string, RecordedPhoto>(StringComparer.OrdinalIgnoreCase);
+        // By PC too: a photo and a video only go together where they were moved together.
+        var byOriginal = new Dictionary<(string PathKey, string Pc), RecordedPhoto>();
         var stagedAt = new Dictionary<string, DateTimeOffset>(StringComparer.OrdinalIgnoreCase);
         foreach (var (run, files) in runs.OrderBy(r => r.Run.RanAt).ThenBy(r => r.Run.Id))
         {
             foreach (var file in files)
             {
-                if (!byOriginal.TryGetValue(file.Path, out var photo))
-                    byOriginal[file.Path] = photo = new RecordedPhoto(run.Target);
+                var key = (file.Path.ToUpperInvariant(), StagePathOwners.PcOf(run));
+                if (!byOriginal.TryGetValue(key, out var photo))
+                    byOriginal[key] = photo = new RecordedPhoto(run.Target, file.Path);
                 photo.VideoPath ??= file.VideoPath;
                 foreach (var path in (string?[])[file.Destination, file.VideoDestination])
                     if (path is not null)
@@ -282,8 +284,9 @@ public static class StagedPhotos
         }
 
         var photos = new List<StagedPhoto>();
-        foreach (var (original, photo) in byOriginal)
+        foreach (var photo in byOriginal.Values)
         {
+            var original = photo.OriginalPath;
             var presentStills = NewestAtEachPath(photo.Stills).Where(s => CheckOwn(s) == PathCheck.Present).ToList();
             // A video that can't be checked stays with its still: moving back or
             // deleting the pair then fails, instead of acting on the still alone.
@@ -324,8 +327,9 @@ public static class StagedPhotos
     // A still or a video, and the record of the photo it was moved with.
     private sealed record StagedFile(string Path, CleanupRun Run, RunFile Moved);
 
-    private sealed class RecordedPhoto(TargetSettings target)
+    private sealed class RecordedPhoto(TargetSettings target, string originalPath)
     {
+        public string OriginalPath { get; } = originalPath;
         public TargetSettings Target { get; } = target;
         public string? VideoPath { get; set; }
         public List<StagedFile> Stills { get; } = [];
