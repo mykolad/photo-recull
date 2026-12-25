@@ -1,5 +1,6 @@
 using System.Text;
 using Microsoft.Data.Sqlite;
+using PhotoRecull.Core;
 using PhotoRecull.Core.Library;
 using PhotoRecull.Core.Settings;
 using PhotoRecull.Core.Storage;
@@ -441,6 +442,155 @@ public sealed class LibraryBackupTests : IDisposable
     }
 
     [Fact]
+    public void ABackupMadeWithoutThisPcsLastSave_IsAskedAbout()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+        var backupBefore = File.ReadAllBytes(first.BackupFile);
+        first.AddCleanup(1);
+        first.Backup.Save();
+
+        // OneDrive hasn't brought the first PC's save when the second one saves its own.
+        File.WriteAllBytes(first.BackupFile, backupBefore);
+        second.AddCleanup(2);
+        Assert.Equal(LibraryBackupStatus.UpToDate, second.Backup.Save().Status);
+
+        var check = first.Backup.Check();
+        Assert.Equal(LibraryBackupStatus.BothChanged, check.Status);
+        Assert.Equal(LibraryBackupStatus.BothChanged, first.Backup.Save().Status);
+
+        // Once chosen, the other PC isn't asked in turn, and it goes on as usual.
+        Assert.Equal(LibraryBackupStatus.UpToDate, first.Backup.Save(toReplace: check).Status);
+        Assert.Equal(LibraryBackupStatus.ReadyToRestore, second.Backup.Check().Status);
+        second.Backup.Restore();
+        second.AddCleanup(3);
+        second.Backup.Save();
+        Assert.Equal(LibraryBackupStatus.ReadyToRestore, first.Backup.Check().Status);
+    }
+
+    [Fact]
+    public void FoldersOfAnAccountThatIsntHere_StayThatAccounts()
+    {
+        // The first PC's account and the second one's are both at the same path.
+        string samePath = Path.Combine(_root, "OneDrive"), backups = Path.Combine(_root, "backups");
+        var first = new Pc(_root, "first", samePath) { OneDriveAccount = "x" }.SetUp();
+        first.Backup.TurnOn(backups);
+        var cleanup = first.AddCleanup(1);
+        first.Library.SetPhotoKept(cleanup.Id, Path.Combine(samePath, "Camera Roll", "1.jpg"), isKept: true);
+        first.Backup.Save();
+
+        var second = new Pc(_root, "second", samePath) { OneDriveAccount = "y" };
+        second.Backup.TurnOn(backups);
+        second.Backup.Restore();
+        Directory.CreateDirectory(Path.Combine(samePath, "Camera Roll"));
+        var theirs = Assert.Single(second.Library.LoadSettings().Targets);
+        Assert.Equal([theirs.FolderPath], second.Backup.FoldersMissingHere());
+        second.Library.SaveSettings(second.Library.LoadSettings() with { Targets = [theirs, new("Y", Path.Combine(samePath, "Camera Roll"))] });
+        second.Backup.Save();
+
+        // A third PC has only the second one's account, a fourth has both.
+        var third = new Pc(_root, "third", Path.Combine(_root, "third y")) { OneDriveAccount = "y" };
+        third.Backup.TurnOn(backups);
+        third.Backup.Restore();
+        Assert.Equal([theirs.FolderPath, Path.Combine(third.OneDrive, "Camera Roll")], third.Library.LoadSettings().Targets.Select(t => t.FolderPath));
+        third.AddCleanup(2);
+        third.Backup.Save();
+
+        first.Backup.Restore();
+        Assert.Equal(Path.Combine(samePath, "Camera Roll"), first.Library.LoadSettings().Targets[0].FolderPath);
+        Assert.NotEqual(Path.Combine(samePath, "Camera Roll"), first.Library.LoadSettings().Targets[1].FolderPath);
+        Assert.Equal([Path.Combine(samePath, "Camera Roll", "1.jpg")], first.Library.LoadKeptPhotoPaths(cleanup.Id));
+    }
+
+    [Theory]
+    [InlineData(CleanupAction.MovedBack)]
+    [InlineData(CleanupAction.Deleted)]
+    public void WhatAnotherPcDidWithAPhoto_IsKnown_WithoutItsHistoryEntry(CleanupAction action)
+    {
+        var staged = Path.Combine(_root, "review", "a.heic");
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        var cleanup = first.AddCleanup(1);
+        RunOn(first, cleanup, CleanupAction.Staged, 1, staged);
+        RunOn(first, cleanup, action, 2, staged);
+        first.Library.RemoveRun(first.Library.LoadRunsNewestFirst().First(r => r.Action == action).Id);
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+
+        Assert.Single(StagedPhotos.SettleStagedCleanups(second.Library));
+    }
+
+    [Fact]
+    public void WhatWasDeletedBeforeUpgrading_IsKnownToBeGone()
+    {
+        string deleted = Path.Combine(_root, "review", "a.heic"), stagedAgain = Path.Combine(_root, "review", "b.heic");
+        var pc = new Pc(_root, "first").SetUp();
+        var cleanup = pc.AddCleanup(1);
+        RunOn(pc, cleanup, CleanupAction.Staged, 1, deleted);
+        RunOn(pc, cleanup, CleanupAction.Staged, 1, stagedAgain);
+        RunOn(pc, cleanup, CleanupAction.Deleted, 2, deleted);
+        RunOn(pc, cleanup, CleanupAction.Deleted, 2, stagedAgain);
+        RunOn(pc, cleanup, CleanupAction.Staged, 3, stagedAgain);
+        using (var connection = new SqliteConnection($"Data Source={pc.Library.DatabasePath};Pooling=False"))
+        {
+            connection.Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = $"""
+                ALTER TABLE run_files DROP COLUMN video_bytes;
+                ALTER TABLE review_folder_files DROP COLUMN is_gone;
+                PRAGMA user_version = {AppStateDatabase.SchemaVersion - 1};
+                """;
+            command.ExecuteNonQuery();
+        }
+
+        var upgraded = new AppStateDatabase(pc.Library.DatabasePath, pc.File.Current.ComputerId);
+
+        Assert.Equal([(deleted, true), (stagedAgain, false)], upgraded.LoadReviewFolderFiles().Select(f => (f.Path, f.IsGone)).Order());
+    }
+
+    [Fact]
+    public void ALockedPhotoOfAnotherPc_CanBeDeletedAgain_WhenItsVideoIsGoneAlready()
+    {
+        var first = new Pc(_root, "first").SetUp().TurnOn();
+        var cleanup = first.AddCleanup(1);
+        string target = cleanup.Targets![0].FolderPath, reviewFolder = Path.Combine(_root, "review");
+        Directory.CreateDirectory(target);
+        string still = Path.Combine(target, "a.heic"), video = Path.Combine(target, "a.mov");
+        File.WriteAllText(still, "still");
+        File.WriteAllText(video, "the video");
+        void Act(Pc pc, CleanupAction action, int day, Func<Action<RunFile>, FileActionResult> act)
+        {
+            var run = new CleanupRun(cleanup.Id, DateTimeOffset.UnixEpoch.AddDays(day), action, cleanup.Targets![0],
+                action == CleanupAction.Staged ? reviewFolder : null, 0, 0, 0);
+            long id = pc.Library.StartRun(run);
+            var result = act(file => pc.Library.RecordRunFile(id, file));
+            pc.Library.CompleteRunsWithCleanup(cleanup with { State = CleanupState.Staged, StagedCount = 1 },
+                [run with { Id = id, SucceededCount = result.SucceededCount, FailedCount = result.Failures.Count }]);
+        }
+        PhotoFile Photo(string path, string? itsVideo) =>
+            new(path, Path.GetFileName(path), null, IsIphone: true, TimestampSource: null) { LivePhotoVideoPath = itsVideo };
+        Act(first, CleanupAction.Staged, 1, onDone => FileActions.MoveToStageFolder([Photo(still, video)], reviewFolder, target, onDone));
+        first.Backup.Save();
+        var second = new Pc(_root, "second").TurnOn();
+        second.Backup.Restore();
+
+        var listed = Assert.Single(StagedPhotos.Load(second.Library, cleanup.Id).Photos);
+        Assert.NotNull(listed.StagedVideoPath);
+        using (File.Open(listed.StagedPath, FileMode.Open, FileAccess.Read, FileShare.Read))
+            Act(second, CleanupAction.Deleted, 2, onDone => FileActions.DeletePermanently([Photo(listed.StagedPath, listed.StagedVideoPath)], onDone));
+        Assert.False(File.Exists(listed.StagedVideoPath));
+
+        var inventory = StagedPhotos.Load(second.Library, cleanup.Id);
+        Assert.Empty(inventory.UnreachableFolders);
+        var left = Assert.Single(inventory.Photos);
+        Assert.Equal((listed.StagedPath, null), (left.StagedPath, left.StagedVideoPath));
+        Act(second, CleanupAction.Deleted, 3, onDone => FileActions.DeletePermanently([Photo(left.StagedPath, null)], onDone));
+        Assert.Single(StagedPhotos.SettleStagedCleanups(second.Library));
+    }
+
+    [Fact]
     public void AMissingFolderThatIsUsedLater_StaysApartFromTheOneChosenForIt()
     {
         var first = new Pc(_root, "first").SetUp().TurnOn();
@@ -483,7 +633,10 @@ public sealed class LibraryBackupTests : IDisposable
         var second = new Pc(_root, "second") { OneDriveAccount = "another company's" }.TurnOn();
         second.Backup.Restore();
 
-        Assert.Equal(photos, second.Library.LoadSettings().Targets[0].FolderPath);
+        // Both accounts' folders have the same path: the user is asked where this one is.
+        var theirs = second.Library.LoadSettings().Targets[0].FolderPath;
+        Assert.False(FileActions.IsSameOrInside(theirs, second.OneDrive));
+        Assert.Equal([theirs], second.Backup.FoldersMissingHere());
     }
 
     [Fact]
@@ -762,10 +915,9 @@ public sealed class LibraryBackupTests : IDisposable
         second.Backup.Restore();
         Assert.Equal([second.OneDrive], second.File.Current.SharedOneDriveFolders);
 
-        var third = new Pc(_root, "third") { OneDriveAccount = "another" }.TurnOn();
-        third.Backup.Restore();
+        var third = new Pc(_root, "third") { OneDriveAccount = "another" }.SetUp().TurnOn();
         third.AddCleanup(1);
-        third.Backup.Save();
+        third.Backup.Save(toReplace: third.Backup.Check());
 
         // Not saved, so nothing is replaced either.
         var inTheWay = Directory.CreateDirectory(Path.Combine(second.DataFolder, "this-pc.json.new"));

@@ -191,6 +191,7 @@ public static class FileActions
         {
             long photoBytes = 0;
             var wentTo = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
+            var sizes = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
             string? failureReason = null;
             try
             {
@@ -202,6 +203,7 @@ public static class FileActions
                     long size = new FileInfo(path).Length;
                     wentTo[path] = actOnFile(path);
                     photoBytes += size;
+                    sizes[path] = size;
                 }
                 succeededCount++;
             }
@@ -219,7 +221,11 @@ public static class FileActions
             onPhotoDone?.Invoke(new RunFile(
                 photo.Path, wentTo.GetValueOrDefault(photo.Path),
                 photo.LivePhotoVideoPath, photo.LivePhotoVideoPath is { } video ? wentTo.GetValueOrDefault(video) : null,
-                failureReason is null, failureReason, photoBytes));
+                failureReason is null, failureReason, photoBytes)
+            {
+                VideoBytes = photo.LivePhotoVideoPath is { } actedOn && wentTo.ContainsKey(actedOn) && sizes.TryGetValue(actedOn, out long videoBytes)
+                    ? videoBytes : null,
+            });
         }
         return new FileActionResult(succeededCount, failures, succeededBytes);
     }

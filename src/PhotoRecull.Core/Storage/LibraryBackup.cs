@@ -13,6 +13,10 @@ public sealed record LibraryBackupInfo(
     string Fingerprint,
     Dictionary<string, string> OneDriveFolders)
 {
+    public Dictionary<string, int> SavesOfEachPc { get; init; } = [];
+
+    public bool HasEverySaveOf(ThisPc pc) => pc.SavesOfEachPc.All(s => SavesOfEachPc.GetValueOrDefault(s.Key) >= s.Value);
+
     public int Cleanups { get; init; }
 }
 
@@ -47,8 +51,11 @@ public sealed class LibraryBackup(
     public const string ReplacedFileName = "photorecull-backup.previous.db";
 
     // Of one PC only: the Google sign-in (encrypted for its Windows account besides), its
-    // browser, its developer credentials file and where the user said its folders are.
-    private const string OwnSettings = $"'SignInBrowser', 'DeveloperCredentialsPath', '{AppStateDatabase.LastFolderChoiceSetting}'";
+    // browser, its developer credentials file, where the user said its folders are, and whose
+    // the paths of OneDrive accounts it doesn't have are.
+    private const string OwnSettings =
+        $"'SignInBrowser', 'DeveloperCredentialsPath', '{AppStateDatabase.LastFolderChoiceSetting}', '{OneDriveFoldersNotHereSetting}'";
+    private const string OneDriveFoldersNotHereSetting = "OneDriveFoldersNotHere";
 
     private readonly Lock _working = new();
     private readonly string _dataFolder = Path.GetDirectoryName(Path.GetFullPath(library.DatabasePath))!;
@@ -104,8 +111,9 @@ public sealed class LibraryBackup(
             {
                 (false, false) => LibraryBackupStatus.UpToDate,
                 (false, true) => LibraryBackupStatus.ReadyToSave,
-                (true, false) => LibraryBackupStatus.ReadyToRestore,
-                (true, true) => LibraryBackupStatus.BothChanged,
+                (true, false) when backup.HasEverySaveOf(pc) => LibraryBackupStatus.ReadyToRestore,
+                // Or saved by a PC that hadn't got this one's last save yet.
+                (true, _) => LibraryBackupStatus.BothChanged,
             }, backup, revision);
         }
     }
@@ -133,6 +141,11 @@ public sealed class LibraryBackup(
             var copied = new AppStateDatabase(copy.Path, thisPc.Current.ComputerId);
             var movedFolders = MovedFolders.ThatCanBeTakenBack(thisPc.Current.MovedFolders, copied.LoadEveryPath());
             copied.MovePaths(new MovedFolders(movedFolders).Reversed());
+            int saveNumber = thisPc.Current.LastSaveNumber + 1;
+            // One replaced knowingly counts as seen, or its PC would be asked in turn.
+            var savesOfEachPc = thisPc.Current.SavesOfEachPc.Concat(isReplacing ? check.Backup?.SavesOfEachPc ?? [] : [])
+                .GroupBy(s => s.Key).ToDictionary(s => s.Key, s => s.Max(n => n.Value));
+            savesOfEachPc[thisPc.Current.ComputerId] = saveNumber;
             LibraryBackupInfo saved;
             using (var backup = Open(copy.Path))
             {
@@ -140,7 +153,10 @@ public sealed class LibraryBackup(
                 if (Scalar(backup, "SELECT COUNT(*) FROM runs WHERE status = 'InProgress'") is > 0L)
                     return check;
                 saved = new LibraryBackupInfo(Guid.NewGuid(), DateTimeOffset.Now, thisPc.Current.ComputerId, computerName,
-                    fingerprint, oneDriveFolders());
+                    fingerprint, OneDriveFoldersIn(backup))
+                {
+                    SavesOfEachPc = savesOfEachPc,
+                };
                 // The last VACUUM leaves nothing of what was deleted in the file.
                 Execute(backup, $"""
                     PRAGMA journal_mode = DELETE;
@@ -156,7 +172,7 @@ public sealed class LibraryBackup(
             Directory.CreateDirectory(folder);
             var path = Path.Combine(folder, FileName);
             File.Copy(copy.Path, path + ".tmp", overwrite: true);
-            thisPc.Update(p => p with { BackupBeingSaved = saved.Id, MovedFoldersOnceSaved = movedFolders });
+            thisPc.Update(p => p with { LastSaveNumber = saveNumber, BackupBeingSaved = saved.Id, MovedFoldersOnceSaved = movedFolders });
             // A damaged one doesn't take the place of a library kept before.
             var keepAs = check.Status == LibraryBackupStatus.Damaged ? WatchedFile.RecoveryNameFor(path) : Path.Combine(folder, ReplacedFileName);
             if (!WatchedFile.TryReplace(path, path + ".tmp", check.Revision, WatchedFile.HashOf, isReplacing, keepAs))
@@ -186,7 +202,9 @@ public sealed class LibraryBackup(
             var restored = new AppStateDatabase(copy.Path, thisPc.Current.ComputerId);
             var oneDriveHere = oneDriveFolders();
             var shared = backup.OneDriveFolders.Where(f => oneDriveHere.ContainsKey(f.Key)).ToList();
-            restored.MovePaths(new MovedFolders(shared.Select(f => KeyValuePair.Create(f.Value, oneDriveHere[f.Key]))));
+            var notHere = NamesOfFoldersNotHere(backup.OneDriveFolders, oneDriveHere);
+            restored.MovePaths(new MovedFolders(shared.Select(f => KeyValuePair.Create(f.Value, oneDriveHere[f.Key]))
+                .Concat(notHere.Select(f => KeyValuePair.Create(backup.OneDriveFolders[f.Key], f.Value)))));
             restored.MovePaths(new MovedFolders(thisPc.Current.MovedFoldersFor(backup)));
 
             // Trust in a folder ends before the library that ends it is here: if that can't be
@@ -205,6 +223,8 @@ public sealed class LibraryBackup(
                     INSERT INTO settings SELECT * FROM here.settings WHERE key IN ({OwnSettings});
                     DETACH here;
                     """);
+                Execute(source, "INSERT OR REPLACE INTO settings (key, value) VALUES ($key, $folders)",
+                    ("$key", OneDriveFoldersNotHereSetting), ("$folders", JsonSerializer.Serialize(notHere)));
                 using var destination = Open(library.DatabasePath);
                 if (library.LoadSettings().SetupCompletedAt is not null)
                 {
@@ -231,6 +251,35 @@ public sealed class LibraryBackup(
         }
     }
 
+    // By account. Where another account's folder is here, theirs gets a name of its own, so
+    // that its photos aren't looked for in, or saved as, the other account's.
+    private static Dictionary<string, string> NamesOfFoldersNotHere(Dictionary<string, string> inBackup, Dictionary<string, string> here)
+    {
+        var names = new Dictionary<string, string>();
+        var taken = inBackup.Values.Concat(here.Values).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        foreach (var (account, folder) in inBackup.Where(f => !here.ContainsKey(f.Key)).OrderBy(f => f.Key, StringComparer.Ordinal))
+        {
+            var name = folder;
+            if (here.Values.Any(other => FileActions.IsSameOrInside(folder, other) || FileActions.IsSameOrInside(other, folder)))
+                for (int number = 2; taken.Contains(name) || Directory.Exists(name); number++)
+                    name = $"{Path.TrimEndingDirectorySeparator(folder)} ({number})";
+            taken.Add(name);
+            names[account] = name;
+        }
+        return names;
+    }
+
+    // Those of accounts that aren't on this PC too: another one can have them. What the
+    // library was restored with goes first, as its paths have that name.
+    private Dictionary<string, string> OneDriveFoldersIn(SqliteConnection copyOfLibrary)
+    {
+        var folders = new Dictionary<string, string>(oneDriveFolders());
+        if (Scalar(copyOfLibrary, $"SELECT value FROM settings WHERE key = '{OneDriveFoldersNotHereSetting}'") is string notHere)
+            foreach (var (account, folder) in JsonSerializer.Deserialize<Dictionary<string, string>>(notHere)!)
+                folders[account] = folder;
+        return folders;
+    }
+
     public void TurnOn(string folder)
     {
         lock (_working)
@@ -250,6 +299,7 @@ public sealed class LibraryBackup(
             thisPc.Update(p => p with
             {
                 IsBackupOn = false, LastBackupId = null, LastFingerprint = null, LastBackupAt = null, BackupBeingSaved = null, MovedFoldersOnceSaved = null,
+                SavesOfEachPc = [],
             });
     }
 

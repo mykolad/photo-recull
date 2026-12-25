@@ -20,6 +20,13 @@ public sealed record ThisPc
 
     public DateTimeOffset? LastBackupAt { get; init; }
 
+    // How many saves of each PC, by its id, the library here has in it. A backup without them
+    // all was made from an older one, and replacing this library with it would lose them.
+    public Dictionary<string, int> SavesOfEachPc { get; init; } = [];
+
+    // Never used twice, so that a save another PC hasn't seen can't pass for one it has.
+    public int LastSaveNumber { get; init; }
+
     // Noted before the backup is put in place, in case the app is cut off right after.
     public Guid? BackupBeingSaved { get; init; }
 
@@ -48,6 +55,7 @@ public sealed record ThisPc
         LastBackupId = backup.Id,
         LastFingerprint = fingerprint,
         LastBackupAt = backup.SavedAt,
+        SavesOfEachPc = backup.SavesOfEachPc,
         MovedFolders = MovedFoldersFor(backup),
     };
 

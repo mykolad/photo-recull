@@ -52,13 +52,11 @@ public sealed class StagePathOwners
 {
     // By path, then by the PC it's on: "" for this one, and for places every PC shares.
     private readonly Dictionary<string, Dictionary<string, long>> _newestRunOf = new(StringComparer.OrdinalIgnoreCase);
-    private readonly Dictionary<(Guid CleanupId, string PathKey, string Pc), DateTimeOffset> _lastHandledAt = [];
+    private readonly Dictionary<(Guid CleanupId, string PathKey, string ComputerId), bool> _isGone = [];
 
-    // laterRuns: those that deleted staged photos or moved them back.
     public StagePathOwners(
-        IEnumerable<(CleanupRun Run, List<RunFile> Files)> stageRuns, IEnumerable<(CleanupRun Run, List<RunFile> Files)>? laterRuns = null)
+        IEnumerable<(CleanupRun Run, List<RunFile> Files)> stageRuns, IEnumerable<ReviewFolderFile>? everMoved = null)
     {
-        var stagedOn = new Dictionary<(Guid CleanupId, string PathKey), List<(string Pc, DateTimeOffset StagedAt)>>();
         foreach (var (run, files) in stageRuns.OrderBy(r => r.Run.RanAt).ThenBy(r => r.Run.Id))
         {
             foreach (var file in files)
@@ -71,27 +69,11 @@ public sealed class StagePathOwners
                     if (!_newestRunOf.TryGetValue(key, out var newestOnPc))
                         _newestRunOf[key] = newestOnPc = [];
                     newestOnPc[PcOf(run)] = run.Id;
-                    var cleanupsPath = (run.CleanupId, key.ToUpperInvariant());
-                    if (!stagedOn.TryGetValue(cleanupsPath, out var stagedBefore))
-                        stagedOn[cleanupsPath] = stagedBefore = [];
-                    stagedBefore.Add((PcOf(run), run.RanAt));
                 }
             }
         }
-        foreach (var (run, files) in (laterRuns ?? []).OrderBy(r => r.Run.RanAt))
-        {
-            foreach (var path in files.Where(f => f.Succeeded).SelectMany(f => (string?[])[f.Path, f.VideoPath]).OfType<string>())
-            {
-                var key = FileActions.ComparablePath(path).ToUpperInvariant();
-                if (!stagedOn.TryGetValue((run.CleanupId, key), out var staged))
-                    continue;
-                // With files of several PCs at that path, a PC handled its own.
-                var pcs = staged.Where(s => s.StagedAt <= run.RanAt).Select(s => s.Pc).Distinct().ToList();
-                var ownPc = run.RanOnThisPc ? "" : run.ComputerId;
-                if (pcs.Count == 1 || pcs.Contains(ownPc))
-                    _lastHandledAt[(run.CleanupId, key, pcs.Count == 1 ? pcs[0] : ownPc)] = run.RanAt;
-            }
-        }
+        foreach (var file in everMoved ?? [])
+            _isGone[(file.CleanupId, FileActions.ComparablePath(file.Path).ToUpperInvariant(), file.ComputerId)] = file.IsGone;
     }
 
     // For a file that's there: what only another PC has at that path is another file.
@@ -109,9 +91,12 @@ public sealed class StagePathOwners
         _newestRunOf.TryGetValue(FileActions.ComparablePath(path), out var newestOnPc) && newestOnPc.Keys.Any(pc => pc != PcOf(run));
 
     // Whether the app deleted or moved back what the run put there, as part of its cleanup.
-    public bool WasHandledAfter(CleanupRun run, string path) =>
-        _lastHandledAt.TryGetValue((run.CleanupId, FileActions.ComparablePath(path).ToUpperInvariant(), PcOf(run)), out var handledAt)
-            && handledAt >= run.RanAt;
+    public bool WasHandled(CleanupRun run, string path)
+    {
+        var key = FileActions.ComparablePath(path).ToUpperInvariant();
+        return _isGone.TryGetValue((run.CleanupId, key, run.ComputerId), out bool isGone) ? isGone
+            : _isGone.GetValueOrDefault((run.CleanupId, key, ""));
+    }
 
     public static string PcOf(CleanupRun run) => run.IsDestinationKnownHere ? "" : run.ComputerId;
 }
@@ -126,8 +111,7 @@ public static class StagedPhotos
 
     // What was done with staged photos later only matters where the files can't tell.
     public static StagePathOwners LoadOwners(AppStateDatabase database, List<(CleanupRun Run, List<RunFile> Files)> everyStageRun) =>
-        new(everyStageRun, everyStageRun.TrueForAll(r => r.Run.IsDestinationKnownHere) ? []
-            : database.LoadRunsNewestFirst().Where(r => r.Action != CleanupAction.Staged).Select(r => (r, database.LoadRunFiles(r.Id))).ToList());
+        new(everyStageRun, everyStageRun.TrueForAll(r => r.Run.IsDestinationKnownHere) ? [] : database.LoadReviewFolderFiles());
 
     // A Staged cleanup whose staged photos have all gone, handled by hand (e.g. deleted
     // in File Explorer) or by a run cut off after its last photo, is finished. Returns it
@@ -289,7 +273,7 @@ public static class StagedPhotos
             var check = staged.Run.IsDestinationKnownHere ? CheckOf(staged.Run, staged.Path)
                 // What's at the path, or isn't, can be about the other PC's file.
                 : owners.IsClaimedElsewhere(staged.Run, staged.Path)
-                    ? owners.WasHandledAfter(staged.Run, staged.Path) ? PathCheck.Missing : PathCheck.Unknown
+                    ? owners.WasHandled(staged.Run, staged.Path) ? PathCheck.Missing : PathCheck.Unknown
                 : CheckByWhatWasRecorded(staged, owners);
             if (check == PathCheck.Unknown)
                 unreachable.Add(staged.Run.Destination ?? Path.GetDirectoryName(staged.Path)!);
@@ -386,15 +370,19 @@ public static class StagedPhotos
     private static PathCheck CheckByWhatWasRecorded(StagedFile staged, StagePathOwners owners) =>
         Check(staged.Path) switch
         {
-            PathCheck.Present when HasRecordedSize(staged.Moved) => PathCheck.Present,
-            PathCheck.Missing when owners.WasHandledAfter(staged.Run, staged.Path) => PathCheck.Missing,
+            PathCheck.Present when HasRecordedSize(staged) => PathCheck.Present,
+            PathCheck.Missing when owners.WasHandled(staged.Run, staged.Path) => PathCheck.Missing,
             _ => PathCheck.Unknown,
         };
 
-    private static bool HasRecordedSize(RunFile moved)
+    // Each file by itself where that's recorded: of a Live Photo, the video can be gone already.
+    private static bool HasRecordedSize(StagedFile staged)
     {
+        var moved = staged.Moved;
         try
         {
+            if (moved is { Destination: not null, VideoDestination: not null, VideoBytes: { } videoBytes })
+                return new FileInfo(staged.Path).Length == (staged.Path == moved.VideoDestination ? videoBytes : moved.Bytes - videoBytes);
             return new[] { moved.Destination, moved.VideoDestination }.OfType<string>().Sum(path => new FileInfo(path).Length) == moved.Bytes;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
